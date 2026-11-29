@@ -12,6 +12,10 @@
 ;   * detects a missing WebView2 runtime and points the user at the installer
 ;     URL rather than silently failing embedded web content at runtime.
 ;
+; The Visual C++ runtime DLLs (msvcp140, vcruntime140, vcruntime140_1, ...) are
+; expected inside BundleDir (the desktop workflow copies them in) so the app
+; starts on machines without the VC++ Redistributable.
+;
 ; It does NOT install WebView2 automatically, sign binaries, or publish. Those
 ; steps and the clean-machine checks require authorization and native testing.
 #ifndef BundleDir

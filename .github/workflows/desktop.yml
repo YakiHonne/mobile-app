@@ -149,6 +149,24 @@ jobs:
           codesign --force --sign 'Developer ID Application' --timestamp --options runtime --entitlements "$RUNNER_TEMP/app-entitlements.plist" "$app_path"
           codesign -dvv "$sentry" 2>&1 | grep -Fq 'Timestamp='
           codesign -dvv "$app_path" 2>&1 | grep -Fq 'Timestamp='
+      - name: Bundle Visual C++ runtime (app-local)
+        if: matrix.platform == 'windows'
+        shell: pwsh
+        run: |
+          # Machines without the VC++ Redistributable fail to start with
+          # "MSVCP140.dll / VCRUNTIME140.dll / VCRUNTIME140_1.dll was not found".
+          # Ship the runtime next to YakiHonne.exe (app-local deployment).
+          $bundle = (Resolve-Path 'build/windows/x64/runner/Release').Path
+          $dlls = 'msvcp140.dll','msvcp140_1.dll','msvcp140_2.dll','vcruntime140.dll','vcruntime140_1.dll','concrt140.dll'
+          foreach ($dll in $dlls) {
+            $src = Join-Path $env:WINDIR "System32\$dll"
+            if (-not (Test-Path $src)) { throw "Missing $dll on the build runner ($src)" }
+            Copy-Item $src -Destination $bundle -Force
+          }
+          foreach ($dll in 'msvcp140.dll','vcruntime140.dll','vcruntime140_1.dll') {
+            if (-not (Test-Path (Join-Path $bundle $dll))) { throw "$dll was not bundled" }
+          }
+          Get-ChildItem $bundle -Filter '*140*.dll' | Select-Object Name, Length
       - name: Package Windows installer
         if: matrix.platform == 'windows'
         shell: pwsh
