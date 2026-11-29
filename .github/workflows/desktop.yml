@@ -167,6 +167,19 @@ jobs:
             if (-not (Test-Path (Join-Path $bundle $dll))) { throw "$dll was not bundled" }
           }
           Get-ChildItem $bundle -Filter '*140*.dll' | Select-Object Name, Length
+      - name: Download VC++ Redistributable
+        if: matrix.platform == 'windows'
+        shell: pwsh
+        run: |
+          $dir = Join-Path (Get-Location) 'build/redist'
+          New-Item -ItemType Directory -Path $dir -Force | Out-Null
+          $exe = Join-Path $dir 'vc_redist.x64.exe'
+          Invoke-WebRequest -Uri 'https://aka.ms/vs/17/release/vc_redist.x64.exe' -OutFile $exe
+          $sig = Get-AuthenticodeSignature $exe
+          if ($sig.Status -ne 'Valid' -or $sig.SignerCertificate.Subject -notmatch 'O=Microsoft Corporation') {
+            throw "vc_redist.x64.exe is not validly signed by Microsoft (status: $($sig.Status))"
+          }
+          (Get-Item $exe).VersionInfo | Select-Object FileVersion, ProductVersion
       - name: Package Windows installer
         if: matrix.platform == 'windows'
         shell: pwsh
@@ -174,9 +187,10 @@ jobs:
           $version = (Select-String -Path pubspec.yaml -Pattern '^version:\s*([^+]+)').Matches.Groups[1].Value.Trim()
           if (-not $version) { throw 'Could not read the application version from pubspec.yaml' }
           $bundle = (Resolve-Path 'build/windows/x64/runner/Release').Path
+          $redist = (Resolve-Path 'build/redist').Path
           $output = Join-Path (Get-Location) 'build/installers'
           New-Item -ItemType Directory -Path $output -Force | Out-Null
-          & "${env:ProgramFiles(x86)}\Inno Setup 6\ISCC.exe" "/DBundleDir=$bundle" "/DAppVersion=$version" "/O$output" 'windows/packaging/yakihonne.iss'
+          & "${env:ProgramFiles(x86)}\Inno Setup 6\ISCC.exe" "/DBundleDir=$bundle" "/DRedistDir=$redist" "/DAppVersion=$version" "/O$output" 'windows/packaging/yakihonne.iss'
           if ($LASTEXITCODE -ne 0) { throw 'Inno Setup failed' }
       - name: Package macOS DMG
         if: matrix.platform == 'macos'

@@ -13,13 +13,17 @@
 ;     URL rather than silently failing embedded web content at runtime.
 ;
 ; The Visual C++ runtime DLLs (msvcp140, vcruntime140, vcruntime140_1, ...) are
-; expected inside BundleDir (the desktop workflow copies them in) so the app
-; starts on machines without the VC++ Redistributable.
+; expected inside BundleDir (the desktop workflow copies them in), AND the
+; installer runs Microsoft's vc_redist.x64.exe (from RedistDir) when the runtime
+; is missing or older than 14.38, so the app starts on clean machines.
 ;
 ; It does NOT install WebView2 automatically, sign binaries, or publish. Those
 ; steps and the clean-machine checks require authorization and native testing.
 #ifndef BundleDir
   #error Pass /DBundleDir=<absolute path to the Flutter Windows release bundle>
+#endif
+#ifndef RedistDir
+  #error Pass /DRedistDir=<absolute path to the folder containing vc_redist.x64.exe>
 #endif
 #ifndef AppVersion
   #error Pass /DAppVersion=<version>
@@ -57,6 +61,9 @@ Name: "nostrprotocol"; Description: "Register YakiHonne as a handler for nostr: 
 
 [Files]
 Source: "{#BundleDir}\*"; DestDir: "{app}"; Flags: recursesubdirs createallsubdirs ignoreversion
+
+; Microsoft Visual C++ Redistributable, installed only when missing/outdated.
+Source: "{#RedistDir}\vc_redist.x64.exe"; DestDir: "{tmp}"; Flags: deleteafterinstall; Check: VCRedistNeeded
 
 [Icons]
 Name: "{group}\YakiHonne"; Filename: "{app}\{#AppExe}"
@@ -96,6 +103,46 @@ begin
     RegQueryStringValue(HKLM, WebView2ClientKey, 'pv', Version) or
     RegQueryStringValue(HKCU, WebView2ClientKey, 'pv', Version)
   );
+end;
+
+function VCRedistNeeded(): Boolean;
+var
+  Installed, Major, Minor: Cardinal;
+begin
+  // x64 runtime key (64-bit registry view, as the installer runs in 64-bit mode).
+  Result := True;
+  if RegQueryDWordValue(HKLM, 'SOFTWARE\Microsoft\VisualStudio\14.0\VC\Runtimes\x64', 'Installed', Installed) and
+     RegQueryDWordValue(HKLM, 'SOFTWARE\Microsoft\VisualStudio\14.0\VC\Runtimes\x64', 'Major', Major) and
+     RegQueryDWordValue(HKLM, 'SOFTWARE\Microsoft\VisualStudio\14.0\VC\Runtimes\x64', 'Minor', Minor) then
+    // 14.38+ (VS 2022 17.8) is new enough for current MSVC-built binaries.
+    Result := not ((Installed = 1) and (Major = 14) and (Minor >= 38));
+end;
+
+procedure CurStepChanged(CurStep: TSetupStep);
+var
+  ResultCode: Integer;
+  Redist: String;
+begin
+  if CurStep <> ssPostInstall then Exit;
+  Redist := ExpandConstant('{tmp}\vc_redist.x64.exe');
+  if not FileExists(Redist) then Exit;  // already installed, nothing to do
+
+  WizardForm.StatusLabel.Caption := 'Installing Microsoft Visual C++ Runtime...';
+  // 'runas' triggers a UAC prompt; the rest of setup stays per-user.
+  if ShellExec('runas', Redist, '/install /quiet /norestart', '', SW_SHOW,
+               ewWaitUntilTerminated, ResultCode) then
+  begin
+    // 0 = ok, 3010 = ok (reboot suggested), 1638 = newer version already present.
+    if (ResultCode <> 0) and (ResultCode <> 3010) and (ResultCode <> 1638) then
+      MsgBox('The Visual C++ runtime installer returned code ' + IntToStr(ResultCode) +
+        '. YakiHonne includes its own copy of the runtime and should still start. ' +
+        'If it does not, install: https://aka.ms/vs/17/release/vc_redist.x64.exe',
+        mbInformation, MB_OK);
+  end else
+    MsgBox('The Visual C++ runtime was not installed (administrator approval was ' +
+      'declined or failed). YakiHonne includes its own copy of the runtime and should ' +
+      'still start. If it does not, install: https://aka.ms/vs/17/release/vc_redist.x64.exe',
+      mbInformation, MB_OK);
 end;
 
 procedure InitializeWizard();
