@@ -149,6 +149,19 @@ jobs:
           codesign --force --sign 'Developer ID Application' --timestamp --options runtime --entitlements "$RUNNER_TEMP/app-entitlements.plist" "$app_path"
           codesign -dvv "$sentry" 2>&1 | grep -Fq 'Timestamp='
           codesign -dvv "$app_path" 2>&1 | grep -Fq 'Timestamp='
+      - name: Verify SQLite is bundled
+        if: matrix.platform == 'windows'
+        shell: pwsh
+        run: |
+          # package:sqlite3 builds sqlite3.dll with a build hook; without it the
+          # app starts but every database call fails and all screens are empty.
+          $bundle = (Resolve-Path 'build/windows/x64/runner/Release').Path
+          $dll = Join-Path $bundle 'sqlite3.dll'
+          if (-not (Test-Path $dll)) {
+            Get-ChildItem $bundle -Recurse -Filter '*.dll' | Select-Object FullName
+            throw 'sqlite3.dll is missing from the Windows bundle'
+          }
+          Get-Item $dll | Select-Object Name, Length
       - name: Bundle Visual C++ runtime (app-local)
         if: matrix.platform == 'windows'
         shell: pwsh
