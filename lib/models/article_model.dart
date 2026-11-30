@@ -127,6 +127,37 @@ class Article extends Equatable implements BaseEventModel {
     );
   }
 
+  String get address => '${EventKind.LONG_FORM}:$pubkey:$identifier';
+
+  List<List<String>> get goalTags {
+    try {
+      final event = Event.fromJson(
+        jsonDecode(stringifiedEvent) as Map<String, dynamic>,
+      );
+      return event.tags
+          .where((tag) => tag.length >= 2 && tag.first == 'goal')
+          .toList();
+    } catch (_) {
+      return const [];
+    }
+  }
+
+  List<String>? goalTagForVersion(Event? publishedVersion) {
+    final timestamp = createdAt.toSecondsSinceEpoch();
+    if (publishedVersion != null &&
+        publishedVersion.kind == EventKind.LONG_FORM &&
+        publishedVersion.pubkey == pubkey &&
+        publishedVersion.dTag == identifier &&
+        (publishedVersion.createdAt > timestamp ||
+            (publishedVersion.createdAt == timestamp &&
+                publishedVersion.id.compareTo(id) <= 0))) {
+      return publishedVersion.tags
+          .where((tag) => tag.length >= 2 && tag.first == 'goal')
+          .firstOrNull;
+    }
+    return goalTags.firstOrNull;
+  }
+
   String getNaddr() {
     final List<int> charCodes = identifier.runes.toList();
     final special = charCodes.map((code) => code.toRadixString(16)).join();

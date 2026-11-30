@@ -16,7 +16,7 @@ bool get deviceIsTablet {
 }
 
 // ** App version
-const String appVersion = 'v2.1.1+213';
+const String appVersion = 'v2.1.2+214';
 
 //** network
 const yakiProBlossomServer = 'https://blossom.yakihonne.com';
@@ -36,7 +36,6 @@ const relaysUrl = 'https://api.nostr.watch/v1/online';
 const searchRelaysUrl = 'https://api.nostr.watch/v2/relays/by/nip';
 const topicsUrl = 'https://yakihonne.com/api/v1/yakihonne-topics';
 const pointsSystemUrl = 'https://www.yakihonne.com/points-system';
-const walletsUrl = 'https://wallet.yakihonne.com/api/wallets';
 const swtUrl = 'https://swt.yakihonne.com';
 const playgroundUrl = 'https://yakihonne.com/sw-playground';
 const imgProxy = 'https://imgproxy.yakihonne.com';

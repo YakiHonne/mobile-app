@@ -3,12 +3,16 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_hooks/flutter_hooks.dart';
 import 'package:nostr_core_enhanced/nostr/event_signer/event_signer.dart';
 
+import '../../../common/nostr_features/zap_goals.dart';
 import '../../../logic/write_article_cubit/write_article_cubit.dart';
+import '../../../utils/bot_toast_util.dart';
 import '../../../utils/utils.dart';
 import '../../widgets/content_published_modal.dart';
 import '../../widgets/dotted_container.dart';
 import '../../widgets/modal_sheet_container.dart';
+import '../../widgets/zap_goal_fields.dart';
 import '../related_adding_views/article_widgets/article_details.dart';
+import '../related_adding_views/article_widgets/article_zap_goal_editor.dart';
 
 class AddArticleSpecificationView extends HookWidget {
   const AddArticleSpecificationView({required this.signer, super.key});
@@ -17,6 +21,26 @@ class AddArticleSpecificationView extends HookWidget {
 
   @override
   Widget build(BuildContext context) {
+    final amount = useTextEditingController();
+    final description = useTextEditingController();
+    final endDate = useState<DateTime?>(null);
+    final action = useState(ArticleGoalAction.keep);
+    final cubit = context.read<WriteArticleCubit>();
+    final article = cubit.article;
+    final pubkey = signer.getPublicKey();
+    final goalFuture = useMemoized(
+      () => article?.pubkey == pubkey
+          ? cubit.articleVersionForEdit(signer, isDraft: false)
+          : null,
+      [article?.id, pubkey],
+    );
+    final goalResult = useFuture(goalFuture, preserveState: false);
+    final goalTag = goalResult.hasData
+        ? goalResult.data?.tags.firstOrNull
+        : article?.pubkey == pubkey
+            ? article?.goalTags.firstOrNull
+            : null;
+
     return BlocBuilder<WriteArticleCubit, WriteArticleState>(
       builder: (context, state) {
         return ModalSheetContainer(
@@ -33,6 +57,14 @@ class AddArticleSpecificationView extends HookWidget {
                 Expanded(
                   child: ArticleDetails(
                     scrollController: scrollController,
+                    zapGoalEditor: ArticleZapGoalEditor(
+                      pubkey: pubkey,
+                      goalTag: goalTag,
+                      action: action,
+                      amount: amount,
+                      description: description,
+                      endDate: endDate,
+                    ),
                   ),
                 ),
                 Container(
@@ -50,7 +82,11 @@ class AddArticleSpecificationView extends HookWidget {
                       const SizedBox(
                         width: kDefaultPadding / 4,
                       ),
-                      _publish(context),
+                      _publish(
+                          context,
+                          action.value,
+                          () => ZapGoalFields.read(
+                              amount, description, endDate.value)),
                     ],
                   ),
                 ),
@@ -62,12 +98,23 @@ class AddArticleSpecificationView extends HookWidget {
     );
   }
 
-  Expanded _publish(BuildContext context) {
+  Expanded _publish(
+    BuildContext context,
+    ArticleGoalAction action,
+    ZapGoalDraft? Function() readGoal,
+  ) {
     return Expanded(
       child: TextButton(
         onPressed: () {
+          final goal = action == ArticleGoalAction.create ? readGoal() : null;
+          if (action == ArticleGoalAction.create && goal == null) {
+            BotToastUtils.showError(context.t.invalidZapGoal);
+            return;
+          }
           context.read<WriteArticleCubit>().setArticle(
                 isDraft: false,
+                removeZapGoal: action == ArticleGoalAction.remove,
+                zapGoal: goal,
                 signer: signer,
                 onSuccess: (article) {
                   Navigator.pop(context);

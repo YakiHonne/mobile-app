@@ -18,6 +18,7 @@ import '../../widgets/app_icon.dart';
 import '../../widgets/buttons_containers_widgets.dart';
 import '../../widgets/custom_icon_buttons.dart';
 import '../../widgets/fluid_sheet.dart';
+import '../../widgets/metadata_emoji_text.dart';
 import '../../widgets/subscription_badge_view.dart';
 import 'profile_connections_view.dart';
 
@@ -90,12 +91,11 @@ class ProfileHeader extends StatelessWidget {
                     const SizedBox(
                       height: kDefaultPadding / 2,
                     ),
-                    ParsedText(
+                    MetadataEmojiText(
+                      pubkey: state.user.pubkey,
+                      version: state.user.createdAt,
                       text: state.user.about.trim(),
                       style: Theme.of(context).textTheme.bodySmall,
-                      disableNoteParsing: true,
-                      disableUrlParsing: true,
-                      enableTruncation: false,
                     ),
                   ],
                 ],
@@ -223,8 +223,10 @@ class ProfileHeader extends StatelessWidget {
                     context.t.userNameCopied.capitalizeFirst(),
                   );
                 },
-                child: Text(
-                  userName,
+                child: MetadataEmojiText(
+                  pubkey: state.user.pubkey,
+                  version: state.user.createdAt,
+                  text: userName,
                   style: Theme.of(context).textTheme.titleLarge!.copyWith(
                         fontWeight: FontWeight.w800,
                       ),

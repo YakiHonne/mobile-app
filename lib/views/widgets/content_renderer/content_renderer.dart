@@ -1,5 +1,4 @@
 import 'package:convert/convert.dart';
-import 'package:extended_image/extended_image.dart';
 import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
@@ -12,6 +11,7 @@ import 'package:override_text_scale_factor/override_text_scale_factor.dart';
 import '../../../common/common_regex.dart';
 import '../../../common/linkify/linkifiers.dart';
 import '../../../common/media_handler/media_handler.dart';
+import '../../../common/nostr_features/custom_emojis.dart';
 import '../../../models/app_models/diverse_functions.dart';
 import '../../../models/detailed_note_model.dart';
 import '../../../models/poll_model.dart';
@@ -24,6 +24,7 @@ import '../../smart_widgets_view/widgets/smart_widget_container.dart';
 import '../../wallet_view/send_zaps_view/send_zaps_view.dart';
 import '../app_icon.dart';
 import '../common_thumbnail.dart';
+import '../custom_emoji_text.dart';
 import '../custom_icon_buttons.dart';
 import '../data_providers.dart';
 import '../fluid_blur_container.dart';
@@ -939,7 +940,7 @@ class ContentRenderer extends HookWidget {
     Map<String, String> emojis,
   ) {
     final spans = <InlineSpan>[];
-    final regex = RegExp(r':([a-zA-Z0-9_+-]+):');
+    final regex = CustomEmoji.pattern;
     var lastMatchEnd = 0;
 
     for (final match in regex.allMatches(text)) {
@@ -976,23 +977,9 @@ class ContentRenderer extends HookWidget {
 
     return WidgetSpan(
       alignment: PlaceholderAlignment.middle,
-      child: ExtendedImage.network(
-        url,
-        width: size,
-        height: size,
-        cacheWidth: (size * 3).round(),
-        fit: BoxFit.cover,
-        loadStateChanged: (state) {
-          if (state.extendedImageLoadState == LoadState.loading ||
-              state.extendedImageLoadState == LoadState.failed) {
-            return Text(
-              fallbackText,
-              style: baseStyle,
-            );
-          }
-
-          return null;
-        },
+      child: CustomEmojiImage(
+        CustomEmoji(fallbackText.substring(1, fallbackText.length - 1), url),
+        size: size,
       ),
     );
   }
