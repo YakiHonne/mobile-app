@@ -6670,6 +6670,192 @@ class Translations implements BaseTranslations<AppLocale, Translations> {
 
 	/// en: 'Not spam'
 	String get notSpam => 'Not spam';
+
+	/// en: 'Add a zap goal'
+	String get addZapGoal => 'Add a zap goal';
+
+	/// en: 'Zap goal'
+	String get zapGoalLabel => 'Zap goal';
+
+	/// en: 'Set a target in sats and let people fund it with zaps.'
+	String get zapGoalHelp => 'Set a target in sats and let people fund it with zaps.';
+
+	/// en: 'Goal amount'
+	String get zapGoalAmount => 'Goal amount';
+
+	/// en: 'What is this goal for?'
+	String get zapGoalDescription => 'What is this goal for?';
+
+	/// en: 'Add an end date (optional)'
+	String get zapGoalEndDate => 'Add an end date (optional)';
+
+	/// en: 'Upgrade to Basic or Premium to set a goal above 1,000,000 sats.'
+	String get zapGoalUpgrade => 'Upgrade to Basic or Premium to set a goal above 1,000,000 sats.';
+
+	/// en: 'Add a Lightning address that supports Nostr zaps to create a goal.'
+	String get zapGoalWalletRequired => 'Add a Lightning address that supports Nostr zaps to create a goal.';
+
+	/// en: 'Enter a positive amount, a description, and a future end date if needed.'
+	String get invalidZapGoal => 'Enter a positive amount, a description, and a future end date if needed.';
+
+	/// en: 'Replace'
+	String get replaceZapGoal => 'Replace';
+
+	/// en: 'Keep goal'
+	String get keepZapGoal => 'Keep goal';
+
+	/// en: 'This goal will be removed when you publish. The sats you already received stay in your wallet.'
+	String get zapGoalWillRemove => 'This goal will be removed when you publish. The sats you already received stay in your wallet.';
+
+	/// en: 'The new goal will replace this one when you publish.'
+	String get zapGoalWillReplace => 'The new goal will replace this one when you publish.';
+
+	/// en: 'Goal reached'
+	String get zapGoalReached => 'Goal reached';
+
+	/// en: 'Progress can’t be verified'
+	String get zapGoalUnverified => 'Progress can’t be verified';
+
+	/// en: 'Ends on {{date}}'
+	String zapGoalEnds({required Object date}) => 'Ends on ${date}';
+
+	/// en: '{{received}} of {{target}} sats'
+	String zapGoalTally({required Object received, required Object target}) => '${received} of ${target} sats';
+
+	/// en: 'Contribute'
+	String get contributeZapGoal => 'Contribute';
+
+	/// en: 'Custom emojis'
+	String get customEmojis => 'Custom emojis';
+
+	/// en: 'Emoji packs you can react and write with.'
+	String get customEmojisDescription => 'Emoji packs you can react and write with.';
+
+	/// en: 'Emojis'
+	String get standardEmojis => 'Emojis';
+
+	/// en: 'Single emojis'
+	String get emojiSingles => 'Single emojis';
+
+	/// en: 'My packs'
+	String get myEmojiPacks => 'My packs';
+
+	/// en: 'New'
+	String get newEmojiPacks => 'New';
+
+	/// en: 'Create a pack'
+	String get createEmojiPack => 'Create a pack';
+
+	/// en: 'Edit emoji pack'
+	String get editEmojiPack => 'Edit emoji pack';
+
+	/// en: 'Delete emoji pack?'
+	String get deleteEmojiPack => 'Delete emoji pack?';
+
+	/// en: 'This sends a deletion request. Relays may keep the pack and people who saved it may still see it.'
+	String get deleteEmojiPackNotice => 'This sends a deletion request. Relays may keep the pack and people who saved it may still see it.';
+
+	/// en: 'Search emoji packs'
+	String get searchEmojiPacks => 'Search emoji packs';
+
+	/// en: 'Search covers packs used by people you follow, the packs shown here and the nostr.wine relay.'
+	String get emojiPackSearchScope => 'Search covers packs used by people you follow, the packs shown here and the nostr.wine relay.';
+
+	/// en: 'Emojis: {{count}}'
+	String emojiPackCount({required Object count}) => 'Emojis: ${count}';
+
+	/// en: 'People you follow: {{count}}'
+	String emojiPackFollowingCount({required Object count}) => 'People you follow: ${count}';
+
+	/// en: 'Follow people to see the emoji packs they use.'
+	String get noEmojiPackFollows => 'Follow people to see the emoji packs they use.';
+
+	/// en: 'No emoji packs found.'
+	String get noEmojiPacksFound => 'No emoji packs found.';
+
+	/// en: 'No matching emojis.'
+	String get noEmojiSearchResults => 'No matching emojis.';
+
+	/// en: 'Pack name'
+	String get emojiPackName => 'Pack name';
+
+	/// en: 'Add images'
+	String get emojiPackAddImages => 'Add images';
+
+	/// en: 'Shortcode'
+	String get emojiShortcode => 'Shortcode';
+
+	/// en: 'A pack can contain up to 200 emojis.'
+	String get emojiPackTooManyImages => 'A pack can contain up to 200 emojis.';
+
+	/// en: 'Enter a pack name and add at least one image. Use unique shortcodes with letters, numbers, hyphens or underscores.'
+	String get emojiPackValidation => 'Enter a pack name and add at least one image. Use unique shortcodes with letters, numbers, hyphens or underscores.';
+
+	/// en: 'An image could not be prepared or uploaded. Each image must be 2 MB or smaller.'
+	String get emojiPackImageError => 'An image could not be prepared or uploaded. Each image must be 2 MB or smaller.';
+
+	/// en: 'We couldn't load your emoji list, please try again.'
+	String get emojiListUnavailable => 'We couldn\'t load your emoji list, please try again.';
+
+	/// en: 'No custom emojis yet'
+	String get noCustomEmojis => 'No custom emojis yet';
+
+	/// en: 'Manage emoji packs'
+	String get manageEmojiPacks => 'Manage emoji packs';
+
+	/// en: 'Emoji pack address'
+	String get emojiPackAddress => 'Emoji pack address';
+
+	/// en: 'Add emoji pack'
+	String get addEmojiPack => 'Add emoji pack';
+
+	/// en: 'Remove emoji pack'
+	String get removeEmojiPack => 'Remove emoji pack';
+
+	/// en: 'Enter a valid Nostr emoji pack address.'
+	String get invalidEmojiPack => 'Enter a valid Nostr emoji pack address.';
+
+	/// en: 'Status'
+	String get profileStatusLabel => 'Status';
+
+	/// en: 'Set status'
+	String get setProfileStatus => 'Set status';
+
+	/// en: 'Edit status'
+	String get editProfileStatus => 'Edit status';
+
+	/// en: 'Clear status'
+	String get clearProfileStatus => 'Clear status';
+
+	/// en: 'Enter a status of up to 100 characters and an HTTP or HTTPS link if needed.'
+	String get invalidProfileStatus => 'Enter a status of up to 100 characters and an HTTP or HTTPS link if needed.';
+
+	/// en: 'Link (optional)'
+	String get statusLink => 'Link (optional)';
+
+	/// en: 'Add a link'
+	String get statusAddLink => 'Add a link';
+
+	/// en: 'Clear after'
+	String get statusClearAfter => 'Clear after';
+
+	/// en: 'Never'
+	String get statusNever => 'Never';
+
+	/// en: '1 hour'
+	String get statusOneHour => '1 hour';
+
+	/// en: '4 hours'
+	String get statusFourHours => '4 hours';
+
+	/// en: '1 day'
+	String get statusOneDay => '1 day';
+
+	/// en: '1 week'
+	String get statusOneWeek => '1 week';
+
+	/// en: 'Keep current expiry'
+	String get statusKeepExpiry => 'Keep current expiry';
 }
 
 /// The flat map containing all translations for locale <en>.
@@ -8922,6 +9108,68 @@ extension on Translations {
 			'hideSpamReplies' => 'Hide potentially spam replies',
 			'markAsSpam' => 'Mark as spam',
 			'notSpam' => 'Not spam',
+			'addZapGoal' => 'Add a zap goal',
+			'zapGoalLabel' => 'Zap goal',
+			'zapGoalHelp' => 'Set a target in sats and let people fund it with zaps.',
+			'zapGoalAmount' => 'Goal amount',
+			'zapGoalDescription' => 'What is this goal for?',
+			'zapGoalEndDate' => 'Add an end date (optional)',
+			'zapGoalUpgrade' => 'Upgrade to Basic or Premium to set a goal above 1,000,000 sats.',
+			'zapGoalWalletRequired' => 'Add a Lightning address that supports Nostr zaps to create a goal.',
+			'invalidZapGoal' => 'Enter a positive amount, a description, and a future end date if needed.',
+			'replaceZapGoal' => 'Replace',
+			'keepZapGoal' => 'Keep goal',
+			'zapGoalWillRemove' => 'This goal will be removed when you publish. The sats you already received stay in your wallet.',
+			'zapGoalWillReplace' => 'The new goal will replace this one when you publish.',
+			'zapGoalReached' => 'Goal reached',
+			'zapGoalUnverified' => 'Progress can’t be verified',
+			'zapGoalEnds' => ({required Object date}) => 'Ends on ${date}',
+			'zapGoalTally' => ({required Object received, required Object target}) => '${received} of ${target} sats',
+			'contributeZapGoal' => 'Contribute',
+			'customEmojis' => 'Custom emojis',
+			'customEmojisDescription' => 'Emoji packs you can react and write with.',
+			'standardEmojis' => 'Emojis',
+			'emojiSingles' => 'Single emojis',
+			'myEmojiPacks' => 'My packs',
+			'newEmojiPacks' => 'New',
+			'createEmojiPack' => 'Create a pack',
+			'editEmojiPack' => 'Edit emoji pack',
+			'deleteEmojiPack' => 'Delete emoji pack?',
+			'deleteEmojiPackNotice' => 'This sends a deletion request. Relays may keep the pack and people who saved it may still see it.',
+			'searchEmojiPacks' => 'Search emoji packs',
+			'emojiPackSearchScope' => 'Search covers packs used by people you follow, the packs shown here and the nostr.wine relay.',
+			'emojiPackCount' => ({required Object count}) => 'Emojis: ${count}',
+			'emojiPackFollowingCount' => ({required Object count}) => 'People you follow: ${count}',
+			'noEmojiPackFollows' => 'Follow people to see the emoji packs they use.',
+			'noEmojiPacksFound' => 'No emoji packs found.',
+			'noEmojiSearchResults' => 'No matching emojis.',
+			'emojiPackName' => 'Pack name',
+			'emojiPackAddImages' => 'Add images',
+			'emojiShortcode' => 'Shortcode',
+			'emojiPackTooManyImages' => 'A pack can contain up to 200 emojis.',
+			'emojiPackValidation' => 'Enter a pack name and add at least one image. Use unique shortcodes with letters, numbers, hyphens or underscores.',
+			'emojiPackImageError' => 'An image could not be prepared or uploaded. Each image must be 2 MB or smaller.',
+			'emojiListUnavailable' => 'We couldn\'t load your emoji list, please try again.',
+			'noCustomEmojis' => 'No custom emojis yet',
+			'manageEmojiPacks' => 'Manage emoji packs',
+			'emojiPackAddress' => 'Emoji pack address',
+			'addEmojiPack' => 'Add emoji pack',
+			'removeEmojiPack' => 'Remove emoji pack',
+			'invalidEmojiPack' => 'Enter a valid Nostr emoji pack address.',
+			'profileStatusLabel' => 'Status',
+			'setProfileStatus' => 'Set status',
+			'editProfileStatus' => 'Edit status',
+			'clearProfileStatus' => 'Clear status',
+			'invalidProfileStatus' => 'Enter a status of up to 100 characters and an HTTP or HTTPS link if needed.',
+			'statusLink' => 'Link (optional)',
+			'statusAddLink' => 'Add a link',
+			'statusClearAfter' => 'Clear after',
+			'statusNever' => 'Never',
+			'statusOneHour' => '1 hour',
+			'statusFourHours' => '4 hours',
+			'statusOneDay' => '1 day',
+			'statusOneWeek' => '1 week',
+			'statusKeepExpiry' => 'Keep current expiry',
 			_ => null,
 		};
 	}

@@ -182,6 +182,9 @@ class InternalWalletsView extends HookWidget {
               width: 0.5,
             ),
           ),
+          margin: const EdgeInsets.only(
+            bottom: kDefaultPadding / 2,
+          ),
           padding: const EdgeInsets.all(kDefaultPadding / 2),
           child: Center(
             child: Column(
@@ -418,9 +421,7 @@ class InternalWalletZapContainer extends HookWidget {
               ),
               child: Center(
                 child: Icon(
-                  zap.isIncoming
-                      ? LucideIcons.arrowDown
-                      : LucideIcons.arrowUp,
+                  zap.isIncoming ? LucideIcons.arrowDown : LucideIcons.arrowUp,
                   color: zap.isIncoming ? kGreen : kRed,
                   size: 15,
                 ),

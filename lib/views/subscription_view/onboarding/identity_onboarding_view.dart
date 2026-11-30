@@ -7,11 +7,12 @@ import 'package:flutter_spinkit/flutter_spinkit.dart';
 import 'package:lucide_icons_flutter/lucide_icons.dart';
 import 'package:nostr_core_enhanced/models/models.dart';
 import 'package:nostr_core_enhanced/nostr/nostr.dart';
-import 'package:nostr_core_enhanced/utils/utils.dart';
 
 import '../../../common/common_regex.dart';
+import '../../../common/nostr_features/event_queries.dart';
 import '../../../repositories/http_functions_repository.dart';
 import '../../../repositories/nostr_functions_repository.dart';
+import '../../../utils/bot_toast_util.dart';
 import '../../../utils/utils.dart';
 import '../../widgets/app_icon.dart';
 import '../../widgets/fluid_scaffold.dart';
@@ -337,13 +338,13 @@ class _IdentityOnboardingViewState extends State<IdentityOnboardingView> {
           // Only a refusal means the name is unusable. An unreadable 2xx leaves
           // the row alone — sending the user off to rename a name the server
           // never objected to would be a dead end.
-          if (wallet.rejected) {
+          if (wallet.nameRejected) {
             _fail(
               () => _lnStatus = AddressStatus.taken,
               wallet.reason ?? t.onboarding_wallet_taken,
             );
           } else {
-            _fail(() {}, t.onboarding_wallet_unreadable);
+            _fail(() {}, wallet.reason ?? t.onboarding_wallet_unreadable);
           }
           return;
         }
@@ -448,14 +449,13 @@ class _IdentityOnboardingViewState extends State<IdentityOnboardingView> {
       lud06: lud06 ?? current.lud06,
     );
 
-    final kind0Event = await Event.genEvent(
+    final kind0Event = await signMetadataUpdate(
       content: metadata.toJson(),
-      kind: EventKind.METADATA,
       signer: currentSigner,
-      tags: [],
     );
 
     if (kind0Event == null) {
+      BotToastUtils.showUnreachableRelaysError();
       return;
     }
 

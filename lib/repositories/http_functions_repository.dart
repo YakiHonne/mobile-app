@@ -54,21 +54,29 @@ class HttpFunctionsRepository {
         storage: FileStorage('$appDocPath/cookies'),
       );
 
-      _dio = Dio(
-        BaseOptions(
-          connectTimeout: _kConnectTimeout,
-          receiveTimeout: _kReceiveTimeout,
-          sendTimeout: _kSendTimeout,
-          headers: headers ?? {'yakihonne-api-key': dotenv.env['API_KEY']},
-        ),
-      );
-
-      _dio!.options.headers['user-agent'] = 'Yakihonne';
-      _dio!.options.headers['accept-encoding'] = 'gzip';
-      _dio!.interceptors.add(CookieManager(cookieJar));
+      _dio = _createAppDio(cookieJar, headers: headers);
     }
 
     return _dio!;
+  }
+
+  static Dio _createAppDio(
+    CookieJar cookieJar, {
+    Map<String, dynamic>? headers,
+  }) {
+    final dio = Dio(
+      BaseOptions(
+        connectTimeout: _kConnectTimeout,
+        receiveTimeout: _kReceiveTimeout,
+        sendTimeout: _kSendTimeout,
+        headers: headers ?? {'yakihonne-api-key': dotenv.env['API_KEY']},
+      ),
+    );
+
+    dio.options.headers['user-agent'] = 'Yakihonne';
+    dio.options.headers['accept-encoding'] = 'gzip';
+    dio.interceptors.add(CookieManager(cookieJar));
+    return dio;
   }
 
   static Future<Dio> getSmDio() async {
@@ -1195,32 +1203,29 @@ class HttpFunctionsRepository {
   // POINTS SYSTEM METHODS
   // ==================================================
 
+  static Future<Map<String, dynamic>> _appLoginPayload(
+      EventSigner signer) async {
+    final pubkey = signer.getPublicKey();
+    final password = await signer.encrypt44(
+      json.encode({
+        'pubkey': pubkey,
+        'sent_at': DateTime.now().toSecondsSinceEpoch(),
+      }),
+      'db48fbfb9f89b2870bcfd96cb1d283af6da999dde248b9bed6660f3c1e591380',
+    );
+    return {'pubkey': pubkey, 'password': password};
+  }
+
   static Future<Map<String, dynamic>?> loginToAppSystem() async {
     try {
-      final currentUserPubkey = currentSigner?.getPublicKey();
-
-      if (currentSigner == null ||
-          !currentSigner!.canSign() ||
-          currentUserPubkey == null) {
+      final signer = currentSigner;
+      if (signer == null || !signer.canSign()) {
         return null;
       }
 
-      final map = {
-        'pubkey': currentUserPubkey,
-        'sent_at': DateTime.now().toSecondsSinceEpoch(),
-      };
-
-      final encryptedContent = await currentSigner!.encrypt44(
-        json.encode(map),
-        'db48fbfb9f89b2870bcfd96cb1d283af6da999dde248b9bed6660f3c1e591380',
-      );
-
       final response = await post(
         '${apiUrl}login',
-        {
-          'pubkey': currentUserPubkey,
-          'password': encryptedContent,
-        },
+        await _appLoginPayload(signer),
       );
 
       if (response == null) {
@@ -1595,45 +1600,70 @@ class HttpFunctionsRepository {
   }) =>
       _claim('user/nip05', {'name': name, 'pubkey': pubkey});
 
-  /// Creates a `name@wallet.yakihonne.com` wallet.
-  ///
-  /// [rejected] separates "the server refused this name" from "the call went
-  /// through but the body did not parse". Only the former means the name is
-  /// unusable — a 2xx we cannot read must not be reported as a taken name,
-  /// since the wallet may well have been created.
+  /// Creates a wallet under the limits of the authenticated account.
+  /// A signup signer uses a temporary session until account setup finishes.
   static Future<
       ({
         String? lightningAddress,
         String? nwc,
         String? reason,
-        bool rejected
-      })> createLightningWallet(String name) async {
+        bool nameRejected
+      })> createLightningWallet(
+    String name, {
+    EventSigner? signupSigner,
+  }) async {
+    final signupDio = signupSigner == null ? null : _createAppDio(CookieJar());
     try {
-      final data = await post('${apiUrl}wallet', {'username': name});
-
-      if (data != null && data['connectionSecret'] != null) {
-        return (
-          lightningAddress: data['lightningAddress']?.toString() ??
-              '$name@wallet.yakihonne.com',
-          nwc: data['connectionSecret'].toString(),
-          reason: null,
-          rejected: false,
+      final dio = signupDio ?? await getDio();
+      if (signupSigner != null) {
+        await dio.post(
+          '${apiUrl}login',
+          data: await _appLoginPayload(signupSigner),
         );
       }
 
-      lg.i('[wallet] unreadable success body for $name: $data');
-      return (lightningAddress: null, nwc: null, reason: null, rejected: false);
+      final response = await dio.post(
+        '${apiUrl}wallet',
+        data: {'username': name},
+      );
+      final data = response.data;
+      final nwc = data is Map ? data['connectionSecret'] : null;
+      final address = data is Map ? data['lightningAddress'] : null;
+
+      if (nwc is String && nwc.isNotEmpty) {
+        return (
+          lightningAddress: address is String && address.isNotEmpty
+              ? address
+              : '$name@wallet.yakihonne.com',
+          nwc: nwc,
+          reason: null,
+          nameRejected: false,
+        );
+      }
     } on DioException catch (ex) {
       final data = ex.response?.data;
-      lg.i('[wallet] create failed: $data');
-      final reason = data is Map ? data['reason']?.toString() : null;
+      final status = ex.response?.statusCode;
+      final reason = data is Map ? data['message'] ?? data['reason'] : null;
+      final nameRejected = ex.requestOptions.path == '${apiUrl}wallet' &&
+          (status == 400 || status == 409 || status == 422);
       return (
         lightningAddress: null,
         nwc: null,
-        reason: reason,
-        rejected: true,
+        reason: reason is String && reason.isNotEmpty ? reason : null,
+        nameRejected: nameRejected,
       );
+    } catch (e) {
+      lg.i('[wallet] create failed: ${e.runtimeType}');
+    } finally {
+      signupDio?.close();
     }
+
+    return (
+      lightningAddress: null,
+      nwc: null,
+      reason: null,
+      nameRejected: false
+    );
   }
 
   /// Flags the account as having been through onboarding. Fire-and-forget: a
