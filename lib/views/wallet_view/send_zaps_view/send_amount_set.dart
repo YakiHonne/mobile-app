@@ -41,6 +41,7 @@ class SendAmountSet extends HookWidget {
     this.initialVal,
     this.lnbc,
     this.extraTags,
+    this.receiptRelays = const [],
     this.lockAmount = false,
   });
 
@@ -59,6 +60,7 @@ class SendAmountSet extends HookWidget {
   final num? valMin;
   final num? initialVal;
   final List<List<String>>? extraTags;
+  final List<String> receiptRelays;
 
   /// When true, the amount field is displayed but not editable.
   final bool lockAmount;
@@ -1116,6 +1118,8 @@ class SendAmountSet extends HookWidget {
             user: metadata,
             comment: commentTextEditingController.text,
             eventId: eventId,
+            aTag: aTag,
+            receiptRelays: receiptRelays,
             extraTags: extraTags,
             onSuccess: (invoice) {
               onInvoiceGenerated?.call(invoice);
@@ -1197,6 +1201,7 @@ class SendAmountSet extends HookWidget {
             eventId: eventId,
             aTag: aTag,
             pollOption: pollOption,
+            receiptRelays: receiptRelays,
             comment: comment,
             useExternalWallet: zapPaymentMethod == ZapPaymentMethod.external,
             extraTags: extraTags,

@@ -7,6 +7,7 @@ import '../../../models/app_models/diverse_functions.dart';
 import '../../../models/event_relation.dart';
 import '../../../utils/utils.dart';
 import '../../widgets/profile_picture.dart';
+import '../../widgets/user_profile_container.dart';
 
 // ponytail: kept as SVGs (not lucide) per explicit request; source assets
 // still exist under assets/icons/features/n-*.svg.
@@ -76,11 +77,9 @@ class NotificationImageContainer extends StatelessWidget {
               color: Theme.of(context).scaffoldBackgroundColor,
               shape: BoxShape.circle,
             ),
-            child: SvgPicture.asset(
-              getIcon(),
-              width: 18,
-              height: 18,
-            ),
+            child: event.kind == EventKind.REACTION
+                ? ReactionIcon(event: event.origin)
+                : SvgPicture.asset(getIcon(), width: 18, height: 18),
           ),
         ),
       ],

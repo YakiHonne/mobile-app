@@ -1,299 +1,117 @@
+import 'dart:async';
+import 'dart:math';
+
 import 'package:emoji_picker_flutter/emoji_picker_flutter.dart';
-import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_hooks/flutter_hooks.dart';
 import 'package:flutter_scroll_shadow/flutter_scroll_shadow.dart';
+import 'package:lucide_icons_flutter/lucide_icons.dart';
 
+import '../../common/nostr_features/custom_emojis.dart';
 import '../../utils/utils.dart';
-import 'custom_icon_buttons.dart';
+import 'custom_emoji_picker.dart';
+import 'custom_emoji_text.dart';
 
 class ReactionsBox extends HookWidget {
   const ReactionsBox({
     super.key,
     required this.reactionButtonKey,
     required this.onReact,
-    required this.buttonPosition,
-    required this.buttonSize,
-    required this.popupHeight,
+    required this.anchor,
     required this.displayOnLeft,
+    this.onCustomEmoji,
   });
 
   final GlobalKey reactionButtonKey;
-  final Offset buttonPosition;
-  final Size buttonSize;
-  final double popupHeight;
+  final Rect anchor;
   final Function(String) onReact;
   final bool displayOnLeft;
+  final ValueChanged<CustomEmoji>? onCustomEmoji;
 
   @override
   Widget build(BuildContext context) {
     final isReduced = useState(true);
-    final search = useState('');
-    final keyboardHeight = MediaQuery.of(context).viewInsets.bottom;
-    final screenHeight = MediaQuery.of(context).size.height;
-    final positionBelow = buttonPosition.dy + buttonSize.height;
-    final fitsBelow = positionBelow + popupHeight <= screenHeight;
-    final topPosition = fitsBelow
-        ? positionBelow - kToolbarHeight
-        : isReduced.value
-            ? positionBelow - kToolbarHeight - buttonSize.height - 55
-            : positionBelow - popupHeight - kToolbarHeight - 55;
-
-    final top = fitsBelow
-        ? positionBelow >= (screenHeight - keyboardHeight - kToolbarHeight)
-            ? topPosition - keyboardHeight
-            : topPosition
-        : topPosition;
-
-    return Stack(
-      children: [
-        AnimatedPositioned(
-          duration: const Duration(milliseconds: 200),
-          left: displayOnLeft ? 10.w : buttonPosition.dx,
-          right: kDefaultPadding / 2,
-          top: top,
-          child: SingleChildScrollView(
-            child: FutureBuilder(
-                future: EmojiPickerUtils().getRecentEmojis(),
-                builder: (context, snapshot) {
-                  final ems = snapshot.hasData && snapshot.data!.isNotEmpty
-                      ? snapshot.data!
-                      : null;
-
-                  return Material(
-                    elevation: 4,
-                    borderRadius: BorderRadius.circular(
-                      isReduced.value ? 300 : kDefaultPadding / 2,
-                    ),
-                    child: Container(
-                      padding: const EdgeInsets.all(kDefaultPadding / 2),
-                      decoration: BoxDecoration(
-                        color: Theme.of(context).cardColor,
-                        borderRadius: BorderRadius.circular(
-                          isReduced.value ? 300 : kDefaultPadding / 2,
-                        ),
-                        border: Border.all(
-                          color: Theme.of(context).dividerColor,
-                          width: 0.5,
-                        ),
-                      ),
-                      child: AnimatedCrossFade(
-                        crossFadeState: isReduced.value
-                            ? CrossFadeState.showFirst
-                            : CrossFadeState.showSecond,
-                        duration: const Duration(milliseconds: 300),
-                        firstChild: _emojisList(ems, isReduced),
-                        secondChild: _emojiFullList(context, search, ems),
-                      ),
-                    ),
-                  );
-                }),
-          ),
-        ),
-      ],
+    final recent = useMemoized(() => EmojiPickerUtils().getRecentEmojis());
+    final pubkey = onCustomEmoji == null ? null : currentSigner?.getPublicKey();
+    final customRecents = useMemoized(
+      () => pubkey == null
+          ? const <CustomEmoji>[]
+          : CustomEmojiRepository.recentEmojis(pubkey).take(3).toList(),
+      [pubkey],
     );
-  }
+    final recents = useFuture(recent).data;
+    final media = MediaQuery.of(context);
+    final direction = Directionality.of(context);
+    final theme = Theme.of(context);
 
-  SizedBox _emojiFullList(BuildContext context, ValueNotifier<String> search,
-      List<RecentEmoji>? ems) {
-    return SizedBox(
-      height: popupHeight,
-      child: EmojiPicker(
-        onEmojiSelected: (category, emoji) {
-          onReact(emoji.emoji);
-          Navigator.pop(context);
-        },
-        customWidget: (config, state, showSearchBar) {
-          final emojis = config.emojiSet!(
-            Localizations.localeOf(context),
-          );
-
-          return ListView(
-            children: [
-              CupertinoTextField(
-                placeholder: context.t.search.capitalizeFirst(),
-                style: Theme.of(context).textTheme.bodyMedium,
-                placeholderStyle:
-                    Theme.of(context).textTheme.bodyMedium!.copyWith(
-                          color: Theme.of(context).highlightColor,
-                        ),
-                onChanged: (s) {
-                  search.value = s;
-                },
-                decoration: BoxDecoration(
-                  color: Theme.of(context).cardColor,
-                  borderRadius: BorderRadius.circular(8),
-                  border: Border.all(
-                    color: Theme.of(context).dividerColor,
-                    width: 0.5,
-                  ),
-                ),
-              ),
-              const SizedBox(
-                height: kDefaultPadding / 2,
-              ),
-              if (search.value.isNotEmpty)
-                _itemsGrid(emojis, search, state)
-              else ...[
-                if (ems != null)
-                  _recentList(ems, state)
-                else
-                  const SizedBox.shrink(),
-                for (final emojiCategory in emojis)
-                  _categoriesGrid(emojiCategory, context, state),
-              ],
-            ],
-          );
-        },
-      ),
-    );
-  }
-
-  Padding _categoriesGrid(
-      CategoryEmoji emojiCategory, BuildContext context, EmojiViewState state) {
-    return Padding(
-      padding: const EdgeInsets.only(
-        bottom: kDefaultPadding / 2,
-      ),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          Text(
-            emojiCategory.category.name.capitalizeFirst(),
-            style: Theme.of(context).textTheme.titleSmall!.copyWith(
-                  color: Theme.of(context).highlightColor,
-                  fontWeight: FontWeight.w600,
-                ),
-          ),
-          GridView.builder(
-            gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
-              crossAxisCount: 8,
-            ),
-            shrinkWrap: true,
-            primary: false,
-            itemCount: emojiCategory.emoji.length,
-            itemBuilder: (context, index) {
-              final e = emojiCategory.emoji[index];
-
-              return GestureDetector(
-                onTap: () {
-                  state.onEmojiSelected.call(
-                    emojiCategory.category,
-                    e,
-                  );
-                },
-                child: FittedBox(
-                  child: Text(
-                    e.emoji,
-                  ),
-                ),
-              );
-            },
-          )
-        ],
-      ),
-    );
-  }
-
-  Padding _recentList(List<RecentEmoji> ems, EmojiViewState state) {
-    return Padding(
-      padding: const EdgeInsets.only(
-        bottom: kDefaultPadding / 2,
-      ),
-      child: LayoutBuilder(
-        builder: (context, constraints) => Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            Text(
-              context.t.recent.capitalizeFirst(),
-              style: Theme.of(context).textTheme.titleSmall!.copyWith(
-                    color: Theme.of(context).highlightColor,
-                    fontWeight: FontWeight.w600,
-                  ),
-            ),
-            SizedBox(
-              height: constraints.maxWidth / 8,
-              child: ListView.builder(
-                scrollDirection: Axis.horizontal,
-                itemBuilder: (context, index) {
-                  final e = ems[index];
-
-                  return GestureDetector(
-                    onTap: () {
-                      state.onEmojiSelected.call(
-                        Category.ACTIVITIES,
-                        e.emoji,
-                      );
-                    },
-                    child: SizedBox(
-                      height: constraints.maxWidth / 9,
-                      width: constraints.maxWidth / 9,
-                      child: FittedBox(
-                        child: Text(
-                          e.emoji.emoji,
-                        ),
-                      ),
-                    ),
-                  );
-                },
-                itemCount: ems.length,
-              ),
-            ),
-          ],
-        ),
-      ),
-    );
-  }
-
-  Builder _itemsGrid(List<CategoryEmoji> emojis, ValueNotifier<String> search,
-      EmojiViewState state) {
-    return Builder(
-      builder: (context) {
-        final filteredEmojis = <Emoji>[];
-
-        for (final e in emojis) {
-          for (final emoji in e.emoji) {
-            if (emoji.emoji.contains(search.value) ||
-                emoji.name.contains(search.value)) {
-              filteredEmojis.add(emoji);
-            }
-          }
+    return LayoutBuilder(
+      builder: (context, constraints) {
+        final safe = media.viewPadding;
+        final keyboard = media.viewInsets;
+        const gutter = kDefaultPadding / 2;
+        final viewport = Rect.fromLTRB(
+          max(safe.left, keyboard.left) + gutter,
+          max(safe.top, keyboard.top) + gutter,
+          constraints.maxWidth - max(safe.right, keyboard.right) - gutter,
+          constraints.maxHeight - max(safe.bottom, keyboard.bottom) - gutter,
+        );
+        if (viewport.isEmpty) {
+          return const SizedBox.shrink();
         }
 
-        return Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            Text(
-              context.t.search.capitalizeFirst(),
-              style: Theme.of(context).textTheme.titleSmall!.copyWith(
-                    color: Theme.of(context).highlightColor,
-                    fontWeight: FontWeight.w600,
-                  ),
-            ),
-            GridView.builder(
-              gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
-                crossAxisCount: 8,
-              ),
-              shrinkWrap: true,
-              primary: false,
-              itemCount: filteredEmojis.length,
-              itemBuilder: (context, index) {
-                final e = filteredEmojis[index];
+        final button = reactionButtonKey.currentContext?.findRenderObject();
+        final overlay =
+            Navigator.of(context).overlay?.context.findRenderObject();
+        final buttonRect = button is RenderBox &&
+                button.attached &&
+                button.hasSize &&
+                overlay is RenderBox
+            ? button.localToGlobal(Offset.zero, ancestor: overlay) & button.size
+            : anchor;
+        final bounds = _popupBounds(
+          viewport,
+          buttonRect,
+          expanded: !isReduced.value,
+          alignRight: displayOnLeft || direction == TextDirection.rtl,
+        );
+        final radius = isReduced.value
+            ? const StadiumBorder()
+            : RoundedRectangleBorder(
+                borderRadius: BorderRadius.circular(kDefaultPadding),
+              );
 
-                return GestureDetector(
-                  onTap: () {
-                    state.onEmojiSelected.call(
-                      Category.ACTIVITIES,
-                      e,
-                    );
-                  },
-                  child: FittedBox(
-                    child: Text(
-                      e.emoji,
-                    ),
-                  ),
-                );
-              },
+        return Stack(
+          fit: StackFit.expand,
+          children: [
+            Positioned.fromRect(
+              rect: bounds,
+              child: Material(
+                color: theme.cardColor,
+                elevation: 4,
+                clipBehavior: Clip.antiAlias,
+                shape: radius.copyWith(
+                  side: BorderSide(color: theme.dividerColor, width: 0.5),
+                ),
+                child: isReduced.value
+                    ? _emojisList(recents, isReduced, pubkey, customRecents)
+                    : Padding(
+                        padding: const EdgeInsets.all(gutter),
+                        child: EmojiPickerPanel(
+                          pubkey: pubkey,
+                          recent: recents,
+                          onStandard: (emoji) {
+                            onReact(emoji);
+                            Navigator.pop(context);
+                          },
+                          onCustom: onCustomEmoji == null
+                              ? null
+                              : (emoji) {
+                                  onCustomEmoji!(emoji);
+                                  Navigator.pop(context);
+                                },
+                        ),
+                      ),
+              ),
             ),
           ],
         );
@@ -301,62 +119,101 @@ class ReactionsBox extends HookWidget {
     );
   }
 
-  Builder _emojisList(List<RecentEmoji>? ems, ValueNotifier<bool> isReduced) {
+  Rect _popupBounds(
+    Rect viewport,
+    Rect button, {
+    required bool expanded,
+    required bool alignRight,
+  }) {
+    const gap = kDefaultPadding / 4;
+    final width = min(viewport.width, kDefaultPadding * 19);
+    final height =
+        min(viewport.height, kDefaultPadding * (expanded ? 18 : 2.5));
+    final above = (button.top - gap).clamp(viewport.top, viewport.bottom);
+    final below = (button.bottom + gap).clamp(viewport.top, viewport.bottom);
+    final aboveSpace = above - viewport.top;
+    final belowSpace = viewport.bottom - below;
+    final left = (alignRight ? button.right - width : button.left)
+        .clamp(viewport.left, viewport.right - width);
+
+    if (belowSpace >= height) {
+      return Rect.fromLTWH(left, below, width, height);
+    }
+    if (aboveSpace >= height) {
+      return Rect.fromLTWH(left, above - height, width, height);
+    }
+
+    final bestSpace = max(aboveSpace, belowSpace);
+    if (expanded && bestSpace >= min(height, kDefaultPadding * 11)) {
+      final top = belowSpace >= aboveSpace ? below : viewport.top;
+      return Rect.fromLTWH(left, top, width, bestSpace);
+    }
+
+    return Rect.fromLTWH(left, viewport.center.dy - height / 2, width, height);
+  }
+
+  Builder _emojisList(
+    List<RecentEmoji>? ems,
+    ValueNotifier<bool> isReduced,
+    String? pubkey,
+    List<CustomEmoji> customRecents,
+  ) {
     return Builder(
       builder: (context) {
-        final emojis = const Config().emojiSet!(
-          Localizations.localeOf(context),
-        );
+        final theme = Theme.of(context);
+        final emojis =
+            const Config().emojiSet!(Localizations.localeOf(context));
+        final reactions = ems == null || ems.isEmpty
+            ? emojis.first.emoji.map((emoji) => emoji.emoji).toList()
+            : ems.map((entry) => entry.emoji.emoji).toList();
+        const edge = kDefaultPadding / 4;
 
-        final reactions = ems?.map((e) => e.emoji.emoji).toList() ??
-            emojis.first.emoji.map((e) => e.emoji).toList();
-
-        return SizedBox(
-          height: 25,
+        return Padding(
+          padding: const EdgeInsets.symmetric(horizontal: edge),
           child: Row(
-            mainAxisAlignment: MainAxisAlignment.spaceEvenly,
             children: [
               Expanded(
                 child: ScrollShadow(
-                  color: Theme.of(context).cardColor,
-                  child: ListView.separated(
+                  color: theme.cardColor,
+                  child: ListView.builder(
                     scrollDirection: Axis.horizontal,
-                    separatorBuilder: (context, index) => const SizedBox(
-                      width: kDefaultPadding / 4,
-                    ),
+                    itemExtent: kDefaultPadding * 2,
+                    itemCount: customRecents.length + reactions.length,
                     itemBuilder: (context, index) {
-                      final reaction = reactions[index];
-
-                      return GestureDetector(
-                        onTap: () {
+                      if (index < customRecents.length) {
+                        final emoji = customRecents[index];
+                        return IconButton(
+                          tooltip: emoji.token,
+                          padding: EdgeInsets.zero,
+                          icon: CustomEmojiImage(emoji,
+                              size: 24, showFallback: false),
+                          onPressed: () {
+                            unawaited(CustomEmojiRepository.recordRecent(
+                                pubkey!, emoji));
+                            onCustomEmoji!(emoji);
+                            Navigator.pop(context);
+                          },
+                        );
+                      }
+                      final reaction = reactions[index - customRecents.length];
+                      return IconButton(
+                        padding: EdgeInsets.zero,
+                        icon: Text(reaction,
+                            style: const TextStyle(fontSize: 24)),
+                        onPressed: () {
                           onReact(reaction);
                           Navigator.pop(context);
                         },
-                        child: FittedBox(
-                          child: Text(
-                            reaction,
-                            style: const TextStyle(
-                              height: 1,
-                              fontSize: 20,
-                            ),
-                          ),
-                        ),
                       );
                     },
-                    itemCount: reactions.length,
                   ),
                 ),
               ),
-              const VerticalDivider(),
-              CustomIconButton(
-                onClicked: () {
-                  isReduced.value = false;
-                },
-                icon: FeatureIcons.addRaw,
-                size: 15,
-                iconColor: Theme.of(context).highlightColor,
-                backgroundColor: kTransparent,
-                vd: -4,
+              const VerticalDivider(width: edge, indent: edge, endIndent: edge),
+              IconButton(
+                tooltip: context.t.more,
+                icon: const Icon(LucideIcons.plus, size: 20),
+                onPressed: () => isReduced.value = false,
               ),
             ],
           ),

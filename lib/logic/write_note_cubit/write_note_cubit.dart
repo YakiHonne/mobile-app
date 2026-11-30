@@ -11,6 +11,7 @@ import 'package:nostr_core_enhanced/nostr/nostr.dart';
 import 'package:nostr_core_enhanced/nostr_core.dart';
 import 'package:nostr_core_enhanced/utils/utils.dart';
 
+import '../../common/nostr_features/custom_emojis.dart';
 import '../../models/app_models/diverse_functions.dart';
 import '../../models/article_model.dart';
 import '../../models/curation_model.dart';
@@ -82,6 +83,39 @@ class WriteNoteCubit extends Cubit<WriteNoteState> {
         ),
       );
     }
+  }
+
+  final _customEmojis = <String, CustomEmoji>{};
+
+  Future<Iterable<List<String>>> _emojiTags(
+      String content, EventSigner signer) async {
+    final typed = CustomEmoji.shortcodesIn(content)
+      ..removeAll(_customEmojis.keys);
+    final matches = <CustomEmoji>[];
+    if (typed.isNotEmpty) {
+      try {
+        final pubkey = signer.getPublicKey();
+        final library = CustomEmojiRepository.cachedLibrary(pubkey) ??
+            await CustomEmojiRepository.load(pubkey);
+        for (final emoji in CustomEmojiRepository.loadedEmojis(library)) {
+          if (typed.remove(emoji.shortcode)) {
+            matches.add(emoji);
+          }
+        }
+      } catch (_) {
+        // The draft can still be published with the emojis selected in it.
+      }
+    }
+    return CustomEmoji.usedTags(content, [...matches, ..._customEmojis.values]);
+  }
+
+  CustomEmoji addCustomEmoji(CustomEmoji emoji) {
+    final entry = emoji.withAvailableShortcode({
+      for (final selected in _customEmojis.values)
+        selected.shortcode: selected.image,
+    });
+    _customEmojis[entry.shortcode] = entry;
+    return entry;
   }
 
   Future<void> postNote({
@@ -233,7 +267,7 @@ class WriteNoteCubit extends Cubit<WriteNoteState> {
 
     final event = await Event.genEvent(
       kind: kind,
-      tags: tags,
+      tags: [...tags, ...await _emojiTags(updatedContent, signer)],
       content: updatedContent,
       signer: signer,
       createdAt: scheduled?.toSecondsSinceEpoch() ?? 0,
@@ -729,7 +763,7 @@ class WriteNoteCubit extends Cubit<WriteNoteState> {
 
     final event = await Event.genEvent(
       kind: EventKind.COMMENT,
-      tags: tags,
+      tags: [...tags, ...await _emojiTags(updatedContent, signer)],
       content: updatedContent,
       signer: signer,
       createdAt: scheduled?.toSecondsSinceEpoch() ?? 0,
