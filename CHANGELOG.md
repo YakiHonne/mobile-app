@@ -1,5 +1,22 @@
 # Changelog
 
+## [2.1.2] - 2026-11-30
+
+### Added
+
+- Added article zap goals with optional end dates. Readers can zap to help reach the goal.
+- Added custom emoji packs for notes, reactions, and profile statuses.
+- Added profile statuses with optional links and expiry times.
+
+### Changed
+
+- Use verified zaps for article totals and supporter lists.
+- Apply the same wallet creation limits during signup and in the Wallet view.
+
+### Fixed
+
+- Show why wallet creation failed when the account hits a plan limit.
+
 ## [2.1.1] - 2026-11-01
 
 ### Changed

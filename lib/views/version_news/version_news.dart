@@ -242,16 +242,12 @@ class _VersionNewsState extends State<VersionNews> {
 /// Shown under [appVersion], so this list must be rewritten every release —
 /// it shipped once already holding the previous version's notes.
 final List<String> releaseNotes = [
-  'Likely spam replies are grouped behind a reveal control. Tune the filter and mark authors as spam or not spam.',
-  'Publish NIP-84 highlights from selected text in notes, articles, or shared browser content, with the source attached, iOS Safari sharing, and highlight notifications.',
-  'Discover and Media load when opened. Home starts with fewer items, and inactive feeds pause polling while the app is backgrounded.',
-  'Cached DMs appear sooner while older history loads in the background, and live messages arrive even when the DMs tab is closed.',
-  'Notifications restore unread state at startup, load history on open, and separate live updates from catch-up.',
-  'Wallet and payment screens load fiat rates and Cashu data only when needed.',
-  'Resume your last main tab and notification subtab, restore scroll positions, and see cached feeds and notifications while they refresh.',
-  'Feed customization changes refresh inactive feeds once they become active.',
-  'Dashboard cards show compact, one-line text previews.',
-  'Posting from content menus and related views preserves quote intent so quote actions create quote posts.',
+  'Added article zap goals with optional end dates so readers can zap to help reach your goal.',
+  'Added custom emoji packs for notes, reactions, and profile statuses.',
+  'Added profile statuses with optional links and expiry times.',
+  'Article zap totals and supporter lists now use verified zaps.',
+  'Wallet creation limits now apply consistently during signup and in the Wallet view.',
+  'Wallet creation errors now explain when your account hits a plan limit.',
 ];
 
 const content = [

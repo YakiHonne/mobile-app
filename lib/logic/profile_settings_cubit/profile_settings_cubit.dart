@@ -8,6 +8,7 @@ import 'package:nostr_core_enhanced/utils/utils.dart';
 
 import '../../common/common_regex.dart';
 import '../../common/media_handler/media_handler.dart';
+import '../../common/nostr_features/event_queries.dart';
 import '../../models/identity_models.dart';
 import '../../models/wallet_model.dart';
 import '../../repositories/http_functions_repository.dart';
@@ -35,7 +36,8 @@ class ProfileSettingsCubit extends Cubit<ProfileSettingsState> {
                     '',
             nip05: nostrRepository.currentMetadata.nip05,
             refresh: false,
-            username: subscriptionCubit.state.subscriptionStatus?.username ?? '',
+            username:
+                subscriptionCubit.state.subscriptionStatus?.username ?? '',
             // A claimed username is settled — the field renders read-only.
             usernameStatus:
                 (subscriptionCubit.state.subscriptionStatus?.username ?? '')
@@ -179,11 +181,9 @@ class ProfileSettingsCubit extends Cubit<ProfileSettingsState> {
     final metadata =
         nostrRepository.currentMetadata.copyWith(nip05: nip05Address);
 
-    final kind0Event = await Event.genEvent(
+    final kind0Event = await signMetadataUpdate(
       content: metadata.toJson(),
-      kind: EventKind.METADATA,
       signer: currentSigner,
-      tags: [],
     );
 
     if (kind0Event == null) {
@@ -345,14 +345,13 @@ class ProfileSettingsCubit extends Cubit<ProfileSettingsState> {
         picture: data['picture'],
       );
 
-      final kind0Event = await Event.genEvent(
+      final kind0Event = await signMetadataUpdate(
         content: metadata.toJson(),
-        kind: 0,
         signer: currentSigner,
-        tags: [],
       );
 
       if (kind0Event == null) {
+        onFailure.call(t.errorGeneratingEvent.capitalizeFirst());
         cancel.call();
         return;
       }

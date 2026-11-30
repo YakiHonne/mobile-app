@@ -2,6 +2,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_hooks/flutter_hooks.dart';
 import 'package:flutter_scroll_shadow/flutter_scroll_shadow.dart';
+import 'package:lucide_icons_flutter/lucide_icons.dart';
 import 'package:mention_tag_text_field/mention_tag_text_field.dart';
 import 'package:nostr_core_enhanced/models/models.dart';
 
@@ -28,6 +29,7 @@ class PublishingMediaContainer extends HookWidget {
     required this.scheduled,
     required this.isNewNote,
     this.isPaid,
+    this.onCustomEmoji,
   });
 
   final Function(List<Map<String, String>>) onImageAdd;
@@ -37,6 +39,7 @@ class PublishingMediaContainer extends HookWidget {
   final ValueNotifier<DateTime?> scheduled;
   final MentionTagTextEditingController controller;
   final bool? isNewNote;
+  final VoidCallback? onCustomEmoji;
 
   @override
   Widget build(BuildContext context) {
@@ -48,12 +51,22 @@ class PublishingMediaContainer extends HookWidget {
           onTextChanged: onTextChanged,
         ),
         Row(
-          mainAxisAlignment: MainAxisAlignment.spaceAround,
+          spacing: kDefaultPadding / 8,
           children: [
-            _image(context),
-            _gif(context),
-            _smartWidgets(context),
-            _scheduledNote(context),
+            Expanded(child: _image(context)),
+            Expanded(child: _gif(context)),
+            if (onCustomEmoji != null)
+              Expanded(
+                child: CustomIconButtonWithTooltip(
+                  message: context.t.standardEmojis,
+                  icon: LucideIcons.smile,
+                  size: kDefaultPadding,
+                  backgroundColor: kTransparent,
+                  onClicked: onCustomEmoji!,
+                ),
+              ),
+            Expanded(child: _smartWidgets(context)),
+            Expanded(child: _scheduledNote(context)),
             if (isPaid != null) _paidNote(context),
           ],
         ),

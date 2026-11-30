@@ -24,9 +24,11 @@ class ArticleDetails extends HookWidget {
   const ArticleDetails({
     super.key,
     this.scrollController,
+    required this.zapGoalEditor,
   });
 
   final ScrollController? scrollController;
+  final Widget zapGoalEditor;
 
   @override
   Widget build(BuildContext context) {
@@ -64,6 +66,7 @@ class ArticleDetails extends HookWidget {
       ),
     );
 
+    components.add(zapGoalEditor);
     components.add(
       BlocBuilder<WriteArticleCubit, WriteArticleState>(
         buildWhen: (previous, current) =>
