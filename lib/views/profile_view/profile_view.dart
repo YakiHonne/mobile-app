@@ -32,6 +32,7 @@ import '../widgets/fluid_glass_tab_bar.dart';
 import '../widgets/fluid_pull_down_button.dart';
 import '../widgets/no_content_widgets.dart';
 import '../widgets/profile_picture.dart';
+import '../widgets/profile_status_view.dart';
 import '../widgets/pull_down_global_button.dart';
 import 'widgets/profile_articles.dart';
 import 'widgets/profile_header.dart';
@@ -536,156 +537,183 @@ class ProfileAppBar extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return BlocBuilder<ProfileCubit, ProfileState>(
-      builder: (context, state) {
-        final topInset =
-            DetailPaneScope.contains(context) ? kDefaultPadding / 2 : 0.0;
-        return SliverAppBar(
-          expandedHeight: kToolbarHeight + 80,
-          toolbarHeight: kToolbarHeight + topInset,
-          pinned: true,
-          elevation: 0,
-          scrolledUnderElevation: 0,
-          stretch: true,
-          leading: Padding(
-            padding: EdgeInsets.only(top: topInset),
-            child: Center(
-              child: AppIconButton(
-                icon: FeatureIcons.arrowLeft,
-                onClicked: () => YNavigator.pop(context),
+      builder: (context, state) => HookBuilder(
+        builder: (context) {
+          final topInset =
+              DetailPaneScope.contains(context) ? kDefaultPadding / 2 : 0.0;
+          final status = useVisibleProfileStatus(state.user.pubkey);
+          final isOwnProfile =
+              canSign() && currentSigner?.getPublicKey() == state.user.pubkey;
+          final showBubble = isOwnProfile || status != null;
+
+          return SliverAppBar(
+            expandedHeight: kToolbarHeight + _avatarSize,
+            toolbarHeight: kToolbarHeight + topInset,
+            pinned: true,
+            elevation: 0,
+            scrolledUnderElevation: 0,
+            stretch: true,
+            leading: Padding(
+              padding: EdgeInsets.only(top: topInset),
+              child: Center(
+                child: AppIconButton(
+                  icon: FeatureIcons.arrowLeft,
+                  onClicked: () => YNavigator.pop(context),
+                ),
               ),
             ),
-          ),
-          actions: [
-            Padding(
-              padding: EdgeInsets.only(top: topInset),
-              child: _pulldownButton(context, state),
-            ),
-            const SizedBox(
-              width: kDefaultPadding / 2,
-            ),
-          ],
-          flexibleSpace: FlexibleSpaceBar(
-            centerTitle: false,
-            background: LayoutBuilder(
-              builder: (context, constraints) {
-                return Stack(
-                  children: [
-                    LayoutBuilder(
-                      builder: (context, constraints) => SizedBox(
-                        height: constraints.maxHeight,
-                        child: Column(
-                          mainAxisSize: MainAxisSize.min,
-                          children: [
-                            _gallery(state, context, constraints),
-                            const SizedBox(
-                              height: kDefaultPadding / 2,
-                            ),
-                            _actionsRow(state, context),
-                          ],
-                        ),
-                      ),
+            actions: [
+              Padding(
+                padding: EdgeInsets.only(top: topInset),
+                child: _pulldownButton(context, state),
+              ),
+              const SizedBox(width: kDefaultPadding / 2),
+            ],
+            flexibleSpace: FlexibleSpaceBar(
+              centerTitle: false,
+              background: Stack(
+                children: [
+                  Positioned.fill(
+                    bottom: kDefaultPadding * 2.5,
+                    child: LayoutBuilder(
+                      builder: (context, constraints) =>
+                          _gallery(state, context, constraints.maxHeight),
                     ),
-                    Positioned.fill(
-                      child: Align(
-                        alignment: Alignment.bottomLeft,
-                        child: Padding(
-                          padding: const EdgeInsets.only(
-                            left: kDefaultPadding / 2,
-                          ),
-                          child: ProfilePicture2(
-                            size: 80,
-                            image: state.user.picture,
-                            pubkey: state.user.pubkey,
-                            padding: 0,
-                            strokeWidth: 3,
-                            strokeColor:
-                                Theme.of(context).scaffoldBackgroundColor,
-                            onClicked: () {
-                              if (state.user.picture.isNotEmpty) {
-                                openGallery(
-                                  source: MapEntry(
-                                    state.user.picture,
-                                    UrlType.image,
-                                  ),
-                                  context: context,
-                                  index: 0,
-                                );
-                              }
-                            },
-                          ),
-                        ),
-                      ),
+                  ),
+                  PositionedDirectional(
+                    start: kDefaultPadding / 2,
+                    bottom: 0,
+                    child: _profilePicture(state, context),
+                  ),
+                  PositionedDirectional(
+                    start: kDefaultPadding / 2 +
+                        _avatarSize -
+                        (showBubble ? kDefaultPadding * 1.25 : 0),
+                    end: 0,
+                    bottom: 0,
+                    child: _actionsRow(
+                      state,
+                      context,
+                      isOwnProfile: isOwnProfile,
+                      statusBubble: showBubble
+                          ? ProfileStatusBubble(
+                              status: status,
+                              tailAbove: true,
+                              onEdit: isOwnProfile
+                                  ? () => showProfileStatusEditor(
+                                        context,
+                                        state.user,
+                                      )
+                                  : null,
+                            )
+                          : null,
                     ),
-                  ],
-                );
-              },
+                  ),
+                ],
+              ),
             ),
-          ),
-        );
+          );
+        },
+      ),
+    );
+  }
+
+  static const _avatarSize = kDefaultPadding * 4;
+
+  Widget _profilePicture(ProfileState state, BuildContext context) {
+    return ProfilePicture2(
+      size: _avatarSize,
+      image: state.user.picture,
+      pubkey: state.user.pubkey,
+      padding: 0,
+      strokeWidth: 3,
+      strokeColor: Theme.of(context).scaffoldBackgroundColor,
+      onClicked: () {
+        if (state.user.picture.isNotEmpty) {
+          openGallery(
+            source: MapEntry(state.user.picture, UrlType.image),
+            context: context,
+            index: 0,
+          );
+        }
       },
     );
   }
 
-  Row _actionsRow(ProfileState state, BuildContext context) {
-    return Row(
+  Row _actionsRow(
+    ProfileState state,
+    BuildContext context, {
+    required bool isOwnProfile,
+    required Widget? statusBubble,
+  }) {
+    final actions = Row(
+      mainAxisSize: MainAxisSize.min,
       mainAxisAlignment: MainAxisAlignment.end,
+      crossAxisAlignment: CrossAxisAlignment.end,
       children: [
-        if (canSign() &&
-            currentSigner!.getPublicKey() == state.user.pubkey) ...[
-          TextButton(
-            onPressed: () {
-              YNavigator.pop(context);
+        if (isOwnProfile) ...[
+          Flexible(
+            child: TextButton(
+              onPressed: () {
+                YNavigator.pop(context);
 
-              YNavigator.pushPage(
-                context,
-                (context) => ProfileSettingsView(),
-              );
-            },
-            child: Text(
-              context.t.editProfile.capitalizeFirst(),
-              style: Theme.of(context).textTheme.labelMedium,
+                YNavigator.pushPage(
+                  context,
+                  (context) => ProfileSettingsView(),
+                );
+              },
+              child: Text(
+                context.t.editProfile.capitalizeFirst(),
+                maxLines: 1,
+                overflow: TextOverflow.ellipsis,
+                style: Theme.of(context).textTheme.labelMedium,
+              ),
             ),
           ),
         ] else ...[
-          Builder(
-            builder: (context) {
-              final isDisabled =
-                  state.profileStatus != ProfileStatus.available ||
-                      !canSign() ||
-                      state.isSameUser;
+          Flexible(
+            child: Builder(
+              builder: (context) {
+                final isDisabled =
+                    state.profileStatus != ProfileStatus.available ||
+                        !canSign() ||
+                        state.isSameUser;
 
-              return AbsorbPointer(
-                absorbing: isDisabled,
-                child: TextButton(
-                  onPressed: () {
-                    if (canSign()) {
-                      context.read<ProfileCubit>().setFollowingState();
-                    }
-                  },
-                  style: TextButton.styleFrom(
-                    backgroundBuilder: (_, __, child) => child!,
-                    visualDensity: const VisualDensity(
-                      vertical: -1,
+                return AbsorbPointer(
+                  absorbing: isDisabled,
+                  child: TextButton(
+                    onPressed: () {
+                      if (canSign()) {
+                        context.read<ProfileCubit>().setFollowingState();
+                      }
+                    },
+                    style: TextButton.styleFrom(
+                      backgroundBuilder: (_, __, child) => child!,
+                      visualDensity: const VisualDensity(
+                        vertical: -1,
+                      ),
+                      backgroundColor: isDisabled
+                          ? Theme.of(context).highlightColor
+                          : state.isFollowingUser
+                              ? Theme.of(context).cardColor
+                              : Theme.of(context).primaryColor,
                     ),
-                    backgroundColor: isDisabled
-                        ? Theme.of(context).highlightColor
-                        : state.isFollowingUser
-                            ? Theme.of(context).cardColor
-                            : Theme.of(context).primaryColor,
+                    child: Text(
+                      state.isFollowingUser
+                          ? context.t.unfollow.capitalizeFirst()
+                          : context.t.follow.capitalizeFirst(),
+                      maxLines: 1,
+                      overflow: TextOverflow.ellipsis,
+                      style: Theme.of(context).textTheme.labelLarge!.copyWith(
+                            color: state.isFollowingUser
+                                ? Theme.of(context).primaryColorDark
+                                : kWhite,
+                          ),
+                    ),
                   ),
-                  child: Text(
-                    state.isFollowingUser
-                        ? context.t.unfollow.capitalizeFirst()
-                        : context.t.follow.capitalizeFirst(),
-                    style: Theme.of(context).textTheme.labelLarge!.copyWith(
-                          color: state.isFollowingUser
-                              ? Theme.of(context).primaryColorDark
-                              : kWhite,
-                        ),
-                  ),
-                ),
-              );
-            },
+                );
+              },
+            ),
           ),
           const SizedBox(
             width: kDefaultPadding / 4,
@@ -750,32 +778,52 @@ class ProfileAppBar extends StatelessWidget {
         ),
       ],
     );
+
+    if (statusBubble == null) {
+      return actions;
+    }
+
+    return Row(
+      crossAxisAlignment: CrossAxisAlignment.end,
+      children: [
+        Expanded(
+          child: Padding(
+            padding: const EdgeInsets.only(bottom: kDefaultPadding / 4),
+            child: Align(
+              alignment: AlignmentDirectional.bottomStart,
+              child: statusBubble,
+            ),
+          ),
+        ),
+        const SizedBox(width: kDefaultPadding / 4),
+        Flexible(
+            flex: 2,
+            child: Align(
+              alignment: AlignmentDirectional.bottomEnd,
+              child: actions,
+            )),
+      ],
+    );
   }
 
-  Expanded _gallery(
-      ProfileState state, BuildContext context, BoxConstraints constraints) {
-    return Expanded(
-      child: GestureDetector(
-        onTap: () {
-          if (state.user.banner.isNotEmpty) {
-            openGallery(
-              source: MapEntry(
-                state.user.banner,
-                UrlType.image,
-              ),
-              context: context,
-              index: 0,
-            );
-          }
-        },
-        child: CommonThumbnail(
-          image: state.user.banner,
-          width: double.infinity,
-          height: constraints.maxHeight,
-          radius: 0,
-          isRound: false,
-          borderColor: kTransparent,
-        ),
+  Widget _gallery(ProfileState state, BuildContext context, double height) {
+    return GestureDetector(
+      onTap: () {
+        if (state.user.banner.isNotEmpty) {
+          openGallery(
+            source: MapEntry(state.user.banner, UrlType.image),
+            context: context,
+            index: 0,
+          );
+        }
+      },
+      child: CommonThumbnail(
+        image: state.user.banner,
+        width: double.infinity,
+        height: height,
+        radius: 0,
+        isRound: false,
+        borderColor: kTransparent,
       ),
     );
   }
@@ -783,6 +831,14 @@ class ProfileAppBar extends StatelessWidget {
   Widget _pulldownButton(BuildContext context, ProfileState state) {
     return PullDownGlobalButton(
       model: LightMetadata.fromMetadata(state.user),
+      customItems: [
+        if (canSign() && currentSigner?.getPublicKey() == state.user.pubkey)
+          PullDownMenuItem(
+            title: context.t.profileStatusLabel,
+            icon: LucideIcons.messageCircle,
+            onTap: () => showProfileStatusEditor(context, state.user),
+          ),
+      ],
       enableCopyNpub: true,
       enableCopyNpubHex: true,
       enableUserRelays: true,

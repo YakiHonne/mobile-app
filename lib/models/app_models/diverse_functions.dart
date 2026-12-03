@@ -14,6 +14,7 @@ import 'package:nostr_core_enhanced/utils/utils.dart';
 
 import '../../common/common_regex.dart';
 import '../../common/media_handler/desktop_file_save.dart';
+import '../../common/nostr_features/custom_emojis.dart';
 import '../../repositories/nostr_functions_repository.dart';
 import '../../routes/navigator.dart';
 import '../../utils/bot_toast_util.dart';
@@ -256,17 +257,9 @@ List<String> getRelayFromTag(List<List<String>> tags) {
   return relays;
 }
 
-Map<String, String> parseEmojiTags(List<List<String>> tags) {
-  final emojis = <String, String>{};
-
-  for (final tag in tags) {
-    if (tag.length >= 3 && tag.first == 'emoji') {
-      emojis[tag[1]] = tag[2];
-    }
-  }
-
-  return emojis;
-}
+Map<String, String> parseEmojiTags(List<List<String>> tags) =>
+    CustomEmoji.fromTags(tags)
+        .map((shortcode, emoji) => MapEntry(shortcode, emoji.image));
 
 Future<List<String>> getInboxRelays(String pubKey,
     {bool showMessage = true}) async {

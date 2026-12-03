@@ -64,6 +64,7 @@ import '../../views/widgets/response_snackbar.dart';
 import '../../views/widgets/scroll_to_top.dart';
 import '../common_regex.dart';
 import '../linkify/linkifiers.dart';
+import '../nostr_features/custom_emojis.dart';
 
 Future<void> onScrollsToTop(
   ScrollsToTopEvent event,
@@ -1519,27 +1520,29 @@ void showReactionPopup(
   GlobalKey reactionButtonKey,
   Function(String) onReact, {
   bool displayOnLeft = false,
+  ValueChanged<CustomEmoji>? onCustomEmoji,
 }) {
-  final buttonRenderBox =
-      reactionButtonKey.currentContext?.findRenderObject() as RenderBox?;
-  final buttonPosition = buttonRenderBox?.localToGlobal(Offset.zero);
-  final buttonSize = buttonRenderBox?.size;
-  final popupHeight = 30.h;
-
-  if (buttonPosition == null || buttonSize == null) {
+  final button = reactionButtonKey.currentContext?.findRenderObject();
+  final overlay = Navigator.of(context, rootNavigator: true)
+      .overlay
+      ?.context
+      .findRenderObject();
+  if (button is! RenderBox || !button.hasSize || overlay is! RenderBox) {
     return;
   }
 
+  final anchor =
+      button.localToGlobal(Offset.zero, ancestor: overlay) & button.size;
   showDialog(
     context: context,
+    useSafeArea: false,
     barrierColor: Colors.transparent,
     builder: (context) => ReactionsBox(
       reactionButtonKey: reactionButtonKey,
+      anchor: anchor,
       onReact: onReact,
-      buttonPosition: buttonPosition,
-      buttonSize: buttonSize,
-      popupHeight: popupHeight,
       displayOnLeft: displayOnLeft,
+      onCustomEmoji: onCustomEmoji,
     ),
   );
 }

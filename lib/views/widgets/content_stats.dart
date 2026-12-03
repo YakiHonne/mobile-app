@@ -12,6 +12,7 @@ import 'package:nostr_core_enhanced/utils/static_properties.dart';
 import 'package:pull_down_button/pull_down_button.dart';
 import 'package:visibility_detector/visibility_detector.dart';
 
+import '../../common/nostr_features/zap_goals.dart';
 import '../../logic/notes_events_cubit/notes_events_cubit.dart';
 import '../../logic/users_info_list_cubit/users_info_list_cubit.dart';
 import '../../models/app_models/diverse_functions.dart';
@@ -50,6 +51,7 @@ class ContentStats extends HookWidget {
     required this.title,
     required this.attachedEvent,
     this.isInside = true,
+    this.verifyArticleZaps = false,
   });
 
   final String pubkey;
@@ -59,6 +61,7 @@ class ContentStats extends HookWidget {
   final String title;
   final BaseEventModel attachedEvent;
   final bool isInside;
+  final bool verifyArticleZaps;
 
   @override
   Widget build(BuildContext context) {
@@ -95,6 +98,14 @@ class ContentStats extends HookWidget {
       return null;
     }, [isInViewport.value]);
 
+    final article = attachedEvent;
+    final verify = verifyArticleZaps && article is Article && !article.isDraft;
+    final verifiedStream = useMemoized(
+      () => !verify || !isInViewport.value ? null : _verifiedZaps(article),
+      [verify, attachedEvent.id, isInViewport.value],
+    );
+    final verified = useStream(verifiedStream, preserveState: false).data;
+
     return VisibilityDetector(
       key: Key(aTag),
       onVisibilityChanged: (info) {
@@ -125,9 +136,31 @@ class ContentStats extends HookWidget {
           final quotes = stats['quotes'];
           final reposts = stats['reposts'];
           final reactions = stats['reactions'];
-          final zappers = stats['zappers'];
-          final zapsData = stats['zapsData'];
-          final selfZaps = stats['selfZaps'];
+          final ordered = verified?.zappers.entries.toList()
+            ?..sort((a, b) => b.value.compareTo(a.value));
+          final zappers = verify
+              ? {
+                  for (final entry in ordered ?? <MapEntry<String, int>>[])
+                    if (!state.mutes.contains(entry.key))
+                      entry.key: MapEntry(entry.key, entry.value ~/ 1000),
+                }
+              : stats['zappers'];
+          final highest = ordered?.firstOrNull;
+          final zapsData = verify
+              ? {
+                  'total': verified == null ? '—' : verified.millisats ~/ 1000,
+                  'highestZap': (highest?.value ?? 0) ~/ 1000,
+                  'highestZapId': '',
+                  'highestZapPubkey': highest?.key ?? '',
+                  'nextBestPubkeys':
+                      ordered?.skip(1).take(3).map((e) => e.key).toList() ??
+                          <String>[],
+                }
+              : stats['zapsData'];
+          final selfZaps = verify
+              ? (verified?.zappers.containsKey(currentSigner?.getPublicKey()) ??
+                  false)
+              : stats['selfZaps'];
           final selfReaction = stats['selfReaction'];
           final selfQuote = stats['selfQuote'];
           final selfRepost = stats['selfRepost'];
@@ -267,6 +300,11 @@ class ContentStats extends HookWidget {
         },
       ),
     );
+  }
+
+  Stream<ZapGoalProgress?> _verifiedZaps(Article article) async* {
+    final metadata = await metadataCubit.getAvailableMetadata(article.pubkey);
+    yield* ZapGoals.articleProgress(metadata, article);
   }
 
   List<Widget> buildActionButtons({
@@ -571,6 +609,7 @@ class ContentStats extends HookWidget {
       id: aTag,
       pubkey: pubkey,
       isReplaceable: !isVideo,
+      targetEventId: attachedEvent.id,
       size: iconSize,
     );
   }
@@ -723,6 +762,10 @@ class ContentZapButton extends HookWidget {
         doIfCanSign(
           func: () async {
             final m = await metadataCubit.getAvailableMetadata(pubkey);
+            final goal = await _activeGoal();
+            if (!context.mounted) {
+              return;
+            }
             isFastZapping.value = true;
 
             walletManagerCubit.handleWalletZap(
@@ -734,7 +777,8 @@ class ContentZapButton extends HookWidget {
                 isFastZapping.value = false;
                 BotToastUtils.showError(message);
               },
-              eventId: isVideo ? aTag : null,
+              eventId: goal?.event.id ?? (isVideo ? aTag : null),
+              receiptRelays: goal?.relays ?? const [],
               aTag: isVideo ? null : aTag,
               onSuccess: (_) {
                 isFastZapping.value = false;
@@ -761,7 +805,8 @@ class ContentZapButton extends HookWidget {
       () {
         doIfCanSign(
           func: () async {
-            final zs = zapSplits();
+            final goal = await _activeGoal();
+            final zs = goal == null ? zapSplits() : <ZapSplit>[];
             final m = await metadataCubit.getAvailableMetadata(pubkey);
 
             if (context.mounted) {
@@ -770,7 +815,8 @@ class ContentZapButton extends HookWidget {
                 builder: (_) {
                   return SendZapsView(
                     metadata: m,
-                    eventId: isVideo ? aTag : null,
+                    eventId: goal?.event.id ?? (isVideo ? aTag : null),
+                    receiptRelays: goal?.relays ?? const [],
                     aTag: isVideo ? null : aTag,
                     isZapSplit: zs.isNotEmpty,
                     zapSplits: zs,
@@ -853,6 +899,17 @@ class ContentZapButton extends HookWidget {
       size: iconSize,
       fontSize: fontSize,
     );
+  }
+
+  Future<ZapGoal?> _activeGoal() async {
+    final article = attachedEvent;
+    try {
+      final goal =
+          article is Article ? await ZapGoals.forArticle(article) : null;
+      return goal == null || goal.closed ? null : goal;
+    } catch (_) {
+      return null;
+    }
   }
 
   List<ZapSplit> zapSplits() {

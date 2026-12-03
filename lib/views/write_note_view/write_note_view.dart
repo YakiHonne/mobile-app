@@ -26,6 +26,7 @@ import '../widgets/buttons_containers_widgets.dart';
 import '../widgets/common_thumbnail.dart';
 import '../widgets/content_manager/dicover_settings_views/relay_settings_view.dart';
 import '../widgets/content_published_modal.dart';
+import '../widgets/custom_emoji_picker.dart';
 import '../widgets/custom_icon_buttons.dart';
 import '../widgets/data_providers.dart';
 import '../widgets/dotted_container.dart';
@@ -357,17 +358,33 @@ class NoteWritingComponent extends HookWidget {
           height: 0,
         ),
         PublishingMediaContainer(
+          onCustomEmoji: () async {
+            final choice = await showEmojiPicker(
+              context,
+              pubkey: signer.value.getPublicKey(),
+            );
+            if (choice != null && context.mounted) {
+              final emoji = choice.custom;
+              if (emoji == null) {
+                insertEmoji(controller, choice.text);
+              } else {
+                final entry =
+                    context.read<WriteNoteCubit>().addCustomEmoji(emoji);
+                insertCustomEmoji(controller, entry);
+              }
+              focusNode.requestFocus();
+              onTextChangedDebounced();
+            }
+          },
           onImageAdd: (imageLinks) {
             if (!context.mounted) {
               return;
             }
             context.read<WriteNoteCubit>().addImage(imageLinks);
-
             appendTextToPosition(
               controller: controller,
               textToAppend: imageLinks.map((e) => e['url']).join(' '),
             );
-
             onTextChangedDebounced();
           },
           isPaid: isPaid,
