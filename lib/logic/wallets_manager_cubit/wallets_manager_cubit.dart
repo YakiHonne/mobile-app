@@ -203,32 +203,27 @@ class WalletsManagerCubit extends Cubit<WalletsManagerState>
   Future<void> createWallet({
     required String name,
     required BuildContext context,
-    required Function() onNameFailure,
+    required Function(String? reason) onNameFailure,
   }) async {
     final cancel = BotToastUtils.showLoading();
 
     try {
-      final result = await HttpFunctionsRepository.createLightningWallet(name)
-          .timeout(const Duration(seconds: 5));
-      if (!context.mounted) {
-        return;
-      }
+      final result = await HttpFunctionsRepository.createLightningWallet(name);
       final wallet = result.nwc;
       if (wallet != null) {
-        addNwc(wallet);
+        await addNwc(wallet);
+        if (!context.mounted) {
+          return;
+        }
         _showWalletCreatedSuccess(context);
         await _showExportWalletModal(context, wallet);
+      } else if (!context.mounted) {
+        return;
       } else if (result.nameRejected) {
-        onNameFailure();
+        onNameFailure(result.reason);
       } else {
         BotToastUtils.showError(
           result.reason ?? context.t.errorCreatingWallet.capitalizeFirst(),
-        );
-      }
-    } on TimeoutException {
-      if (context.mounted) {
-        BotToastUtils.showError(
-          context.t.errorCreatingWallet.capitalizeFirst(),
         );
       }
     } finally {

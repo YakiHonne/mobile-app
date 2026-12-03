@@ -40,6 +40,7 @@ class HttpFunctionsRepository {
   static const _kConnectTimeout = Duration(seconds: 10);
   static const _kReceiveTimeout = Duration(seconds: 15);
   static const _kSendTimeout = Duration(seconds: 15);
+  static const _kWalletCreateTimeout = Duration(seconds: 30);
 
   // ==================================================
   // DIO FACTORY METHODS (PRESERVED EXACTLY)
@@ -1600,6 +1601,21 @@ class HttpFunctionsRepository {
   }) =>
       _claim('user/nip05', {'name': name, 'pubkey': pubkey});
 
+  static Map<dynamic, dynamic>? _decodeResponseMap(dynamic body) {
+    if (body is Map) {
+      return body;
+    }
+    if (body is String && body.trim().isNotEmpty) {
+      try {
+        final decoded = jsonDecode(body);
+        if (decoded is Map) {
+          return decoded;
+        }
+      } catch (_) {}
+    }
+    return null;
+  }
+
   /// Creates a wallet under the limits of the authenticated account.
   /// A signup signer uses a temporary session until account setup finishes.
   static Future<
@@ -1611,10 +1627,15 @@ class HttpFunctionsRepository {
       })> createLightningWallet(
     String name, {
     EventSigner? signupSigner,
+    @visibleForTesting Dio? dioOverride,
+    @visibleForTesting Future<bool> Function()? reloginOverride,
   }) async {
-    final signupDio = signupSigner == null ? null : _createAppDio(CookieJar());
+    final signupDio =
+        dioOverride != null || signupSigner == null
+            ? null
+            : _createAppDio(CookieJar());
     try {
-      final dio = signupDio ?? await getDio();
+      final dio = dioOverride ?? signupDio ?? await getDio();
       if (signupSigner != null) {
         await dio.post(
           '${apiUrl}login',
@@ -1622,13 +1643,44 @@ class HttpFunctionsRepository {
         );
       }
 
-      final response = await dio.post(
-        '${apiUrl}wallet',
-        data: {'username': name},
-      );
-      final data = response.data;
-      final nwc = data is Map ? data['connectionSecret'] : null;
-      final address = data is Map ? data['lightningAddress'] : null;
+      Future<Response<dynamic>> postWallet() => dio.post(
+            '${apiUrl}wallet',
+            data: {'username': name},
+            options: Options(
+              receiveTimeout: _kWalletCreateTimeout,
+              sendTimeout: _kWalletCreateTimeout,
+            ),
+          );
+
+      Response<dynamic> response;
+      try {
+        response = await postWallet();
+      } on DioException catch (ex) {
+        final status = ex.response?.statusCode;
+        final errData = _decodeResponseMap(ex.response?.data);
+        final errMessage =
+            errData?['message'] ?? errData?['reason'] ?? errData?['error'];
+        final isLoggedOut = status == 401 ||
+            (status == 403 &&
+                errMessage is String &&
+                errMessage.toLowerCase().contains('logged out'));
+        if (signupSigner == null && isLoggedOut) {
+          final loggedIn = reloginOverride != null
+              ? await reloginOverride()
+              : (await loginToAppSystem()) != null;
+          if (loggedIn) {
+            response = await postWallet();
+          } else {
+            rethrow;
+          }
+        } else {
+          rethrow;
+        }
+      }
+
+      final data = _decodeResponseMap(response.data);
+      final nwc = data?['connectionSecret'] ?? data?['connection_secret'];
+      final address = data?['lightningAddress'] ?? data?['lightning_address'];
 
       if (nwc is String && nwc.isNotEmpty) {
         return (
@@ -1640,16 +1692,30 @@ class HttpFunctionsRepository {
           nameRejected: false,
         );
       }
+
+      lg.i(
+        '[wallet] unreadable success body for $name: '
+        'status=${response.statusCode} type=${response.data.runtimeType} '
+        'keys=${data?.keys.toList()}',
+      );
     } on DioException catch (ex) {
-      final data = ex.response?.data;
+      final data = _decodeResponseMap(ex.response?.data);
       final status = ex.response?.statusCode;
-      final reason = data is Map ? data['message'] ?? data['reason'] : null;
+      final rawReason = data?['message'] ?? data?['reason'] ?? data?['error'];
+      final reason =
+          rawReason is String && rawReason.trim().isNotEmpty
+              ? rawReason.trim()
+              : null;
       final nameRejected = ex.requestOptions.path == '${apiUrl}wallet' &&
           (status == 400 || status == 409 || status == 422);
+      lg.i(
+        '[wallet] create failed: status=$status type=${ex.type} '
+        'reason=$reason',
+      );
       return (
         lightningAddress: null,
         nwc: null,
-        reason: reason is String && reason.isNotEmpty ? reason : null,
+        reason: reason,
         nameRejected: nameRejected,
       );
     } catch (e) {

@@ -10,10 +10,12 @@ class ParsedContentDisplay extends StatelessWidget {
     super.key,
     required this.content,
     this.baseEventModel,
+    this.emojis,
   });
 
   final String content;
   final BaseEventModel? baseEventModel;
+  final Map<String, String>? emojis;
 
   @override
   Widget build(BuildContext context) {
@@ -37,7 +39,10 @@ class ParsedContentDisplay extends StatelessWidget {
               padding: const EdgeInsets.all(kDefaultPadding / 2),
               child: SizedBox(
                 width: double.infinity,
-                child: ParsedText(text: _getParsedContent()),
+                child: ParsedText(
+                  text: _getParsedContent(),
+                  emojis: emojis,
+                ),
               ),
             ),
           ),

@@ -73,13 +73,16 @@ class PublishOptionsCard extends StatelessWidget {
         border: Border.all(color: theme.dividerColor),
       ),
       padding: const EdgeInsets.symmetric(horizontal: kDefaultPadding / 2),
-      child: Column(
-        children: [
-          for (final (index, child) in children.indexed) ...[
-            if (index > 0) Divider(height: 1, color: theme.dividerColor),
-            child,
+      child: Material(
+        type: MaterialType.transparency,
+        child: Column(
+          children: [
+            for (final (index, child) in children.indexed) ...[
+              if (index > 0) Divider(height: 1, color: theme.dividerColor),
+              child,
+            ],
           ],
-        ],
+        ),
       ),
     );
   }

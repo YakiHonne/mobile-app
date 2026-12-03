@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:lucide_icons_flutter/lucide_icons.dart';
 import 'package:nostr_core_enhanced/nostr/nips/nip_019.dart';
 
+import '../../common/nostr_features/custom_emojis.dart';
 import '../../models/app_models/diverse_functions.dart';
 import '../../models/app_models/popup_menu_common_item.dart';
 import '../../models/article_model.dart';
@@ -21,6 +22,7 @@ import '../smart_widgets_view/widgets/smart_widget_checker.dart';
 import 'app_icon.dart';
 import 'buttons_containers_widgets.dart';
 import 'common_thumbnail.dart';
+import 'custom_emoji_text.dart';
 import 'data_providers.dart';
 import 'fluid_sheet.dart';
 import 'media_components/horizontal_video_view.dart';
@@ -364,11 +366,8 @@ class ContentPublishedModalSheet extends StatelessWidget {
   Widget _previewContent(ThemeData theme) {
     switch (contentType) {
       case AppContentType.note:
-        final note = event as DetailedNoteModel;
-        return Text(
-          note.content,
-          maxLines: 4,
-          overflow: TextOverflow.ellipsis,
+        return NotePublishedPreview(
+          note: event as DetailedNoteModel,
           style: theme.textTheme.bodyMedium,
         );
       case AppContentType.article:
@@ -456,6 +455,40 @@ class ContentPublishedModalSheet extends StatelessWidget {
           ),
         ],
       ],
+    );
+  }
+}
+
+class NotePublishedPreview extends StatelessWidget {
+  const NotePublishedPreview({
+    super.key,
+    required this.note,
+    this.style,
+  });
+
+  final DetailedNoteModel note;
+  final TextStyle? style;
+
+  @override
+  Widget build(BuildContext context) {
+    final emojis = note.emojis;
+    if (emojis.isEmpty) {
+      return Text(
+        note.content,
+        maxLines: 4,
+        overflow: TextOverflow.ellipsis,
+        style: style,
+      );
+    }
+
+    return CustomEmojiText(
+      note.content,
+      emojis: {
+        for (final entry in emojis.entries)
+          entry.key: CustomEmoji(entry.key, entry.value),
+      },
+      maxLines: 4,
+      style: style,
     );
   }
 }

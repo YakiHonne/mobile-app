@@ -283,6 +283,42 @@ void main() {
     valid.tags[3][1] = _invoice('modified description');
     expect(verifiedAmount(valid, article), isNull);
   });
+
+  test('hasLightningAddress accepts valid lud16/lud06 and rejects empty/bad',
+      () {
+    final pubkey = author.getPublicKey();
+    final words = convertBits(
+      utf8.encode('https://example.com/lnurlp/alice'),
+      8,
+      5,
+      true,
+    );
+    final validLud06 = Bech32Encoder().convert(Bech32('lnurl', words), 1024);
+
+    expect(
+      ZapGoals.hasLightningAddress(
+        Metadata.empty(pubkey: pubkey).copyWith(lud16: 'alice@yakihonne.com'),
+      ),
+      isTrue,
+    );
+    expect(
+      ZapGoals.hasLightningAddress(
+        Metadata.empty(pubkey: pubkey).copyWith(lud06: validLud06),
+      ),
+      isTrue,
+    );
+    expect(
+      ZapGoals.hasLightningAddress(Metadata.empty(pubkey: pubkey)),
+      isFalse,
+    );
+    expect(
+      ZapGoals.hasLightningAddress(
+        Metadata.empty(pubkey: pubkey)
+            .copyWith(lud16: 'not-an-address', lud06: 'lnurl1invalid'),
+      ),
+      isFalse,
+    );
+  });
 }
 
 class _GoalRelay extends Fake implements NostrCore {

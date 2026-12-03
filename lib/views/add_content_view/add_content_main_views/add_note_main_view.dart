@@ -4,6 +4,7 @@ import 'package:flutter_hooks/flutter_hooks.dart';
 import 'package:mention_tag_text_field/mention_tag_text_field.dart';
 import 'package:nostr_core_enhanced/models/metadata.dart';
 import 'package:nostr_core_enhanced/nostr/event.dart';
+import 'package:nostr_core_enhanced/nostr/event_signer/event_signer.dart';
 import 'package:nostr_core_enhanced/nostr/nips/nip_019.dart';
 
 import '../../../logic/add_content_cubit/add_content_cubit.dart';
@@ -84,7 +85,7 @@ class AddNoteMainView extends HookWidget {
                   ? context.t.schedule.capitalize()
                   : context.t.publish.capitalize(),
               isActionButtonEnabled: true,
-              extra: _titleRow(controller, context),
+              extra: _titleRow(controller, signer, context),
               onActionClicked: () {
                 context.read<WriteNoteCubit>().postNote(
                       content: getRawText(controller),
@@ -234,21 +235,29 @@ class AddNoteMainView extends HookWidget {
 
   Row _titleRow(
     MentionTagTextEditingController controller,
+    ValueNotifier<EventSigner> signer,
     BuildContext context,
   ) {
     return Row(
       children: [
         TextButton(
-          onPressed: () {
+          onPressed: () async {
             final content = getRawText(controller);
 
             if (content.trim().isNotEmpty) {
+              final emojis = await context
+                  .read<WriteNoteCubit>()
+                  .previewEmojis(content, signer.value);
+              if (!context.mounted) {
+                return;
+              }
               showAppModalSheet(
                 context: context,
                 builder: (_) {
                   return ParsedContentDisplay(
                     content: content,
                     baseEventModel: attachedEvent,
+                    emojis: emojis,
                   );
                 },
                 backgroundColor: Theme.of(context).scaffoldBackgroundColor,

@@ -87,26 +87,58 @@ class WriteNoteCubit extends Cubit<WriteNoteState> {
 
   final _customEmojis = <String, CustomEmoji>{};
 
-  Future<Iterable<List<String>>> _emojiTags(
-      String content, EventSigner signer) async {
+  Future<List<CustomEmoji>> _resolveCustomEmojis(
+    String content,
+    EventSigner signer, {
+    Duration? loadTimeout,
+  }) async {
     final typed = CustomEmoji.shortcodesIn(content)
       ..removeAll(_customEmojis.keys);
     final matches = <CustomEmoji>[];
     if (typed.isNotEmpty) {
       try {
         final pubkey = signer.getPublicKey();
-        final library = CustomEmojiRepository.cachedLibrary(pubkey) ??
-            await CustomEmojiRepository.load(pubkey);
+        final cached = CustomEmojiRepository.cachedLibrary(pubkey);
+        final loadFuture = cached != null
+            ? Future.value(cached)
+            : CustomEmojiRepository.load(pubkey);
+        final library = loadTimeout == null
+            ? await loadFuture
+            : await loadFuture.timeout(loadTimeout);
         for (final emoji in CustomEmojiRepository.loadedEmojis(library)) {
           if (typed.remove(emoji.shortcode)) {
             matches.add(emoji);
           }
         }
       } catch (_) {
-        // The draft can still be published with the emojis selected in it.
+        // The draft can still be previewed/published with the emojis selected in it.
       }
     }
-    return CustomEmoji.usedTags(content, [...matches, ..._customEmojis.values]);
+    return [...matches, ..._customEmojis.values];
+  }
+
+  Future<Iterable<List<String>>> _emojiTags(
+      String content, EventSigner signer) async {
+    return CustomEmoji.usedTags(
+      content,
+      await _resolveCustomEmojis(content, signer),
+    );
+  }
+
+  Future<Map<String, String>> previewEmojis(
+    String content,
+    EventSigner signer,
+  ) async {
+    final resolved = await _resolveCustomEmojis(
+      content,
+      signer,
+      loadTimeout: const Duration(seconds: 2),
+    );
+    final used = CustomEmoji.shortcodesIn(content);
+    return {
+      for (final emoji in resolved)
+        if (used.contains(emoji.shortcode)) emoji.shortcode: emoji.image,
+    };
   }
 
   CustomEmoji addCustomEmoji(CustomEmoji emoji) {

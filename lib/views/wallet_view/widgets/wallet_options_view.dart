@@ -238,8 +238,14 @@ class WalletOptions extends HookWidget {
             walletManagerCubit.createWallet(
               context: context,
               name: name.text,
-              onNameFailure: () {
-                errorMessage.value = context.t.usernameTaken;
+              onNameFailure: (reason) {
+                if (reason != null &&
+                    reason.isNotEmpty &&
+                    !RegExp(r'^[a-z0-9_]+$').hasMatch(reason)) {
+                  errorMessage.value = reason;
+                } else {
+                  errorMessage.value = context.t.usernameTaken;
+                }
               },
             );
           }

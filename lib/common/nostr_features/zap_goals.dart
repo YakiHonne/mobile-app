@@ -116,16 +116,24 @@ class ZapGoals {
     return isPoint ? key : null;
   }
 
-  static Future<bool> hasCompatibleWallet(Metadata owner) async {
+  static bool hasLightningAddress(Metadata owner) {
     final address = Zap.getLud16LinkFromLud16(owner.lud16);
-    if (webUri(address) == null) {
-      try {
-        if (webUri(Zap.decodeLud06Link(owner.lud06)) == null) {
-          return false;
-        }
-      } catch (_) {
-        return false;
-      }
+    if (webUri(address) != null) {
+      return true;
+    }
+    if (owner.lud06.isEmpty) {
+      return false;
+    }
+    try {
+      return webUri(Zap.decodeLud06Link(owner.lud06)) != null;
+    } catch (_) {
+      return false;
+    }
+  }
+
+  static Future<bool> hasCompatibleWallet(Metadata owner) async {
+    if (!hasLightningAddress(owner)) {
+      return false;
     }
     final provider = await lightningProvider(owner);
     return provider == null || providerKey(provider) != null;

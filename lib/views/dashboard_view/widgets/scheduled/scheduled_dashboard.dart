@@ -174,7 +174,10 @@ class _ScheduledDashboardState extends State<ScheduledDashboard> {
       showAppModalSheet(
         context: context,
         builder: (_) {
-          return ParsedContentDisplay(content: content);
+          return ParsedContentDisplay(
+            content: content,
+            emojis: note.emojis,
+          );
         },
         backgroundColor: Theme.of(context).scaffoldBackgroundColor,
       );

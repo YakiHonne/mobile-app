@@ -2306,8 +2306,8 @@ class Translations implements BaseTranslations<AppLocale, Translations> {
 	/// en: 'Wallet has been linked successfuly'
 	String get walletLinked => 'Wallet has been linked successfuly';
 
-	/// en: 'Error occured while creating wallet'
-	String get errorCreatingWallet => 'Error occured while creating wallet';
+	/// en: 'Error occurred while creating wallet'
+	String get errorCreatingWallet => 'Error occurred while creating wallet';
 
 	/// en: 'Wallet cannot be linked. Wrong lighting address'
 	String get walletNotLinked => 'Wallet cannot be linked. Wrong lighting address';
@@ -7635,7 +7635,7 @@ extension on Translations {
 			'oneFeedOptionAvailable' => 'There should be at least one feed option available.',
 			'walletCreated' => 'Wallet has been created successfuly',
 			'walletLinked' => 'Wallet has been linked successfuly',
-			'errorCreatingWallet' => 'Error occured while creating wallet',
+			'errorCreatingWallet' => 'Error occurred while creating wallet',
 			'walletNotLinked' => 'Wallet cannot be linked. Wrong lighting address',
 			'invalidPairingSecret' => 'Invalid pairing secret',
 			'errorSettingToken' => 'Error occured while setting up the token',
