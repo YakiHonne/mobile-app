@@ -14,8 +14,8 @@ on a clean Linux desktop before release.
   launcher, the desktop entry, an icon, and dependency metadata. It does not
   install, register a default handler, sign, or publish. Release packages
   require authorization.
-- `copyright` — required package metadata placeholder; the shipping license
-  must be set before distribution.
+- `copyright` — Debian DEP-5 package copyright metadata (MIT, matching the
+  repository `LICENSE`).
 
 ## Dependencies
 
