@@ -199,6 +199,9 @@ class InternalWalletsView extends HookWidget {
               width: 0.5,
             ),
           ),
+          margin: const EdgeInsets.only(
+            bottom: kDefaultPadding / 2,
+          ),
           padding: const EdgeInsets.all(kDefaultPadding / 2),
           child: Center(
             child: Column(

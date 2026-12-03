@@ -10,6 +10,7 @@ import '../../../models/app_models/diverse_functions.dart';
 import '../../../utils/utils.dart';
 import '../../leading_view/widgets/leading_customization.dart';
 import '../../widgets/app_icon.dart';
+import '../../widgets/emoji_packs_sheet.dart';
 import '../../widgets/fluid_pull_down_button.dart';
 import '../../widgets/fluid_scaffold.dart';
 import '../../widgets/fluid_switch.dart';
@@ -185,9 +186,26 @@ class PropertyCustomization extends HookWidget {
                   height: kDefaultPadding,
                 ),
                 _oneTapReaction(context, state),
-                const SizedBox(
-                  height: kDefaultPadding,
+                const SizedBox(height: kDefaultPadding),
+                Row(
+                  spacing: kDefaultPadding / 4,
+                  children: [
+                    Expanded(
+                      child: TitleDescriptionComponent(
+                        title: context.t.customEmojis,
+                        description: context.t.customEmojisDescription,
+                      ),
+                    ),
+                    TextButton(
+                      onPressed: () => doIfCanSign(
+                        context: context,
+                        func: () => showEmojiPacksSheet(context),
+                      ),
+                      child: Text(context.t.edit.capitalizeFirst()),
+                    ),
+                  ],
                 ),
+                const SizedBox(height: kDefaultPadding),
               ],
             ),
           ),

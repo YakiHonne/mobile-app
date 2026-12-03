@@ -10,6 +10,7 @@ import 'package:nostr_core_enhanced/nostr/nostr.dart';
 import 'package:nostr_core_enhanced/utils/utils.dart';
 
 import '../../common/mixins/later_function.dart';
+import '../../common/nostr_features/custom_emojis.dart';
 import '../../models/app_models/diverse_functions.dart';
 import '../../models/bookmark_list_model.dart';
 import '../../models/detailed_note_model.dart';
@@ -1386,6 +1387,8 @@ class NotesEventsCubit extends Cubit<NotesEventsState> with LaterFunction {
     required String pubkey,
     required bool r,
     String? customReaction,
+    CustomEmoji? customEmoji,
+    String? targetEventId,
   }) async {
     final stats = Map<String, EventStats>.from(state.eventsStats);
 
@@ -1401,11 +1404,17 @@ class NotesEventsCubit extends Cubit<NotesEventsState> with LaterFunction {
         .key;
 
     if (voteId.isEmpty) {
-      await _createReaction(id, pubkey, r, eventStats, stats, customReaction);
+      await _createReaction(id, pubkey, r, eventStats, stats, customReaction,
+          customEmoji, targetEventId);
     } else {
       final ev = await nc.db.loadEventById(voteId, false);
-      final reaction = customReaction ?? '+';
-      final shouldReplace = ev != null && ev.content != reaction;
+      final reaction = customEmoji?.token ?? customReaction ?? '+';
+      final oldEmoji = reactionCustomEmoji(ev);
+      final shouldReplace = ev != null &&
+          (ev.content != reaction ||
+              (customEmoji != null &&
+                  (oldEmoji?.image != customEmoji.image ||
+                      oldEmoji?.pack != customEmoji.pack)));
 
       if (shouldReplace) {
         await _deleteReaction(voteId, eventStats, stats);
@@ -1413,7 +1422,8 @@ class NotesEventsCubit extends Cubit<NotesEventsState> with LaterFunction {
         updateEventStats(stats);
 
         final es = stats[id] ??= EventStats.empty(id);
-        await _createReaction(id, pubkey, r, es, stats, customReaction);
+        await _createReaction(id, pubkey, r, es, stats, customReaction,
+            customEmoji, targetEventId);
       } else {
         await _deleteReaction(voteId, eventStats, stats);
       }
@@ -1430,14 +1440,19 @@ class NotesEventsCubit extends Cubit<NotesEventsState> with LaterFunction {
     EventStats eventStats,
     Map<String, EventStats> stats,
     String? customReaction,
+    CustomEmoji? customEmoji,
+    String? targetEventId,
   ) async {
     final event = await Event.genEvent(
       kind: EventKind.REACTION,
       tags: <List<String>>[
         <String>[if (r) 'a' else 'e', id],
+        if (r && customEmoji != null && targetEventId != null)
+          ['e', targetEventId],
         <String>['p', pubkey],
+        if (customEmoji != null) customEmoji.toTag(),
       ],
-      content: customReaction ?? '+',
+      content: customEmoji?.token ?? customReaction ?? '+',
       signer: currentSigner,
     );
 

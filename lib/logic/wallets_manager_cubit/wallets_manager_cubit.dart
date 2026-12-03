@@ -3,7 +3,6 @@
 import 'dart:async';
 import 'dart:convert';
 
-import 'package:dio/dio.dart';
 import 'package:equatable/equatable.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -15,6 +14,7 @@ import 'package:nostr_core_enhanced/utils/utils.dart';
 import 'package:url_launcher/url_launcher_string.dart';
 
 import '../../common/common_regex.dart';
+import '../../common/nostr_features/event_queries.dart';
 import '../../models/app_models/diverse_functions.dart';
 import '../../models/article_model.dart';
 import '../../models/lightning_invoice_model.dart';
@@ -208,45 +208,31 @@ class WalletsManagerCubit extends Cubit<WalletsManagerState>
     final cancel = BotToastUtils.showLoading();
 
     try {
-      final wallet = await _createWalletOnServer(name);
+      final result = await HttpFunctionsRepository.createLightningWallet(name)
+          .timeout(const Duration(seconds: 5));
       if (!context.mounted) {
         return;
       }
+      final wallet = result.nwc;
       if (wallet != null) {
         addNwc(wallet);
         _showWalletCreatedSuccess(context);
         await _showExportWalletModal(context, wallet);
+      } else if (result.nameRejected) {
+        onNameFailure();
       } else {
-        _showWalletCreationError(context);
+        BotToastUtils.showError(
+          result.reason ?? context.t.errorCreatingWallet.capitalizeFirst(),
+        );
+      }
+    } on TimeoutException {
+      if (context.mounted) {
+        BotToastUtils.showError(
+          context.t.errorCreatingWallet.capitalizeFirst(),
+        );
       }
     } finally {
       cancel();
-    }
-  }
-
-  Future<String?> _createWalletOnServer(String name) async {
-    try {
-      final Object? data = await HttpFunctionsRepository.post(
-        '${apiUrl}wallet',
-        {
-          'username': name,
-          'pubkey': currentSigner!.getPublicKey(),
-        },
-      ).timeout(const Duration(seconds: 5));
-
-      final secret = data is Map ? data['connectionSecret'] : null;
-
-      return secret is String ? secret : null;
-    } on DioException catch (e) {
-      final data = e.response?.data;
-      final message = data is Map ? data['message'] : null;
-      lg.i(message);
-      BotToastUtils.showError(message ?? t.errorCreatingWallet);
-      return null;
-    } catch (e) {
-      lg.i(e);
-      BotToastUtils.showError(t.errorCreatingWallet);
-      return null;
     }
   }
 
@@ -278,10 +264,6 @@ class WalletsManagerCubit extends Cubit<WalletsManagerState>
         ),
       ),
     );
-  }
-
-  void _showWalletCreationError(BuildContext context) {
-    BotToastUtils.showError(context.t.errorCreatingWallet.capitalizeFirst());
   }
 
   void verifyUri(String uri) {
@@ -601,11 +583,9 @@ class WalletsManagerCubit extends Cubit<WalletsManagerState>
       lud06: lud06,
     );
 
-    final kind0Event = await Event.genEvent(
+    final kind0Event = await signMetadataUpdate(
       content: metadata.toJson(),
-      kind: 0,
       signer: currentSigner,
-      tags: [],
     );
 
     if (kind0Event == null) {
@@ -1879,6 +1859,7 @@ class WalletsManagerCubit extends Cubit<WalletsManagerState>
     bool useExternalWallet = false,
     List<List<String>>? extraTags,
     bool? removeNostrEvent,
+    List<String> receiptRelays = const [],
   }) {
     if (state.selectedWalletId.isNotEmpty && !useExternalWallet) {
       final selectedWallet = state.wallets[state.selectedWalletId];
@@ -1898,6 +1879,7 @@ class WalletsManagerCubit extends Cubit<WalletsManagerState>
           walletModel: selectedWallet,
           pollOption: pollOption,
           extraTags: extraTags,
+          receiptRelays: receiptRelays,
           removeNostrEvent: removeNostrEvent,
         );
       } else {
@@ -1914,6 +1896,7 @@ class WalletsManagerCubit extends Cubit<WalletsManagerState>
         onFinished: onFinished,
         pollOption: pollOption,
         extraTags: extraTags,
+        receiptRelays: receiptRelays,
         removeNostrEvent: removeNostrEvent,
       );
     }
@@ -1946,6 +1929,7 @@ class WalletsManagerCubit extends Cubit<WalletsManagerState>
     String? externalInvoice,
     List<List<String>>? extraTags,
     bool? removeNostrEvent,
+    List<String> receiptRelays = const [],
   }) async {
     _setZapLoadingState();
 
@@ -1954,6 +1938,7 @@ class WalletsManagerCubit extends Cubit<WalletsManagerState>
       ...(destination?.reads ?? <String>[]),
       ...currentUserRelayList.urls,
       ...mandatoryRelays,
+      ...receiptRelays,
     }.toList();
     lg.i(relays);
     final invoice =
@@ -2070,6 +2055,7 @@ class WalletsManagerCubit extends Cubit<WalletsManagerState>
     String? externalInvoice,
     List<List<String>>? extraTags,
     bool? removeNostrEvent,
+    List<String> receiptRelays = const [],
   }) async {
     if (state.defaultExternalWallet.isEmpty) {
       onFailure.call(mainContext.t.selectDefaultWallet.capitalizeFirst());
@@ -2088,7 +2074,8 @@ class WalletsManagerCubit extends Cubit<WalletsManagerState>
       extraTags: extraTags,
       removeNostrEvent: removeNostrEvent,
       currentSigner!,
-      {...currentUserRelayList.reads, ...mandatoryRelays}.toList(),
+      {...currentUserRelayList.reads, ...mandatoryRelays, ...receiptRelays}
+          .toList(),
       specifiedWallet: wallets[state.defaultExternalWallet]!['deeplink'],
       onZapped: (invoice, isSuccessful) {
         _setZapLoadingState(false);
@@ -2211,8 +2198,10 @@ class WalletsManagerCubit extends Cubit<WalletsManagerState>
     required Function(String) onFailure,
     Function(String)? onSuccess,
     String? eventId,
+    String? aTag,
     bool? removeNostrEvent,
     List<List<String>>? extraTags,
+    List<String> receiptRelays = const [],
   }) async {
     lg.i(comment);
     if (sats == 0) {
@@ -2230,6 +2219,7 @@ class WalletsManagerCubit extends Cubit<WalletsManagerState>
       ...(destination?.reads ?? <String>[]),
       ...currentUserRelayList.reads,
       ...mandatoryRelays,
+      ...receiptRelays,
     }.toList();
 
     final code = await ZapAction.genInvoiceCode(
@@ -2237,6 +2227,7 @@ class WalletsManagerCubit extends Cubit<WalletsManagerState>
       user,
       currentSigner!,
       eventId: eventId,
+      aTag: aTag,
       comment: comment.isEmpty ? null : comment,
       relays,
       removeNostrEvent: removeNostrEvent,

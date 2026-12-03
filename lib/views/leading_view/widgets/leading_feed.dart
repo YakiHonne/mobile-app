@@ -6,6 +6,7 @@ import 'package:flutter_staggered_grid_view/flutter_staggered_grid_view.dart';
 import 'package:nostr_core_enhanced/nostr/nostr.dart';
 import 'package:nostr_core_enhanced/utils/utils.dart';
 
+import '../../../common/nostr_features/profile_status.dart';
 import '../../../logic/leading_cubit/leading_cubit.dart';
 import '../../../logic/theme_cubit/theme_cubit.dart';
 import '../../../models/detailed_note_model.dart';
@@ -97,6 +98,7 @@ class LeadingFeed extends StatelessWidget {
           );
         },
         itemBuilder: (context, index) {
+          _prefetchStatuses(state.content, index);
           final event = state.content[index];
 
           Widget child;
@@ -168,6 +170,7 @@ class LeadingFeed extends StatelessWidget {
             _schedulePaidNoteAds(context);
           }
 
+          _prefetchStatuses(cells.map((cell) => cell.event), index);
           final cell = cells[index];
           final event = cell.event;
 
@@ -219,6 +222,16 @@ class LeadingFeed extends StatelessWidget {
         unawaited(context.read<LeadingCubit>().ensurePaidNoteAdsLoaded());
       }
     });
+  }
+
+  void _prefetchStatuses(Iterable<Event> events, int index) {
+    const pageSize = 24;
+    if (index % pageSize != 0) {
+      return;
+    }
+    for (final event in events.skip(index).take(pageSize)) {
+      profileStatuses.load(event.pubkey);
+    }
   }
 }
 

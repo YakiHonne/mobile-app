@@ -18,6 +18,7 @@ import 'package:visibility_detector/visibility_detector.dart';
 
 import '../../common/animations/heartbeat_fade.dart';
 import '../../common/nip84_highlight.dart';
+import '../../common/nostr_features/custom_emojis.dart';
 import '../../logic/leading_cubit/leading_cubit.dart';
 import '../../logic/metadata_cubit/metadata_cubit.dart';
 import '../../logic/notes_events_cubit/notes_events_cubit.dart';
@@ -50,17 +51,20 @@ import 'app_icon.dart';
 import 'buttons_containers_widgets.dart';
 import 'common_thumbnail.dart';
 import 'container_boxes.dart';
+import 'custom_emoji_text.dart';
 import 'custom_icon_buttons.dart';
 import 'data_providers.dart';
 import 'dotted_container.dart';
 import 'fluid_blur_container.dart';
 import 'loading_indicators.dart';
+import 'metadata_emoji_text.dart';
 import 'modal_sheet_container.dart';
 import 'no_content_widgets.dart';
 import 'note_stats_chart.dart';
 import 'note_stats_view.dart';
 import 'parsed_media_container.dart';
 import 'profile_picture.dart';
+import 'profile_status_view.dart';
 import 'pull_down_global_button.dart';
 import 'response_snackbar.dart';
 import 'subscription_badge_view.dart';
@@ -1452,6 +1456,7 @@ class CustomReactionButton extends HookWidget {
     required this.reactions,
     required this.size,
     this.selfReaction,
+    this.targetEventId,
     this.enableLongPress = true,
     super.key,
   });
@@ -1461,6 +1466,7 @@ class CustomReactionButton extends HookWidget {
   final bool isReplaceable;
   final Map<String, String> reactions;
   final String? selfReaction;
+  final String? targetEventId;
   final double size;
   final bool enableLongPress;
 
@@ -1525,6 +1531,13 @@ class CustomReactionButton extends HookWidget {
                   customReaction: emoji,
                 );
               },
+              onCustomEmoji: (emoji) => notesEventsCubit.onReact(
+                id: id,
+                pubkey: pubkey,
+                r: isReplaceable,
+                customEmoji: emoji,
+                targetEventId: targetEventId,
+              ),
             );
           },
           context: context,
@@ -1532,12 +1545,15 @@ class CustomReactionButton extends HookWidget {
       },
     );
 
+    final customEmoji = reactionCustomEmoji(event.value);
     return CustomIconButton(
       key: reactionButtonKey,
       backgroundColor: kTransparent,
       icon: getIcon(event.value),
       emoji: getEmoji(event.value),
-      imageUrl: getCustomEmoji(event.value),
+      widget: customEmoji == null
+          ? null
+          : CustomEmojiImage(customEmoji, size: size),
       onLongPress: enableLongPress
           ? () {
               showAdaptiveModal(
@@ -1595,15 +1611,6 @@ class CustomReactionButton extends HookWidget {
         : null;
 
     return emoji;
-  }
-
-  String? getCustomEmoji(Event? reactionEvent) {
-    return reactionEvent != null &&
-            reactionEvent.content.isNotEmpty &&
-            reactionEvent.content.startsWith(':') &&
-            reactionEvent.content.endsWith(':')
-        ? reactionEvent.getCustomEmojiUrl(reactionEvent.content)
-        : null;
   }
 }
 
@@ -2092,6 +2099,7 @@ class DetailedNoteContainer extends HookWidget {
             shouldConsiderHiddenReply: shouldConsiderHiddenReply,
           ),
         ],
+        if (!isUserMuted(note.pubkey)) NoteProfileStatus(pubkey: note.pubkey),
         IntrinsicHeight(
           child: Row(
             crossAxisAlignment: CrossAxisAlignment.start,
@@ -2580,42 +2588,37 @@ class DetailedNoteContainer extends HookWidget {
   }
 
   MetadataProvider _mainMetadataRow(BuildContext context) {
+    final avatarSize = noRender || isReply && !isMain
+        ? kDefaultPadding * 1.5
+        : isMain
+            ? kDefaultPadding * 2.25
+            : kDefaultPadding * 1.75;
+
     return MetadataProvider(
       pubkey: note.pubkey,
-      child: (metadata, p1) => Column(
-        children: [
-          ProfilePicture3(
-            image: isUserMuted(note.pubkey) ? '' : metadata.picture,
-            pubkey: metadata.pubkey,
-            size: noRender
-                ? 30
-                : isMain
-                    ? 45
-                    : isReply
-                        ? 30
-                        : 35,
-            padding: 0,
-            strokeWidth: 0,
-            strokeColor: kTransparent,
-            onClicked: () {
-              openProfileFastAccess(
+      child: (metadata, _) {
+        final muted = isUserMuted(note.pubkey);
+        return Column(
+          children: [
+            ProfilePicture3(
+              image: muted ? '' : metadata.picture,
+              pubkey: metadata.pubkey,
+              size: avatarSize,
+              padding: 0,
+              strokeWidth: 0,
+              strokeColor: kTransparent,
+              onClicked: () => openProfileFastAccess(
                 context: context,
                 pubkey: metadata.pubkey,
-              );
-            },
-          ),
-          if (addLine) ...[
-            const SizedBox(
-              height: kDefaultPadding / 2,
-            ),
-            const Expanded(
-              child: VerticalDivider(
-                thickness: 2,
               ),
             ),
-          ]
-        ],
-      ),
+            if (addLine) ...[
+              const SizedBox(height: kDefaultPadding / 2),
+              const Expanded(child: VerticalDivider(thickness: 2)),
+            ],
+          ],
+        );
+      },
     );
   }
 
@@ -2915,8 +2918,10 @@ class DetailedNoteContainer extends HookWidget {
           mainAxisSize: MainAxisSize.min,
           children: [
             Flexible(
-              child: Text(
-                isUserMuted(note.pubkey)
+              child: MetadataEmojiText(
+                pubkey: metadata.pubkey,
+                version: metadata.createdAt,
+                text: isUserMuted(note.pubkey)
                     ? context.t.mutedUser
                     : metadata.getName(),
                 style: style!.copyWith(
@@ -2924,7 +2929,6 @@ class DetailedNoteContainer extends HookWidget {
                   height: 1,
                 ),
                 maxLines: 1,
-                overflow: TextOverflow.ellipsis,
               ),
             ),
             if (isNip05Valid) ...[

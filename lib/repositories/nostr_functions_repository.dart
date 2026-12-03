@@ -5098,6 +5098,7 @@ class NostrFunctionsRepository {
     required Function(bool success) onComplete,
     bool relyOnUnsentEvents = true,
     String? destinationPubkey,
+    void Function(String)? onAccepted,
   }) async {
     final completer = Completer<bool>();
     bool isSuccessful = false;
@@ -5114,6 +5115,7 @@ class NostrFunctionsRepository {
       sendCallBack: (ok, relay, unCompletedRelays) {
         if (ok.status && !isSuccessful) {
           isSuccessful = true;
+          onAccepted?.call(relay);
         }
       },
     );
@@ -5164,6 +5166,22 @@ class NostrFunctionsRepository {
     );
 
     return completer.future;
+  }
+
+  static Future<String?> sendEventToRelay({
+    required Event event,
+    required List<String> relays,
+  }) async {
+    String? acceptedRelay;
+    await _handleEventOperation(
+      event: event,
+      relays: relays.map((url) => Relay.clean(url) ?? url).toSet().toList(),
+      timeout: timerTicks,
+      onComplete: (_) {},
+      relyOnUnsentEvents: false,
+      onAccepted: (relay) => acceptedRelay = relay,
+    );
+    return acceptedRelay;
   }
 
   /// Sends an event to the specified relays and tracks its progress

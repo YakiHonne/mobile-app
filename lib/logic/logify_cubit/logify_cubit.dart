@@ -5,7 +5,6 @@ import 'dart:io';
 
 import 'package:amberflutter/amberflutter.dart' as amb;
 import 'package:bip340/bip340.dart';
-import 'package:dio/dio.dart';
 import 'package:equatable/equatable.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -56,6 +55,7 @@ class LogifyCubit extends Cubit<LogifyState> {
   bool isFetchingPubkey = false;
   bool isLoggingIn = false;
   List<PacksModel> packs = [];
+  String? _createdWalletName;
 
   final dTags = [
     'streamersFollowPackh8Kz3P2q',
@@ -360,48 +360,45 @@ class LogifyCubit extends Cubit<LogifyState> {
     }
   }
 
-  Future<void> createWallet({
+  Future<bool> createWallet({
     required String name,
     required Function(String, String) onSuccess,
     required Function() onNameFailure,
   }) async {
-    try {
-      pointsManagementCubit.login(
-        onSuccess: () {},
-      );
-      final data = await HttpFunctionsRepository.post(walletsUrl, {
-        'username': name,
-      });
+    if (_createdWalletName == name && state.wallet.isNotEmpty) {
+      onSuccess(state.lightningAddress, state.wallet);
+      return true;
+    }
 
-      if (data != null) {
-        final la = data['lightningAddress'].toString();
-        final wallet = data['connectionSecret'].toString();
+    final privateKey = state.private;
+    final result = await HttpFunctionsRepository.createLightningWallet(
+      name,
+      signupSigner: Bip340EventSigner(
+        privateKey,
+        Keychain.getPublicKey(privateKey),
+      ),
+    );
+    if (isClosed) {
+      return false;
+    }
 
-        if (!isClosed) {
-          emit(
-            state.copyWith(
-              lightningAddress: la,
-              wallet: wallet,
-            ),
-          );
-        }
-
-        onSuccess.call(la, wallet);
+    final wallet = result.nwc;
+    final address = result.lightningAddress;
+    if (wallet == null || address == null) {
+      if (result.nameRejected) {
+        onNameFailure();
       } else {
         BotToastUtils.showError(
-          t.errorCreatingWallet.capitalizeFirst(),
+          result.reason ?? t.errorCreatingWallet.capitalizeFirst(),
         );
       }
-    } catch (e) {
-      if (e is DioException && e.type == DioExceptionType.badResponse) {
-        onNameFailure.call();
-        return;
-      }
-
-      BotToastUtils.showError(
-        t.errorCreatingWallet.capitalizeFirst(),
-      );
+      return false;
     }
+
+    _createdWalletName = name;
+    emit(state.copyWith(lightningAddress: address, wallet: wallet));
+    onSuccess(address, wallet);
+    return true;
   }
 
   Future<void> setupAccount({
@@ -586,6 +583,7 @@ class LogifyCubit extends Cubit<LogifyState> {
         );
       }
 
+      unawaited(pointsManagementCubit.login(onSuccess: () {}));
       onSuccess.call();
 
       AppInitializer.initRelays();
@@ -606,20 +604,16 @@ class LogifyCubit extends Cubit<LogifyState> {
     required Function() onNameFailure,
     required Function() onSuccess,
   }) async {
-    if (!isClosed) {
-      emit(state.copyWith(isSettingAccount: true));
+    if (isClosed || state.isSettingAccount) {
+      return;
     }
+    emit(state.copyWith(isSettingAccount: true));
 
     if (walletName.isNotEmpty) {
-      bool isSuccessful = true;
-
-      await createWallet(
+      final isSuccessful = await createWallet(
         name: walletName,
         onSuccess: (l, w) {},
-        onNameFailure: () {
-          onNameFailure.call();
-          isSuccessful = false;
-        },
+        onNameFailure: onNameFailure,
       );
 
       if (!isSuccessful) {
@@ -743,6 +737,7 @@ class LogifyCubit extends Cubit<LogifyState> {
         UserRelayList.fromNip65(Nip65.fromEvent(relaySetEvent)),
       );
 
+      unawaited(pointsManagementCubit.login(onSuccess: () {}));
       onSuccess.call();
 
       AppInitializer.initRelays();

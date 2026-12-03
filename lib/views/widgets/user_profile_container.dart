@@ -1,18 +1,18 @@
 // ignore_for_file: public_member_api_docs, sort_constructors_first
 
-import 'package:extended_image/extended_image.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_hooks/flutter_hooks.dart';
-import 'package:flutter_spinkit/flutter_spinkit.dart';
 import 'package:nostr_core_enhanced/models/metadata.dart';
 import 'package:nostr_core_enhanced/nostr/nostr.dart';
 import 'package:nostr_core_enhanced/utils/utils.dart';
 import 'package:numeral/numeral.dart';
 import 'package:responsive_framework/responsive_framework.dart';
 
+import '../../common/nostr_features/custom_emojis.dart';
 import '../../models/app_models/extended_model.dart';
 import '../../utils/utils.dart';
 import 'app_icon.dart';
+import 'custom_emoji_text.dart';
 import 'data_providers.dart';
 import 'profile_picture.dart';
 
@@ -362,12 +362,12 @@ class ReactionIcon extends StatelessWidget {
   Widget build(BuildContext context) {
     final icon = getIcon(event);
     final emoji = getEmoji(event);
-    final imageUrl = getCustomEmoji(event);
+    final customEmoji = reactionCustomEmoji(event);
 
     if (emoji != null) {
       return _emoji(emoji);
-    } else if (imageUrl != null) {
-      return _extendedImage(imageUrl, icon);
+    } else if (customEmoji != null) {
+      return CustomEmojiImage(customEmoji);
     } else {
       return _svgImage(icon);
     }
@@ -398,40 +398,6 @@ class ReactionIcon extends StatelessWidget {
     );
   }
 
-  ExtendedImage _extendedImage(String imageUrl, IconData icon) {
-    return ExtendedImage.network(
-      imageUrl,
-      width: 20,
-      height: 20,
-      // ponytail: 20 logical px capped at 3x DPR. Without this a 1024px
-      // reaction icon decodes ~4MB to paint 20px, per feed row.
-      cacheWidth: 60,
-      fit: BoxFit.cover,
-      loadStateChanged: (state) {
-        switch (state.extendedImageLoadState) {
-          case LoadState.loading:
-            return Center(
-              child: SpinKitCircle(
-                color:
-                    Theme.of(nostrRepository.currentContext()).primaryColorDark,
-                size: 20,
-              ),
-            );
-
-          case LoadState.failed:
-            return AppIcon(
-              icon,
-              size: 20,
-              color: Theme.of(nostrRepository.currentContext()).primaryColor,
-            );
-
-          case LoadState.completed:
-            return null;
-        }
-      },
-    );
-  }
-
   IconData getIcon(Event? reactionEvent) {
     return reactionEvent != null
         ? FeatureIcons.heartFilled
@@ -448,14 +414,5 @@ class ReactionIcon extends StatelessWidget {
         : null;
 
     return emoji;
-  }
-
-  String? getCustomEmoji(Event? reactionEvent) {
-    return reactionEvent != null &&
-            reactionEvent.content.isNotEmpty &&
-            reactionEvent.content.startsWith(':') &&
-            reactionEvent.content.endsWith(':')
-        ? reactionEvent.getCustomEmojiUrl(reactionEvent.content)
-        : null;
   }
 }

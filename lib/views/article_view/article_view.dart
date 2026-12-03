@@ -9,6 +9,7 @@ import 'package:nostr_core_enhanced/nostr/nostr.dart';
 import 'package:nostr_core_enhanced/utils/utils.dart';
 
 import '../../common/nip84_highlight.dart';
+import '../../common/nostr_features/zap_goals.dart';
 import '../../logic/article_cubit/article_cubit.dart';
 import '../../logic/settings_cubit/settings_cubit.dart';
 import '../../models/app_models/diverse_functions.dart';
@@ -36,6 +37,7 @@ import '../widgets/no_content_widgets.dart';
 import '../widgets/note_stats.dart';
 import '../widgets/profile_picture.dart';
 import '../widgets/scroll_to_top.dart';
+import '../widgets/zap_goal_view.dart';
 import 'widgets/articles_header.dart';
 
 // Reading measure for the fluid layout. On a phone the screen is narrower than
@@ -527,6 +529,7 @@ class _ArticleContent extends HookWidget {
             ),
           ],
           _postedFromRow(context),
+          _zapGoal(),
           if (articleSummary.value.trim().isNotEmpty) ...[
             const SizedBox(
               height: kDefaultPadding / 2,
@@ -715,6 +718,7 @@ class _ArticleContent extends HookWidget {
   }) {
     final stats = ContentStats(
       attachedEvent: article,
+      verifyArticleZaps: true,
       pubkey: article.pubkey,
       kind: EventKind.LONG_FORM,
       identifier: article.identifier,
@@ -792,6 +796,16 @@ class _ArticleContent extends HookWidget {
     );
   }
 
+  Widget _zapGoal() {
+    if (article.isDraft) {
+      return const SizedBox.shrink();
+    }
+    return MetadataProvider(
+      pubkey: article.pubkey,
+      child: (metadata, _) => ZapGoalView(owner: metadata, article: article),
+    );
+  }
+
   Widget _fluidContent(
     BuildContext context,
     ValueNotifier<TextDirection> textDirectionality,
@@ -838,6 +852,7 @@ class _ArticleContent extends HookWidget {
                     const Center(child: PremiumBadge(large: true)),
                     const SizedBox(height: kDefaultPadding),
                   ],
+                  _zapGoal(),
                   if (articleSummary.value.trim().isNotEmpty) ...[
                     SelectableText(
                       articleSummary.value.trim(),
@@ -996,18 +1011,7 @@ class _ArticleContent extends HookWidget {
         const SizedBox(width: kDefaultPadding / 4),
         AppIconButton(
           onClicked: () {
-            // The isFluid()/transparent-vs-scaffold background this call site
-            // spelled out is exactly showAdaptiveModal's own default.
-            showAdaptiveModal(
-              context,
-              builder: (_) => SendZapsView(
-                metadata: state.metadata,
-                isZapSplit: article.zapsSplits.isNotEmpty,
-                zapSplits: article.zapsSplits,
-                aTag:
-                    '${EventKind.LONG_FORM}:${article.pubkey}:${article.identifier}',
-              ),
-            );
+            _openArticleZap(context, state);
           },
           icon: FeatureIcons.zaps,
           size: 40,
@@ -1017,6 +1021,31 @@ class _ArticleContent extends HookWidget {
               : ButtonStatus.inactive,
         ),
       ],
+    );
+  }
+
+  Future<void> _openArticleZap(BuildContext context, ArticleState state) async {
+    ZapGoal? goal;
+    try {
+      goal = await ZapGoals.forArticle(article);
+    } catch (_) {}
+    if (goal?.closed ?? false) {
+      goal = null;
+    }
+    if (!context.mounted) {
+      return;
+    }
+    final splits = goal == null ? article.zapsSplits : <ZapSplit>[];
+    showAdaptiveModal(
+      context,
+      builder: (_) => SendZapsView(
+        metadata: state.metadata,
+        isZapSplit: splits.isNotEmpty,
+        zapSplits: splits,
+        eventId: goal?.event.id,
+        receiptRelays: goal?.relays ?? const [],
+        aTag: article.address,
+      ),
     );
   }
 

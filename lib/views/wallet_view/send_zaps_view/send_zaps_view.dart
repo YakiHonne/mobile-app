@@ -33,6 +33,7 @@ class SendZapsView extends HookWidget {
     this.initialVal,
     this.lnbc,
     this.extraTags,
+    this.receiptRelays = const [],
     this.lockAmount = false,
     this.successActionLabel,
     this.onSuccessAction,
@@ -51,6 +52,7 @@ class SendZapsView extends HookWidget {
   final num? valMin;
   final num? initialVal;
   final List<List<String>>? extraTags;
+  final List<String> receiptRelays;
 
   /// When true, [initialVal] is displayed but not editable.
   final bool lockAmount;
@@ -198,6 +200,7 @@ class SendZapsView extends HookWidget {
       lnbc: lnbcValue.value,
       zapPaymentMethod: zapPaymentMethod,
       extraTags: extraTags,
+      receiptRelays: receiptRelays,
       lockAmount: lockAmount,
     );
   }
