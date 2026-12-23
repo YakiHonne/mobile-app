@@ -16,6 +16,20 @@ final _mention = RegExp(
   caseSensitive: false,
 );
 
+final _imageLink = RegExp(
+  r'https?://\S+\.(?:jpe?g|png|gif|webp|heic|heif|avif)(?:\?\S*)?(?=\s|$)',
+  caseSensitive: false,
+);
+
+final _videoLink = RegExp(
+  r'https?://\S+\.(?:mp4|mov|webm|mkv|m4v|3gp)(?:\?\S*)?(?=\s|$)',
+  caseSensitive: false,
+);
+
+String communityMediaAsWords(BuildContext context, String text) => text
+    .replaceAll(_imageLink, context.t.image.capitalizeFirst())
+    .replaceAll(_videoLink, context.t.video.capitalizeFirst());
+
 String? communityMentionPubkey(String code) {
   final value = code.toLowerCase();
   try {
@@ -62,6 +76,7 @@ class CommunityPreviewText extends HookWidget {
 
   @override
   Widget build(BuildContext context) {
+    final text = communityMediaAsWords(context, this.text);
     final emojis = useMemoized(() => CustomEmoji.fromTags(tags), [tags]);
     final people = useMemoized(
       () => {

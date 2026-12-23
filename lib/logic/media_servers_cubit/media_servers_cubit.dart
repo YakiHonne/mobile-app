@@ -16,6 +16,7 @@ import 'package:pasteboard/pasteboard.dart';
 import 'package:path_provider/path_provider.dart';
 
 import '../../common/common_regex.dart';
+import '../../common/media_handler/media_mime_type.dart';
 import '../../models/app_models/diverse_functions.dart';
 import '../../models/media_manager_data.dart';
 import '../../repositories/nostr_functions_repository.dart';
@@ -98,6 +99,7 @@ class MediaServersCubit extends Cubit<MediaServersState> {
       return false;
     }
 
+    await ensureBlossomServers();
     if (state.blossomServers.contains(server)) {
       _showError(gc.t.serverExists);
       return false;
@@ -178,9 +180,15 @@ class MediaServersCubit extends Cubit<MediaServersState> {
       kinds: [EventKind.BLOSSOM_SET],
     );
 
-    if (event != null) {
+    if (event != null && currentSigner?.getPublicKey() == pubkey) {
       nc.db.saveEvent(event);
       _parseAndSetBlossomServers(event);
+    }
+  }
+
+  Future<void> ensureBlossomServers() async {
+    if (state.blossomServers.isEmpty) {
+      await fetchBlossomServers();
     }
   }
 
@@ -421,6 +429,9 @@ class MediaServersCubit extends Cubit<MediaServersState> {
     Function(int, int)? onSendProgress,
   }) async {
     try {
+      if (state.isBlossomActive) {
+        await ensureBlossomServers();
+      }
       if (state.isBlossomActive && state.activeBlossomServer.isNotEmpty) {
         return await _uploadToBlossom(
           file,
@@ -447,7 +458,8 @@ class MediaServersCubit extends Cubit<MediaServersState> {
     try {
       final fileBytes = await file.readAsBytes();
       final hash = _calculateSHA256(fileBytes);
-      final mimeType = _getMimeType(file.path);
+      final mimeType = mediaMimeType(file.path);
+      String? refusal;
 
       // Create Blossom auth event
       final authEvent = await _createBlossomAuthEvent(hash);
@@ -464,10 +476,11 @@ class MediaServersCubit extends Cubit<MediaServersState> {
         authEvent,
         mimeType,
         onSendProgress,
+        onRefused: (reason) => refusal = reason,
       );
 
       if (res.isEmpty) {
-        _showError('Failed to upload to primary Blossom server');
+        _showError(refusal ?? 'Failed to upload to primary Blossom server');
         return {};
       }
 
@@ -777,33 +790,16 @@ class MediaServersCubit extends Cubit<MediaServersState> {
     }
   }
 
-  String _getMimeType(String filePath) {
-    final extension = filePath.split('.').last.toLowerCase();
-    switch (extension) {
-      case 'jpg':
-      case 'jpeg':
-        return 'image/jpeg';
-      case 'png':
-        return 'image/png';
-      case 'gif':
-        return 'image/gif';
-      case 'webp':
-        return 'image/webp';
-      case 'mp4':
-        return 'video/mp4';
-      case 'webm':
-        return 'video/webm';
-      case 'mov':
-        return 'video/quicktime';
-      case 'mp3':
-        return 'audio/mpeg';
-      case 'wav':
-        return 'audio/wav';
-      case 'pdf':
-        return 'application/pdf';
-      default:
-        return 'application/octet-stream';
+  static String? _refusalOf(Response? response) {
+    final reason = response?.headers.value('x-reason');
+    if (reason != null && reason.trim().isNotEmpty) {
+      return reason.trim();
     }
+    final data = response?.data;
+    final message = data is Map ? data['message'] : null;
+    return message is String && message.trim().isNotEmpty
+        ? message.trim()
+        : null;
   }
 
   Future<Event?> _createBlossomAuthEvent(String hash) async {
@@ -827,8 +823,9 @@ class MediaServersCubit extends Cubit<MediaServersState> {
     Uint8List fileBytes,
     Event authEvent,
     String mimeType,
-    Function(int, int)? onSendProgress,
-  ) async {
+    Function(int, int)? onSendProgress, {
+    required void Function(String? reason) onRefused,
+  }) async {
     try {
       // Ensure server URL ends with /
       final baseUrl = serverUrl.endsWith('/') ? serverUrl : '$serverUrl/';
@@ -852,7 +849,9 @@ class MediaServersCubit extends Cubit<MediaServersState> {
 
       return _parseUploadResponse(response, true);
     } on DioException catch (e) {
-      lg.e(e.stackTrace);
+      final reason = _refusalOf(e.response);
+      lg.e('Upload refused: ${e.response?.statusCode} ${reason ?? e.message}');
+      onRefused(reason);
       return {};
     } catch (e, stack) {
       lg.i(stack);

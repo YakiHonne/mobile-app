@@ -1,7 +1,7 @@
 import 'package:nostr_core_enhanced/nostr/nostr.dart';
 
 GroupLink? parseCommunityLink(String input) {
-  var value = input.trim();
+  var value = input.trim().replaceAll(RegExp('[‘’]'), "'");
   final uri = Uri.tryParse(value);
   if (uri != null &&
       (uri.scheme == 'http' || uri.scheme == 'https') &&

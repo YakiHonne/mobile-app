@@ -25,6 +25,11 @@ class MediaUploaderSettings extends HookWidget {
     final blossomTextField = useTextEditingController();
     final blossomUrl = useState('');
 
+    useEffect(() {
+      mediaServersCubit.ensureBlossomServers();
+      return null;
+    }, const []);
+
     return BlocBuilder<MediaServersCubit, MediaServersState>(
       builder: (context, state) {
         final services = <String>[

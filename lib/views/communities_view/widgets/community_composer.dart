@@ -7,7 +7,6 @@ import 'package:lucide_icons_flutter/lucide_icons.dart';
 
 import '../../../common/media_handler/media_handler.dart';
 import '../../../common/nostr_features/custom_emojis.dart';
-import '../../../utils/bot_toast_util.dart';
 import '../../../utils/utils.dart';
 import '../../widgets/custom_emoji_picker.dart';
 import 'chat/community_composer_controller.dart';
@@ -108,11 +107,9 @@ class _CommunityComposerState extends State<CommunityComposer> {
     }
     _upload.value = null;
     final url = result['url'] ?? '';
-    if (url.isEmpty) {
-      BotToastUtils.showError(context.t.errorUploadingMedia.capitalizeFirst());
-      return;
+    if (url.isNotEmpty) {
+      _insertUrl(url);
     }
-    _insertUrl(url);
   }
 
   void _insertUrl(String url) {

@@ -8,6 +8,7 @@ import 'package:flutter_hooks/flutter_hooks.dart';
 import 'package:path_drawing/path_drawing.dart';
 
 import '../../../common/media_handler/media_handler.dart';
+import '../../../common/media_handler/media_mime_type.dart';
 import '../../../logic/blossom_cubit/blossom_cubit.dart';
 import '../../../utils/utils.dart';
 import '../../widgets/app_icon.dart';
@@ -305,7 +306,7 @@ class BlossomMediaUploader extends HookWidget {
           onPressed: canUpload
               ? () async {
                   final bytes = await file.readAsBytes();
-                  final mimeType = _getMimeType(file.path);
+                  final mimeType = mediaMimeType(file.path);
                   if (context.mounted) {
                     await context.read<BlossomCubit>().uploadMedia(
                           fileBytes: bytes,
@@ -331,27 +332,6 @@ class BlossomMediaUploader extends HookWidget {
     final file = await MediaHandler.selectMedia(MediaType.gallery);
     if (file != null) {
       selectedFile.value = file;
-    }
-  }
-
-  String _getMimeType(String path) {
-    final ext = path.split('.').last.toLowerCase();
-    switch (ext) {
-      case 'jpg':
-      case 'jpeg':
-        return 'image/jpeg';
-      case 'png':
-        return 'image/png';
-      case 'gif':
-        return 'image/gif';
-      case 'webp':
-        return 'image/webp';
-      case 'mp4':
-        return 'video/mp4';
-      case 'mov':
-        return 'video/quicktime';
-      default:
-        return 'application/octet-stream';
     }
   }
 }

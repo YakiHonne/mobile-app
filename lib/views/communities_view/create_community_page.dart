@@ -265,11 +265,7 @@ class _Basics extends HookWidget {
       }
       uploading.value = null;
       final url = result['url'] ?? '';
-      if (url.isEmpty) {
-        BotToastUtils.showError(
-          context.t.errorUploadingMedia.capitalizeFirst(),
-        );
-      } else {
+      if (url.isNotEmpty) {
         onUploaded(url);
       }
     }

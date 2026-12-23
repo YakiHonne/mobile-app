@@ -170,6 +170,7 @@ void main() {
       'nostr:$naddr',
       communityWebLink(naddr),
       "groups.example'g",
+      'groups.example’g',
     ]) {
       expect(parseCommunityLink(input)?.groupId, group, reason: input);
     }

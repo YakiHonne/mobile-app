@@ -140,6 +140,7 @@ class _FloatingTabsBody extends StatelessWidget {
   const _FloatingTabsBody({required this.controller});
 
   static const double _gap = kDefaultPadding / 2;
+  static const double _glassTabsPadding = 20;
 
   final TabController controller;
 
@@ -186,7 +187,7 @@ class _FloatingTabsBody extends StatelessWidget {
         Positioned(
           left: 0,
           right: 0,
-          top: top,
+          top: isFluid() ? top - _glassTabsPadding : top,
           child: Align(
             child: SizedBox(
               width: 60.w,

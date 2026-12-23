@@ -16,6 +16,7 @@ import '../../../models/community_models.dart';
 import '../../../utils/utils.dart';
 import '../communities_view.dart';
 import '../community_page.dart';
+import 'chat/community_preview_text.dart';
 import 'community_common.dart';
 
 class YourCommunitiesList extends StatelessWidget {
@@ -124,7 +125,7 @@ class _CommunityRow extends HookWidget {
         ),
       _ => (null, content),
     };
-    final clean = _withoutMentions(body, nameOf)
+    final clean = _withoutMentions(communityMediaAsWords(context, body), nameOf)
         .replaceAll(RegExp(r'\s+'), ' ')
         .trim();
     final text = [

@@ -2,6 +2,7 @@ import 'package:dio/dio.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:flutter_hooks/flutter_hooks.dart';
 import 'package:flutter_spinkit/flutter_spinkit.dart';
 import 'package:image_gallery_saver_plus/image_gallery_saver_plus.dart';
 import 'package:intl/intl.dart';
@@ -31,11 +32,16 @@ import 'widgets/blossom_media_uploader.dart';
 import 'widgets/blossom_server_card.dart';
 import 'widgets/blossom_summary_header.dart';
 
-class BlossomManagementView extends StatelessWidget {
+class BlossomManagementView extends HookWidget {
   const BlossomManagementView({super.key});
 
   @override
   Widget build(BuildContext context) {
+    useEffect(() {
+      mediaServersCubit.ensureBlossomServers();
+      return null;
+    }, const []);
+
     // The server list is live: adding the YakiHonne server from the card has to
     // rebuild the cubit, hence the ValueKey.
     return BlocBuilder<MediaServersCubit, MediaServersState>(
