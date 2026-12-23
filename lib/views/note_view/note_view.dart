@@ -11,6 +11,7 @@ import '../../logic/notes_events_cubit/notes_events_cubit.dart';
 import '../../logic/spam_filter/nspam_safety_service.dart';
 import '../../models/app_models/diverse_functions.dart';
 import '../../models/detailed_note_model.dart';
+import '../../repositories/missing_event_finder.dart';
 import '../../routes/navigator.dart';
 import '../../utils/utils.dart';
 import '../widgets/custom_icon_buttons.dart';
@@ -82,9 +83,18 @@ class NoteView extends HookWidget {
         }
 
         try {
+          final address = EventReference.fromAddress(originId);
           final isReplaceable = originId.contains(':');
-          rootEvent.value = isReplaceable ? originId.split(':').last : originId;
-          singleEventCubit.getEvent(rootEvent.value!, isReplaceable);
+          rootEvent.value = isReplaceable
+              ? address?.id ?? originId.split(':').last
+              : originId;
+          singleEventCubit.addReferenceHints(currentNote.value.eventTags);
+          singleEventCubit.getEvent(
+            rootEvent.value!,
+            isReplaceable,
+            author: address?.author ?? currentNote.value.rootPubkey,
+            kind: address?.kind,
+          );
         } catch (e) {
           lg.i(e);
         }

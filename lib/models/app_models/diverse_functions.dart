@@ -792,6 +792,8 @@ Future<SmartWidget?> getSmartWidgetFromNaddr(String naddr) async {
     id: special,
     isIdentifier: true,
     kinds: [EventKind.SMART_WIDGET_ENH],
+    author: nostrDecode['author'] as String?,
+    relays: (nostrDecode['relays'] as List?)?.cast<String>(),
   );
 
   if (ev != null && ev.kind == EventKind.SMART_WIDGET_ENH) {

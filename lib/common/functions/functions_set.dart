@@ -942,7 +942,7 @@ class ParsedText extends HookWidget {
           isIdentifier: false,
         );
 
-        if (note != null) {
+        if (note != null && context.mounted) {
           Navigator.pushNamed(
             context,
             NoteView.routeName,

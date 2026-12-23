@@ -5,11 +5,11 @@ import 'dart:async';
 import 'package:equatable/equatable.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:nostr_core_enhanced/core/nostr_core_repository.dart';
 import 'package:nostr_core_enhanced/nostr/nostr.dart';
 import 'package:nostr_core_enhanced/utils/utils.dart';
 
 import '../../common/mixins/later_function.dart';
-import '../../models/app_models/diverse_functions.dart';
 import '../../models/article_model.dart';
 import '../../models/curation_model.dart';
 import '../../models/detailed_note_model.dart';
@@ -18,6 +18,7 @@ import '../../models/smart_widgets_components.dart';
 import '../../models/uncensored_notes_models.dart';
 import '../../models/video_model.dart';
 import '../../repositories/http_functions_repository.dart';
+import '../../repositories/missing_event_finder.dart';
 import '../../repositories/nostr_functions_repository.dart';
 import '../../routes/navigator.dart';
 import '../../utils/bot_toast_util.dart';
@@ -32,8 +33,9 @@ import '../../views/widgets/media_components/vertical_video_view.dart';
 part 'single_event_state.dart';
 
 class SingleEventCubit extends Cubit<SingleEventState> with LaterFunction {
-  SingleEventCubit()
-      : super(
+  SingleEventCubit({MissingEventFinder? finder})
+      : _finder = finder ?? _createFinder(),
+        super(
           const SingleEventState(
             refresh: false,
             sealedNotes: {},
@@ -41,6 +43,39 @@ class SingleEventCubit extends Cubit<SingleEventState> with LaterFunction {
             events: {},
           ),
         );
+
+  static const _firstSearchTimeout = Duration(seconds: 3);
+
+  static MissingEventFinder _createFinder() {
+    final temporaryRelays = TemporaryRelays(
+      mainCore: () => nc,
+      createCore: () => NostrCore(db: nc.db, loadRemoteCache: false)
+        ..authPolicy = (_) => false,
+    );
+
+    return MissingEventFinder(
+      loadSaved: (reference) async {
+        final events = await nc.db.loadEvents(f: reference.filter);
+        return events.where(reference.matches).firstOrNull;
+      },
+      ask: temporaryRelays.ask,
+      authorWriteRelays: (pubkey) async {
+        final saved = await nc.db.loadUserRelayList(pubkey);
+        final list = saved ??
+            await temporaryRelays.use(
+              DEFAULT_BOOTSTRAP_RELAYS,
+              (core) => core.getSingleUserRelayList(pubkey),
+            );
+        return list?.writes ?? const [];
+      },
+      searchRelays: () => nostrRepository.getSearchRelays(),
+      userRelays: () => currentUserRelayList.urls,
+      excludedRelays: () => communitiesRepository.communityRelays(),
+    );
+  }
+
+  final MissingEventFinder _finder;
+  final Set<String> _firstSearches = {};
 
   final List<String> _needUpdateIds = [];
   final List<String> _needUpdateDTags = [];
@@ -83,36 +118,59 @@ class SingleEventCubit extends Cubit<SingleEventState> with LaterFunction {
     required bool isIdentifier,
     List<int>? kinds,
     List<String>? relays,
+    String? author,
   }) async {
     _accessTimes[id] = Helpers.now;
 
+    _finder.remember(
+      EventReference(
+        id: id,
+        isAddress: isIdentifier,
+        author: author,
+        kind: kinds?.length == 1 ? kinds!.first : null,
+        relays: relays,
+      ),
+    );
+
+    final reference = _finder.reference(id, isAddress: isIdentifier);
     final ev = await nc.db.loadEventById(id, isIdentifier);
 
-    if (ev != null) {
+    if (ev != null && reference.matches(ev)) {
       return ev;
     }
 
-    final newEv = await NostrFunctionsRepository.getEventById(
-      eventId: id,
-      isIdentifier: isIdentifier,
-      kinds: kinds,
-      relays: relays,
-    );
-
-    if (newEv != null) {
-      _onEvent(newEv);
+    if (_finder.isPaused(reference)) {
+      return null;
     }
 
-    return newEv;
+    final newEv = _finder.isSearching(reference)
+        ? null
+        : await NostrFunctionsRepository.getEventById(
+            eventId: id,
+            isIdentifier: isIdentifier,
+            author: isIdentifier ? reference.author : null,
+            kinds: kinds,
+          );
+
+    if (newEv != null && reference.matches(newEv)) {
+      _onEvent(newEv);
+      return newEv;
+    }
+
+    return _findMissing(reference);
+  }
+
+  void addReferenceHints(List<List<String>> tags) {
+    EventReference.fromTags(tags).forEach(_finder.remember);
   }
 
   Event? getProviderEvent(String id, r,
-      {List<String>? relays, String? author}) {
+      {List<String>? relays, String? author, int? kind}) {
     if (state.events[id] != null) {
       return state.events[id]!;
     }
 
-    getEvent(id, r, relays: relays, author: author);
+    getEvent(id, r, relays: relays, author: author, kind: kind);
 
     return null;
   }
@@ -130,6 +188,7 @@ class SingleEventCubit extends Cubit<SingleEventState> with LaterFunction {
     bool r, {
     List<String>? relays,
     String? author,
+    int? kind,
   }) async {
     final ev = state.events[id];
 
@@ -137,62 +196,56 @@ class SingleEventCubit extends Cubit<SingleEventState> with LaterFunction {
       return ev;
     }
 
+    _finder.remember(
+      EventReference(
+        id: id,
+        isAddress: r,
+        author: author,
+        kind: kind,
+        relays: relays,
+      ),
+    );
+
     final event = await nc.db.loadEventById(id, r);
 
-    if (event != null) {
+    if (event != null &&
+        _finder.reference(id, isAddress: r).matches(event)) {
       updateEventsList([event]);
       return event;
-    }
-
-    if (id.isNotEmpty &&
-        ((relays != null && relays.isNotEmpty) || author != null)) {
-      _fetchWithRelayHints(
-          id: id, isIdentifier: r, relays: relays, author: author);
-
-      return null;
     }
 
     return _queueForBatchSearch(id, r);
   }
 
-  Future<void> _fetchWithRelayHints({
-    required String id,
-    required bool isIdentifier,
-    List<String>? relays,
-    String? author,
-  }) async {
-    var targetRelays = relays ?? [];
+  void _addToBatchSearch(String id, bool r) {
+    final reference = _finder.reference(id, isAddress: r);
 
-    if (targetRelays.isEmpty && author != null) {
-      targetRelays = await getOutboxRelays(author, showMessage: false);
-    }
-
-    if (targetRelays.isEmpty) {
-      _queueForBatchSearch(id, isIdentifier);
+    if (id.isEmpty ||
+        _firstSearches.contains(reference.storeKey) ||
+        _finder.isSearching(reference) ||
+        _finder.isPaused(reference)) {
       return;
     }
 
-    final fetched = await NostrFunctionsRepository.getEventById(
-      eventId: id,
-      isIdentifier: isIdentifier,
-      relays: [...targetRelays, ...nc.activeRelays()],
-    );
+    final pending = r ? _needUpdateDTags : _needUpdateIds;
 
-    if (fetched != null) {
-      updateEventsList([fetched]);
-    } else {
-      _queueForBatchSearch(id, isIdentifier);
+    if (!pending.contains(id)) {
+      pending.add(id);
     }
   }
 
-  Event? _queueForBatchSearch(String id, bool r) {
-    if (!_needUpdateIds.contains(id) && !r && id.isNotEmpty) {
-      _needUpdateIds.add(id);
+  Future<Event?> _findMissing(EventReference reference) async {
+    final event = await _finder.find(reference);
+
+    if (event != null && !isClosed) {
+      _onEvent(event);
     }
 
-    if (!_needUpdateDTags.contains(id) && r && id.isNotEmpty) {
-      _needUpdateDTags.add(id);
-    }
+    return event;
+  }
+
+  Event? _queueForBatchSearch(String id, bool r) {
+    _addToBatchSearch(id, r);
 
     later(
       () {
@@ -215,13 +268,7 @@ class SingleEventCubit extends Cubit<SingleEventState> with LaterFunction {
         continue;
       }
 
-      if (!_needUpdateIds.contains(id) && !r) {
-        _needUpdateIds.add(id);
-      }
-
-      if (!_needUpdateDTags.contains(id) && r) {
-        _needUpdateDTags.add(id);
-      }
+      _addToBatchSearch(id, r);
     }
 
     later(
@@ -448,16 +495,45 @@ class SingleEventCubit extends Cubit<SingleEventState> with LaterFunction {
       return;
     }
 
-    NostrFunctionsRepository.getEvents(
-      ids: _needUpdateIds,
-      dTags: _needUpdateDTags,
-    ).listen(
-      _onEvent,
-      onDone: () {},
-    );
+    final references = [
+      for (final id in _needUpdateIds) _finder.reference(id, isAddress: false),
+      for (final id in _needUpdateDTags) _finder.reference(id, isAddress: true),
+    ];
+    final ids = List<String>.from(_needUpdateIds);
+    final dTags = List<String>.from(_needUpdateDTags);
+    final storeKeys = references.map((e) => e.storeKey).toSet();
+    final found = <String>{};
+    final done = Completer<void>();
 
     _needUpdateIds.clear();
     _needUpdateDTags.clear();
+    _firstSearches.addAll(storeKeys);
+
+    NostrFunctionsRepository.getEvents(ids: ids, dTags: dTags).listen(
+      (event) {
+        final matching = references.where((e) => e.matches(event));
+
+        if (matching.isNotEmpty) {
+          found.addAll(matching.map((e) => e.storeKey));
+          _onEvent(event);
+        }
+      },
+      onDone: done.complete,
+    );
+
+    await done.future.timeout(_firstSearchTimeout, onTimeout: () {});
+
+    for (final reference in references) {
+      if (!found.contains(reference.storeKey) && !isClosed) {
+        unawaited(
+          _findMissing(
+            _finder.reference(reference.id, isAddress: reference.isAddress),
+          ),
+        );
+      }
+    }
+
+    _firstSearches.removeAll(storeKeys);
   }
 
   Future<void> _laterSealedSearch() async {

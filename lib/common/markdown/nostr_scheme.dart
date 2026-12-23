@@ -328,6 +328,11 @@ class NaddrArticleContainer extends HookWidget {
           isReplaceable: true,
           relays: relays,
           author: pubkey,
+          kind: switch (naddrType) {
+            ArticleNaddrTypes.article => EventKind.LONG_FORM,
+            ArticleNaddrTypes.curation => EventKind.CURATION_ARTICLES,
+            ArticleNaddrTypes.smart => EventKind.SMART_WIDGET_ENH,
+          },
           child: (event) {
             final component = event != null
                 ? naddrType == ArticleNaddrTypes.article

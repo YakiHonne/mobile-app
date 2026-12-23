@@ -1,5 +1,6 @@
 // ignore_for_file: public_member_api_docs, sort_constructors_first
 import 'package:flutter/material.dart';
+import 'package:flutter_hooks/flutter_hooks.dart';
 import 'package:nostr_core_enhanced/models/metadata.dart';
 import 'package:nostr_core_enhanced/utils/utils.dart';
 import 'package:override_text_scale_factor/override_text_scale_factor.dart';
@@ -13,7 +14,7 @@ import 'buttons_containers_widgets.dart';
 import 'data_providers.dart';
 import 'profile_picture.dart';
 
-class NoteContainer extends StatelessWidget {
+class NoteContainer extends HookWidget {
   const NoteContainer({
     super.key,
     required this.note,
@@ -35,6 +36,11 @@ class NoteContainer extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    useMemoized(() {
+      singleEventCubit.addReferenceHints(note.eventTags);
+      return null;
+    }, [note.id]);
+
     return GestureDetector(
       onTap: () {
         Navigator.pushNamed(

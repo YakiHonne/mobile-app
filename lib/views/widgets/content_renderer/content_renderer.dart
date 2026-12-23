@@ -588,6 +588,7 @@ class ContentRenderer extends HookWidget {
           isReplaceable: true,
           relays: relays,
           author: author,
+          kind: entity['kind'] as int?,
           child: (event) => getBaseEventWidget(
             event: event,
             text: element.text,
@@ -833,6 +834,7 @@ class ContentRenderer extends HookWidget {
         String id = '';
         bool isReplaceable = false;
         bool supportedEvent = true;
+        Map<String, dynamic> entity = const {};
 
         if (last.startsWith('note')) {
           id = Nip19.decodeNote(last);
@@ -848,11 +850,13 @@ class ContentRenderer extends HookWidget {
             );
           }
           id = decodedId;
+          entity = decode;
           isReplaceable = true;
           supportedEvent = isSupportedEvent(decode['kind']);
         } else {
           final decode = Nip19.decodeShareableEntity(last);
           id = decode['special'] ?? '';
+          entity = decode;
           isReplaceable = false;
           supportedEvent = isSupportedEvent(decode['kind']);
         }
@@ -875,6 +879,9 @@ class ContentRenderer extends HookWidget {
           child: SingleEventProvider(
             id: id,
             isReplaceable: isReplaceable,
+            relays: (entity['relays'] as List?)?.cast<String>(),
+            author: entity['author'] as String?,
+            kind: entity['kind'] as int?,
             child: (event) {
               return getBaseEventWidget(
                 text: '',

@@ -57,6 +57,7 @@ class SingleEventProvider extends HookWidget {
     required this.child,
     this.relays,
     this.author,
+    this.kind,
   });
 
   final String id;
@@ -64,6 +65,7 @@ class SingleEventProvider extends HookWidget {
   final Widget Function(Event? event) child;
   final List<String>? relays;
   final String? author;
+  final int? kind;
 
   @override
   Widget build(BuildContext context) {
@@ -73,9 +75,10 @@ class SingleEventProvider extends HookWidget {
         isReplaceable,
         relays: relays,
         author: author,
+        kind: kind,
       );
       return null;
-    }, []);
+    }, [id, isReplaceable]);
 
     return BlocSelector<SingleEventCubit, SingleEventState, Event?>(
       key: ValueKey(id),

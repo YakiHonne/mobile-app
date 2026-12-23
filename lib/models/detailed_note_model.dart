@@ -73,6 +73,8 @@ class DetailedNoteModel extends Equatable implements BaseEventModel {
 
   bool get isNip84Highlight => kind == EventKind.HIGHLIGHT;
 
+  List<List<String>> get eventTags => _eventTags;
+
   /// The source tag NIP-84 asks publishers to include. Prefer structured and
   /// URL sources, then fall back to nostr-native event/address references.
   String? get highlightSource {

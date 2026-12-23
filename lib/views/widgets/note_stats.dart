@@ -32,6 +32,7 @@ import '../../models/detailed_note_model.dart';
 import '../../models/flash_news_model.dart';
 import '../../models/picture_model.dart';
 import '../../models/video_model.dart';
+import '../../repositories/missing_event_finder.dart';
 import '../../repositories/nostr_data_repository.dart';
 import '../../repositories/nostr_functions_repository.dart';
 import '../../routes/navigator.dart';
@@ -1611,6 +1612,7 @@ class RepostNoteContainer extends HookWidget {
     useMemoized(
       () {
         originalEvent.value = getRepostedEvent();
+        singleEventCubit.addReferenceHints(event.tags);
 
         if (originalEvent.value != null && originalEvent.value is String) {
           singleEventCubit.getEvent(originalEvent.value, false);
@@ -1814,118 +1816,6 @@ class RepostNoteContainer extends HookWidget {
   }
 }
 
-Future<void> _resolveParentFromHints(
-  DetailedNoteModel note,
-  String parentId,
-) async {
-  try {
-    await Future.delayed(const Duration(seconds: 2));
-
-    final cached = await nc.db.loadEventById(parentId, false);
-    if (cached != null || singleEventCubit.state.events[parentId] != null) {
-      return;
-    }
-
-    Event? parent;
-
-    final hints = eventRelayHints(
-      Event.fromJson(
-        jsonDecode(note.stringifiedEvent) as Map<String, dynamic>,
-      ),
-    );
-
-    if (hints.isNotEmpty) {
-      final fetched = await NostrFunctionsRepository.getEventsAsync(
-        ids: [parentId],
-        kinds: const [
-          EventKind.TEXT_NOTE,
-          EventKind.COMMENT,
-        ],
-        relays: hints.toList(),
-        source: EventsSource.all,
-        timeout: 3,
-      );
-
-      if (fetched.isNotEmpty) {
-        parent = fetched.first;
-      }
-    }
-
-    parent ??= await _fetchParentFromPublisherRelays(note, parentId);
-
-    if (parent != null) {
-      singleEventCubit.updateEventsList([parent]);
-    }
-  } catch (e) {
-    lg.i(e);
-  }
-}
-
-Future<Event?> _fetchParentFromPublisherRelays(
-  DetailedNoteModel note,
-  String parentId,
-) async {
-  final parentPubkey = _parentAuthorPubkey(note, parentId);
-
-  if (parentPubkey == null || parentPubkey.isEmpty) {
-    return null;
-  }
-
-  final userRelayList = await nc.getSingleUserRelayList(parentPubkey);
-  final writeRelays = userRelayList?.writes ?? const <String>[];
-
-  if (writeRelays.isEmpty) {
-    return null;
-  }
-
-  final fetched = await NostrFunctionsRepository.getEventsAsync(
-    ids: [parentId],
-    kinds: const [
-      EventKind.TEXT_NOTE,
-      EventKind.COMMENT,
-    ],
-    relays: writeRelays,
-    source: EventsSource.all,
-    timeout: 3,
-  );
-
-  if (fetched.isNotEmpty) {
-    return fetched.first;
-  }
-
-  return null;
-}
-
-String? _parentAuthorPubkey(DetailedNoteModel note, String parentId) {
-  if (note.pTags.isNotEmpty && note.pTags.first.isNotEmpty) {
-    return note.pTags.first;
-  }
-
-  if (note.stringifiedEvent.isNotEmpty) {
-    try {
-      final event = Event.fromJson(
-        jsonDecode(note.stringifiedEvent) as Map<String, dynamic>,
-      );
-      for (final tag in event.tags) {
-        if (tag.length > 3 &&
-            tag.first == 'e' &&
-            tag[1] == parentId &&
-            tag[3].isNotEmpty) {
-          return tag[3];
-        }
-      }
-    } catch (_) {}
-  }
-
-  if (note.rootId == parentId &&
-      note.rootPubkey != null &&
-      note.rootPubkey!.isNotEmpty) {
-    return note.rootPubkey;
-  }
-
-  return null;
-}
-
 class DetailedNoteContainer extends HookWidget {
   const DetailedNoteContainer({
     super.key,
@@ -1980,6 +1870,8 @@ class DetailedNoteContainer extends HookWidget {
 
     useMemoized(
       () async {
+        singleEventCubit.addReferenceHints(note.eventTags);
+
         if (highlightOnly) {
           return;
         }
@@ -1991,26 +1883,26 @@ class DetailedNoteContainer extends HookWidget {
               if (note.isOriginEtag!) {
                 replyEvent.value = MapEntry(note.originId!, false);
               } else {
-                try {
-                  final identifier = note.originId!.split(':').last;
-                  replyEvent.value = MapEntry(identifier, true);
-                } catch (e) {
-                  lg.i(e);
-                }
+                final address = EventReference.fromAddress(note.originId!);
+                replyEvent.value = MapEntry(
+                  address?.id ?? note.originId!.split(':').last,
+                  true,
+                );
               }
             }
 
             if (replyEvent.value != null) {
-              singleEventCubit.getEvent(
-                replyEvent.value!.key,
-                replyEvent.value!.value,
-              );
+              final parentId = replyEvent.value!.key;
+              final isAddress = replyEvent.value!.value;
 
-              if (!replyEvent.value!.value) {
-                unawaited(
-                  _resolveParentFromHints(note, replyEvent.value!.key),
-                );
-              }
+              singleEventCubit.getEvent(
+                parentId,
+                isAddress,
+                author: isAddress || note.rootId == parentId
+                    ? note.rootPubkey
+                    : note.pTags.firstOrNull,
+                relays: EventReference.relayHints(note.eventTags),
+              );
             }
           }
         }
