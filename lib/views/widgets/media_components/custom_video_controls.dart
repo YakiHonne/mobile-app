@@ -255,6 +255,7 @@ class _CustomCupertinoControlsState extends State<CustomCupertinoControls>
     double barHeight,
   ) {
     return SafeArea(
+      top: false,
       bottom: chewieController.isFullScreen,
       minimum: chewieController.controlsSafeAreaMinimum,
       child: AnimatedOpacity(

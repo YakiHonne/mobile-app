@@ -3,6 +3,7 @@ import 'package:nostr_core_enhanced/db/nostr_cache_manager.dart';
 import 'package:nostr_core_enhanced/models/models.dart';
 import 'package:nostr_core_enhanced/nostr/nostr.dart';
 import 'package:nostr_core_enhanced/nostr_core.dart';
+import 'package:nostr_core_enhanced/services/groups_list_service.dart';
 import 'package:nostr_core_enhanced/utils/utils.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:yakihonne/repositories/communities_repository.dart';
@@ -63,6 +64,30 @@ class _FakeCore implements NostrCore {
 
   @override
   dynamic noSuchMethod(Invocation invocation) => super.noSuchMethod(invocation);
+}
+
+class _FlakyRepository extends CommunitiesRepository {
+  _FlakyRepository() : super(retryDelays: const [Duration.zero]);
+
+  bool isDown = true;
+  GroupsList saved = const GroupsList(
+    tags: [
+      ['group', 'old', 'wss://groups.example', 'Old'],
+    ],
+  );
+  int attempts = 0;
+
+  @override
+  Future<GroupsListEditResult> editGroupsList(
+    GroupsList Function(GroupsList list) change,
+  ) async {
+    attempts++;
+    if (isDown) {
+      return const GroupsListEditResult(GroupsListEditStatus.notLoaded);
+    }
+    saved = change(saved);
+    return GroupsListEditResult(GroupsListEditStatus.success, list: saved);
+  }
 }
 
 void main() {
@@ -129,18 +154,70 @@ void main() {
     expect(result?.urls, contains(community));
   });
 
-  test('sign-in switch is off by default and saved per account', () async {
-    expect(communitiesRepository.isAutoSignIn(community), isFalse);
-    await communitiesRepository.setAutoSignIn('$community/', enabled: true);
-    expect(CommunitiesRepository().isAutoSignIn(community), isTrue);
+  test('sign-in is on by default and turning it off is saved', () async {
+    expect(communitiesRepository.isAutoSignIn(community), isTrue);
+    await communitiesRepository.setAutoSignIn('$community/', enabled: false);
+    expect(CommunitiesRepository().isAutoSignIn(community), isFalse);
 
     final first = currentSigner;
     currentSigner = newSigner();
-    expect(communitiesRepository.isAutoSignIn(community), isFalse);
+    expect(communitiesRepository.isAutoSignIn(community), isTrue);
 
     currentSigner = first;
+    await communitiesRepository.setAutoSignIn(community, enabled: true);
+    expect(CommunitiesRepository().isAutoSignIn(community), isTrue);
+  });
+
+  test('Not now holds until the app is opened again', () async {
+    expect(communitiesRepository.shouldAskToSignIn(community), isFalse);
     await communitiesRepository.setAutoSignIn(community, enabled: false);
-    expect(CommunitiesRepository().isAutoSignIn(community), isFalse);
+    expect(communitiesRepository.shouldAskToSignIn(community), isTrue);
+    communitiesRepository.declineSignIn(community);
+    expect(communitiesRepository.shouldAskToSignIn(community), isFalse);
+    expect(CommunitiesRepository().shouldAskToSignIn(community), isTrue);
+  });
+
+  test('a change that could not be saved is kept and retried', () async {
+    final joined = GroupId('new', community);
+    final repository = _FlakyRepository();
+    await repository.updateSettings((s) => s.withJoined(joined, 'New'));
+    expect(repository.isInList(joined), isTrue);
+    expect(repository.isOwnRelay(community), isTrue);
+
+    expect(await repository.saveUnsavedChanges(), isFalse);
+    expect(CommunitiesRepository().isInList(joined), isTrue);
+
+    repository.isDown = false;
+    await Future<void>.delayed(const Duration(milliseconds: 20));
+    expect(repository.attempts, 2);
+    expect(repository.settings.unsavedChanges, isEmpty);
+    expect(repository.saved.groups.map((g) => g.name), ['Old', 'New']);
+
+    repository.isDown = true;
+    expect(await repository.removeFromList(joined), isFalse);
+    expect(repository.isInList(joined), isFalse);
+    repository.isDown = false;
+    repository.retryUnsavedChanges();
+    await Future<void>.delayed(const Duration(milliseconds: 20));
+    expect(repository.saved.groups.map((g) => g.name), ['Old']);
+  });
+
+  test('only relays of joined communities count as own', () async {
+    (core.db as _FakeDb).events = [
+      Event.withoutSignature(
+        kind: EventKind.GROUPS_LIST,
+        tags: [
+          ['group', 'g', community],
+          ['r', 'wss://browse.example'],
+        ],
+        content: '',
+        pubkey: pubkey,
+        createdAt: 10,
+      ),
+    ];
+    await communitiesRepository.loadGroupsList();
+    expect(communitiesRepository.isOwnRelay('$community/'), isTrue);
+    expect(communitiesRepository.isOwnRelay('wss://browse.example'), isFalse);
   });
 
   test('another account does not see the previous relays', () async {

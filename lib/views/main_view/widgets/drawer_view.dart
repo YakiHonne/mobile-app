@@ -12,6 +12,7 @@ import 'package:numeral/numeral.dart';
 import '../../../logic/cashu_wallet_manager_cubit/cashu_wallet_manager_cubit.dart';
 import '../../../logic/main_cubit/main_cubit.dart';
 import '../../../logic/points_management_cubit/points_management_cubit.dart';
+import '../../../logic/subscription_cubit/subscription_cubit.dart';
 import '../../../logic/wallets_manager_cubit/wallets_manager_cubit.dart';
 import '../../../models/app_models/diverse_functions.dart';
 import '../../../routes/navigator.dart';
@@ -20,7 +21,6 @@ import '../../../utils/utils.dart';
 import '../../creators_subscriptions_view/creators_subscriptions_view.dart';
 import '../../dashboard_view/dashboard_view.dart';
 import '../../explore_packs_view/explore_packs_view.dart';
-import '../../explore_relays_view/explore_relays_view.dart';
 import '../../logify_view/logify_view.dart';
 import '../../points_management_view/points_management_view.dart';
 import '../../points_management_view/widgets/points_login_popup.dart';
@@ -30,13 +30,11 @@ import '../../settings_view/settings_view.dart';
 import '../../subscription_view/pricing/pricing_screen.dart';
 import '../../subscription_view/subscription_view.dart';
 import '../../widgets/app_icon.dart';
-import '../../widgets/custom_icon_buttons.dart';
 import '../../widgets/data_providers.dart';
 import '../../widgets/fluid_sheet.dart';
 import '../../widgets/modal_with_blur.dart';
 import '../../widgets/nip05_component.dart';
 import '../../widgets/profile_picture.dart';
-import '../../widgets/upgrade_banner.dart';
 import 'accounts_manager.dart';
 import 'profile_share_view.dart';
 
@@ -132,169 +130,240 @@ class MainViewDrawer extends HookWidget {
   Column _items(BuildContext context, MainState state) {
     return Column(
       children: [
-        if (!isFluid())
-          const SizedBox(
-            height: kToolbarHeight / 1.2,
-          ),
+        if (!isFluid()) const SizedBox(height: kToolbarHeight / 1.2),
         if (currentSigner == null)
           _guestRow(context)
         else
           _userRow(state, context),
-        const SizedBox(
-          height: kDefaultPadding,
-        ),
-        _drawerItems(context, state),
-        const UpgradeBanner(),
-        if (currentSigner != null)
-          _accountManager(context)
-        else
-          _login(context),
-        if (canSign()) _walletManager(state),
-        if (!isFluid())
-          const SizedBox(
-            height: kBottomNavigationBarHeight / 2,
+        const SizedBox(height: kDefaultPadding),
+        _shortcuts(context, state),
+        const SizedBox(height: kDefaultPadding / 1.5),
+        Expanded(
+          child: MediaQuery.removePadding(
+            context: context,
+            removeTop: true,
+            removeBottom: true,
+            child: ScrollShadow(
+              color: Theme.of(context).scaffoldBackgroundColor,
+              child: ListView(
+                children: [
+                  if (canSign()) ...[
+                    _DrawerCard(
+                      children: [
+                        _dashboardDrawerItem(context),
+                        _creatorsSubscriptionsDrawerItem(context),
+                        _smartWidgetDrawerItem(state, context),
+                        _blossomDrawerItem(context),
+                        _yakiPointsDrawerItem(context),
+                      ],
+                    ),
+                    const SizedBox(height: kDefaultPadding / 1.5),
+                    _DrawerCard(
+                      children: [
+                        _planDrawerItem(context),
+                        _yakiProDrawerItem(context),
+                      ],
+                    ),
+                  ],
+                ],
+              ),
+            ),
           ),
+        ),
+        const SizedBox(height: kDefaultPadding / 2),
+        if (currentSigner == null) ...[
+          _login(context),
+          const SizedBox(height: kDefaultPadding / 2),
+        ],
+        _footer(context, state),
+        if (!isFluid())
+          const SizedBox(height: kBottomNavigationBarHeight / 2),
       ],
     );
   }
 
-  Widget _walletManager(MainState mainState) {
+  Widget _shortcuts(BuildContext context, MainState state) {
+    void openView(MainViews view) {
+      context.read<MainCubit>().updateIndex(view);
+      closeMainDrawer(context);
+    }
+
+    return Row(
+      spacing: kDefaultPadding / 2.5,
+      children: [
+        _DrawerShortcut(
+          icon: FeatureIcons.media,
+          selectedIcon: FeatureIcons.mediaBold,
+          label: context.t.media.capitalizeFirst(),
+          isSelected: state.mainView == MainViews.media,
+          onTap: () => openView(MainViews.media),
+        ),
+        _DrawerShortcut(
+          icon: FeatureIcons.article,
+          selectedIcon: FeatureIcons.articleFilled,
+          label: context.t.articles.capitalizeFirst(),
+          isSelected: state.mainView == MainViews.articles,
+          onTap: () => openView(MainViews.articles),
+        ),
+        _DrawerShortcut(
+          icon: FeatureIcons.discover,
+          selectedIcon: FeatureIcons.discoverFilled,
+          label: context.t.explore.capitalizeFirst(),
+          isSelected: false,
+          onTap: () {
+            YNavigator.pushPage(context, (_) => const ExplorePacksView());
+            closeMainDrawer(context);
+          },
+        ),
+      ],
+    );
+  }
+
+  Widget _footer(BuildContext context, MainState state) {
+    return Row(
+      children: [
+        Expanded(
+          child: canSign() ? _walletBalance(state) : const SizedBox.shrink(),
+        ),
+        if (currentSigner != null)
+          _footerButton(
+            context,
+            icon: FeatureIcons.repost,
+            tooltip: context.t.manageAccounts.capitalizeFirst(),
+            onPressed: () => showAppModalSheet(
+              context: context,
+              backgroundColor: Theme.of(context).scaffoldBackgroundColor,
+              builder: (_) => BlocProvider.value(
+                value: context.read<MainCubit>(),
+                child: AccountManager(scaffoldContext: context),
+              ),
+            ),
+          ),
+        _footerButton(
+          context,
+          icon: FeatureIcons.settings,
+          tooltip: context.t.settings.capitalizeFirst(),
+          onPressed: () {
+            YNavigator.pushPage(context, (_) => SettingsView());
+            closeMainDrawer(context);
+          },
+        ),
+      ],
+    );
+  }
+
+  Widget _footerButton(
+    BuildContext context, {
+    required IconData icon,
+    required String tooltip,
+    required VoidCallback onPressed,
+  }) =>
+      IconButton(
+        onPressed: onPressed,
+        tooltip: tooltip,
+        icon: AppIcon(
+          icon,
+          size: 23,
+          color: Theme.of(context).primaryColorDark,
+        ),
+      );
+
+  Widget _walletBalance(MainState mainState) {
     return BlocBuilder<WalletsManagerCubit, WalletsManagerState>(
-      builder: (context, lightningState) {
-        return BlocBuilder<CashuWalletManagerCubit, CashuWalletManagerState>(
-          builder: (context, cashuState) {
-            final isCashu = mainState.isCashuWallet;
+      builder: (context, lightningState) =>
+          BlocBuilder<CashuWalletManagerCubit, CashuWalletManagerState>(
+        builder: (context, cashuState) {
+          final isCashu = mainState.isCashuWallet;
+          if (!isCashu && lightningState.wallets.isEmpty) {
+            return const SizedBox.shrink();
+          }
 
-            if (!isCashu && lightningState.wallets.isEmpty) {
-              return const SizedBox.shrink();
-            }
+          final theme = Theme.of(context);
+          final currency = lightningState.activeCurrency;
+          final rate = walletManagerCubit.btcInFiat[currency];
+          final balance =
+              isCashu ? cashuState.balance : lightningState.balance;
+          final fiat = !isCashu
+              ? lightningState.balanceInFiat
+              : cashuState.balance != -1 && rate != null
+                  ? (cashuState.balance / 100000000) * rate
+                  : -1.0;
+          final isHidden = lightningState.isWalletHidden;
+          final sats = isHidden
+              ? '*****'
+              : balance == -1
+                  ? 'N/A'
+                  : '$balance';
+          final money = isHidden
+              ? '*****'
+              : fiat == -1
+                  ? 'N/A'
+                  : fiat.toStringAsFixed(2);
 
-            final rate =
-                walletManagerCubit.btcInFiat[lightningState.activeCurrency];
-            final cashuFiat = (cashuState.balance != -1 && rate != null)
-                ? (cashuState.balance / 100000000) * rate
-                : -1.0;
-
-            final balance =
-                isCashu ? cashuState.balance : lightningState.balance;
-            final balanceInFiat =
-                isCashu ? cashuFiat : lightningState.balanceInFiat;
-            final isHidden = lightningState.isWalletHidden;
-            final activeCurrency = lightningState.activeCurrency;
-
-            return GestureDetector(
-              behavior: HitTestBehavior.translucent,
-              onTap: () {
-                context.read<MainCubit>().updateIndex(MainViews.wallet);
-                closeMainDrawer(context);
-              },
-              child: Column(
-                children: [
-                  const Divider(
-                    height: kDefaultPadding / 2,
-                    indent: kDefaultPadding / 2,
-                    endIndent: kDefaultPadding / 2,
-                  ),
-                  const SizedBox(
-                    height: kDefaultPadding / 2,
-                  ),
-                  IntrinsicHeight(
-                    child: Row(
+          return Row(
+            children: [
+              Flexible(
+                child: GestureDetector(
+                  behavior: HitTestBehavior.opaque,
+                  onTap: () {
+                    context.read<MainCubit>().updateIndex(MainViews.wallet);
+                    closeMainDrawer(context);
+                  },
+                  child: Padding(
+                    padding: const EdgeInsetsDirectional.only(
+                      start: kDefaultPadding / 4,
+                    ),
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      mainAxisSize: MainAxisSize.min,
                       children: [
-                        const SizedBox(
-                          width: kDefaultPadding / 2,
+                        Row(
+                          mainAxisSize: MainAxisSize.min,
+                          spacing: kDefaultPadding / 5,
+                          children: [
+                            Flexible(
+                              child: Text(
+                                sats,
+                                maxLines: 1,
+                                overflow: TextOverflow.ellipsis,
+                                style: theme.textTheme.titleMedium!.copyWith(
+                                  fontWeight: FontWeight.w700,
+                                ),
+                              ),
+                            ),
+                            AppIcon(
+                              FeatureIcons.sats,
+                              size: 15,
+                              color: theme.primaryColorDark,
+                            ),
+                          ],
                         ),
-                        VerticalDivider(
-                          thickness: 2,
-                          color: Theme.of(context).primaryColor,
-                          width: 0,
-                        ),
-                        const SizedBox(
-                          width: kDefaultPadding / 1.5,
-                        ),
-                        _walletInfo(
-                          balance,
-                          balanceInFiat,
-                          activeCurrency,
-                          isHidden,
-                          context,
-                        ),
-                        const SizedBox(
-                          width: kDefaultPadding / 1.5,
-                        ),
-                        CustomIconButton(
-                          onClicked: () {
-                            walletManagerCubit.toggleWallet();
-                          },
-                          icon: !lightningState.isWalletHidden
-                              ? FeatureIcons.notVisible
-                              : FeatureIcons.visible,
-                          size: 22,
-                          backgroundColor:
-                              Theme.of(context).scaffoldBackgroundColor,
+                        Text(
+                          '${currenciesSymbols[currency]}$money '
+                          '${currency.toUpperCase()}',
+                          maxLines: 1,
+                          overflow: TextOverflow.ellipsis,
+                          style: theme.textTheme.labelMedium!.copyWith(
+                            color: theme.highlightColor,
+                          ),
                         ),
                       ],
                     ),
                   ),
-                ],
-              ),
-            );
-          },
-        );
-      },
-    );
-  }
-
-  Expanded _walletInfo(
-    int balance,
-    double balanceInFiat,
-    String activeCurrency,
-    bool isHidden,
-    BuildContext context,
-  ) {
-    return Expanded(
-      child: Column(
-        children: [
-          Row(
-            children: [
-              Flexible(
-                child: Text(
-                  isHidden ? '*****' : '${balance != -1 ? balance : 'N/A'}',
-                  style: Theme.of(context).textTheme.headlineMedium!.copyWith(
-                        fontWeight: FontWeight.w700,
-                        height: 1,
-                      ),
                 ),
               ),
-              const SizedBox(
-                width: kDefaultPadding / 3,
-              ),
-              AppIcon(
-                FeatureIcons.sats,
-                size: 20,
-                color: Theme.of(context).primaryColorDark,
-              ),
-            ],
-          ),
-          const SizedBox(
-            height: kDefaultPadding / 8,
-          ),
-          Row(
-            spacing: kDefaultPadding / 4,
-            children: [
-              Text(
-                '${currenciesSymbols[activeCurrency]}${isHidden ? '*****' : balanceInFiat == -1 ? 'N/A' : balanceInFiat.toStringAsFixed(2)}',
-                style: Theme.of(context).textTheme.labelLarge,
-              ),
-              Text(
-                activeCurrency.toUpperCase(),
-                style: Theme.of(context).textTheme.labelLarge!.copyWith(
-                      color: Theme.of(context).highlightColor,
-                    ),
+              IconButton(
+                onPressed: walletManagerCubit.toggleWallet,
+                visualDensity: VisualDensity.compact,
+                icon: AppIcon(
+                  isHidden ? FeatureIcons.visible : FeatureIcons.notVisible,
+                  size: 18,
+                  color: theme.highlightColor,
+                ),
               ),
             ],
-          )
-        ],
+          );
+        },
       ),
     );
   }
@@ -329,15 +398,6 @@ class MainViewDrawer extends HookWidget {
           context.t.login.capitalizeFirst(),
         ),
       ),
-    );
-  }
-
-  Row _accountManager(BuildContext context) {
-    return Row(
-      children: [
-        _manageAccounts(context),
-        _profileShareView(),
-      ],
     );
   }
 
@@ -383,65 +443,9 @@ class MainViewDrawer extends HookWidget {
     );
   }
 
-  Expanded _manageAccounts(BuildContext context) {
-    return Expanded(
-      child: DrawerItem(
-        isSelected: false,
-        onClicked: () {
-          showAppModalSheet(
-            context: context,
-            backgroundColor: Theme.of(context).scaffoldBackgroundColor,
-            builder: (_) => BlocProvider.value(
-              value: context.read<MainCubit>(),
-              child: AccountManager(
-                scaffoldContext: context,
-              ),
-            ),
-          );
-        },
-        icon: FeatureIcons.repost,
-        selectedIcon: FeatureIcons.repost,
-        title: context.t.manageAccounts.capitalizeFirst(),
-      ),
-    );
-  }
-
-  Expanded _drawerItems(BuildContext context, MainState state) {
-    return Expanded(
-      child: MediaQuery.removePadding(
-        context: context,
-        removeTop: true,
-        child: ScrollShadow(
-          color: Theme.of(context).scaffoldBackgroundColor,
-          child: ListView(
-            children: [
-              if (canSign()) ...[
-                _subscriptionDrawerItem(state, context),
-                _creatorsSubscriptionsDrawerItem(state, context),
-                _pricingDrawerItem(state, context),
-              ],
-              _articlesDrawerItem(state, context),
-              _exploreDrawerItem(state, context),
-              _relaysOrbitDrawerItem(state, context),
-              if (canSign()) ...[
-                _smartWidgetDrawerItem(state, context),
-                _dashboardDrawerItem(state, context),
-                _blossomDrawerItem(state, context),
-              ],
-              if (canSign()) ...[
-                _yakiPointsDrawerItem(state, context),
-                _yakiProDrawerItem(state, context),
-              ],
-            ],
-          ),
-        ),
-      ),
-    );
-  }
-
-  DrawerItem _dashboardDrawerItem(MainState state, BuildContext context) {
+  DrawerItem _dashboardDrawerItem(BuildContext context) {
     return DrawerItem(
-      isSelected: state.mainView == MainViews.hidden,
+      isSelected: false,
       onClicked: () {
         YNavigator.pushPage(
           context,
@@ -456,26 +460,9 @@ class MainViewDrawer extends HookWidget {
     );
   }
 
-  DrawerItem _subscriptionDrawerItem(MainState state, BuildContext context) {
+  DrawerItem _blossomDrawerItem(BuildContext context) {
     return DrawerItem(
-      isSelected: state.mainView == MainViews.hidden,
-      onClicked: () {
-        YNavigator.pushPage(
-          context,
-          (context) => const SubscriptionView(),
-        );
-
-        closeMainDrawer(context);
-      },
-      icon: FeatureIcons.walletAvailable,
-      selectedIcon: FeatureIcons.walletAvailable,
-      title: context.t.subscription.capitalizeFirst(),
-    );
-  }
-
-  DrawerItem _blossomDrawerItem(MainState state, BuildContext context) {
-    return DrawerItem(
-      isSelected: state.mainView == MainViews.hidden,
+      isSelected: false,
       onClicked: () {
         YNavigator.pushPage(
           context,
@@ -490,10 +477,7 @@ class MainViewDrawer extends HookWidget {
     );
   }
 
-  DrawerItem _creatorsSubscriptionsDrawerItem(
-    MainState state,
-    BuildContext context,
-  ) {
+  DrawerItem _creatorsSubscriptionsDrawerItem(BuildContext context) {
     return DrawerItem(
       isSelected: false,
       onClicked: () {
@@ -510,24 +494,7 @@ class MainViewDrawer extends HookWidget {
     );
   }
 
-  DrawerItem _pricingDrawerItem(MainState state, BuildContext context) {
-    return DrawerItem(
-      isSelected: false,
-      onClicked: () {
-        YNavigator.pushPage(
-          context,
-          (context) => const PricingScreen(),
-        );
-
-        closeMainDrawer(context);
-      },
-      icon: FeatureIcons.sats,
-      selectedIcon: FeatureIcons.sats,
-      title: context.t.pricing.capitalizeFirst(),
-    );
-  }
-
-  Widget _yakiPointsDrawerItem(MainState state, BuildContext context) {
+  Widget _yakiPointsDrawerItem(BuildContext context) {
     return BlocBuilder<PointsManagementCubit, PointsManagementState>(
       builder: (context, pointsState) {
         final isLoggedIn = pointsState.isSystemLoggedIn;
@@ -589,7 +556,56 @@ class MainViewDrawer extends HookWidget {
     );
   }
 
-  DrawerItem _yakiProDrawerItem(MainState state, BuildContext context) {
+  Widget _planDrawerItem(BuildContext context) {
+    final theme = Theme.of(context);
+
+    return BlocBuilder<SubscriptionCubit, SubscriptionState>(
+      bloc: subscriptionCubit,
+      buildWhen: (previous, current) =>
+          previous.subscriptionStatus != current.subscriptionStatus,
+      builder: (context, planState) {
+        final status = planState.subscriptionStatus;
+        final needsPlan = status != null && !status.isActivePaidSub;
+
+        return DrawerItem(
+          isSelected: false,
+          onClicked: () {
+            YNavigator.pushPage(context, (_) => const SubscriptionView());
+            closeMainDrawer(context);
+          },
+          icon: FeatureIcons.walletAvailable,
+          selectedIcon: FeatureIcons.walletAvailable,
+          title: context.t.cmYourPlan,
+          subtitle: needsPlan && status.isTrialing
+              ? context.t.trial_banner_days_left(days: status.trialDaysRemaining)
+              : null,
+          trailing: needsPlan
+              ? GestureDetector(
+                  behavior: HitTestBehavior.opaque,
+                  onTap: () {
+                    YNavigator.pushPage(context, (_) => const PricingScreen());
+                    closeMainDrawer(context);
+                  },
+                  child: Padding(
+                    padding: const EdgeInsets.symmetric(
+                      vertical: kDefaultPadding / 2,
+                    ),
+                    child: Text(
+                      context.t.cmUpgrade,
+                      style: theme.textTheme.labelLarge!.copyWith(
+                        color: theme.primaryColor,
+                        fontWeight: FontWeight.w600,
+                      ),
+                    ),
+                  ),
+                )
+              : null,
+        );
+      },
+    );
+  }
+
+  DrawerItem _yakiProDrawerItem(BuildContext context) {
     const yakiProUrl = 'https://pro.yakihonne.com/yakipro-mobile-app-links';
 
     return DrawerItem(
@@ -603,37 +619,8 @@ class MainViewDrawer extends HookWidget {
       },
       icon: LucideIcons.badgeCheck,
       selectedIcon: LucideIcons.badgeCheck,
+      iconColor: Theme.of(context).primaryColor,
       title: context.t.yakiPro,
-    );
-  }
-
-  DrawerItem _articlesDrawerItem(MainState state, BuildContext context) {
-    return DrawerItem(
-      isSelected: state.mainView == MainViews.articles,
-      onClicked: () {
-        context.read<MainCubit>().updateIndex(MainViews.articles);
-        closeMainDrawer(context);
-      },
-      icon: FeatureIcons.article,
-      selectedIcon: FeatureIcons.articleFilled,
-      title: context.t.articles.capitalizeFirst(),
-    );
-  }
-
-  DrawerItem _exploreDrawerItem(MainState state, BuildContext context) {
-    return DrawerItem(
-      isSelected: false,
-      onClicked: () {
-        YNavigator.pushPage(
-          context,
-          (context) => const ExplorePacksView(),
-        );
-
-        closeMainDrawer(context);
-      },
-      icon: FeatureIcons.discover,
-      selectedIcon: FeatureIcons.discoverFilled,
-      title: context.t.explore.capitalizeFirst(),
     );
   }
 
@@ -646,24 +633,7 @@ class MainViewDrawer extends HookWidget {
       },
       icon: FeatureIcons.smartWidget,
       selectedIcon: FeatureIcons.smartWidget,
-      title: context.t.smartWidget.capitalizeFirst(),
-    );
-  }
-
-  DrawerItem _relaysOrbitDrawerItem(MainState state, BuildContext context) {
-    return DrawerItem(
-      isSelected: state.mainView == MainViews.hidden,
-      onClicked: () {
-        YNavigator.pushPage(
-          context,
-          (context) => const ExploreRelaysView(),
-        );
-
-        closeMainDrawer(context);
-      },
-      icon: FeatureIcons.relaysOrbit,
-      selectedIcon: FeatureIcons.relaysOrbit,
-      title: context.t.relayOrbits.capitalizeFirst(),
+      title: context.t.smartWidgets.capitalizeFirst(),
     );
   }
 
@@ -671,44 +641,21 @@ class MainViewDrawer extends HookWidget {
     return Row(
       children: [
         _profileRow(state),
-        _settingsButton(context),
+        _profileShareView(),
       ],
     );
   }
 
-  Row _guestRow(BuildContext context) {
-    return Row(
-      children: [
-        Expanded(
-          child: Align(
-            alignment: Alignment.centerLeft,
-            child: SvgPicture.asset(
-              LogosIcons.logoBlack,
-              colorFilter: ColorFilter.mode(
-                Theme.of(context).primaryColorDark,
-                BlendMode.srcIn,
-              ),
-            ),
-          ),
+  Widget _guestRow(BuildContext context) {
+    return Align(
+      alignment: AlignmentDirectional.centerStart,
+      child: SvgPicture.asset(
+        LogosIcons.logoBlack,
+        colorFilter: ColorFilter.mode(
+          Theme.of(context).primaryColorDark,
+          BlendMode.srcIn,
         ),
-        _settingsButton(context),
-      ],
-    );
-  }
-
-  CustomIconButton _settingsButton(BuildContext context) {
-    return CustomIconButton(
-      onClicked: () {
-        YNavigator.pushPage(
-          context,
-          (context) => SettingsView(),
-        );
-
-        closeMainDrawer(context);
-      },
-      icon: FeatureIcons.settings,
-      size: 26,
-      backgroundColor: Theme.of(context).scaffoldBackgroundColor,
+      ),
     );
   }
 
@@ -733,7 +680,7 @@ class MainViewDrawer extends HookWidget {
               child: (metadata, isNip05) => Row(
                 children: [
                   ProfilePicture2(
-                    size: 40,
+                    size: 46,
                     image: metadata.picture,
                     pubkey: metadata.pubkey,
                     padding: 0,
@@ -885,6 +832,93 @@ class PointsPercentage extends HookWidget {
   }
 }
 
+class _DrawerShortcut extends StatelessWidget {
+  const _DrawerShortcut({
+    required this.icon,
+    required this.selectedIcon,
+    required this.label,
+    required this.isSelected,
+    required this.onTap,
+  });
+
+  final IconData icon;
+  final IconData selectedIcon;
+  final String label;
+  final bool isSelected;
+  final VoidCallback onTap;
+
+  @override
+  Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    return Expanded(
+      child: Material(
+        color: theme.cardColor,
+        borderRadius: BorderRadius.circular(kDefaultPadding * 0.8),
+        clipBehavior: Clip.antiAlias,
+        child: InkWell(
+          onTap: onTap,
+          child: Padding(
+            padding: const EdgeInsets.symmetric(
+              horizontal: kDefaultPadding / 4,
+              vertical: kDefaultPadding / 1.5,
+            ),
+            child: Column(
+              mainAxisSize: MainAxisSize.min,
+              spacing: kDefaultPadding / 2.5,
+              children: [
+                AppIcon(
+                  isSelected ? selectedIcon : icon,
+                  size: 24,
+                  color: theme.primaryColorDark,
+                ),
+                Text(
+                  label,
+                  maxLines: 1,
+                  overflow: TextOverflow.ellipsis,
+                  style: theme.textTheme.labelMedium!.copyWith(
+                    fontWeight: isSelected ? FontWeight.w700 : FontWeight.w500,
+                  ),
+                ),
+              ],
+            ),
+          ),
+        ),
+      ),
+    );
+  }
+}
+
+class _DrawerCard extends StatelessWidget {
+  const _DrawerCard({required this.children});
+
+  final List<Widget> children;
+
+  @override
+  Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    return Material(
+      color: theme.cardColor,
+      borderRadius: BorderRadius.circular(kDefaultPadding * 0.8),
+      clipBehavior: Clip.antiAlias,
+      child: Column(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          for (final (index, child) in children.indexed) ...[
+            if (index > 0)
+              Divider(
+                height: 0,
+                thickness: 0.5,
+                indent: kDefaultPadding * 2.2,
+                color: theme.dividerColor,
+              ),
+            child,
+          ],
+        ],
+      ),
+    );
+  }
+}
+
 class DrawerItem extends StatelessWidget {
   const DrawerItem({
     super.key,
@@ -893,6 +927,8 @@ class DrawerItem extends StatelessWidget {
     required this.icon,
     required this.selectedIcon,
     required this.title,
+    this.subtitle,
+    this.iconColor,
     this.trailing,
   });
 
@@ -901,6 +937,8 @@ class DrawerItem extends StatelessWidget {
   final IconData icon;
   final IconData selectedIcon;
   final String title;
+  final String? subtitle;
+  final Color? iconColor;
   final Widget? trailing;
 
   @override
@@ -911,15 +949,25 @@ class DrawerItem extends StatelessWidget {
       ),
       child: ListTile(
         onTap: onClicked,
-        contentPadding: const EdgeInsets.only(left: kDefaultPadding / 4),
+        contentPadding:
+            const EdgeInsets.symmetric(horizontal: kDefaultPadding / 1.5),
         horizontalTitleGap: kDefaultPadding / 2,
-        visualDensity: const VisualDensity(vertical: -1),
+        minLeadingWidth: 0,
+        visualDensity: const VisualDensity(vertical: -2),
         splashColor: kTransparent,
         leading: AppIcon(
           isSelected ? selectedIcon : icon,
-          color: Theme.of(context).primaryColorDark,
-          size: 24,
+          color: iconColor ?? Theme.of(context).primaryColorDark,
+          size: 21,
         ),
+        subtitle: subtitle == null
+            ? null
+            : Text(
+                subtitle!,
+                style: Theme.of(context).textTheme.labelMedium!.copyWith(
+                      color: Theme.of(context).highlightColor,
+                    ),
+              ),
         title: Text(
           title,
           style: Theme.of(context).textTheme.labelLarge!.copyWith(

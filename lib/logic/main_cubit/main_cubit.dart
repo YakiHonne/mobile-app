@@ -17,6 +17,7 @@ import 'package:share_handler/share_handler.dart';
 
 // Local imports
 import '../../common/browser_highlight_share.dart';
+import '../../common/community_links.dart';
 import '../../common/external_highlight_link.dart';
 import '../../common/nip84_highlight.dart';
 import '../../initializers.dart';
@@ -36,6 +37,7 @@ import '../../routes/navigator.dart';
 import '../../utils/bot_toast_util.dart';
 import '../../utils/utils.dart';
 import '../../views/article_view/article_view.dart';
+import '../../views/communities_view/community_page.dart';
 import '../../views/curation_view/curation_view.dart';
 import '../../views/explore_packs_view/widget/pack_feed_view.dart';
 import '../../views/main_view/widgets/feature_tour.dart';
@@ -63,10 +65,14 @@ const _mainNavigationViews = <MainViews>{
   MainViews.notifications,
   MainViews.smartWidgets,
   MainViews.articles,
+  MainViews.communities,
 };
 
-MainViews _initialMainView(String pubkey) {
-  final savedView = localDatabaseRepository.getLastMainView(pubkey);
+MainViews _initialMainView(String pubkey) =>
+    mainViewFromName(localDatabaseRepository.getLastMainView(pubkey));
+
+@visibleForTesting
+MainViews mainViewFromName(String? savedView) {
   for (final view in _mainNavigationViews) {
     if (view.name == savedView) {
       return view;
@@ -404,6 +410,18 @@ class MainCubit extends Cubit<MainState> {
   }) async {
     if (!skipDelay) {
       await Future.delayed(const Duration(seconds: 2));
+    }
+
+    final community = parseCommunityLink(uriString);
+    if (community != null) {
+      if (context.mounted) {
+        openCommunity(
+          context,
+          community.groupId,
+          inviteCode: community.inviteCode,
+        );
+      }
+      return;
     }
 
     final nostrUri = (isNostrScheme
@@ -913,6 +931,16 @@ class MainCubit extends Cubit<MainState> {
   }
 
   Future<void> _handleAddress(String nostrUri) async {
+    final community = parseCommunityLink(nostrUri);
+    if (community != null) {
+      openCommunity(
+        context,
+        community.groupId,
+        inviteCode: community.inviteCode,
+      );
+      return;
+    }
+
     final Map<String, dynamic> nostrDecode =
         Nip19.decodeShareableEntity(nostrUri);
 

@@ -17,12 +17,13 @@ import '../widgets/app_icon.dart';
 import '../widgets/buttons_containers_widgets.dart';
 import '../widgets/data_providers.dart';
 import '../widgets/fluid_blur_container.dart';
-import '../widgets/fluid_scaffold.dart';
 import '../widgets/no_content_widgets.dart';
 import '../widgets/tag_container.dart';
 
 class ExploreRelaysView extends HookWidget {
-  const ExploreRelaysView({super.key});
+  const ExploreRelaysView({super.key, required this.header});
+
+  final Widget header;
 
   @override
   Widget build(BuildContext context) {
@@ -41,62 +42,54 @@ class ExploreRelaysView extends HookWidget {
     final selectedType = useState(types.first);
     final search = useState('');
 
-    return FluidScaffold(
-      title: context.t.relayOrbits.capitalizeFirst(),
-      description: context.t.relayOrbitsDesc,
-      body: Padding(
-        padding: const EdgeInsets.symmetric(
-          horizontal: kDefaultPadding / 2,
-        ),
-        child: CustomScrollView(
-          controller: scrollController,
-          slivers: [
-            const SliverPadding(
-              padding: EdgeInsets.only(
-                top: kToolbarHeight,
-              ),
+    return Padding(
+      padding: const EdgeInsets.symmetric(
+        horizontal: kDefaultPadding / 2,
+      ),
+      child: CustomScrollView(
+        controller: scrollController,
+        slivers: [
+          header,
+          _appbar(context, types, selectedType, search, scrollController),
+          const SliverToBoxAdapter(
+            child: SizedBox(
+              height: kDefaultPadding / 2,
             ),
-            _appbar(context, types, selectedType, search, scrollController),
-            const SliverToBoxAdapter(
-              child: SizedBox(
-                height: kDefaultPadding / 2,
-              ),
-            ),
-            if (selectedType.value == types[2]) ...[
-              const RelaysCollections()
-            ] else ...[
-              if (selectedType.value == types[3] || canSign()) ...[
-                SliverToBoxAdapter(
-                  child: Padding(
-                    padding: const EdgeInsets.only(
-                      bottom: kDefaultPadding / 2,
+          ),
+          if (selectedType.value == types[2]) ...[
+            const RelaysCollections()
+          ] else ...[
+            if (selectedType.value == types[3] || canSign()) ...[
+              SliverToBoxAdapter(
+                child: Padding(
+                  padding: const EdgeInsets.only(
+                    bottom: kDefaultPadding / 2,
+                  ),
+                  child: TextField(
+                    decoration: InputDecoration(
+                      hintText: context.t.searchRelay.capitalizeFirst(),
                     ),
-                    child: TextField(
-                      decoration: InputDecoration(
-                        hintText: context.t.searchRelay.capitalizeFirst(),
-                      ),
-                      onChanged: (value) => search.value = value,
-                    ),
+                    onChanged: (value) => search.value = value,
                   ),
                 ),
-                RelaysList(
-                  selectedType: selectedType.value,
-                  types: types,
-                  search: search.value,
-                ),
-              ] else ...[
-                const SliverToBoxAdapter(
-                  child: RelayLoginHorizontalViewModeWidget(),
-                )
-              ],
-            ],
-            const SliverToBoxAdapter(
-              child: SizedBox(
-                height: kBottomNavigationBarHeight,
               ),
-            ),
+              RelaysList(
+                selectedType: selectedType.value,
+                types: types,
+                search: search.value,
+              ),
+            ] else ...[
+              const SliverToBoxAdapter(
+                child: RelayLoginHorizontalViewModeWidget(),
+              )
+            ],
           ],
-        ),
+          const SliverToBoxAdapter(
+            child: SizedBox(
+              height: kBottomNavigationBarHeight,
+            ),
+          ),
+        ],
       ),
     );
   }
@@ -113,6 +106,8 @@ class ExploreRelaysView extends HookWidget {
       automaticallyImplyLeading: false,
       leadingWidth: 0,
       titleSpacing: 0,
+      primary: false,
+      toolbarHeight: 46,
       title: Container(
         color: Theme.of(context).scaffoldBackgroundColor,
         padding: const EdgeInsets.symmetric(vertical: kDefaultPadding / 4),

@@ -9,6 +9,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_hooks/flutter_hooks.dart';
 import 'package:liquid_glass_widgets/liquid_glass_widgets.dart';
 
+import '../../logic/communities_cubit/communities_cubit.dart';
 import '../../logic/discover_cubit/discover_cubit.dart';
 import '../../logic/dms_cubit/dms_cubit.dart';
 import '../../logic/leading_cubit/leading_cubit.dart';
@@ -22,6 +23,8 @@ import '../../utils/app_cycle.dart';
 import '../../utils/utils.dart';
 import '../add_content_view/add_content_view.dart';
 import '../add_content_view/add_media_view.dart';
+import '../communities_view/communities_view.dart';
+import '../communities_view/create_community_page.dart';
 import '../discover_view/discover_view.dart' as discover;
 import '../discover_view/discover_view.dart' hide LeadingNewContentBox;
 import '../dm_view/dm_view.dart';
@@ -74,9 +77,11 @@ final indexMap = {
   MainViews.notifications: 4,
   MainViews.smartWidgets: 5,
   MainViews.articles: 6,
+  MainViews.communities: 7,
 };
 
-const _mainScrollStorageKeys = [
+@visibleForTesting
+const mainScrollStorageKeys = [
   'leading',
   'media',
   'wallet',
@@ -84,6 +89,7 @@ const _mainScrollStorageKeys = [
   'notifications',
   'smartWidgets',
   'articles',
+  'communities',
 ];
 
 class MainView extends HookWidget {
@@ -119,7 +125,7 @@ class MainViewContent extends HookWidget {
     final resumeOwner = mainState.pubKey;
     final mainScrollControllers = useMemoized(
       () => [
-        for (final key in _mainScrollStorageKeys)
+        for (final key in mainScrollStorageKeys)
           MultiSafeScrollController(
             initialScrollOffset:
                 localDatabaseRepository.getMainViewScrollPosition(
@@ -187,7 +193,7 @@ class MainViewContent extends HookWidget {
         unawaited(
           localDatabaseRepository.setMainViewScrollPosition(
             resumeOwner,
-            _mainScrollStorageKeys[index],
+            mainScrollStorageKeys[index],
             offset < 0 ? 0 : offset,
           ),
         );
@@ -197,7 +203,7 @@ class MainViewContent extends HookWidget {
           () => unawaited(
             localDatabaseRepository.setMainViewScrollPosition(
               resumeOwner,
-              _mainScrollStorageKeys[index],
+              mainScrollStorageKeys[index],
               offset < 0 ? 0 : offset,
             ),
           ),
@@ -233,7 +239,7 @@ class MainViewContent extends HookWidget {
 
     final savedScrollOffsets = useMemoized(
       () => [
-        for (final key in _mainScrollStorageKeys)
+        for (final key in mainScrollStorageKeys)
           localDatabaseRepository.getMainViewScrollPosition(resumeOwner, key),
       ],
       [resumeOwner],
@@ -345,7 +351,8 @@ class MainViewContent extends HookWidget {
         }
 
         final showFab = state.mainView == MainViews.leading ||
-            state.mainView == MainViews.media;
+            state.mainView == MainViews.media ||
+            state.mainView == MainViews.communities;
 
         final body = FadeTransition(
           opacity: Tween<double>(begin: 1, end: 0).animate(scrollTopFade),
@@ -380,10 +387,13 @@ class MainViewContent extends HookWidget {
                         controller: mainScrollControllers[1],
                         savedOffset: savedScrollOffsets[1],
                         isReady: !feedState.onLoading,
-                        child: MediaView(
-                          key: const PageStorageKey('media'),
-                          scrollController: mainScrollControllers[1],
-                          barsVisible: barsVisible,
+                        child: _BackToHome(
+                          isActive: state.mainView == MainViews.media,
+                          child: MediaView(
+                            key: const PageStorageKey('media'),
+                            scrollController: mainScrollControllers[1],
+                            barsVisible: barsVisible,
+                          ),
                         ),
                       ),
                     ),
@@ -479,6 +489,30 @@ class MainViewContent extends HookWidget {
                           key: const PageStorageKey('discover'),
                           barsVisible: barsVisible,
                           scrollController: mainScrollControllers[6],
+                        ),
+                      ),
+                    ),
+                  )
+                else
+                  const SizedBox.shrink(),
+                if (effectiveVisitedTabs.contains(7))
+                  _fadeInTab(
+                    BlocBuilder<CommunitiesCubit, CommunitiesState>(
+                      bloc: communitiesCubit,
+                      builder: (context, communitiesState) =>
+                          _ResumeMainScrollPosition(
+                        key: ValueKey('communities-${mainState.pubKey}'),
+                        controller: mainScrollControllers[7],
+                        savedOffset: savedScrollOffsets[7],
+                        isReady: !communitiesState.isLoading &&
+                            communitiesState.communities.isNotEmpty,
+                        child: _BackToHome(
+                          isActive: state.mainView == MainViews.communities,
+                          child: CommunitiesView(
+                            key: const PageStorageKey('communities'),
+                            scrollController: mainScrollControllers[7],
+                            barsVisible: barsVisible,
+                          ),
                         ),
                       ),
                     ),
@@ -732,6 +766,11 @@ class MainViewContent extends HookWidget {
             color: kWhite,
           ),
           onPressed: () {
+            if (mainView == MainViews.communities) {
+              HapticFeedback.mediumImpact();
+              openCreateCommunity(context);
+              return;
+            }
             doIfCanSign(
               func: () {
                 HapticFeedback.mediumImpact();
@@ -751,6 +790,26 @@ class MainViewContent extends HookWidget {
           },
         ),
       ),
+    );
+  }
+}
+
+class _BackToHome extends StatelessWidget {
+  const _BackToHome({required this.isActive, required this.child});
+
+  final bool isActive;
+  final Widget child;
+
+  @override
+  Widget build(BuildContext context) {
+    return PopScope(
+      canPop: !isActive,
+      onPopInvokedWithResult: (didPop, _) {
+        if (!didPop && isActive) {
+          nostrRepository.mainCubit.updateIndex(MainViews.leading);
+        }
+      },
+      child: child,
     );
   }
 }

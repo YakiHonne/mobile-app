@@ -160,34 +160,21 @@ FluidContainer(
 ### Normal mode
 `MainViewBottomNavigationBar` — standard pinned bar at `Scaffold.bottomNavigationBar`.
 
+Tabs: Home, Communities, Wallet, Inbox. Notifications is the bell in `MainViewAppBar`.
+
+The "+" is `Scaffold.floatingActionButton`, shown on Home, Media and Communities. It opens the editor directly (the media editor on Media).
+
 ### Glass mode
-`GlassBottomNavigationBar` — floating pill, `Positioned` inside a `Stack` in the body.
+`LiquidGlassBottomNavigationBar` — a `GlassTabBar.searchable`, passed as `GlassScaffold.bottomBar` in `main_view.dart`.
 
-**Layout in `main_view.dart`**:
-```dart
-// Glass: bottomNavigationBar = null, extendBody = false
-Stack(
-  children: [
-    body,
-    Positioned(
-      left: 0, right: 0,
-      bottom: MediaQuery.of(context).padding.bottom / 2 + kDefaultPadding / 4,
-      child: Center(child: GlassBottomNavigationBar(onClicked: onScrollTop)),
-    ),
-  ],
-)
-```
+Tabs come from `kGlassNavigationViews`: Home, Communities, Wallet, Inbox. The feature tour computes its tab positions from the same list. Notifications is the bell in `FluidMainViewAppBar`.
 
-**Pill structure**:
-- `Column(mainAxisSize: min, crossAxisAlignment: end)` — FAB on top, pill below
-- FAB: `AnimatedSize` — appears/disappears per view
-- Pill: glass recipe, width `90.w`, height `kBottomNavigationBarHeight + kDefaultPadding / 1.5`
+The "+" is the separate round pill at the end of the bar, on every tab. It opens `_PickerOverlay`, whose `CreateMenuRow` scrolls sideways: Note, Article, Media, Community, Widgets.
 
-**FAB slot** (top-right of pill):
-- Leading → add content button
-- Media → add media button
-- DMs → new DM button
-- Other → hidden
+### Both modes
+- The Communities icon shows a `primaryColor` dot while `communitiesCubit.state.hasUnread`. No numbers.
+- Media, Articles and Smart widgets are main views opened from the side menu. They have no tab, so no tab is selected while they are open.
+- `indexMap`, `mainScrollStorageKeys` and the `IndexedStack` children in `main_view.dart` must keep the same order. Add new views at the end.
 
 **Bottom inset for content** (so content isn't hidden behind the floating bar):
 ```dart
@@ -226,7 +213,7 @@ Reach for these before building a new glass surface from scratch:
 | Component | File | Usage |
 |-----------|------|-------|
 | **`FluidContainer`** | `lib/views/widgets/fluid_blur_container.dart` | **Universal glass surface — use this first for any new frosted surface** |
-| `GlassBottomNavigationBar` | `lib/views/main_view/widgets/bottom_navigation_bar.dart` | Floating pill nav bar |
+| `LiquidGlassBottomNavigationBar` | `lib/views/main_view/widgets/bottom_navigation_bar.dart` | Floating pill nav bar |
 | `FluidMainViewAppBar` | `lib/views/main_view/widgets/main_view_appbar.dart` | Glass app bar for main view |
 | `FluidSourceFilterRow` | `lib/views/widgets/fluid_source_filter_row.dart` | Floating filter pill (leading/media/discover/notifications) |
 | `GlassAppBarInset` | `lib/views/widgets/glass_appbar_inset.dart` | `InheritedWidget` — provides top inset to children when glass app bar is visible |
@@ -461,9 +448,9 @@ Update this as views are completed. "Done" means both the bottom inset AND any f
 ### Core shell
 | Component | Status | Notes |
 |-----------|--------|-------|
-| `main_view.dart` — scaffold switch | ✅ done | Stack + GlassBottomNavigationBar |
+| `main_view.dart` — scaffold switch | ✅ done | GlassScaffold + LiquidGlassBottomNavigationBar |
 | `main_view_appbar.dart` — GlassMainViewAppBar | ✅ done | |
-| `bottom_navigation_bar.dart` — GlassBottomNavigationBar | ✅ done | FAB slot, pill |
+| `bottom_navigation_bar.dart` — LiquidGlassBottomNavigationBar | ✅ done | Tab pill, "+" pill, create menu |
 | `drawer_view.dart` | ✅ done | |
 | `add_content_appbar.dart` | ✅ done | `isGlass` passed to CustomIconButton |
 
@@ -523,7 +510,7 @@ Update this as views are completed. "Done" means both the bottom inset AND any f
 | `lib/common/functions/functions_set.dart` | `isFluid()` helper |
 | `lib/views/widgets/fluid_blur_container.dart` | `FluidContainer` — universal glass surface widget |
 | `lib/views/main_view/main_view.dart` | Scaffold switch: normal vs glass body layout |
-| `lib/views/main_view/widgets/bottom_navigation_bar.dart` | `GlassBottomNavigationBar`, `BottomNavBarItem`, `_GlassFab` |
+| `lib/views/main_view/widgets/bottom_navigation_bar.dart` | `LiquidGlassBottomNavigationBar`, `BottomNavBarItem`, `CreateMenuRow` |
 | `lib/views/main_view/widgets/main_view_appbar.dart` | `GlassMainViewAppBar` |
 | `lib/views/main_view/widgets/drawer_view.dart` | Drawer glass treatment |
 | `lib/views/widgets/glass_source_filter_row.dart` | Floating filter pill |

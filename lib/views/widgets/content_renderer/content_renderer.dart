@@ -9,6 +9,7 @@ import 'package:nostr_core_enhanced/nostr/nostr.dart';
 import 'package:override_text_scale_factor/override_text_scale_factor.dart';
 
 import '../../../common/common_regex.dart';
+import '../../../common/community_links.dart';
 import '../../../common/linkify/linkifiers.dart';
 import '../../../common/media_handler/media_handler.dart';
 import '../../../common/nostr_features/custom_emojis.dart';
@@ -18,6 +19,7 @@ import '../../../models/poll_model.dart';
 import '../../../routes/navigator.dart';
 import '../../../utils/bot_toast_util.dart';
 import '../../../utils/utils.dart';
+import '../../communities_view/widgets/community_link_card.dart';
 import '../../gallery_view/gallery_view.dart';
 import '../../note_view/note_view.dart';
 import '../../smart_widgets_view/widgets/smart_widget_container.dart';
@@ -569,6 +571,11 @@ class ContentRenderer extends HookWidget {
       return _buildDefaultTextSpan(element, context);
     }
 
+    final community = parseCommunityLink(element.text);
+    if (community != null) {
+      return WidgetSpan(child: CommunityLinkCard(link: community));
+    }
+
     final entity = Nip19.decodeShareableEntity(element.text);
     final relays = (entity['relays'] as List?)?.cast<String>();
     final author = entity['author'] as String?;
@@ -768,6 +775,12 @@ class ContentRenderer extends HookWidget {
         style: linkStyle,
         recognizer: _createTapGestureRecognizer(() => onOpen?.call(element)),
       );
+    }
+
+    final community =
+        url.contains('/communities/') ? parseCommunityLink(url) : null;
+    if (community != null) {
+      return WidgetSpan(child: CommunityLinkCard(link: community));
     }
 
     final cu = cleanUrl(url);

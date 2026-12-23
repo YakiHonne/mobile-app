@@ -5,21 +5,30 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:liquid_glass_widgets/liquid_glass_widgets.dart';
+import 'package:lucide_icons_flutter/lucide_icons.dart';
 
+import '../../../logic/communities_cubit/communities_cubit.dart';
 import '../../../logic/dms_cubit/dms_cubit.dart';
 import '../../../logic/main_cubit/main_cubit.dart';
-import '../../../logic/notifications_cubit/notifications_cubit.dart';
 import '../../../models/app_models/diverse_functions.dart';
 import '../../../routes/navigator.dart';
 import '../../../utils/theme/glass_settings.dart';
 import '../../../utils/utils.dart';
 import '../../add_content_view/add_content_view.dart';
 import '../../add_content_view/add_media_view.dart';
+import '../../communities_view/create_community_page.dart';
 import '../../widgets/app_icon.dart';
 import '../../widgets/buttons_containers_widgets.dart';
 import 'feature_tour.dart';
 
 const double kMaxBottomBarWidth = 480;
+
+const kGlassNavigationViews = [
+  MainViews.leading,
+  MainViews.communities,
+  MainViews.wallet,
+  MainViews.dms,
+];
 
 class MainViewBottomNavigationBar extends StatelessWidget {
   const MainViewBottomNavigationBar({
@@ -58,56 +67,15 @@ class MainViewBottomNavigationBar extends StatelessWidget {
                 mainAxisAlignment: MainAxisAlignment.spaceAround,
                 children: [
                   _homeButton(state, context),
-                  _mediaButton(state, context),
+                  _communitiesButton(state),
                   _walletButton(state, context),
                   _dmsButton(state),
-                  _notificationsButton(state, context),
                 ],
               ),
             ),
           ),
         );
       },
-    );
-  }
-
-  Expanded _notificationsButton(MainState state, BuildContext context) {
-    return Expanded(
-      child: BlocBuilder<NotificationsCubit, NotificationsState>(
-        builder: (context, notiState) {
-          return Stack(
-            children: [
-              BottomNavBarItem(
-                key: TourKeys.notifications,
-                icon: FeatureIcons.notification,
-                selectedIcon: FeatureIcons.notificationsFilled,
-                isSelected: state.mainView == MainViews.notifications,
-                onClicked: () {
-                  if (state.mainView == MainViews.notifications) {
-                    onClicked.call();
-                  }
-                  context
-                      .read<MainCubit>()
-                      .updateIndex(MainViews.notifications);
-                  notificationsCubit.markRead();
-                  HapticFeedback.mediumImpact();
-                },
-              ),
-              if (!notiState.isRead && canSign())
-                const Center(
-                  child: Padding(
-                    padding: EdgeInsets.only(left: 15, bottom: 10),
-                    child: DotContainer(
-                      color: Colors.redAccent,
-                      isNotMarging: true,
-                      size: 8,
-                    ),
-                  ),
-                ),
-            ],
-          );
-        },
-      ),
     );
   }
 
@@ -165,19 +133,44 @@ class MainViewBottomNavigationBar extends StatelessWidget {
     );
   }
 
-  Expanded _mediaButton(MainState state, BuildContext context) {
+  Expanded _communitiesButton(MainState state) {
     return Expanded(
-      child: BottomNavBarItem(
-        key: TourKeys.media,
-        icon: FeatureIcons.media,
-        selectedIcon: FeatureIcons.mediaBold,
-        isSelected: state.mainView == MainViews.media,
-        onClicked: () {
-          if (state.mainView == MainViews.media) {
-            onClicked.call();
-          }
-          context.read<MainCubit>().updateIndex(MainViews.media);
-          HapticFeedback.mediumImpact();
+      child: BlocBuilder<CommunitiesCubit, CommunitiesState>(
+        bloc: communitiesCubit,
+        buildWhen: (previous, current) =>
+            previous.hasUnread != current.hasUnread,
+        builder: (context, communitiesState) {
+          return Stack(
+            children: [
+              BottomNavBarItem(
+                key: TourKeys.communities,
+                icon: LucideIcons.usersRound,
+                selectedIcon: LucideIcons.usersRound,
+                isSelected: state.mainView == MainViews.communities,
+                onClicked: () {
+                  if (state.mainView == MainViews.communities) {
+                    onClicked.call();
+                  }
+                  context.read<MainCubit>().updateIndex(MainViews.communities);
+                  HapticFeedback.mediumImpact();
+                },
+              ),
+              if (canSign())
+                Center(
+                  child: Padding(
+                    padding: const EdgeInsetsDirectional.only(
+                      start: 15,
+                      bottom: 10,
+                    ),
+                    child: DotContainer(
+                      color: Theme.of(context).primaryColor,
+                      isNotMarging: true,
+                      size: communitiesState.hasUnread ? 8 : 0,
+                    ),
+                  ),
+                ),
+            ],
+          );
         },
       ),
     );
@@ -226,13 +219,6 @@ class LiquidGlassBottomNavigationBar extends StatefulWidget {
 
 class _LiquidGlassBottomNavigationBarState
     extends State<LiquidGlassBottomNavigationBar> {
-  static const _views = [
-    MainViews.leading,
-    MainViews.media,
-    MainViews.wallet,
-    MainViews.dms,
-  ];
-
   OverlayEntry? _overlayEntry;
 
   final GlobalKey _barKey = GlobalKey();
@@ -351,6 +337,34 @@ class _LiquidGlassBottomNavigationBarState
     super.dispose();
   }
 
+  Widget _communitiesIcon() {
+    const icon = AppIcon(LucideIcons.usersRound);
+
+    if (!canSign()) {
+      return icon;
+    }
+
+    return BlocBuilder<CommunitiesCubit, CommunitiesState>(
+      bloc: communitiesCubit,
+      buildWhen: (previous, current) => previous.hasUnread != current.hasUnread,
+      builder: (context, state) => Stack(
+        clipBehavior: Clip.none,
+        children: [
+          icon,
+          PositionedDirectional(
+            top: -1,
+            end: -1,
+            child: DotContainer(
+              color: Theme.of(context).primaryColor,
+              isNotMarging: true,
+              size: state.hasUnread ? 7 : 0,
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+
   Widget _dmsIcon() {
     const icon = AppIcon(FeatureIcons.dms);
 
@@ -398,13 +412,13 @@ class _LiquidGlassBottomNavigationBarState
   Widget _buildBody(BuildContext context, {required bool forcedExpanded}) {
     return BlocBuilder<MainCubit, MainState>(
       builder: (context, state) {
-        final index = _views.indexOf(state.mainView);
+        final index = kGlassNavigationViews.indexOf(state.mainView);
         final hasSelection = index >= 0;
 
         final selectedIndex = hasSelection ? index : 0;
         final tabs = [
           const GlassTab(icon: AppIcon(FeatureIcons.home)),
-          const GlassTab(icon: AppIcon(FeatureIcons.camera)),
+          GlassTab(icon: _communitiesIcon()),
           const GlassTab(icon: AppIcon(FeatureIcons.wallet)),
           GlassTab(icon: _dmsIcon()),
         ];
@@ -420,7 +434,7 @@ class _LiquidGlassBottomNavigationBarState
           quality: themeCubit.state.glassQuality,
           iconSize: 25,
           onTabSelected: (i) {
-            final view = _views[i];
+            final view = kGlassNavigationViews[i];
             if (state.mainView == view) {
               widget.onClicked.call();
             }
@@ -677,12 +691,12 @@ class _ContentTypePicker extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final items = [
+    final items = <CreateMenuItem>[
       (
-        FeatureIcons.note,
-        context.t.note.capitalizeFirst(),
-        context.t.quickPost,
-        () {
+        icon: FeatureIcons.note,
+        title: context.t.note.capitalizeFirst(),
+        subtitle: context.t.quickPost,
+        onTap: () {
           onDismiss();
           doIfCanSign(
             func: () => YNavigator.pushPage(
@@ -694,10 +708,10 @@ class _ContentTypePicker extends StatelessWidget {
         },
       ),
       (
-        FeatureIcons.article,
-        context.t.article.capitalizeFirst(),
-        context.t.longForm,
-        () {
+        icon: FeatureIcons.article,
+        title: context.t.article.capitalizeFirst(),
+        subtitle: context.t.longForm,
+        onTap: () {
           onDismiss();
           doIfCanSign(
             func: () => YNavigator.pushPage(
@@ -709,10 +723,10 @@ class _ContentTypePicker extends StatelessWidget {
         },
       ),
       (
-        FeatureIcons.media,
-        context.t.media.capitalizeFirst(),
-        context.t.photoOrClip,
-        () {
+        icon: FeatureIcons.media,
+        title: context.t.media.capitalizeFirst(),
+        subtitle: context.t.photoOrClip,
+        onTap: () {
           onDismiss();
           doIfCanSign(
             func: () => YNavigator.pushPage(
@@ -724,10 +738,19 @@ class _ContentTypePicker extends StatelessWidget {
         },
       ),
       (
-        FeatureIcons.smartWidget,
-        context.t.widgets.capitalizeFirst(),
-        context.t.smartEmbed,
-        () {
+        icon: LucideIcons.usersRound,
+        title: context.t.community.capitalizeFirst(),
+        subtitle: context.t.cmGroupChat,
+        onTap: () {
+          onDismiss();
+          openCreateCommunity(parentContext);
+        },
+      ),
+      (
+        icon: FeatureIcons.smartWidget,
+        title: context.t.cmWidget,
+        subtitle: context.t.smartEmbed,
+        onTap: () {
           onDismiss();
           doIfCanSign(
             func: () => YNavigator.pushPage(
@@ -765,55 +788,88 @@ class _ContentTypePicker extends StatelessWidget {
             tipOffset: tipOffset,
           ),
           child: Padding(
-            padding: const EdgeInsets.fromLTRB(
-              kDefaultPadding / 2,
-              kDefaultPadding,
-              kDefaultPadding / 2,
-              kDefaultPadding + vTipHeight,
+            padding: const EdgeInsets.only(
+              top: kDefaultPadding,
+              bottom: kDefaultPadding + vTipHeight,
             ),
-            child: Row(
-              spacing: kDefaultPadding / 4,
-              children: items.map((item) {
-                final (icon, title, subtitle, onTap) = item;
-                return Expanded(
-                  child: GestureDetector(
-                    onTap: onTap,
-                    behavior: HitTestBehavior.translucent,
-                    child: Column(
-                      mainAxisSize: MainAxisSize.min,
-                      spacing: kDefaultPadding / 4,
-                      children: [
-                        AppIcon(
-                          icon,
-                          size: 25,
-                          color: Theme.of(context).primaryColorDark,
-                        ),
-                        const SizedBox(
-                          height: kDefaultPadding / 8,
-                        ),
-                        Text(
-                          title,
-                          style: Theme.of(context)
-                              .textTheme
-                              .labelLarge!
-                              .copyWith(fontWeight: FontWeight.w700, height: 1),
-                        ),
-                        Text(
-                          subtitle,
-                          style:
-                              Theme.of(context).textTheme.labelMedium!.copyWith(
-                                    color: Theme.of(context).highlightColor,
-                                  ),
-                          maxLines: 1,
-                          overflow: TextOverflow.ellipsis,
-                        ),
-                      ],
-                    ),
-                  ),
-                );
-              }).toList(),
-            ),
+            child: CreateMenuRow(items: items),
           ),
+        ),
+      ),
+    );
+  }
+}
+
+typedef CreateMenuItem = ({
+  IconData icon,
+  String title,
+  String subtitle,
+  VoidCallback onTap,
+});
+
+class CreateMenuRow extends StatelessWidget {
+  const CreateMenuRow({super.key, required this.items});
+
+  final List<CreateMenuItem> items;
+
+  static const _horizontalPadding = kDefaultPadding * 0.75;
+  static const _gap = kDefaultPadding * 0.7;
+  static const _minItemWidth = 48.0;
+
+  @override
+  Widget build(BuildContext context) {
+    return LayoutBuilder(
+      builder: (context, constraints) => SingleChildScrollView(
+        scrollDirection: Axis.horizontal,
+        padding: const EdgeInsets.symmetric(horizontal: _horizontalPadding),
+        child: ConstrainedBox(
+          constraints: BoxConstraints(
+            minWidth: constraints.maxWidth - _horizontalPadding * 2,
+          ),
+          child: Row(
+            mainAxisAlignment: MainAxisAlignment.spaceBetween,
+            spacing: _gap,
+            children: [
+              for (final item in items) _item(context, item),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+
+  Widget _item(BuildContext context, CreateMenuItem item) {
+    final theme = Theme.of(context);
+
+    return GestureDetector(
+      onTap: item.onTap,
+      behavior: HitTestBehavior.translucent,
+      child: ConstrainedBox(
+        constraints: const BoxConstraints(minWidth: _minItemWidth),
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          spacing: kDefaultPadding / 4,
+          children: [
+            AppIcon(
+              item.icon,
+              size: 25,
+              color: theme.primaryColorDark,
+            ),
+            const SizedBox(
+              height: kDefaultPadding / 8,
+            ),
+            Text(
+              item.title,
+              style: theme.textTheme.labelMedium!
+                  .copyWith(fontWeight: FontWeight.w700, height: 1),
+            ),
+            Text(
+              item.subtitle,
+              style: theme.textTheme.labelSmall!.copyWith(
+                color: theme.highlightColor,
+              ),
+            ),
+          ],
         ),
       ),
     );

@@ -6859,6 +6859,366 @@ class Translations implements BaseTranslations<AppLocale, Translations> {
 
 	/// en: 'Keep current expiry'
 	String get statusKeepExpiry => 'Keep current expiry';
+
+	/// en: 'Communities'
+	String get cmTitle => 'Communities';
+
+	/// en: 'Group chat'
+	String get cmGroupChat => 'Group chat';
+
+	/// en: 'Your tools'
+	String get cmYourTools => 'Your tools';
+
+	/// en: 'Get YakiHonne'
+	String get cmGetYakiHonne => 'Get YakiHonne';
+
+	/// en: 'Packs and relay orbits'
+	String get cmPacksAndOrbits => 'Packs and relay orbits';
+
+	/// en: 'Group chats with people who share your interests. A dot means there are new messages.'
+	String get cmTour => 'Group chats with people who share your interests. A dot means there are new messages.';
+
+	/// en: 'Your communities'
+	String get cmYours => 'Your communities';
+
+	/// en: 'Discover'
+	String get cmDiscover => 'Discover';
+
+	/// en: 'Paste a community link'
+	String get cmPasteLink => 'Paste a community link';
+
+	/// en: 'This isn't a community link'
+	String get cmBadLink => 'This isn\'t a community link';
+
+	/// en: 'From people you follow'
+	String get cmFromFollows => 'From people you follow';
+
+	/// en: 'Newest'
+	String get cmNewest => 'Newest';
+
+	/// en: 'Public'
+	String get cmPublic => 'Public';
+
+	/// en: 'Invite only'
+	String get cmInviteOnly => 'Invite only';
+
+	/// en: '{{number}} you follow'
+	String cmYouFollow({required Object number}) => '${number} you follow';
+
+	/// en: '{{number}} members'
+	String cmMembersCount({required Object number}) => '${number} members';
+
+	/// en: '1 member'
+	String get cmOneMember => '1 member';
+
+	/// en: 'Members'
+	String get cmMembers => 'Members';
+
+	/// en: 'Admins'
+	String get cmAdmins => 'Admins';
+
+	/// en: 'Show all'
+	String get cmShowAll => 'Show all';
+
+	/// en: 'Join'
+	String get cmJoin => 'Join';
+
+	/// en: 'You're not in a community yet'
+	String get cmEmptyTitle => 'You\'re not in a community yet';
+
+	/// en: 'Find one in Discover, or paste a link someone sent you.'
+	String get cmEmptyDesc => 'Find one in Discover, or paste a link someone sent you.';
+
+	/// en: 'Find communities'
+	String get cmFind => 'Find communities';
+
+	/// en: 'No communities found'
+	String get cmNothingFound => 'No communities found';
+
+	/// en: 'Your communities couldn't be loaded'
+	String get cmNotLoaded => 'Your communities couldn\'t be loaded';
+
+	/// en: 'The relay isn't answering'
+	String get cmRelayOffline => 'The relay isn\'t answering';
+
+	/// en: 'This community wasn't found'
+	String get cmNotFound => 'This community wasn\'t found';
+
+	/// en: 'Log in to see your communities and to join new ones.'
+	String get cmLoginDesc => 'Log in to see your communities and to join new ones.';
+
+	/// en: 'No messages yet'
+	String get cmNoMessages => 'No messages yet';
+
+	/// en: 'New messages'
+	String get cmNewMessages => 'New messages';
+
+	/// en: 'Today'
+	String get cmToday => 'Today';
+
+	/// en: 'Yesterday'
+	String get cmYesterday => 'Yesterday';
+
+	/// en: 'Pinned {{index}} of {{total}}'
+	String cmPinnedOf({required Object index, required Object total}) => 'Pinned ${index} of ${total}';
+
+	/// en: 'Replying to {{name}}'
+	String cmReplyingTo({required Object name}) => 'Replying to ${name}';
+
+	/// en: 'Chat'
+	String get cmChat => 'Chat';
+
+	/// en: 'Threads'
+	String get cmThreads => 'Threads';
+
+	/// en: 'Thread'
+	String get cmThread => 'Thread';
+
+	/// en: 'New thread'
+	String get cmNewThread => 'New thread';
+
+	/// en: 'Title'
+	String get cmThreadTitle => 'Title';
+
+	/// en: 'What do you want to talk about?'
+	String get cmThreadText => 'What do you want to talk about?';
+
+	/// en: 'Reply to the thread'
+	String get cmReplyToThread => 'Reply to the thread';
+
+	/// en: '{{number}} replies'
+	String cmRepliesCount({required Object number}) => '${number} replies';
+
+	/// en: '1 reply'
+	String get cmOneReply => '1 reply';
+
+	/// en: 'No threads yet'
+	String get cmNoThreads => 'No threads yet';
+
+	/// en: 'Post'
+	String get cmPost => 'Post';
+
+	/// en: 'You're reading as a visitor.'
+	String get cmVisitor => 'You\'re reading as a visitor.';
+
+	/// en: 'Joining needs an invite code.'
+	String get cmNeedsInvite => 'Joining needs an invite code.';
+
+	/// en: 'Invite code'
+	String get cmInviteCode => 'Invite code';
+
+	/// en: 'Only members can read this community'
+	String get cmOnlyMembers => 'Only members can read this community';
+
+	/// en: 'Sign in to {{relay}}?'
+	String cmSignInTitle({required Object relay}) => 'Sign in to ${relay}?';
+
+	/// en: 'A private community on this relay needs you to sign in. You turned off automatic sign-in for this relay.'
+	String get cmSignInDesc => 'A private community on this relay needs you to sign in. You turned off automatic sign-in for this relay.';
+
+	/// en: 'Not now'
+	String get cmNotNow => 'Not now';
+
+	/// en: 'You're in!'
+	String get cmJoined => 'You\'re in!';
+
+	/// en: 'You're in! Your list will be saved when your relays answer.'
+	String get cmJoinedNotSaved => 'You\'re in! Your list will be saved when your relays answer.';
+
+	/// en: 'This invite doesn't work. A code can only be used once.'
+	String get cmBadInvite => 'This invite doesn\'t work. A code can only be used once.';
+
+	/// en: 'An admin removed you. Only an admin can add you back.'
+	String get cmRemoved => 'An admin removed you. Only an admin can add you back.';
+
+	/// en: 'The relay didn't answer. Please try again.'
+	String get cmNoAnswer => 'The relay didn\'t answer. Please try again.';
+
+	/// en: 'The relay refused this.'
+	String get cmRefused => 'The relay refused this.';
+
+	/// en: 'Sign in to this relay first'
+	String get cmSignInNeeded => 'Sign in to this relay first';
+
+	/// en: 'Leave'
+	String get cmLeave => 'Leave';
+
+	/// en: 'Leave {{name}}?'
+	String cmLeaveTitle({required Object name}) => 'Leave ${name}?';
+
+	/// en: 'You can join again later if the community is public. Otherwise you'll need a new invite.'
+	String get cmLeaveDesc => 'You can join again later if the community is public. Otherwise you\'ll need a new invite.';
+
+	/// en: 'You left {{name}}'
+	String cmLeft({required Object name}) => 'You left ${name}';
+
+	/// en: 'You left. Your list will be saved when your relays answer.'
+	String get cmLeftNotSaved => 'You left. Your list will be saved when your relays answer.';
+
+	/// en: 'Remove from my list'
+	String get cmRemoveFromList => 'Remove from my list';
+
+	/// en: 'The relay didn't answer. You can take the community off your list, but the relay may still count you as a member.'
+	String get cmRemoveFromListDesc => 'The relay didn\'t answer. You can take the community off your list, but the relay may still count you as a member.';
+
+	/// en: 'Copy link'
+	String get cmCopyLink => 'Copy link';
+
+	/// en: 'Link copied'
+	String get cmLinkCopied => 'Link copied';
+
+	/// en: 'Mute'
+	String get cmMuteTitle => 'Mute';
+
+	/// en: 'No notifications and no dot'
+	String get cmMuteDesc => 'No notifications and no dot';
+
+	/// en: 'Admin'
+	String get cmAdmin => 'Admin';
+
+	/// en: 'Moderator'
+	String get cmModerator => 'Moderator';
+
+	/// en: 'Delete this message?'
+	String get cmDeleteTitle => 'Delete this message?';
+
+	/// en: 'It disappears for everyone in the community.'
+	String get cmDeleteDesc => 'It disappears for everyone in the community.';
+
+	/// en: 'Message not available'
+	String get cmMessageGone => 'Message not available';
+
+	/// en: 'Not sent'
+	String get cmNotSent => 'Not sent';
+
+	/// en: 'Discard'
+	String get cmDiscard => 'Discard';
+
+	/// en: 'Poll'
+	String get cmPoll => 'Poll';
+
+	/// en: 'Event'
+	String get cmEvent => 'Event';
+
+	/// en: 'Zap goal'
+	String get cmZapGoal => 'Zap goal';
+
+	/// en: 'That didn't work. Please try again.'
+	String get cmActionFailed => 'That didn\'t work. Please try again.';
+
+	/// en: 'This community doesn't accept this kind of post.'
+	String get cmNoPosting => 'This community doesn\'t accept this kind of post.';
+
+	/// en: 'You: {{text}}'
+	String cmYouPrefix({required Object text}) => 'You: ${text}';
+
+	/// en: 'Widget'
+	String get cmWidget => 'Widget';
+
+	/// en: 'Delete this thread?'
+	String get cmDeleteThreadTitle => 'Delete this thread?';
+
+	/// en: 'The relay refused, so you're still a member until an admin removes you. You can take it off your list.'
+	String get cmLeaveRefusedDesc => 'The relay refused, so you\'re still a member until an admin removes you. You can take it off your list.';
+
+	/// en: 'Create'
+	String get cmCreate => 'Create';
+
+	/// en: 'Create a community'
+	String get cmCreateTitle => 'Create a community';
+
+	/// en: 'Step {{index}} of {{total}}: basics'
+	String cmStepBasics({required Object index, required Object total}) => 'Step ${index} of ${total}: basics';
+
+	/// en: 'Step {{index}} of {{total}}: access'
+	String cmStepAccess({required Object index, required Object total}) => 'Step ${index} of ${total}: access';
+
+	/// en: 'Step {{index}} of {{total}}: relay'
+	String cmStepRelay({required Object index, required Object total}) => 'Step ${index} of ${total}: relay';
+
+	/// en: 'Step {{index}} of {{total}}: review'
+	String cmStepReview({required Object index, required Object total}) => 'Step ${index} of ${total}: review';
+
+	/// en: 'Add a banner'
+	String get cmAddBanner => 'Add a banner';
+
+	/// en: 'About'
+	String get cmAbout => 'About';
+
+	/// en: 'Pictures are uploaded to your media server, like your profile picture.'
+	String get cmPicturesNote => 'Pictures are uploaded to your media server, like your profile picture.';
+
+	/// en: 'Anyone can read and join.'
+	String get cmPublicDesc => 'Anyone can read and join.';
+
+	/// en: 'Anyone can read. Joining needs an invite link.'
+	String get cmInviteOnlyDesc => 'Anyone can read. Joining needs an invite link.';
+
+	/// en: 'YakiHonne's premium relay. Recommended.'
+	String get cmRelayPremiumDesc => 'YakiHonne\'s premium relay. Recommended.';
+
+	/// en: 'From one of your communities.'
+	String get cmRelayFromYours => 'From one of your communities.';
+
+	/// en: 'Private communities'
+	String get cmCheckPrivate => 'Private communities';
+
+	/// en: 'You can create here'
+	String get cmCheckCanCreate => 'You can create here';
+
+	/// en: 'The relay answers when you create'
+	String get cmCheckAsks => 'The relay answers when you create';
+
+	/// en: 'Needs an invite to this relay'
+	String get cmCheckNeedsInvite => 'Needs an invite to this relay';
+
+	/// en: 'Needs a paid plan'
+	String get cmCheckNeedsPlan => 'Needs a paid plan';
+
+	/// en: 'No communities on this relay'
+	String get cmCheckNoGroups => 'No communities on this relay';
+
+	/// en: 'See plans'
+	String get cmSeePlans => 'See plans';
+
+	/// en: 'Access'
+	String get cmAccess => 'Access';
+
+	/// en: 'Relay'
+	String get cmRelay => 'Relay';
+
+	/// en: 'Members can post'
+	String get cmMembersCanPost => 'Members can post';
+
+	/// en: 'Messages, threads, polls, events, zap goals'
+	String get cmMembersCanPostList => 'Messages, threads, polls, events, zap goals';
+
+	/// en: 'Keep the app open until it's done.'
+	String get cmKeepOpen => 'Keep the app open until it\'s done.';
+
+	/// en: 'Create community'
+	String get cmCreateButton => 'Create community';
+
+	/// en: 'Your community is ready'
+	String get cmCreated => 'Your community is ready';
+
+	/// en: 'It stopped partway. Tap Create community to continue where it left off.'
+	String get cmCreateStopped => 'It stopped partway. Tap Create community to continue where it left off.';
+
+	/// en: 'This relay doesn't let you create a community.'
+	String get cmCreateRefused => 'This relay doesn\'t let you create a community.';
+
+	/// en: 'Copy an invite link'
+	String get cmCopyInvite => 'Copy an invite link';
+
+	/// en: 'Invite link copied. It works once.'
+	String get cmInviteCopied => 'Invite link copied. It works once.';
+
+	/// en: 'Your plan'
+	String get cmYourPlan => 'Your plan';
+
+	/// en: 'Upgrade'
+	String get cmUpgrade => 'Upgrade';
 }
 
 /// The flat map containing all translations for locale <en>.
@@ -9174,6 +9534,126 @@ extension on Translations {
 			'statusOneDay' => '1 day',
 			'statusOneWeek' => '1 week',
 			'statusKeepExpiry' => 'Keep current expiry',
+			'cmTitle' => 'Communities',
+			'cmGroupChat' => 'Group chat',
+			'cmYourTools' => 'Your tools',
+			'cmGetYakiHonne' => 'Get YakiHonne',
+			'cmPacksAndOrbits' => 'Packs and relay orbits',
+			'cmTour' => 'Group chats with people who share your interests. A dot means there are new messages.',
+			'cmYours' => 'Your communities',
+			'cmDiscover' => 'Discover',
+			'cmPasteLink' => 'Paste a community link',
+			'cmBadLink' => 'This isn\'t a community link',
+			'cmFromFollows' => 'From people you follow',
+			'cmNewest' => 'Newest',
+			'cmPublic' => 'Public',
+			'cmInviteOnly' => 'Invite only',
+			'cmYouFollow' => ({required Object number}) => '${number} you follow',
+			'cmMembersCount' => ({required Object number}) => '${number} members',
+			'cmOneMember' => '1 member',
+			'cmMembers' => 'Members',
+			'cmAdmins' => 'Admins',
+			'cmShowAll' => 'Show all',
+			'cmJoin' => 'Join',
+			'cmEmptyTitle' => 'You\'re not in a community yet',
+			'cmEmptyDesc' => 'Find one in Discover, or paste a link someone sent you.',
+			'cmFind' => 'Find communities',
+			'cmNothingFound' => 'No communities found',
+			'cmNotLoaded' => 'Your communities couldn\'t be loaded',
+			'cmRelayOffline' => 'The relay isn\'t answering',
+			'cmNotFound' => 'This community wasn\'t found',
+			'cmLoginDesc' => 'Log in to see your communities and to join new ones.',
+			'cmNoMessages' => 'No messages yet',
+			'cmNewMessages' => 'New messages',
+			'cmToday' => 'Today',
+			'cmYesterday' => 'Yesterday',
+			'cmPinnedOf' => ({required Object index, required Object total}) => 'Pinned ${index} of ${total}',
+			'cmReplyingTo' => ({required Object name}) => 'Replying to ${name}',
+			'cmChat' => 'Chat',
+			'cmThreads' => 'Threads',
+			'cmThread' => 'Thread',
+			'cmNewThread' => 'New thread',
+			'cmThreadTitle' => 'Title',
+			'cmThreadText' => 'What do you want to talk about?',
+			'cmReplyToThread' => 'Reply to the thread',
+			'cmRepliesCount' => ({required Object number}) => '${number} replies',
+			'cmOneReply' => '1 reply',
+			'cmNoThreads' => 'No threads yet',
+			'cmPost' => 'Post',
+			'cmVisitor' => 'You\'re reading as a visitor.',
+			'cmNeedsInvite' => 'Joining needs an invite code.',
+			'cmInviteCode' => 'Invite code',
+			'cmOnlyMembers' => 'Only members can read this community',
+			'cmSignInTitle' => ({required Object relay}) => 'Sign in to ${relay}?',
+			'cmSignInDesc' => 'A private community on this relay needs you to sign in. You turned off automatic sign-in for this relay.',
+			'cmNotNow' => 'Not now',
+			'cmJoined' => 'You\'re in!',
+			'cmJoinedNotSaved' => 'You\'re in! Your list will be saved when your relays answer.',
+			'cmBadInvite' => 'This invite doesn\'t work. A code can only be used once.',
+			'cmRemoved' => 'An admin removed you. Only an admin can add you back.',
+			'cmNoAnswer' => 'The relay didn\'t answer. Please try again.',
+			'cmRefused' => 'The relay refused this.',
+			'cmSignInNeeded' => 'Sign in to this relay first',
+			'cmLeave' => 'Leave',
+			'cmLeaveTitle' => ({required Object name}) => 'Leave ${name}?',
+			'cmLeaveDesc' => 'You can join again later if the community is public. Otherwise you\'ll need a new invite.',
+			'cmLeft' => ({required Object name}) => 'You left ${name}',
+			'cmLeftNotSaved' => 'You left. Your list will be saved when your relays answer.',
+			'cmRemoveFromList' => 'Remove from my list',
+			'cmRemoveFromListDesc' => 'The relay didn\'t answer. You can take the community off your list, but the relay may still count you as a member.',
+			'cmCopyLink' => 'Copy link',
+			'cmLinkCopied' => 'Link copied',
+			'cmMuteTitle' => 'Mute',
+			'cmMuteDesc' => 'No notifications and no dot',
+			'cmAdmin' => 'Admin',
+			'cmModerator' => 'Moderator',
+			'cmDeleteTitle' => 'Delete this message?',
+			'cmDeleteDesc' => 'It disappears for everyone in the community.',
+			'cmMessageGone' => 'Message not available',
+			'cmNotSent' => 'Not sent',
+			'cmDiscard' => 'Discard',
+			'cmPoll' => 'Poll',
+			'cmEvent' => 'Event',
+			'cmZapGoal' => 'Zap goal',
+			'cmActionFailed' => 'That didn\'t work. Please try again.',
+			'cmNoPosting' => 'This community doesn\'t accept this kind of post.',
+			'cmYouPrefix' => ({required Object text}) => 'You: ${text}',
+			'cmWidget' => 'Widget',
+			'cmDeleteThreadTitle' => 'Delete this thread?',
+			'cmLeaveRefusedDesc' => 'The relay refused, so you\'re still a member until an admin removes you. You can take it off your list.',
+			'cmCreate' => 'Create',
+			'cmCreateTitle' => 'Create a community',
+			'cmStepBasics' => ({required Object index, required Object total}) => 'Step ${index} of ${total}: basics',
+			'cmStepAccess' => ({required Object index, required Object total}) => 'Step ${index} of ${total}: access',
+			'cmStepRelay' => ({required Object index, required Object total}) => 'Step ${index} of ${total}: relay',
+			'cmStepReview' => ({required Object index, required Object total}) => 'Step ${index} of ${total}: review',
+			'cmAddBanner' => 'Add a banner',
+			'cmAbout' => 'About',
+			'cmPicturesNote' => 'Pictures are uploaded to your media server, like your profile picture.',
+			'cmPublicDesc' => 'Anyone can read and join.',
+			'cmInviteOnlyDesc' => 'Anyone can read. Joining needs an invite link.',
+			'cmRelayPremiumDesc' => 'YakiHonne\'s premium relay. Recommended.',
+			'cmRelayFromYours' => 'From one of your communities.',
+			'cmCheckPrivate' => 'Private communities',
+			'cmCheckCanCreate' => 'You can create here',
+			'cmCheckAsks' => 'The relay answers when you create',
+			'cmCheckNeedsInvite' => 'Needs an invite to this relay',
+			'cmCheckNeedsPlan' => 'Needs a paid plan',
+			'cmCheckNoGroups' => 'No communities on this relay',
+			'cmSeePlans' => 'See plans',
+			'cmAccess' => 'Access',
+			'cmRelay' => 'Relay',
+			'cmMembersCanPost' => 'Members can post',
+			'cmMembersCanPostList' => 'Messages, threads, polls, events, zap goals',
+			'cmKeepOpen' => 'Keep the app open until it\'s done.',
+			'cmCreateButton' => 'Create community',
+			'cmCreated' => 'Your community is ready',
+			'cmCreateStopped' => 'It stopped partway. Tap Create community to continue where it left off.',
+			'cmCreateRefused' => 'This relay doesn\'t let you create a community.',
+			'cmCopyInvite' => 'Copy an invite link',
+			'cmInviteCopied' => 'Invite link copied. It works once.',
+			'cmYourPlan' => 'Your plan',
+			'cmUpgrade' => 'Upgrade',
 			_ => null,
 		};
 	}

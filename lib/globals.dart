@@ -8,6 +8,7 @@ import 'common/tracker/umami_tracker.dart';
 import 'logic/app_settings_manager_cubit/app_settings_manager_cubit.dart';
 import 'logic/bot_utils_loading_progress_cubit/bot_utils_loading_progress_cubit.dart';
 import 'logic/cashu_wallet_manager_cubit/cashu_wallet_manager_cubit.dart';
+import 'logic/communities_cubit/communities_cubit.dart';
 import 'logic/contact_list_cubit/contact_list_cubit.dart';
 import 'logic/crashlytics_cubit/crashlytics_cubit.dart';
 import 'logic/creator_subscriptions_cubit/creator_subscriptions_cubit.dart';
@@ -48,6 +49,8 @@ late ConnectivityService connectivityService;
 late NostrDataRepository nostrRepository;
 
 late CommunitiesRepository communitiesRepository;
+
+late CommunitiesCubit communitiesCubit;
 
 late RoutingCubit routingCubit;
 

@@ -5,9 +5,11 @@ import 'dart:convert';
 import 'package:flutter/material.dart';
 import 'package:flutter_secure_storage/flutter_secure_storage.dart';
 import 'package:liquid_glass_widgets/liquid_glass_widgets.dart';
+import 'package:nostr_core_enhanced/models/models.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 import '../logic/theme_cubit/theme_cubit.dart';
+import '../models/community_settings.dart';
 import '../models/dm_history_cursor.dart';
 import '../models/filter_status.dart';
 import '../models/media_manager_data.dart';
@@ -85,7 +87,8 @@ class LocalDatabaseRepository {
   static const String _dmHistoryProgress = 'dm_history_progress';
   static const String _unsentEvents = 'unsent_events';
   static const String _unsentEventsPubkeys = 'unsent_events_pubkeys';
-  static const String _communityAutoSignIn = 'community_auto_sign_in';
+  static const String _communitySettings = 'community_settings';
+  static const String _communityRelayDocuments = 'community_relay_documents';
   static const String _previousNotes = 'previous_notes';
   static const String _unpaidNotes = 'unpaid_notes';
   static const String _appViewConfig = 'app_view_config';
@@ -754,26 +757,56 @@ class LocalDatabaseRepository {
     }
   }
 
-  Map<String, List<String>> getCommunityAutoSignIn() {
+  CommunitySettings getCommunitySettings(String pubkey) {
     try {
-      final data = _getPrefsData<String>(_communityAutoSignIn) ?? '';
+      final data = _getPrefsData<String>('${_communitySettings}_$pubkey') ?? '';
+
+      return data.isEmpty
+          ? const CommunitySettings()
+          : CommunitySettings.fromJson(
+              jsonDecode(data) as Map<String, dynamic>,
+            );
+    } catch (e) {
+      return const CommunitySettings();
+    }
+  }
+
+  Future<void> setCommunitySettings(
+    String pubkey,
+    CommunitySettings settings,
+  ) async {
+    await _setPrefsData(
+      '${_communitySettings}_$pubkey',
+      jsonEncode(settings.toJson()),
+    );
+  }
+
+  Map<String, GroupRelayDocument> getCommunityRelayDocuments() {
+    try {
+      final data = _getPrefsData<String>(_communityRelayDocuments) ?? '';
 
       if (data.isEmpty) {
         return {};
       }
 
       return (jsonDecode(data) as Map<String, dynamic>).map(
-        (pubkey, relays) => MapEntry(pubkey, List<String>.from(relays as List)),
+        (relay, document) => MapEntry(
+          relay,
+          GroupRelayDocument.fromJson(relay, document as Map<String, dynamic>),
+        ),
       );
     } catch (e) {
       return {};
     }
   }
 
-  Future<void> setCommunityAutoSignIn(
-    Map<String, List<String>> relaysByPubkey,
+  Future<void> setCommunityRelayDocuments(
+    Map<String, GroupRelayDocument> documents,
   ) async {
-    await _setPrefsData(_communityAutoSignIn, jsonEncode(relaysByPubkey));
+    await _setPrefsData(
+      _communityRelayDocuments,
+      jsonEncode(documents.map((relay, d) => MapEntry(relay, d.toJson()))),
+    );
   }
 
   /// DM Drafts

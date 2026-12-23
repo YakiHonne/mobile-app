@@ -12,6 +12,7 @@ import '../../logic/explore_packs_cubit/explore_packs_cubit.dart';
 import '../../models/packs_model.dart';
 import '../../routes/navigator.dart';
 import '../../utils/utils.dart';
+import '../explore_relays_view/explore_relays_view.dart';
 import '../profile_view/widgets/profile_fast_access.dart';
 import '../widgets/app_icon.dart';
 import '../widgets/classic_footer.dart';
@@ -37,7 +38,16 @@ class ExplorePacksView extends StatefulWidget {
 class _ExplorePacksViewState extends State<ExplorePacksView> {
   final refreshController = RefreshController();
   final scrollController = ScrollController();
-  bool isStarterPack = true;
+  ExploreTab selectedTab = ExploreTab.starterPacks;
+
+  bool get isStarterPack => selectedTab == ExploreTab.starterPacks;
+
+  void onTabSelected(BuildContext context, ExploreTab tab) {
+    setState(() => selectedTab = tab);
+    if (tab != ExploreTab.relayOrbits) {
+      context.read<ExplorePacksCubit>().getPacks(isStarterPack: isStarterPack);
+    }
+  }
 
   void onRefresh({required Function onInit}) {
     refreshController.resetNoData();
@@ -60,9 +70,17 @@ class _ExplorePacksViewState extends State<ExplorePacksView> {
     return BlocProvider(
       create: (context) => ExplorePacksCubit(),
       child: FluidScaffold(
-        title: context.t.followPacks.capitalizeFirst(),
-        description: context.t.followPacksDesc,
+        title: context.t.explore.capitalizeFirst(),
         body: Builder(builder: (context) {
+          final tabs = ExploreTabs(
+            selected: selectedTab,
+            onSelected: (tab) => onTabSelected(context, tab),
+          );
+
+          if (selectedTab == ExploreTab.relayOrbits) {
+            return ExploreRelaysView(header: tabs);
+          }
+
           return Padding(
             padding:
                 const EdgeInsets.symmetric(horizontal: kDefaultPadding / 2),
@@ -87,13 +105,7 @@ class _ExplorePacksViewState extends State<ExplorePacksView> {
                 builder: (context, state) {
                   return CustomScrollView(
                     slivers: [
-                      ExplorePacks(
-                        onStarterPackSelected: (sp) {
-                          setState(() {
-                            isStarterPack = sp;
-                          });
-                        },
-                      ),
+                      tabs,
                       if (state.isLoading)
                         SliverToBoxAdapter(
                           child: Padding(
@@ -495,23 +507,25 @@ class NoPacksAvailable extends StatelessWidget {
   }
 }
 
-class ExplorePacks extends HookWidget {
-  const ExplorePacks({super.key, required this.onStarterPackSelected});
+enum ExploreTab { starterPacks, mediaPacks, relayOrbits }
 
-  final Function(bool) onStarterPackSelected;
+class ExploreTabs extends StatelessWidget {
+  const ExploreTabs({
+    super.key,
+    required this.selected,
+    required this.onSelected,
+  });
+
+  final ExploreTab selected;
+  final ValueChanged<ExploreTab> onSelected;
 
   @override
   Widget build(BuildContext context) {
-    final types = useMemoized(
-      () {
-        return [
-          context.t.starterPacks,
-          context.t.mediaPacks,
-        ];
-      },
-    );
-
-    final selectedType = useState(types.first);
+    final titles = {
+      ExploreTab.starterPacks: context.t.starterPacks,
+      ExploreTab.mediaPacks: context.t.mediaPacks,
+      ExploreTab.relayOrbits: context.t.relayOrbits,
+    };
 
     // ponytail: the scaffold inset lives inside the bar instead of in a
     // preceding SliverPadding — a floating bar always returns to the viewport
@@ -542,24 +556,19 @@ class ExplorePacks extends HookWidget {
                   width: kDefaultPadding / 4,
                 ),
                 itemBuilder: (context, index) {
-                  final type = types[index];
+                  final tab = ExploreTab.values[index];
 
                   return TagContainer(
-                    title: type.capitalizeFirst(),
-                    isActive: selectedType.value == type,
+                    title: titles[tab]!.capitalizeFirst(),
+                    isActive: selected == tab,
                     style: Theme.of(context).textTheme.labelLarge,
                     onClick: () {
-                      selectedType.value = type;
-                      final isStarterPack = type == context.t.starterPacks;
-                      context
-                          .read<ExplorePacksCubit>()
-                          .getPacks(isStarterPack: isStarterPack);
-                      onStarterPackSelected.call(isStarterPack);
+                      onSelected(tab);
                       HapticFeedback.lightImpact();
                     },
                   );
                 },
-                itemCount: types.length,
+                itemCount: ExploreTab.values.length,
               ),
             ),
           ),

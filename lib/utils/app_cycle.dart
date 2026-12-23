@@ -55,6 +55,9 @@ class YakihonneCycle with WidgetsBindingObserver {
 Future<void> reset() async {
   await nc.forceReconnect();
 
+  unawaited(communitiesRepository.relays.reconnect());
+  communitiesRepository.retryUnsavedChanges();
+
   if (canSign()) {
     notificationsCubit.initNotifications(isRefresh: true);
     dmsCubit.query();

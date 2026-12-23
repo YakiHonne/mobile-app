@@ -26,6 +26,7 @@ enum MainViews {
   smartWidgets,
   articles,
   media,
+  communities,
   hidden,
 }
 

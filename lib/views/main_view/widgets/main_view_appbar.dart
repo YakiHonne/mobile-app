@@ -262,7 +262,8 @@ mixin _AppBarHelpers on StatelessWidget {
           onClicked: () {
             if (state.mainView == MainViews.leading ||
                 state.mainView == MainViews.articles ||
-                state.mainView == MainViews.media) {
+                state.mainView == MainViews.media ||
+                state.mainView == MainViews.communities) {
               YNavigator.pushPage(context, (context) => SearchView());
             } else if (state.mainView == MainViews.wallet) {
               doIfCanSign(
@@ -304,6 +305,39 @@ mixin _AppBarHelpers on StatelessWidget {
           backgroundColor: buttonBg,
           vd: -1,
         ),
+      if (state.mainView != MainViews.notifications) ...[
+        const SizedBox(width: kDefaultPadding / 8),
+        BlocBuilder<NotificationsCubit, NotificationsState>(
+          builder: (context, notiState) => Stack(
+            children: [
+              CustomIconButton(
+                key: TourKeys.notifications,
+                onClicked: () {
+                  context
+                      .read<MainCubit>()
+                      .updateIndex(MainViews.notifications);
+                  notificationsCubit.markRead();
+                },
+                icon: FeatureIcons.notification,
+                size: 20,
+                borderColor: Theme.of(context).dividerColor,
+                backgroundColor: buttonBg,
+                vd: -1,
+              ),
+              if (!notiState.isRead && canSign())
+                PositionedDirectional(
+                  top: 8,
+                  end: 8,
+                  child: DotContainer(
+                    color: Theme.of(context).primaryColor,
+                    isNotMarging: true,
+                    size: 8,
+                  ),
+                ),
+            ],
+          ),
+        ),
+      ],
       const SizedBox(width: kDefaultPadding / 2),
     ];
   }
@@ -325,6 +359,8 @@ mixin _AppBarHelpers on StatelessWidget {
       return context.t.wallet.capitalizeFirst();
     } else if (mainView == MainViews.smartWidgets) {
       return context.t.smartWidgets.capitalizeFirst();
+    } else if (mainView == MainViews.communities) {
+      return context.t.cmTitle;
     } else {
       return context.t.settings.capitalizeFirst();
     }
@@ -581,6 +617,7 @@ class MainViewAppBar extends StatelessWidget
     return state.mainView == MainViews.uncensoredNotes ||
         state.mainView == MainViews.dms ||
         state.mainView == MainViews.notifications ||
+        state.mainView == MainViews.communities ||
         state.mainView == MainViews.smartWidgets;
   }
 }

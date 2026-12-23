@@ -3,6 +3,7 @@ import 'package:tutorial_coach_mark/tutorial_coach_mark.dart';
 
 import '../../../utils/utils.dart';
 import '../../widgets/fluid_blur_container.dart';
+import 'bottom_navigation_bar.dart';
 
 /// Targets for the spotlight tour. Only one of the normal/fluid variants of the
 /// app bar and nav bar is ever mounted, so the same key is safe on both.
@@ -11,7 +12,7 @@ class TourKeys {
   static final title = GlobalKey();
   static final search = GlobalKey();
   static final home = GlobalKey();
-  static final media = GlobalKey();
+  static final communities = GlobalKey();
   static final wallet = GlobalKey();
   static final dms = GlobalKey();
   static final notifications = GlobalKey();
@@ -86,7 +87,7 @@ List<_Step> _steps(BuildContext context) {
         t.tourNotifications,
         circle: true),
     _Step(TourKeys.home, t.home.capitalizeFirst(), t.tourHome, circle: true),
-    _Step(TourKeys.media, t.media.capitalizeFirst(), t.tourMedia, circle: true),
+    _Step(TourKeys.communities, t.cmTitle, t.cmTour, circle: true),
     _Step(TourKeys.create, t.tourCreateTitle, t.tourCreate, circle: true),
     _Step(TourKeys.wallet, t.wallet.capitalizeFirst(), t.tourWallet,
         circle: true),
@@ -119,7 +120,8 @@ List<_Step> _glassNavSteps(BuildContext context) {
   final contentY = origin.dy + vPad;
   final contentW = box.size.width - hPad * 2;
 
-  final perTab = (contentW - barHeight - spacing) / 4;
+  final perTab =
+      (contentW - barHeight - spacing) / kGlassNavigationViews.length;
 
   Rect tab(int i) => Rect.fromLTWH(
         contentX + i * perTab,
@@ -146,8 +148,8 @@ List<_Step> _glassNavSteps(BuildContext context) {
     ),
     _Step.position(
       TargetPosition(tab(1).size, tab(1).topLeft),
-      t.media.capitalizeFirst(),
-      t.tourMedia,
+      t.cmTitle,
+      t.cmTour,
       circle: true,
     ),
     _Step.position(

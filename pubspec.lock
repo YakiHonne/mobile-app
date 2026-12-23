@@ -1772,8 +1772,8 @@ packages:
     dependency: "direct main"
     description:
       path: "."
-      ref: "50feaa400c6c20971257b40e1d88f0931368faaf"
-      resolved-ref: "50feaa400c6c20971257b40e1d88f0931368faaf"
+      ref: "88f2a1e92771995d20ad0dec302a4ce04d11e089"
+      resolved-ref: "88f2a1e92771995d20ad0dec302a4ce04d11e089"
       url: "https://github.com/YakiHonne/nostr_core_enhanced.git"
     source: git
     version: "1.0.0+1"
