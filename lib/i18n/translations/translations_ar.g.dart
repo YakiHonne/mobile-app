@@ -2568,6 +2568,8 @@ class TranslationsAr extends Translations {
 	@override String get cmNoPinsDesc => 'اضغط مطولًا على رسالة في الدردشة لتثبيتها.';
 	@override String get cmUnpinned => 'تمت إزالة التثبيت';
 	@override String get cmNotAllowed => 'لا يمكنك فعل ذلك. ربما تغيّر دورك.';
+	@override String get premiumPostNotice => 'سيرى المشتركون لديك فقط هذا المنشور. يمكن لمن لديه رابط الملف المباشر فتح الملف.';
+	@override String get premiumMediaEmpty => 'لا توجد صور أو فيديوهات مميزة بعد من صناع المحتوى الذين تشترك معهم';
 }
 
 /// The flat map containing all translations for locale <ar>.
@@ -5139,6 +5141,8 @@ extension on TranslationsAr {
 			'cmNoPinsDesc' => 'اضغط مطولًا على رسالة في الدردشة لتثبيتها.',
 			'cmUnpinned' => 'تمت إزالة التثبيت',
 			'cmNotAllowed' => 'لا يمكنك فعل ذلك. ربما تغيّر دورك.',
+			'premiumPostNotice' => 'سيرى المشتركون لديك فقط هذا المنشور. يمكن لمن لديه رابط الملف المباشر فتح الملف.',
+			'premiumMediaEmpty' => 'لا توجد صور أو فيديوهات مميزة بعد من صناع المحتوى الذين تشترك معهم',
 			_ => null,
 		};
 	}

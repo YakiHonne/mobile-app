@@ -14,6 +14,7 @@ import '../../common/notifications/notification_helper.dart';
 import '../../common/notifications/push_core.dart';
 import '../../models/app_models/diverse_functions.dart';
 import '../../repositories/nostr_functions_repository.dart';
+import '../../repositories/premium_media.dart';
 import '../../utils/utils.dart';
 
 part 'notifications_state.dart';
@@ -241,7 +242,11 @@ class NotificationsCubit extends Cubit<NotificationsState> {
 
       final events = await NostrFunctionsRepository.getEventsAsync(
         pubkeys: pubkeys,
-        kinds: [EventKind.TEXT_NOTE, EventKind.LONG_FORM],
+        kinds: [
+          EventKind.TEXT_NOTE,
+          EventKind.LONG_FORM,
+          ...PremiumMedia.kinds,
+        ],
         relays: writeRelays.toList(),
         source: EventsSource.all,
       );

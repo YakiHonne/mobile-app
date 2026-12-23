@@ -13,6 +13,7 @@ import '../../common/common_regex.dart';
 import '../../common/media_handler/media_handler.dart';
 import '../../models/app_models/diverse_functions.dart';
 import '../../repositories/nostr_functions_repository.dart';
+import '../../repositories/premium_media.dart';
 import '../../utils/bot_toast_util.dart';
 import '../../utils/utils.dart';
 
@@ -31,6 +32,11 @@ class AddMediaCubit extends Cubit<AddMediaState> {
     }
   }
 
+  Future<void> loadPremiumRelays() async {
+    final relays = await premiumMedia.publishRelays();
+    _safeEmit(state.copyWith(premiumRelays: relays));
+  }
+
   Future<void> addMedia({
     required File media,
     required bool isVideo,
@@ -40,8 +46,15 @@ class AddMediaCubit extends Cubit<AddMediaState> {
     required String imageLink,
     required EventSigner signer,
     required Function(Event)? onSuccess,
+    bool isPremium = false,
   }) async {
     if (state.status != PublishMediaStatus.idle) {
+      return;
+    }
+
+    final premiumRelays = state.premiumRelays;
+    if (isPremium && premiumRelays.isEmpty) {
+      BotToastUtils.showUnreachableRelaysError();
       return;
     }
 
@@ -146,6 +159,7 @@ class AddMediaCubit extends Cubit<AddMediaState> {
             ['content-warning', ''],
             ['L', 'content-warning']
           ],
+          if (isPremium) ...PremiumMedia.tags,
         ],
       );
 
@@ -156,11 +170,13 @@ class AddMediaCubit extends Cubit<AddMediaState> {
         _safeEmit(state.copyWith(status: PublishMediaStatus.publishing));
       }
 
-      final isSuccessful = await NostrFunctionsRepository.sendEvent(
-        event: event,
-        setProgress: false,
-        relays: currentUserRelayList.writes,
-      );
+      final isSuccessful = isPremium
+          ? await premiumMedia.publish(event, premiumRelays)
+          : await NostrFunctionsRepository.sendEvent(
+              event: event,
+              setProgress: false,
+              relays: currentUserRelayList.writes,
+            );
 
       if (isSuccessful) {
         onSuccess?.call(event);

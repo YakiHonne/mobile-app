@@ -57,7 +57,10 @@ class VideoModel extends Equatable implements BaseEventModel {
     required this.contentWarning,
     required this.relays,
     required this.stringifiedEvent,
+    this.isPremium = false,
   });
+
+  final bool isPremium;
 
   String getId() => isRepleaceableVideo() ? identifier : id;
 
@@ -193,6 +196,7 @@ class VideoModel extends Equatable implements BaseEventModel {
       contentWarning: contentWarning,
       relays: relay != null ? {relay} : {},
       stringifiedEvent: e.toJsonString(),
+      isPremium: getPremiumStatus(e),
     );
   }
 
@@ -241,6 +245,7 @@ class VideoModel extends Equatable implements BaseEventModel {
       relays: relays ?? this.relays,
       fallbackUrls: fallbackUrls ?? this.fallbackUrls,
       stringifiedEvent: stringifiedEvent ?? this.stringifiedEvent,
+      isPremium: isPremium,
     );
   }
 
@@ -266,6 +271,7 @@ class VideoModel extends Equatable implements BaseEventModel {
         contentWarning,
         relays,
         fallbackUrls,
+        isPremium,
       ];
 
   Map<String, dynamic> toMap() {
@@ -290,6 +296,7 @@ class VideoModel extends Equatable implements BaseEventModel {
       'contentWarning': contentWarning,
       'relays': relays.toList(),
       'stringifiedEvent': stringifiedEvent,
+      'isPremium': isPremium,
       'fallbackUrls': fallbackUrls,
     };
   }
@@ -325,6 +332,7 @@ class VideoModel extends Equatable implements BaseEventModel {
         map['relays'],
       ),
       stringifiedEvent: map['stringifiedEvent'] as String? ?? '',
+      isPremium: map['isPremium'] as bool? ?? false,
       fallbackUrls: List<String>.from(map['fallbackUrls'] ?? []),
     );
   }

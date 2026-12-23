@@ -1,4 +1,6 @@
 // ignore_for_file: public_member_api_docs, sort_constructors_first
+import 'dart:async';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_hooks/flutter_hooks.dart';
@@ -7,10 +9,12 @@ import 'package:nostr_core_enhanced/models/app_shared_settings.dart';
 import 'package:nostr_core_enhanced/nostr/nips/nip_033.dart';
 
 import '../../../logic/app_settings_manager_cubit/app_settings_manager_cubit.dart';
+import '../../../logic/creator_subscriptions_cubit/creator_subscriptions_cubit.dart';
 import '../../../logic/packs_settings_cubit/packs_settings_cubit.dart';
 import '../../../logic/relay_info_cubit/relay_info_cubit.dart';
 import '../../../models/app_models/diverse_functions.dart';
 import '../../../models/packs_model.dart';
+import '../../../repositories/premium_media.dart';
 import '../../../routes/navigator.dart';
 import '../../../utils/utils.dart';
 import '../../explore_packs_view/explore_packs_view.dart';
@@ -63,6 +67,10 @@ class AppSourcesList extends HookWidget {
           if (sourceWidget != null) {
             widgets.add(sourceWidget);
           }
+        }
+
+        if (viewType == ViewDataTypes.media) {
+          widgets.add(const PremiumDiscoverOption());
         }
 
         widgets.addAll([
@@ -617,6 +625,58 @@ class CommunityDiscoverList extends StatelessWidget {
   }
 }
 
+class PremiumDiscoverOption extends HookWidget {
+  const PremiumDiscoverOption({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    useEffect(
+      () {
+        if (canSign()) {
+          unawaited(Future.microtask(creatorSubscriptionsCubit.fetch));
+        }
+        return null;
+      },
+      const [],
+    );
+
+    return BlocBuilder<CreatorSubscriptionsCubit, CreatorSubscriptionsState>(
+      bloc: creatorSubscriptionsCubit,
+      builder: (context, state) {
+        final isSelected =
+            appSettingsManagerCubit.state.selectedMediaSource.value ==
+                premiumSource;
+        if (!isSelected && !state.subscriptions.any((s) => s.isActive)) {
+          return const SizedBox.shrink();
+        }
+        return Padding(
+          padding: const EdgeInsets.only(top: kDefaultPadding / 3),
+          child: CommunityOptionContainer(
+            communityOption: MapEntry(
+              premiumSource,
+              CommunityFeedOption(
+                name: premiumSource,
+                enabled: true,
+                index: 0,
+                id: premiumSource,
+              ),
+            ),
+            isSelected: isSelected,
+            useIsFluid: true,
+            onClick: () {
+              appSettingsManagerCubit.setSource(
+                source: const MapEntry(premiumSource, premiumSource),
+                viewType: ViewDataTypes.media,
+              );
+              YNavigator.pop(context);
+            },
+          ),
+        );
+      },
+    );
+  }
+}
+
 class CommunityOptionContainer extends StatelessWidget {
   const CommunityOptionContainer({
     super.key,
@@ -714,6 +774,8 @@ IconData getSourceIcon(String name) {
     return LucideIcons.highlighter;
   } else if (name == SOURCE_WIDGETS) {
     return FeatureIcons.smartWidget;
+  } else if (name == premiumSource) {
+    return LucideIcons.crown;
   }
 
   return FeatureIcons.globe;
@@ -740,6 +802,8 @@ String getSourceName({required String name, BuildContext? context}) {
     return ctx.t.highlights;
   } else if (name == SOURCE_WIDGETS) {
     return ctx.t.widgets;
+  } else if (name == premiumSource) {
+    return ctx.t.premium;
   }
 
   return name;

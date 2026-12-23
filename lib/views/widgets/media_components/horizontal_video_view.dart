@@ -23,6 +23,7 @@ import '../fluid_blur_container.dart';
 import '../fluid_sheet.dart';
 import '../link_previewer.dart';
 import '../no_content_widgets.dart';
+import '../premium_mark.dart';
 import '../profile_picture.dart';
 import '../subscription_badge_view.dart';
 import 'horizontal_video_container.dart';
@@ -527,6 +528,10 @@ class HorizontalVideoView extends HookWidget {
             const SizedBox.shrink(),
           const SizedBox(width: kDefaultPadding / 4),
           SubscriptionBadgeView(pubkey: metadata.pubkey, size: 16),
+          if (video.isPremium) ...[
+            const SizedBox(width: kDefaultPadding / 4),
+            const PremiumMark(),
+          ],
         ],
       ),
     );

@@ -10,6 +10,7 @@ import '../../models/picture_model.dart';
 import '../../models/video_model.dart';
 import '../../utils/utils.dart';
 import '../widgets/content_published_modal.dart';
+import '../widgets/premium_mark.dart';
 import 'add_content_main_views/add_article_main_view.dart';
 import 'widgets/add_content_appbar.dart';
 import 'widgets/add_media_bottom_navigation_bar.dart';
@@ -31,6 +32,10 @@ class AddMediaView extends HookWidget {
     final isVideo = useState<bool>(false);
     final isSensitive = useState<bool>(false);
     final signer = useState(currentSigner!);
+    final wantsPremium = useState<bool>(false);
+    final isOwnAccount =
+        signer.value.getPublicKey() == currentSigner?.getPublicKey();
+    final isPremium = wantsPremium.value && isOwnAccount;
 
     final components = <Widget>[];
 
@@ -59,6 +64,7 @@ class AddMediaView extends HookWidget {
                       dimensions: dimensions.value,
                       signer: signer.value,
                       isSensitive: isSensitive.value,
+                      isPremium: isPremium,
                       onSuccess: (e) {
                         Navigator.pop(context);
 
@@ -91,8 +97,15 @@ class AddMediaView extends HookWidget {
       ),
     );
 
+    if (isPremium && media.value != null) {
+      components.add(const PremiumPostNotice());
+    }
+
     components.add(
       AddMediaBottomNavigationBar(
+        isPremium: isPremium,
+        onPremiumChanged:
+            isOwnAccount ? (value) => wantsPremium.value = value : null,
         isVideo: isVideo,
         media: media,
         description: description,
@@ -106,7 +119,8 @@ class AddMediaView extends HookWidget {
     );
 
     return BlocProvider(
-      create: (context) => AddMediaCubit(),
+      create: (context) => AddMediaCubit()..loadPremiumRelays(),
+      lazy: false,
       child: Scaffold(
         backgroundColor: Theme.of(context).scaffoldBackgroundColor,
         body: Column(

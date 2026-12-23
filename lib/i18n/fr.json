@@ -2527,5 +2527,7 @@
   "cmNoPins": "Rien n'est épinglé",
   "cmNoPinsDesc": "Appuyez longuement sur un message du chat pour l'épingler.",
   "cmUnpinned": "Désépinglé",
-  "cmNotAllowed": "Vous ne pouvez pas faire cela. Votre rôle a peut-être changé."
+  "cmNotAllowed": "Vous ne pouvez pas faire cela. Votre rôle a peut-être changé.",
+  "premiumPostNotice": "Seuls vos abonnés verront cette publication. Toute personne ayant le lien direct du fichier peut quand même l'ouvrir.",
+  "premiumMediaEmpty": "Pas encore de photos ni de vidéos premium des créateurs auxquels vous êtes abonné"
 }

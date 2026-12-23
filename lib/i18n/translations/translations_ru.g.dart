@@ -2568,6 +2568,8 @@ class TranslationsRu extends Translations {
 	@override String get cmNoPinsDesc => 'Удерживайте сообщение в чате, чтобы закрепить его.';
 	@override String get cmUnpinned => 'Откреплено';
 	@override String get cmNotAllowed => 'Это действие вам недоступно. Возможно, ваша роль изменилась.';
+	@override String get premiumPostNotice => 'Эту публикацию увидят только ваши подписчики. Но файл откроется у любого, у кого есть прямая ссылка на него.';
+	@override String get premiumMediaEmpty => 'Пока нет премиум-фото и видео от авторов, на которых вы подписаны';
 }
 
 /// The flat map containing all translations for locale <ru>.
@@ -5139,6 +5141,8 @@ extension on TranslationsRu {
 			'cmNoPinsDesc' => 'Удерживайте сообщение в чате, чтобы закрепить его.',
 			'cmUnpinned' => 'Откреплено',
 			'cmNotAllowed' => 'Это действие вам недоступно. Возможно, ваша роль изменилась.',
+			'premiumPostNotice' => 'Эту публикацию увидят только ваши подписчики. Но файл откроется у любого, у кого есть прямая ссылка на него.',
+			'premiumMediaEmpty' => 'Пока нет премиум-фото и видео от авторов, на которых вы подписаны',
 			_ => null,
 		};
 	}

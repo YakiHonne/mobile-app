@@ -112,6 +112,7 @@ class VerticalVideoView extends HookWidget {
           right: kDefaultPadding / 2,
           child: MediaInfoColumn(
             pubkey: video.pubkey,
+            isPremium: video.isPremium,
             title: video.title,
             content: video.summary,
             createdAt: video.createdAt,

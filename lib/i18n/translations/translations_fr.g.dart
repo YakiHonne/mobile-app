@@ -2568,6 +2568,8 @@ class TranslationsFr extends Translations {
 	@override String get cmNoPinsDesc => 'Appuyez longuement sur un message du chat pour l\'épingler.';
 	@override String get cmUnpinned => 'Désépinglé';
 	@override String get cmNotAllowed => 'Vous ne pouvez pas faire cela. Votre rôle a peut-être changé.';
+	@override String get premiumPostNotice => 'Seuls vos abonnés verront cette publication. Toute personne ayant le lien direct du fichier peut quand même l\'ouvrir.';
+	@override String get premiumMediaEmpty => 'Pas encore de photos ni de vidéos premium des créateurs auxquels vous êtes abonné';
 }
 
 /// The flat map containing all translations for locale <fr>.
@@ -5139,6 +5141,8 @@ extension on TranslationsFr {
 			'cmNoPinsDesc' => 'Appuyez longuement sur un message du chat pour l\'épingler.',
 			'cmUnpinned' => 'Désépinglé',
 			'cmNotAllowed' => 'Vous ne pouvez pas faire cela. Votre rôle a peut-être changé.',
+			'premiumPostNotice' => 'Seuls vos abonnés verront cette publication. Toute personne ayant le lien direct du fichier peut quand même l\'ouvrir.',
+			'premiumMediaEmpty' => 'Pas encore de photos ni de vidéos premium des créateurs auxquels vous êtes abonné',
 			_ => null,
 		};
 	}

@@ -9,6 +9,7 @@ import '../../logic/media_cubit/media_cubit.dart';
 import '../../models/flash_news_model.dart';
 import '../../models/picture_model.dart';
 import '../../models/video_model.dart';
+import '../../repositories/premium_media.dart';
 import '../../routes/navigator.dart';
 import '../../utils/utils.dart';
 import '../gallery_view/gallery_view.dart';
@@ -20,6 +21,7 @@ import '../widgets/content_placeholder.dart';
 import '../widgets/empty_list.dart';
 import '../widgets/fluid_source_filter_row.dart';
 import '../widgets/media_components/picture_view.dart';
+import '../widgets/premium_mark.dart';
 
 class MediaView extends StatefulWidget {
   const MediaView(
@@ -101,7 +103,11 @@ class _MediaViewState extends State<MediaView> {
                     else if (state.content.isEmpty)
                       SliverToBoxAdapter(
                         child: EmptyList(
-                          description: context.t.media,
+                          description: appSettingsManagerCubit
+                                      .state.selectedMediaSource.value ==
+                                  premiumSource
+                              ? context.t.premiumMediaEmpty
+                              : context.t.media,
                           icon: FeatureIcons.videoGallery,
                         ),
                       )
@@ -209,17 +215,23 @@ class MediaGrid extends StatelessWidget {
                 positionInPattern == 0 || positionInPattern == 7;
 
             if (item is PictureModel) {
-              return PictureWidget(item: item);
+              return PremiumMarkedTile(
+                isPremium: item.isPremium,
+                child: PictureWidget(item: item),
+              );
             }
 
             final video = item as VideoModel;
 
-            return VideoWidget(
-              video: video,
-              isLargeTile: isLargeTile,
-              loadVideos: loadVideos,
-              autoPlay: autoPlay,
-              itemUrl: item.url,
+            return PremiumMarkedTile(
+              isPremium: video.isPremium,
+              child: VideoWidget(
+                video: video,
+                isLargeTile: isLargeTile,
+                loadVideos: loadVideos,
+                autoPlay: autoPlay,
+                itemUrl: item.url,
+              ),
             );
           },
           childCount: sortedContent.length,

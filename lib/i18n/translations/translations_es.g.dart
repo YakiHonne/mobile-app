@@ -2568,6 +2568,8 @@ class TranslationsEs extends Translations {
 	@override String get cmNoPinsDesc => 'Mantén pulsado un mensaje del chat para fijarlo.';
 	@override String get cmUnpinned => 'Ya no está fijado';
 	@override String get cmNotAllowed => 'No puedes hacer esto. Puede que tu rol haya cambiado.';
+	@override String get premiumPostNotice => 'Solo tus suscriptores verán esta publicación. Quien tenga el enlace directo al archivo podrá abrirlo.';
+	@override String get premiumMediaEmpty => 'Aún no hay fotos ni vídeos premium de los creadores a los que te suscribes';
 }
 
 /// The flat map containing all translations for locale <es>.
@@ -5139,6 +5141,8 @@ extension on TranslationsEs {
 			'cmNoPinsDesc' => 'Mantén pulsado un mensaje del chat para fijarlo.',
 			'cmUnpinned' => 'Ya no está fijado',
 			'cmNotAllowed' => 'No puedes hacer esto. Puede que tu rol haya cambiado.',
+			'premiumPostNotice' => 'Solo tus suscriptores verán esta publicación. Quien tenga el enlace directo al archivo podrá abrirlo.',
+			'premiumMediaEmpty' => 'Aún no hay fotos ni vídeos premium de los creadores a los que te suscribes',
 			_ => null,
 		};
 	}

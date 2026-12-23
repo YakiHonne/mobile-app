@@ -2527,5 +2527,7 @@
   "cmNoPins": "Nada fixado",
   "cmNoPinsDesc": "Segure uma mensagem no chat para fixá-la.",
   "cmUnpinned": "Desafixado",
-  "cmNotAllowed": "Você não pode fazer isso. Sua função pode ter mudado."
+  "cmNotAllowed": "Você não pode fazer isso. Sua função pode ter mudado.",
+  "premiumPostNotice": "Só seus assinantes verão esta publicação. Quem tiver o link direto do arquivo ainda pode abri-lo.",
+  "premiumMediaEmpty": "Ainda não há fotos nem vídeos premium dos criadores que você assina"
 }

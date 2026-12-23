@@ -2527,5 +2527,7 @@
   "cmNoPins": "Nothing is pinned",
   "cmNoPinsDesc": "Hold a message in the chat to pin it.",
   "cmUnpinned": "Unpinned",
-  "cmNotAllowed": "You can't do this. Your role may have changed."
+  "cmNotAllowed": "You can't do this. Your role may have changed.",
+  "premiumPostNotice": "Only your subscribers will see this post. Anyone who has the direct file link can still open the file.",
+  "premiumMediaEmpty": "No premium pictures or videos yet from the creators you subscribe to"
 }

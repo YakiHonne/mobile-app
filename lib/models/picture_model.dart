@@ -188,7 +188,10 @@ class PictureModel extends Equatable implements BaseEventModel {
     required this.languageCode,
     required this.relays,
     required this.stringifiedEvent,
+    this.isPremium = false,
   });
+
+  final bool isPremium;
 
   bool get hasContentWarning => contentWarningReason.isNotEmpty;
 
@@ -311,6 +314,7 @@ class PictureModel extends Equatable implements BaseEventModel {
       languageCode: languageCode,
       relays: relay != null ? {relay} : {},
       stringifiedEvent: e.toJsonString(),
+      isPremium: getPremiumStatus(e),
     );
   }
 
@@ -351,6 +355,7 @@ class PictureModel extends Equatable implements BaseEventModel {
       languageCode: languageCode ?? this.languageCode,
       relays: relays ?? this.relays,
       stringifiedEvent: stringifiedEvent ?? this.stringifiedEvent,
+      isPremium: isPremium,
     );
   }
 
@@ -372,6 +377,7 @@ class PictureModel extends Equatable implements BaseEventModel {
         geohash,
         languageCode,
         relays,
+        isPremium,
       ];
 
   Map<String, dynamic> toMap() {
@@ -393,6 +399,7 @@ class PictureModel extends Equatable implements BaseEventModel {
       'languageCode': languageCode,
       'relays': relays.toList(),
       'stringifiedEvent': stringifiedEvent,
+      'isPremium': isPremium,
     };
   }
 
@@ -421,6 +428,7 @@ class PictureModel extends Equatable implements BaseEventModel {
       languageCode: map['languageCode'] as String? ?? '',
       relays: Set<String>.from(map['relays'] ?? []),
       stringifiedEvent: map['stringifiedEvent'] as String? ?? '',
+      isPremium: map['isPremium'] as bool? ?? false,
     );
   }
 

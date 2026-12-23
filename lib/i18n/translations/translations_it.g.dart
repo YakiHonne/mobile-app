@@ -2568,6 +2568,8 @@ class TranslationsIt extends Translations {
 	@override String get cmNoPinsDesc => 'Tieni premuto un messaggio nella chat per fissarlo.';
 	@override String get cmUnpinned => 'Non più fissato';
 	@override String get cmNotAllowed => 'Non puoi farlo. Il tuo ruolo potrebbe essere cambiato.';
+	@override String get premiumPostNotice => 'Solo i tuoi abbonati vedranno questo post. Chi ha il link diretto al file può comunque aprirlo.';
+	@override String get premiumMediaEmpty => 'Ancora nessuna foto o video premium dai creator a cui sei abbonato';
 }
 
 /// The flat map containing all translations for locale <it>.
@@ -5139,6 +5141,8 @@ extension on TranslationsIt {
 			'cmNoPinsDesc' => 'Tieni premuto un messaggio nella chat per fissarlo.',
 			'cmUnpinned' => 'Non più fissato',
 			'cmNotAllowed' => 'Non puoi farlo. Il tuo ruolo potrebbe essere cambiato.',
+			'premiumPostNotice' => 'Solo i tuoi abbonati vedranno questo post. Chi ha il link diretto al file può comunque aprirlo.',
+			'premiumMediaEmpty' => 'Ancora nessuna foto o video premium dai creator a cui sei abbonato',
 			_ => null,
 		};
 	}

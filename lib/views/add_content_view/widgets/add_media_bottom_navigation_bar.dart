@@ -35,8 +35,12 @@ class AddMediaBottomNavigationBar extends HookWidget {
     required this.thumbnail,
     required this.isSensitive,
     required this.onMediaSelected,
+    this.isPremium = false,
+    this.onPremiumChanged,
   });
 
+  final bool isPremium;
+  final ValueChanged<bool>? onPremiumChanged;
   final ValueNotifier<File?> media;
   final ValueNotifier<bool> isVideo;
   final ValueNotifier<String> description;
@@ -47,7 +51,9 @@ class AddMediaBottomNavigationBar extends HookWidget {
   @override
   Widget build(BuildContext context) {
     return BlocBuilder<AddMediaCubit, AddMediaState>(
-      buildWhen: (previous, current) => previous.status != current.status,
+      buildWhen: (previous, current) =>
+          previous.status != current.status ||
+          previous.premiumRelays != current.premiumRelays,
       builder: (context, state) {
         return Container(
           padding: EdgeInsets.only(
@@ -67,6 +73,10 @@ class AddMediaBottomNavigationBar extends HookWidget {
                       thumbnail: thumbnail,
                       isSensitive: isSensitive,
                       description: description,
+                      isPremium: isPremium,
+                      onPremiumChanged: state.premiumRelays.isEmpty
+                          ? null
+                          : onPremiumChanged,
                     )
                   : MediaDataRow(
                       isVideo: isVideo,
@@ -157,8 +167,12 @@ class MediaOptionsRow extends StatelessWidget {
     required this.thumbnail,
     required this.isSensitive,
     required this.description,
+    this.isPremium = false,
+    this.onPremiumChanged,
   });
 
+  final bool isPremium;
+  final ValueChanged<bool>? onPremiumChanged;
   final ValueNotifier<bool> isVideo;
   final ValueNotifier<File?> media;
   final Function(File p1, bool p2) onMediaSelected;
@@ -378,6 +392,39 @@ class MediaOptionsRow extends StatelessWidget {
             ),
           ),
         ),
+        if (onPremiumChanged != null) ...[
+          const SizedBox(width: kDefaultPadding / 4),
+          Semantics(
+            button: true,
+            enabled: true,
+            toggled: isPremium,
+            label: context.t.premium,
+            child: GestureDetector(
+              onTap: () => onPremiumChanged!(!isPremium),
+              child: Container(
+                width: 45,
+                height: 45,
+                decoration: BoxDecoration(
+                  shape: BoxShape.circle,
+                  color: isPremium
+                      ? kPremiumColor
+                      : Theme.of(context).scaffoldBackgroundColor,
+                  border: Border.all(
+                    color: isPremium
+                        ? kPremiumColor
+                        : Theme.of(context).primaryColorDark,
+                  ),
+                ),
+                alignment: Alignment.center,
+                child: Icon(
+                  LucideIcons.crown,
+                  size: 22,
+                  color: isPremium ? kBlack : Theme.of(context).primaryColorDark,
+                ),
+              ),
+            ),
+          ),
+        ],
         const Spacer(),
         GestureDetector(
           onTap: () async {

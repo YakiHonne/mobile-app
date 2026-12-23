@@ -2568,6 +2568,8 @@ class TranslationsZh extends Translations {
 	@override String get cmNoPinsDesc => '长按聊天中的消息即可置顶。';
 	@override String get cmUnpinned => '已取消置顶';
 	@override String get cmNotAllowed => '你无法执行此操作，你的角色可能已更改。';
+	@override String get premiumPostNotice => '只有你的订阅者能看到此帖子，但拥有文件直接链接的人仍可打开该文件。';
+	@override String get premiumMediaEmpty => '你订阅的创作者还没有发布付费图片或视频';
 }
 
 /// The flat map containing all translations for locale <zh>.
@@ -5139,6 +5141,8 @@ extension on TranslationsZh {
 			'cmNoPinsDesc' => '长按聊天中的消息即可置顶。',
 			'cmUnpinned' => '已取消置顶',
 			'cmNotAllowed' => '你无法执行此操作，你的角色可能已更改。',
+			'premiumPostNotice' => '只有你的订阅者能看到此帖子，但拥有文件直接链接的人仍可打开该文件。',
+			'premiumMediaEmpty' => '你订阅的创作者还没有发布付费图片或视频',
 			_ => null,
 		};
 	}

@@ -1,6 +1,16 @@
 // ignore_for_file: public_member_api_docs, sort_constructors_first
 part of 'profile_cubit.dart';
 
+enum PremiumContentType {
+  notes([EventKind.TEXT_NOTE]),
+  articles([EventKind.LONG_FORM]),
+  media(PremiumMedia.kinds);
+
+  const PremiumContentType(this.kinds);
+
+  final List<int> kinds;
+}
+
 class ProfileState extends Equatable {
   final ProfileStatus profileStatus;
   final bool isLoading;

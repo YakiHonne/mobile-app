@@ -12,6 +12,7 @@ import '../../models/app_models/diverse_functions.dart';
 import '../../models/creator_subscription_models.dart';
 import '../../repositories/http_functions_repository.dart';
 import '../../repositories/nostr_functions_repository.dart';
+import '../../repositories/premium_media.dart';
 import '../../utils/bot_toast_util.dart';
 import '../../utils/utils.dart';
 
@@ -111,11 +112,10 @@ class ProfileCubit extends Cubit<ProfileState> {
   ProfileData currentProfileData = ProfileData.notes;
   int? lastRawCreatedAt;
 
-  /// Premium tab only — `false` fetches its notes, `true` fetches its articles.
-  bool premiumArticlesOnly = false;
+  PremiumContentType premiumContentType = PremiumContentType.notes;
 
-  Future<void> setPremiumArticlesOnly(bool value) {
-    premiumArticlesOnly = value;
+  Future<void> setPremiumContentType(PremiumContentType value) {
+    premiumContentType = value;
 
     return getUserInfos(profileData: ProfileData.premium);
   }
@@ -436,7 +436,7 @@ class ProfileCubit extends Cubit<ProfileState> {
               EventKind.SMART_WIDGET_ENH,
             if (profileData == ProfileData.articles) EventKind.LONG_FORM,
             if (profileData == ProfileData.premium)
-              premiumArticlesOnly ? EventKind.LONG_FORM : EventKind.TEXT_NOTE,
+              ...premiumContentType.kinds,
           ],
           pTags: profileData == ProfileData.mentions ? [pubkey] : null,
           pubkeys: profileData == ProfileData.mentions ||

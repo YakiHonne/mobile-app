@@ -26,6 +26,7 @@ import '../../widgets/fluid_pull_down_button.dart';
 import '../../widgets/media_components/horizontal_video_view.dart';
 import '../../widgets/media_components/picture_view.dart';
 import '../../widgets/media_components/vertical_video_view.dart';
+import '../../widgets/premium_mark.dart';
 import '../../widgets/tag_container.dart';
 
 final profileDataList = [
@@ -214,10 +215,12 @@ class ProfileMedia extends StatelessWidget {
     super.key,
     required this.profileData,
     required this.onProfileDataChanged,
+    this.showFilters = true,
   });
 
   final ProfileData profileData;
   final Function(ProfileData) onProfileDataChanged;
+  final bool showFilters;
 
   @override
   Widget build(BuildContext context) {
@@ -225,7 +228,7 @@ class ProfileMedia extends StatelessWidget {
 
     return SliverMainAxisGroup(
       slivers: [
-        if (!fluid)
+        if (!fluid && showFilters)
           SliverPadding(
             padding: const EdgeInsets.all(kDefaultPadding / 2),
             sliver: SliverAppBar(
@@ -274,7 +277,7 @@ class ProfileMedia extends StatelessWidget {
             child: SizedBox(height: kDefaultPadding / 4),
           ),
         _mediaGridDelegate(context: context, fluid: fluid),
-        if (fluid)
+        if (fluid || !showFilters)
           const SliverToBoxAdapter(
             child: SizedBox(height: kDefaultPadding * 4),
           ),
@@ -328,6 +331,7 @@ class ProfileMediaGrid extends HookWidget {
       () {
         return _sortMediaContent(content);
       },
+      [content],
     );
 
     return SliverGrid(
@@ -369,23 +373,29 @@ class ProfileMediaGrid extends HookWidget {
                   context: context,
                 );
               },
-              child: CommonThumbnail(
-                image: picture.getUrl(),
-                radius: 0,
-                isRound: false,
+              child: PremiumMarkedTile(
+                isPremium: picture.isPremium,
+                child: CommonThumbnail(
+                  image: picture.getUrl(),
+                  radius: 0,
+                  isRound: false,
+                ),
               ),
             );
           }
 
           final video = VideoModel.fromEvent(event);
 
-          return isLargeTile
-              ? FeedVideoPlayer(
-                  link: video.url,
-                  fallbackUrls: video.fallbackUrls,
-                  video: video,
-                )
-              : VideoCard(video: video);
+          return PremiumMarkedTile(
+            isPremium: video.isPremium,
+            child: isLargeTile
+                ? FeedVideoPlayer(
+                    link: video.url,
+                    fallbackUrls: video.fallbackUrls,
+                    video: video,
+                  )
+                : VideoCard(video: video),
+          );
         },
         childCount: sortedContent.length,
       ),

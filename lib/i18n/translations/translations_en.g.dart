@@ -7627,6 +7627,12 @@ class Translations implements BaseTranslations<AppLocale, Translations> {
 
 	/// en: 'You can't do this. Your role may have changed.'
 	String get cmNotAllowed => 'You can\'t do this. Your role may have changed.';
+
+	/// en: 'Only your subscribers will see this post. Anyone who has the direct file link can still open the file.'
+	String get premiumPostNotice => 'Only your subscribers will see this post. Anyone who has the direct file link can still open the file.';
+
+	/// en: 'No premium pictures or videos yet from the creators you subscribe to'
+	String get premiumMediaEmpty => 'No premium pictures or videos yet from the creators you subscribe to';
 }
 
 /// The flat map containing all translations for locale <en>.
@@ -10198,6 +10204,8 @@ extension on Translations {
 			'cmNoPinsDesc' => 'Hold a message in the chat to pin it.',
 			'cmUnpinned' => 'Unpinned',
 			'cmNotAllowed' => 'You can\'t do this. Your role may have changed.',
+			'premiumPostNotice' => 'Only your subscribers will see this post. Anyone who has the direct file link can still open the file.',
+			'premiumMediaEmpty' => 'No premium pictures or videos yet from the creators you subscribe to',
 			_ => null,
 		};
 	}

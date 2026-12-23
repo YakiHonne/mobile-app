@@ -14,6 +14,7 @@ import '../../models/app_view_config.dart';
 import '../../models/packs_model.dart';
 import '../../models/relays_feed.dart';
 import '../../repositories/nostr_functions_repository.dart';
+import '../../repositories/premium_media.dart';
 import '../../utils/bot_toast_util.dart';
 import '../../utils/utils.dart';
 
@@ -368,11 +369,13 @@ class AppSettingsManagerCubit extends Cubit<AppSettingsManagerState> {
         ),
         notesSources: ns.getFeedsByOrder(),
         mediaCommunity: ms.communityFeed.getMappedContent(),
-        selectedMediaSource: ms.getCurrentSelectedMediaSource(
-          state.selectedMediaSource is MapEntry<String, String>
-              ? state.selectedMediaSource as MapEntry<String, String>
-              : const MapEntry('', ''),
-        ),
+        selectedMediaSource: state.selectedMediaSource.value == premiumSource
+            ? state.selectedMediaSource
+            : ms.getCurrentSelectedMediaSource(
+                state.selectedMediaSource is MapEntry<String, String>
+                    ? state.selectedMediaSource as MapEntry<String, String>
+                    : const MapEntry('', ''),
+              ),
         mediaSources: ms.getFeedsByOrder(),
       ),
     );
@@ -410,6 +413,10 @@ class AppSettingsManagerCubit extends Cubit<AppSettingsManagerState> {
       getMediaSelectedSource() {
     final selectedSource = state.selectedMediaSource;
     final sources = appSharedSettings.contentSources.mediaSources;
+
+    if (selectedSource.value == premiumSource) {
+      return MapEntry(AppContentSource.community, selectedSource);
+    }
 
     final communityContent = sources.communityFeed.getMappedContent();
 

@@ -12,6 +12,7 @@ import '../data_providers.dart';
 import '../fluid_blur_container.dart';
 import '../no_content_widgets.dart';
 import '../note_stats.dart';
+import '../premium_mark.dart';
 import '../profile_picture.dart';
 import '../subscription_badge_view.dart';
 
@@ -111,6 +112,7 @@ class _PictureViewState extends State<PictureView> {
           right: kDefaultPadding / 2,
           child: MediaInfoColumn(
             pubkey: widget.picture.pubkey,
+            isPremium: widget.picture.isPremium,
             title: widget.picture.title,
             content: widget.picture.content,
             createdAt: widget.picture.createdAt,
@@ -162,8 +164,10 @@ class MediaInfoColumn extends StatelessWidget {
     required this.content,
     required this.createdAt,
     required this.onFollowAction,
+    this.isPremium = false,
   });
 
+  final bool isPremium;
   final String pubkey;
   final String title;
   final String content;
@@ -240,6 +244,10 @@ class MediaInfoColumn extends StatelessWidget {
                         const SizedBox(width: kDefaultPadding / 4),
                         SubscriptionBadgeView(
                             pubkey: metadata.pubkey, size: 16),
+                        if (isPremium) ...[
+                          const SizedBox(width: kDefaultPadding / 4),
+                          const PremiumMark(),
+                        ],
                       ],
                     ),
                     Text(

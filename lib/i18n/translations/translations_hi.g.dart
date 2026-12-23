@@ -2568,6 +2568,8 @@ class TranslationsHi extends Translations {
 	@override String get cmNoPinsDesc => 'चैट में किसी संदेश को दबाकर रखें और पिन करें।';
 	@override String get cmUnpinned => 'अनपिन किया गया';
 	@override String get cmNotAllowed => 'आप यह नहीं कर सकते। शायद आपकी भूमिका बदल गई है।';
+	@override String get premiumPostNotice => 'यह पोस्ट केवल आपके सब्सक्राइबर देखेंगे। जिसके पास फ़ाइल का सीधा लिंक है, वह फिर भी उसे खोल सकता है।';
+	@override String get premiumMediaEmpty => 'आप जिन क्रिएटर को सब्सक्राइब करते हैं, उनकी अभी कोई प्रीमियम तस्वीर या वीडियो नहीं';
 }
 
 /// The flat map containing all translations for locale <hi>.
@@ -5139,6 +5141,8 @@ extension on TranslationsHi {
 			'cmNoPinsDesc' => 'चैट में किसी संदेश को दबाकर रखें और पिन करें।',
 			'cmUnpinned' => 'अनपिन किया गया',
 			'cmNotAllowed' => 'आप यह नहीं कर सकते। शायद आपकी भूमिका बदल गई है।',
+			'premiumPostNotice' => 'यह पोस्ट केवल आपके सब्सक्राइबर देखेंगे। जिसके पास फ़ाइल का सीधा लिंक है, वह फिर भी उसे खोल सकता है।',
+			'premiumMediaEmpty' => 'आप जिन क्रिएटर को सब्सक्राइब करते हैं, उनकी अभी कोई प्रीमियम तस्वीर या वीडियो नहीं',
 			_ => null,
 		};
 	}

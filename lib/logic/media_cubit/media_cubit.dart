@@ -13,6 +13,7 @@ import '../../models/picture_model.dart';
 import '../../models/relays_feed.dart';
 import '../../models/video_model.dart';
 import '../../repositories/nostr_functions_repository.dart';
+import '../../repositories/premium_media.dart';
 import '../../utils/utils.dart';
 import '../feed_extra_refresh_controller.dart';
 
@@ -278,6 +279,9 @@ class MediaCubit extends Cubit<MediaState> {
     final since = first.createdAt.toSecondsSinceEpoch() + 1;
 
     List<BaseEventModel> content = [];
+    if (currentSelectedSource.value.value == premiumSource) {
+      return;
+    }
     if (currentSelectedSource.key == AppContentSource.community) {
       content = await getMediaFeedCommunityEvents(
         since: since,
@@ -340,7 +344,9 @@ class MediaCubit extends Cubit<MediaState> {
       }
     }
 
-    if (currentSelectedSource.key == AppContentSource.community) {
+    if (currentSelectedSource.value.value == premiumSource) {
+      await _buildPremiumFeed(isAdding: isAdding);
+    } else if (currentSelectedSource.key == AppContentSource.community) {
       await buildMediaFeedFromCommunity(
         isAdding: isAdding,
       );
@@ -355,6 +361,51 @@ class MediaCubit extends Cubit<MediaState> {
     }
 
     getExtra();
+  }
+
+  int? _premiumCursor;
+
+  Future<void> _buildPremiumFeed({required bool isAdding}) async {
+    final generation = _extraRefreshGeneration;
+    if (!isAdding) {
+      _premiumCursor = null;
+    }
+
+    PremiumMediaPage page = (events: const [], cursor: null, isLast: true);
+    try {
+      if (canSign()) {
+        await creatorSubscriptionsCubit.fetch();
+      }
+      if (creatorSubscriptionsCubit.state.isLoading) {
+        await creatorSubscriptionsCubit.stream
+            .firstWhere((s) => !s.isLoading)
+            .timeout(const Duration(seconds: 8));
+      }
+      page = await premiumMedia.load(
+        [
+          for (final s in creatorSubscriptionsCubit.state.subscriptions)
+            if (s.isActive) s.creatorPubkey,
+        ],
+        until: _premiumCursor,
+      );
+    } catch (e) {
+      lg.i('loading premium media failed: $e');
+    }
+    if (isClosed || generation != _extraRefreshGeneration) {
+      return;
+    }
+
+    _premiumCursor = page.cursor;
+    final shown = {for (final item in state.content) item.id};
+    final added = applyMediaFilter([...page.events], removeMuted: true)
+        .where((item) => !shown.contains(item.id));
+    emit(
+      state.copyWith(
+        content: [...state.content, ...added].capFeed(),
+        onLoading: false,
+        onAddingData: page.isLast ? UpdatingState.idle : UpdatingState.success,
+      ),
+    );
   }
 
   Future<void> buildMediaFeedFromRelays({

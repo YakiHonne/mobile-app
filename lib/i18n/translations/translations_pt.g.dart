@@ -2568,6 +2568,8 @@ class TranslationsPt extends Translations {
 	@override String get cmNoPinsDesc => 'Segure uma mensagem no chat para fixá-la.';
 	@override String get cmUnpinned => 'Desafixado';
 	@override String get cmNotAllowed => 'Você não pode fazer isso. Sua função pode ter mudado.';
+	@override String get premiumPostNotice => 'Só seus assinantes verão esta publicação. Quem tiver o link direto do arquivo ainda pode abri-lo.';
+	@override String get premiumMediaEmpty => 'Ainda não há fotos nem vídeos premium dos criadores que você assina';
 }
 
 /// The flat map containing all translations for locale <pt>.
@@ -5139,6 +5141,8 @@ extension on TranslationsPt {
 			'cmNoPinsDesc' => 'Segure uma mensagem no chat para fixá-la.',
 			'cmUnpinned' => 'Desafixado',
 			'cmNotAllowed' => 'Você não pode fazer isso. Sua função pode ter mudado.',
+			'premiumPostNotice' => 'Só seus assinantes verão esta publicação. Quem tiver o link direto do arquivo ainda pode abri-lo.',
+			'premiumMediaEmpty' => 'Ainda não há fotos nem vídeos premium dos criadores que você assina',
 			_ => null,
 		};
 	}

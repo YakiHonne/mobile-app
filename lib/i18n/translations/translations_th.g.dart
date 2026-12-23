@@ -2568,6 +2568,8 @@ class TranslationsTh extends Translations {
 	@override String get cmNoPinsDesc => 'กดค้างที่ข้อความในแชตเพื่อปักหมุด';
 	@override String get cmUnpinned => 'เลิกปักหมุดแล้ว';
 	@override String get cmNotAllowed => 'คุณทำสิ่งนี้ไม่ได้ บทบาทของคุณอาจเปลี่ยนไป';
+	@override String get premiumPostNotice => 'เฉพาะผู้สมัครสมาชิกของคุณเท่านั้นที่เห็นโพสต์นี้ แต่ผู้ที่มีลิงก์ไฟล์โดยตรงยังเปิดไฟล์ได้';
+	@override String get premiumMediaEmpty => 'ยังไม่มีรูปภาพหรือวิดีโอพรีเมียมจากครีเอเตอร์ที่คุณสมัครสมาชิก';
 }
 
 /// The flat map containing all translations for locale <th>.
@@ -5139,6 +5141,8 @@ extension on TranslationsTh {
 			'cmNoPinsDesc' => 'กดค้างที่ข้อความในแชตเพื่อปักหมุด',
 			'cmUnpinned' => 'เลิกปักหมุดแล้ว',
 			'cmNotAllowed' => 'คุณทำสิ่งนี้ไม่ได้ บทบาทของคุณอาจเปลี่ยนไป',
+			'premiumPostNotice' => 'เฉพาะผู้สมัครสมาชิกของคุณเท่านั้นที่เห็นโพสต์นี้ แต่ผู้ที่มีลิงก์ไฟล์โดยตรงยังเปิดไฟล์ได้',
+			'premiumMediaEmpty' => 'ยังไม่มีรูปภาพหรือวิดีโอพรีเมียมจากครีเอเตอร์ที่คุณสมัครสมาชิก',
 			_ => null,
 		};
 	}

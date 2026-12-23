@@ -2527,5 +2527,7 @@
   "cmNoPins": "No hay nada fijado",
   "cmNoPinsDesc": "Mantén pulsado un mensaje del chat para fijarlo.",
   "cmUnpinned": "Ya no está fijado",
-  "cmNotAllowed": "No puedes hacer esto. Puede que tu rol haya cambiado."
+  "cmNotAllowed": "No puedes hacer esto. Puede que tu rol haya cambiado.",
+  "premiumPostNotice": "Solo tus suscriptores verán esta publicación. Quien tenga el enlace directo al archivo podrá abrirlo.",
+  "premiumMediaEmpty": "Aún no hay fotos ni vídeos premium de los creadores a los que te suscribes"
 }

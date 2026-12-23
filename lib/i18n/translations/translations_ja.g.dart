@@ -2568,6 +2568,8 @@ class TranslationsJa extends Translations {
 	@override String get cmNoPinsDesc => 'チャットのメッセージを長押しするとピン留めできます。';
 	@override String get cmUnpinned => 'ピン留めを外しました';
 	@override String get cmNotAllowed => 'この操作はできません。役割が変わった可能性があります。';
+	@override String get premiumPostNotice => 'この投稿はサブスクライバーだけに表示されます。ファイルの直接リンクを知っている人はファイルを開けます。';
+	@override String get premiumMediaEmpty => '登録中のクリエイターのプレミアム写真や動画はまだありません';
 }
 
 /// The flat map containing all translations for locale <ja>.
@@ -5139,6 +5141,8 @@ extension on TranslationsJa {
 			'cmNoPinsDesc' => 'チャットのメッセージを長押しするとピン留めできます。',
 			'cmUnpinned' => 'ピン留めを外しました',
 			'cmNotAllowed' => 'この操作はできません。役割が変わった可能性があります。',
+			'premiumPostNotice' => 'この投稿はサブスクライバーだけに表示されます。ファイルの直接リンクを知っている人はファイルを開けます。',
+			'premiumMediaEmpty' => '登録中のクリエイターのプレミアム写真や動画はまだありません',
 			_ => null,
 		};
 	}

@@ -237,13 +237,13 @@ class _ProfileNestedScrollViewState extends State<ProfileNestedScrollView> {
                       ),
                       child: showSwitcher
                           ? PremiumContentFilter(
-                              articlesOnly: context
+                              selected: context
                                   .read<ProfileCubit>()
-                                  .premiumArticlesOnly,
-                              onChanged: (articlesOnly) => setState(() {
+                                  .premiumContentType,
+                              onChanged: (type) => setState(() {
                                 context
                                     .read<ProfileCubit>()
-                                    .setPremiumArticlesOnly(articlesOnly);
+                                    .setPremiumContentType(type);
                               }),
                             )
                           : isNotes
@@ -312,6 +312,14 @@ class _ProfileNestedScrollViewState extends State<ProfileNestedScrollView> {
     } else if (type == 'articles') {
       return const ProfileArticles();
     } else if (type == 'premium') {
+      if (context.read<ProfileCubit>().premiumContentType ==
+          PremiumContentType.media) {
+        return ProfileMedia(
+          profileData: widget.profileDataState.value,
+          showFilters: false,
+          onProfileDataChanged: (_) {},
+        );
+      }
       return ProfileNotes(
         profileData: widget.profileDataState.value,
         showFilters: false,
@@ -341,33 +349,37 @@ class _ProfileNestedScrollViewState extends State<ProfileNestedScrollView> {
   }
 }
 
-/// Floating pull-down that filters the premium tab between notes and articles.
 class PremiumContentFilter extends StatelessWidget {
   const PremiumContentFilter({
     super.key,
-    required this.articlesOnly,
+    required this.selected,
     required this.onChanged,
   });
 
-  final bool articlesOnly;
-  final Function(bool) onChanged;
+  final PremiumContentType selected;
+  final ValueChanged<PremiumContentType> onChanged;
+
+  static String _label(BuildContext context, PremiumContentType type) =>
+      switch (type) {
+        PremiumContentType.notes => context.t.notes,
+        PremiumContentType.articles => context.t.articles,
+        PremiumContentType.media => context.t.media,
+      }
+          .capitalizeFirst();
 
   @override
   Widget build(BuildContext context) {
-    final isArticles = articlesOnly;
-
     return FluidPullDownButton(
       animationBuilder: (context, state, child) => child,
       routeTheme: PullDownMenuRouteTheme(
         backgroundColor: Theme.of(context).cardColor,
       ),
       itemBuilder: (context) {
-        return [false, true].map((articles) {
+        return PremiumContentType.values.map((type) {
           return PullDownMenuItem.selectable(
-            title: (articles ? context.t.articles : context.t.notes)
-                .capitalizeFirst(),
-            selected: articles == articlesOnly,
-            onTap: () => onChanged(articles),
+            title: _label(context, type),
+            selected: type == selected,
+            onTap: () => onChanged(type),
             itemTheme: PullDownMenuItemTheme(
               textStyle: Theme.of(context).textTheme.labelLarge!.copyWith(
                     fontWeight: FontWeight.w500,
@@ -385,8 +397,7 @@ class PremiumContentFilter extends StatelessWidget {
             children: [
               Flexible(
                 child: Text(
-                  (isArticles ? context.t.articles : context.t.notes)
-                      .capitalizeFirst(),
+                  _label(context, selected),
                   style: Theme.of(context).textTheme.bodyMedium!.copyWith(
                         fontWeight: FontWeight.w500,
                       ),
