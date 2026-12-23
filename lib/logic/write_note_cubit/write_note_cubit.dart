@@ -8,7 +8,7 @@ import 'package:equatable/equatable.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_dotenv/flutter_dotenv.dart';
 import 'package:nostr_core_enhanced/nostr/nostr.dart';
-import 'package:nostr_core_enhanced/nostr_core.dart';
+import 'package:nostr_core_enhanced/services/schedule_dvm_service.dart';
 import 'package:nostr_core_enhanced/utils/utils.dart';
 
 import '../../common/nostr_features/custom_emojis.dart';
@@ -297,43 +297,47 @@ class WriteNoteCubit extends Cubit<WriteNoteState> {
 
     final cancel = BotToastUtils.showLoading();
 
-    final event = await Event.genEvent(
-      kind: kind,
-      tags: [...tags, ...await _emojiTags(updatedContent, signer)],
-      content: updatedContent,
-      signer: signer,
-      createdAt: scheduled?.toSecondsSinceEpoch() ?? 0,
-    );
-
-    if (event == null) {
-      BotToastUtils.showError(
-        t.errorGeneratingEvent.capitalizeFirst(),
+    try {
+      final event = await Event.genEvent(
+        kind: kind,
+        tags: [...tags, ...await _emojiTags(updatedContent, signer)],
+        content: updatedContent,
+        signer: signer,
+        createdAt: scheduled?.toSecondsSinceEpoch() ?? 0,
       );
-      return;
+
+      if (event == null) {
+        BotToastUtils.showError(
+          t.errorGeneratingEvent.capitalizeFirst(),
+        );
+        return;
+      }
+
+      if (!isPaid || subscriptionCubit.isPremium) {
+        await sendEventAndVerify(
+          event: event,
+          onSuccess: onSuccess,
+          replyContent: replyContent,
+          relay: relay,
+          scheduled: scheduled,
+        );
+      } else {
+        toBeSubmittedEvent = event;
+        scheduledPaid = scheduled;
+        relays = relay != null ? [relay] : null;
+
+        localDatabaseRepository.saveUnpaidNote(
+          signer.getPublicKey(),
+          UnpaidNote(event: event, relays: relays),
+        );
+
+        onPaymentProcess.call();
+      }
+    } catch (e, stack) {
+      lg.e('postNote failed: $e\n$stack');
+    } finally {
+      cancel.call();
     }
-
-    if (!isPaid || subscriptionCubit.isPremium) {
-      await sendEventAndVerify(
-        event: event,
-        onSuccess: onSuccess,
-        replyContent: replyContent,
-        relay: relay,
-        scheduled: scheduled,
-      );
-    } else {
-      toBeSubmittedEvent = event;
-      scheduledPaid = scheduled;
-      relays = relay != null ? [relay] : null;
-
-      localDatabaseRepository.saveUnpaidNote(
-        signer.getPublicKey(),
-        UnpaidNote(event: event, relays: relays),
-      );
-
-      onPaymentProcess.call();
-    }
-
-    cancel.call();
   }
 
   Future<void> sendEventAndVerify({
@@ -588,37 +592,27 @@ class WriteNoteCubit extends Cubit<WriteNoteState> {
     required Event event,
     required List<String> relays,
   }) async {
-    final dvmMaster = await NostrFunctionsRepository.getDvmMasterResponse();
+    final signer = currentSigner;
 
-    if (dvmMaster == null) {
-      BotToastUtils.showError(
-        t.errorSendingEvent.capitalizeFirst(),
-      );
-
+    if (signer == null) {
       return false;
     }
 
-    final giftWrap = await dvmMaster.generateScheduleEvent(
-      relays: relays,
+    final result = await NostrFunctionsRepository.scheduleDvm
+        .schedule(
+      signer: signer,
       event: event,
-      dvmPubkey: DEFAULT_SCHEDULE_DVM_PUBKEY,
-      signer: currentSigner!,
+      relays: relays,
+    )
+        .timeout(
+      const Duration(seconds: 60),
+      onTimeout: () {
+        lg.e('schedule timed out after 60s');
+        return const ScheduleDvmResult(ScheduleDvmStatus.unavailable);
+      },
     );
 
-    if (giftWrap == null) {
-      BotToastUtils.showError(
-        t.errorSendingEvent.capitalizeFirst(),
-      );
-      return false;
-    }
-
-    final isSuccessful = await NostrFunctionsRepository.sendEvent(
-      event: giftWrap,
-      relays: dvmMaster.relays,
-      setProgress: true,
-    );
-
-    return isSuccessful;
+    return result.isSuccess;
   }
 
   Future<void> postComment({

@@ -12,6 +12,7 @@ import 'package:nostr_core_enhanced/models/models.dart';
 import 'package:nostr_core_enhanced/nostr/nostr.dart';
 import 'package:nostr_core_enhanced/nostr/remote_cache_event.dart';
 import 'package:nostr_core_enhanced/nostr_core.dart';
+import 'package:nostr_core_enhanced/services/schedule_dvm_service.dart';
 import 'package:nostr_core_enhanced/utils/utils.dart';
 import 'package:uuid/v4.dart';
 
@@ -26,7 +27,6 @@ import '../models/flash_news_model.dart';
 import '../models/picture_model.dart';
 import '../models/points_system_models.dart';
 import '../models/poll_model.dart';
-import '../models/schedule_dvm.dart';
 import '../models/smart_widgets_components.dart';
 import '../models/video_model.dart';
 import '../models/vote_model.dart';
@@ -1320,74 +1320,28 @@ class NostrFunctionsRepository {
     return controller.stream;
   }
 
-  static Future<DvmMasterResponse?> getDvmMasterResponse() async {
-    final events = await NostrFunctionsRepository.getEventsAsync(
-      pTags: [currentSigner!.getPublicKey()],
-      tags: [DEFAULT_SCHEDULE_DVM_MASTER_TAG],
-      kinds: [EventKind.GIFT_WRAP],
-    );
-
-    if (events.isNotEmpty) {
-      final ev = events.first;
-
-      final unwrappedEvent = await currentSigner!.decrypt44Event(
-        ev,
+  static final scheduleDvm = ScheduleDvmService(
+    core: nc,
+    fetch: (filter, {relays}) async {
+      return getEventsAsync(
+        relays: relays,
+        kinds: filter.kinds,
+        pubkeys: filter.authors,
+        pTags: filter.p,
+        tags: filter.t,
+        dTags: filter.d,
+        includeIds: filter.d == null,
+        compareById: filter.d == null,
       );
-
-      if (unwrappedEvent != null) {
-        return DvmMasterResponse.fromJson(unwrappedEvent.content);
-      }
-
-      return null;
-    } else {
-      return requestDvmMaster();
-    }
-  }
-
-  static Future<DvmMasterResponse?> requestDvmMaster() async {
-    final event = Event.withoutSignature(
-      pubkey: currentSigner!.getPublicKey(),
-      kind: EventKind.DVM_SCHEDULE_MASTER_REQUEST,
-      tags: [
-        ['p', DEFAULT_SCHEDULE_DVM_PUBKEY],
-        ['k', '3'],
-      ],
-      content: jsonEncode({
-        't': DEFAULT_SCHEDULE_DVM_MASTER_REQUEST,
-        'v': 3,
-      }),
-    );
-
-    final ev = await currentSigner!.encrypt44Event(
-      event,
-      DEFAULT_SCHEDULE_DVM_PUBKEY,
-    );
-
-    if (ev == null) {
-      return null;
-    }
-
-    sendEvent(event: ev, setProgress: false);
-
-    final f = Filter(
-      p: [currentSigner!.getPublicKey()],
-      t: [DEFAULT_SCHEDULE_DVM_MASTER_TAG],
-      kinds: [EventKind.GIFT_WRAP],
-    );
-
-    final events = await getDvmResponseEvents(f);
-
-    if (events.isNotEmpty) {
-      final ev = events.first;
-      final unwrappedEvent = await currentSigner!.decrypt44Event(ev);
-
-      if (unwrappedEvent != null) {
-        return DvmMasterResponse.fromJson(unwrappedEvent.content);
-      }
-    }
-
-    return null;
-  }
+    },
+    publish: (event, {relays, required background}) async {
+      return sendEvent(
+        event: event,
+        relays: relays,
+        setProgress: !background,
+      );
+    },
+  );
 
   static Future<List<Event>> getEventsAsync({
     List<String>? ids,
@@ -3852,39 +3806,6 @@ class NostrFunctionsRepository {
       const Duration(milliseconds: 500),
       (timer) {
         if (list.isNotEmpty || timer.tick > timerTicks) {
-          completer.complete(list);
-          timer.cancel();
-          nc.closeSubscriptions(id);
-        }
-      },
-    );
-
-    return completer.future;
-  }
-
-  static Future<List<Event>> getDvmResponseEvents(Filter f) async {
-    final list = <Event>[];
-    final completer = Completer<List<Event>>();
-    late String id;
-    try {
-      id = await nc.doSubscribe(
-        [f],
-        [],
-        eventCallBack: (event, relay) {
-          if (f.kinds?.contains(event.kind) ?? false) {
-            list.add(event);
-          }
-        },
-        eoseCallBack: (p0, p1, p2, p3) {},
-      );
-    } catch (e) {
-      completer.complete(list);
-    }
-
-    Timer.periodic(
-      const Duration(milliseconds: 500),
-      (timer) {
-        if (list.isNotEmpty || timer.tick > 20) {
           completer.complete(list);
           timer.cancel();
           nc.closeSubscriptions(id);

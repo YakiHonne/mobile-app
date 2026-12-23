@@ -3,11 +3,12 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_spinkit/flutter_spinkit.dart';
 import 'package:flutter_staggered_grid_view/flutter_staggered_grid_view.dart';
+import 'package:nostr_core_enhanced/services/schedule_dvm_service.dart';
 import 'package:nostr_core_enhanced/utils/static_properties.dart';
 import 'package:responsive_framework/responsive_framework.dart';
 
 import '../../../../logic/dashboard_cubits/dashboard_scheduled_cubit/dashboard_scheduled_cubit.dart';
-import '../../../../models/dvm_pending_pages_result.dart';
+import '../../../../models/detailed_note_model.dart';
 import '../../../../routes/navigator.dart';
 import '../../../../utils/utils.dart';
 import '../../../widgets/dotted_container.dart';
@@ -165,7 +166,9 @@ class _ScheduledDashboardState extends State<ScheduledDashboard> {
   Widget _buildDashboardItem(BuildContext context, DvmPendingItem result) {
     String? image;
 
-    final note = result.toDetailedNoteModel();
+    final note = DetailedNoteModel.fromEvent(
+      result.toPreviewEvent(currentSigner!.getPublicKey()),
+    );
 
     final content = note.content;
     final id = note.id;
