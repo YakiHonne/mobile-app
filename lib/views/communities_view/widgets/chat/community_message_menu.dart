@@ -2,8 +2,10 @@ import 'dart:math' as math;
 import 'dart:ui';
 
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:lucide_icons_flutter/lucide_icons.dart';
 
+import '../../../../logic/community_room_cubit/community_room_cubit.dart';
 import '../../../../models/community_models.dart';
 import '../../../../utils/utils.dart';
 import 'community_message_tile.dart';
@@ -33,16 +35,19 @@ Future<CommunityMenuChoice?> showCommunityMessageMenu({
   required bool canReact,
   required List<CommunityMenuAction> actions,
   required Future<CommunityMessage?> Function(String id) loadParent,
-}) =>
-    showGeneralDialog<CommunityMenuChoice>(
-      context: context,
-      barrierDismissible: true,
-      barrierLabel: MaterialLocalizations.of(context).modalBarrierDismissLabel,
-      barrierColor: kTransparent,
-      transitionDuration: const Duration(milliseconds: 180),
-      transitionBuilder: (_, animation, __, child) =>
-          FadeTransition(opacity: animation, child: child),
-      pageBuilder: (context, _, __) => CommunityMessageMenu(
+}) {
+  final room = context.read<CommunityRoomCubit>();
+  return showGeneralDialog<CommunityMenuChoice>(
+    context: context,
+    barrierDismissible: true,
+    barrierLabel: MaterialLocalizations.of(context).modalBarrierDismissLabel,
+    barrierColor: kTransparent,
+    transitionDuration: const Duration(milliseconds: 180),
+    transitionBuilder: (_, animation, __, child) =>
+        FadeTransition(opacity: animation, child: child),
+    pageBuilder: (context, _, __) => BlocProvider.value(
+      value: room,
+      child: CommunityMessageMenu(
         message: message,
         anchor: anchor,
         me: me,
@@ -52,7 +57,9 @@ Future<CommunityMenuChoice?> showCommunityMessageMenu({
         actions: actions,
         loadParent: loadParent,
       ),
-    );
+    ),
+  );
+}
 
 class CommunityMessageMenu extends StatelessWidget {
   const CommunityMessageMenu({

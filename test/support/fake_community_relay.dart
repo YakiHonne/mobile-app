@@ -28,6 +28,8 @@ class FakeCommunityRelay {
   final List<List<dynamic>> received = [];
   bool _isStopped = false;
   bool isPrivate = false;
+  bool isSilent = false;
+  List<int> supportedNips = [11, 29, 42, 45];
   RelayAnswer Function(Map<String, dynamic> event) onWrite =
       (_) => (isAccepted: true, message: '');
 
@@ -43,7 +45,7 @@ class FakeCommunityRelay {
           jsonEncode({
             'name': 'fake',
             'self': self,
-            'supported_nips': [11, 29, 42, 45],
+            'supported_nips': supportedNips,
           }),
         );
       await request.response.close();
@@ -103,6 +105,9 @@ class FakeCommunityRelay {
       case 'EVENT':
         final event = message[1] as Map<String, dynamic>;
         written.add(event);
+        if (isSilent) {
+          return;
+        }
         final answer = onWrite(event);
         _add(
           socket,

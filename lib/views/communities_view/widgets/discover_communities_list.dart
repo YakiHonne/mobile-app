@@ -98,6 +98,8 @@ class DiscoverCommunitiesList extends StatelessWidget {
         itemBuilder: (context, index) => CommunityCard(
           key: ValueKey(communities[index].groupId),
           community: communities[index],
+          isForSubscribers: cubit.state.forSubscribers
+              .contains(communities[index].groupId),
         ),
       ),
     ];

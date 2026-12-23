@@ -5,7 +5,9 @@ import '../../../utils/utils.dart';
 import 'community_common.dart';
 
 class CommunityLockedView extends StatelessWidget {
-  const CommunityLockedView({super.key});
+  const CommunityLockedView({super.key, this.child});
+
+  final Widget? child;
 
   static const _bubbles = <({List<double> lines, bool isEnd})>[
     (lines: [210, 130], isEnd: false),
@@ -52,10 +54,11 @@ class CommunityLockedView extends StatelessWidget {
                 ),
               ),
             ),
-          CommunityNotice(
-            icon: LucideIcons.lock,
-            title: context.t.cmOnlyMembers,
-          ),
+          child ??
+              CommunityNotice(
+                icon: LucideIcons.lock,
+                title: context.t.cmOnlyMembers,
+              ),
         ],
       ),
     );

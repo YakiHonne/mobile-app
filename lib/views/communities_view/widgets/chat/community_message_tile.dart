@@ -199,7 +199,7 @@ class CommunityMessageBody extends StatelessWidget {
     if (message.event.kind != EventKind.CHAT_MESSAGE) {
       return ConstrainedBox(
         constraints: constraints,
-        child: CommunityEventCard(event: message.event),
+        child: CommunityEventCard(message: message),
       );
     }
     return CommunityBubble(

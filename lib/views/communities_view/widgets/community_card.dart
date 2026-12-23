@@ -17,9 +17,14 @@ import 'community_common.dart';
 import 'community_join_messages.dart';
 
 class CommunityCard extends StatelessWidget {
-  const CommunityCard({super.key, required this.community});
+  const CommunityCard({
+    super.key,
+    required this.community,
+    this.isForSubscribers = false,
+  });
 
   final DiscoverCommunity community;
+  final bool isForSubscribers;
 
   @override
   Widget build(BuildContext context) {
@@ -69,14 +74,23 @@ class CommunityCard extends StatelessWidget {
                         spacing: kDefaultPadding / 4,
                         children: [
                           Icon(
-                            isPublic ? LucideIcons.globe : LucideIcons.lock,
+                            isForSubscribers
+                                ? LucideIcons.crown
+                                : isPublic
+                                    ? LucideIcons.globe
+                                    : LucideIcons.lock,
                             size: 12,
-                            color: theme.highlightColor,
+                            color: isForSubscribers
+                                ? theme.primaryColor
+                                : theme.highlightColor,
                           ),
                           Expanded(
                             child: Text(
                               [
-                                communityTypeLabel(context, info),
+                                if (isForSubscribers)
+                                  context.t.cmSubType
+                                else
+                                  communityTypeLabel(context, info),
                                 if (count != null)
                                   communityMembersLabel(context, count),
                               ].join(' · '),
@@ -92,7 +106,11 @@ class CommunityCard extends StatelessWidget {
                     ],
                   ),
                 ),
-                _CardButton(community: community, isPublic: isPublic),
+                _CardButton(
+                  community: community,
+                  isPublic: isPublic,
+                  isForSubscribers: isForSubscribers,
+                ),
               ],
             ),
             if (about.isNotEmpty)
@@ -187,8 +205,13 @@ class _Details extends StatelessWidget {
 }
 
 class _CardButton extends HookWidget {
-  const _CardButton({required this.community, required this.isPublic});
+  const _CardButton({
+    required this.community,
+    required this.isPublic,
+    required this.isForSubscribers,
+  });
 
+  final bool isForSubscribers;
   final DiscoverCommunity community;
   final bool isPublic;
 
@@ -253,7 +276,9 @@ class _CardButton extends HookWidget {
                 child: Text(
                   canJoin
                       ? context.t.cmJoin
-                      : context.t.open.capitalizeFirst(),
+                      : isForSubscribers && !isInList
+                          ? context.t.creator_subscribe.capitalizeFirst()
+                          : context.t.open.capitalizeFirst(),
                   style: const TextStyle(fontWeight: FontWeight.w600),
                 ),
               ),

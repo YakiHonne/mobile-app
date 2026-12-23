@@ -34,11 +34,13 @@ class NotificationImageContainer extends StatelessWidget {
     required this.metadata,
     required this.event,
     this.isPremium = false,
+    this.isReply = false,
   });
 
   final Metadata metadata;
   final EventRelation event;
   final bool isPremium;
+  final bool isReply;
 
   @override
   Widget build(BuildContext context) {
@@ -87,6 +89,10 @@ class NotificationImageContainer extends StatelessWidget {
   }
 
   String getIcon() {
+    if (isReply) {
+      return _NIcons.replies;
+    }
+
     String icon = _NIcons.mentions;
 
     switch (event.kind) {

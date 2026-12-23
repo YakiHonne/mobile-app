@@ -66,6 +66,19 @@ class NotificationsCubit extends Cubit<NotificationsState> {
   int _historyGeneration = 0;
   final Map<String, int> _notificationBaselines = <String, int>{};
 
+  List<Event> Function(String pubkey) communityEvents = (_) => const [];
+
+  Future<bool> addCommunityEvent(Event event, String pubkey) async {
+    if (!canSign() || !_isCurrentAccount(pubkey)) {
+      return false;
+    }
+    if (!_notificationsLoaded) {
+      loadNotifications();
+    }
+    await _handleIncomingEvents([event], pubkey);
+    return _recentHandledEventIds.contains(event.id);
+  }
+
   void loadNotifications() {
     if (!_notificationsLoaded) {
       final registered = _loadBoundedNotificationMap(
@@ -385,6 +398,7 @@ class NotificationsCubit extends Cubit<NotificationsState> {
 
       final eventsById = <String, Event>{
         for (final event in state.events) event.id: event,
+        for (final event in communityEvents(pubkey)) event.id: event,
         for (final event in result.events) event.id: event,
         ..._recentLiveEvents,
         ..._unemittedEvents,
@@ -427,6 +441,9 @@ class NotificationsCubit extends Cubit<NotificationsState> {
       if (identical(_historySnapshotRestores[pubkey], task)) {
         _historySnapshotRestores.remove(pubkey);
       }
+    }
+    if (_isCurrentAccount(pubkey)) {
+      _queueEventsForDisplay(communityEvents(pubkey));
     }
   }
 
@@ -560,6 +577,9 @@ class NotificationsCubit extends Cubit<NotificationsState> {
     _uiUpdateTimer?.cancel();
     _unemittedEvents.clear();
     _recentLiveEvents.clear();
+    if (_historySnapshotPubkey == pubkey) {
+      _queueEventsForDisplay(communityEvents(pubkey));
+    }
     if (oldSubscriptionId != null && oldSubscriptionId.isNotEmpty) {
       await nc.closeRequests(<String>[oldSubscriptionId]);
     }

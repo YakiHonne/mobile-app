@@ -78,10 +78,32 @@ class CommunityRoomState extends Equatable {
 
   bool canPin(String? pubkey) => isAdmin(pubkey);
 
+  bool canSetRoles(String? pubkey, String target) =>
+      isAdmin(pubkey) && target != pubkey;
+
+  bool canRemove(String? pubkey, String target) =>
+      target != pubkey &&
+      (isAdmin(pubkey) || (isModerator(pubkey) && !isModerator(target)));
+
+  List<String> get people {
+    final listed = admins?.admins ?? const <GroupAdmin>[];
+    return {
+      ...listed.where((a) => isAdmin(a.pubkey)).map((a) => a.pubkey),
+      ...listed.map((a) => a.pubkey),
+      ...?members?.pubkeys,
+    }.toList();
+  }
+
   bool canDelete(String? pubkey, Event event) =>
       isAdmin(pubkey) || (isModerator(pubkey) && !isAdmin(event.pubkey));
 
   bool isPinned(Event event) => pins.contains(pinOf(event));
+
+  List<Event> activePins(DateTime now) => [
+        for (final pin in pins)
+          if (pinnedEvents[pin] case final event?)
+            if (communityGoalClosesAt(event)?.isAfter(now) ?? true) event,
+      ];
 
   static GroupPin pinOf(Event event) {
     final isAddressable = event.kind >= 30000 && event.kind < 40000;

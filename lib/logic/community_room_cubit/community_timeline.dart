@@ -5,6 +5,7 @@ import 'package:nostr_core_enhanced/nostr/nostr.dart';
 import 'package:nostr_core_enhanced/utils/utils.dart';
 
 import '../../models/community_models.dart';
+import '../../models/community_posts.dart';
 
 class CommunityTimeline {
   static const String heart = '❤️';
@@ -24,6 +25,7 @@ class CommunityTimeline {
   final Set<String> _deleted = {};
   final Map<String, Event> _reactions = {};
   final Map<String, List<CommunityReaction>> _grouped = {};
+  final Map<String, Map<String, Event>> _responses = {};
 
   bool get isEmpty => _messages.isEmpty;
 
@@ -52,16 +54,86 @@ class CommunityTimeline {
     if (event.kind == EventKind.REACTION) {
       return _addReaction(event);
     }
+    if (event.kind == EventKind.NIP88_POLL_RESPONSE ||
+        event.kind == EventKind.CALENDAR_RSVP) {
+      return _addResponse(event);
+    }
     if (!communityMessageKinds.contains(event.kind) &&
         event.kind != EventKind.THREAD &&
         event.kind != EventKind.COMMENT) {
       return false;
     }
-    if (_messages.containsKey(event.id)) {
+    if (_messages.containsKey(event.id) || !_replaceOlderVersion(event)) {
       return false;
     }
     _messages[event.id] = event;
     return true;
+  }
+
+  bool _replaceOlderVersion(Event event) {
+    if (!isCommunityCalendarEvent(event)) {
+      return true;
+    }
+    final address = communityAddressOf(event);
+    final known = _messages.values
+        .where(
+          (e) =>
+              isCommunityCalendarEvent(e) && communityAddressOf(e) == address,
+        )
+        .firstOrNull;
+    if (known == null) {
+      return true;
+    }
+    if (known.createdAt > event.createdAt) {
+      return false;
+    }
+    _messages.remove(known.id);
+    return true;
+  }
+
+  bool _addResponse(Event event) {
+    final target = event.kind == EventKind.CALENDAR_RSVP
+        ? communityTagValue(event, 'a') ?? _targetOf(event)
+        : _targetOf(event);
+    if (target == null) {
+      return false;
+    }
+    final responses = _responses[target] ??= {};
+    if (responses.containsKey(event.id)) {
+      return false;
+    }
+    responses[event.id] = event;
+    return true;
+  }
+
+  Iterable<Event> _responsesTo(String target, int kind) =>
+      (_responses[target]?.values ?? const <Event>[])
+          .where((e) => e.kind == kind);
+
+  int? lastResponseAt(Event target, int kind, String? pubkey) => [
+        ..._responsesTo(target.id, kind),
+        if (isCommunityCalendarEvent(target))
+          ..._responsesTo(communityAddressOf(target), kind),
+      ]
+          .where((e) => e.pubkey == pubkey)
+          .map((e) => e.createdAt)
+          .fold<int?>(null, (a, b) => a == null ? b : math.max(a, b));
+
+  static List<Filter> responseFilters(Iterable<Event> events) {
+    final polls = [
+      for (final event in events)
+        if (event.kind == EventKind.NIP88_POLL) event.id,
+    ];
+    final addresses = [
+      for (final event in events)
+        if (isCommunityCalendarEvent(event)) communityAddressOf(event),
+    ];
+    return [
+      if (polls.isNotEmpty)
+        Filter(kinds: [EventKind.NIP88_POLL_RESPONSE], e: polls),
+      if (addresses.isNotEmpty)
+        Filter(kinds: [EventKind.CALENDAR_RSVP], a: addresses),
+    ];
   }
 
   bool delete(Iterable<String> ids) {
@@ -72,6 +144,9 @@ class CommunityTimeline {
       final reaction = _reactions.remove(id);
       if (reaction != null) {
         _grouped.remove(_targetOf(reaction));
+      }
+      for (final responses in _responses.values) {
+        responses.remove(id);
       }
     }
     return changed;
@@ -97,6 +172,20 @@ class CommunityTimeline {
     return CommunityMessage(
       event: event,
       reactions: reactionsOf(event.id),
+      votes: event.kind == EventKind.NIP88_POLL
+          ? CommunityPoll.of(event).count(
+              _responsesTo(event.id, EventKind.NIP88_POLL_RESPONSE),
+            )
+          : const {},
+      answers: isCommunityCalendarEvent(event)
+          ? CommunityRsvp.count([
+              ..._responsesTo(
+                communityAddressOf(event),
+                EventKind.CALENDAR_RSVP,
+              ),
+              ..._responsesTo(event.id, EventKind.CALENDAR_RSVP),
+            ])
+          : const {},
       parentId: parent?[1],
       parentPubkey: parent != null && parent.length > 3 ? parent[3] : null,
       text: parent == null
@@ -219,6 +308,54 @@ class CommunityTimeline {
         if (emojiCode != null && emojiUrl != null)
           ['emoji', emojiCode, emojiUrl],
       ];
+
+  static List<List<String>> pollTags(
+    GroupId groupId, {
+    required Map<String, String> options,
+    required bool isMultiple,
+    DateTime? endsAt,
+  }) =>
+      [
+        for (final option in options.entries)
+          ['option', option.key, option.value],
+        ['relay', groupId.relay],
+        ['polltype', if (isMultiple) 'multiplechoice' else 'singlechoice'],
+        if (endsAt != null) ['endsAt', '${_seconds(endsAt)}'],
+      ];
+
+  static List<List<String>> voteTags(Event poll, Iterable<String> options) => [
+        ['e', poll.id],
+        for (final option in options) ['response', option],
+      ];
+
+  static List<List<String>> calendarTags({
+    required String id,
+    required String title,
+    required DateTime start,
+    String location = '',
+    String? timeZone,
+  }) =>
+      [
+        ['d', id],
+        ['title', title],
+        ['start', '${_seconds(start)}'],
+        if (timeZone != null) ['start_tzid', timeZone],
+        ['D', '${_seconds(start) ~/ Duration.secondsPerDay}'],
+        if (location.isNotEmpty) ['location', location],
+      ];
+
+  static List<List<String>> answerTags(Event event, CommunityRsvp answer) {
+    final address = communityAddressOf(event);
+    return [
+      ['a', address],
+      ['e', event.id],
+      ['d', 'rsvp:$address'],
+      ['status', answer.status],
+      ['p', event.pubkey],
+    ];
+  }
+
+  static int _seconds(DateTime date) => date.millisecondsSinceEpoch ~/ 1000;
 
   static List<List<String>> threadReplyTags(
     GroupId groupId,

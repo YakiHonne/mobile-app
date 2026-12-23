@@ -5,8 +5,10 @@ class DiscoverCommunitiesState extends Equatable {
     this.followed = const [],
     this.newest = const [],
     this.isLoading = true,
+    this.forSubscribers = const {},
   });
 
+  final Set<GroupId> forSubscribers;
   final List<DiscoverCommunity> followed;
   final List<DiscoverCommunity> newest;
   final bool isLoading;
@@ -17,13 +19,15 @@ class DiscoverCommunitiesState extends Equatable {
     List<DiscoverCommunity>? followed,
     List<DiscoverCommunity>? newest,
     bool? isLoading,
+    Set<GroupId>? forSubscribers,
   }) =>
       DiscoverCommunitiesState(
         followed: followed ?? this.followed,
         newest: newest ?? this.newest,
         isLoading: isLoading ?? this.isLoading,
+        forSubscribers: forSubscribers ?? this.forSubscribers,
       );
 
   @override
-  List<Object?> get props => [followed, newest, isLoading];
+  List<Object?> get props => [followed, newest, isLoading, forSubscribers];
 }

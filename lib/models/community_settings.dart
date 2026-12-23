@@ -2,12 +2,17 @@ import 'package:equatable/equatable.dart';
 import 'package:nostr_core_enhanced/models/models.dart';
 import 'package:nostr_core_enhanced/nostr/nostr.dart';
 
+enum CommunityNotificationsMode { every, mentions, off }
+
 class CommunitySettings extends Equatable {
   const CommunitySettings({
     this.signInOff = const {},
     this.muted = const {},
     this.lastRead = const {},
     this.unsavedChanges = const {},
+    this.notifications = CommunityNotificationsMode.mentions,
+    this.newCommunitiesRelay,
+    this.waiting = const {},
   });
 
   factory CommunitySettings.fromJson(Map<String, dynamic> json) =>
@@ -25,12 +30,37 @@ class CommunitySettings extends Equatable {
                   .entries)
             entry.key: entry.value as String?,
         },
+        notifications: CommunityNotificationsMode.values
+                .asNameMap()[json['notifications']] ??
+            CommunityNotificationsMode.mentions,
+        newCommunitiesRelay: json['new_communities_relay'] as String?,
+        waiting: {
+          for (final entry
+              in (json['waiting'] as Map<String, dynamic>? ?? {}).entries)
+            if (entry.value is String) entry.key: entry.value as String,
+        },
       );
+
+  static const String defaultNewCommunitiesRelay =
+      'wss://premium.yakihonne.com';
 
   final Set<String> signInOff;
   final Set<String> muted;
   final Map<String, int> lastRead;
   final Map<String, String?> unsavedChanges;
+  final CommunityNotificationsMode notifications;
+  final String? newCommunitiesRelay;
+  final Map<String, String> waiting;
+
+  String? waitingCreatorOf(GroupId groupId) => waiting[keyOf(groupId)];
+
+  CommunitySettings withWaiting(GroupId groupId, String creator) =>
+      _copy(waiting: {...waiting, keyOf(groupId): creator});
+
+  CommunitySettings withoutWaiting(GroupId groupId) =>
+      _copy(waiting: {...waiting}..remove(keyOf(groupId)));
+
+  String get createRelay => newCommunitiesRelay ?? defaultNewCommunitiesRelay;
 
   static Set<String> _strings(dynamic value) =>
       value is List ? value.whereType<String>().toSet() : const {};
@@ -57,6 +87,12 @@ class CommunitySettings extends Equatable {
     final key = keyOf(groupId);
     return _copy(muted: isMuted ? {...muted, key} : ({...muted}..remove(key)));
   }
+
+  CommunitySettings withNotifications(CommunityNotificationsMode mode) =>
+      _copy(notifications: mode);
+
+  CommunitySettings withCreateRelay(String relay) =>
+      _copy(newCommunitiesRelay: GroupId.normalizeRelay(relay));
 
   CommunitySettings withLastRead(Map<GroupId, int> read) => _copy(
         lastRead: {
@@ -104,12 +140,18 @@ class CommunitySettings extends Equatable {
     Set<String>? muted,
     Map<String, int>? lastRead,
     Map<String, String?>? unsavedChanges,
+    CommunityNotificationsMode? notifications,
+    String? newCommunitiesRelay,
+    Map<String, String>? waiting,
   }) =>
       CommunitySettings(
         signInOff: signInOff ?? this.signInOff,
         muted: muted ?? this.muted,
         lastRead: lastRead ?? this.lastRead,
         unsavedChanges: unsavedChanges ?? this.unsavedChanges,
+        notifications: notifications ?? this.notifications,
+        newCommunitiesRelay: newCommunitiesRelay ?? this.newCommunitiesRelay,
+        waiting: waiting ?? this.waiting,
       );
 
   Map<String, dynamic> toJson() => {
@@ -117,8 +159,20 @@ class CommunitySettings extends Equatable {
         'muted': muted.toList(),
         'last_read': lastRead,
         'unsaved_changes': unsavedChanges,
+        'notifications': notifications.name,
+        if (newCommunitiesRelay != null)
+          'new_communities_relay': newCommunitiesRelay,
+        'waiting': waiting,
       };
 
   @override
-  List<Object?> get props => [signInOff, muted, lastRead, unsavedChanges];
+  List<Object?> get props => [
+        signInOff,
+        muted,
+        lastRead,
+        unsavedChanges,
+        notifications,
+        newCommunitiesRelay,
+        waiting,
+      ];
 }

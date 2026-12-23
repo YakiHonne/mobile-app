@@ -19,6 +19,7 @@ import '../widgets/app_icon.dart';
 import '../widgets/fluid_scaffold.dart';
 import '../widgets/no_content_widgets.dart';
 import '../widgets/profile_picture.dart';
+import 'communities_settings_view.dart';
 import 'widgets/keys_view.dart';
 import 'widgets/property_account_deletion.dart';
 import 'widgets/property_analytics_cache.dart';
@@ -220,6 +221,12 @@ class PropertiesList extends HookWidget {
       const PropertyRelaySettings(),
       _createPropertyBox(
         context,
+        title: context.t.cmTitle,
+        icon: LucideIcons.users,
+        onTap: () => _navigateToCommunities(context),
+      ),
+      _createPropertyBox(
+        context,
         title: context.t.contentModeration.capitalizeFirst(),
         icon: FeatureIcons.shuffle,
         onTap: () => _navigateToContentModeration(context),
@@ -289,6 +296,13 @@ class PropertiesList extends HookWidget {
         secKey: state.authPrivKey,
         isUsingSigner: state.isUsingSigner,
       ),
+    );
+  }
+
+  void _navigateToCommunities(BuildContext context) {
+    YNavigator.pushPage(
+      context,
+      (_) => const CommunitiesSettingsView(),
     );
   }
 

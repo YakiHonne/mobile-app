@@ -6878,6 +6878,93 @@ class Translations implements BaseTranslations<AppLocale, Translations> {
 	/// en: 'Group chats with people who share your interests. A dot means there are new messages.'
 	String get cmTour => 'Group chats with people who share your interests. A dot means there are new messages.';
 
+	/// en: 'How community relays work'
+	String get cmSetHowTitle => 'How community relays work';
+
+	/// en: 'Every community lives on one relay. The relay keeps its messages and decides who can read and post.'
+	String get cmSetHowHome => 'Every community lives on one relay. The relay keeps its messages and decides who can read and post.';
+
+	/// en: 'When you join a community, its relay is added for you. Leave all its communities and it goes away.'
+	String get cmSetHowJoin => 'When you join a community, its relay is added for you. Leave all its communities and it goes away.';
+
+	/// en: 'Add a relay below to browse its communities in Discover, even before you join any of them.'
+	String get cmSetHowBrowse => 'Add a relay below to browse its communities in Discover, even before you join any of them.';
+
+	/// en: 'Where new communities are created'
+	String get cmSetCreateTitle => 'Where new communities are created';
+
+	/// en: 'New communities go to this relay if you can create there. You can still pick another one each time.'
+	String get cmSetCreateDesc => 'New communities go to this relay if you can create there. You can still pick another one each time.';
+
+	/// en: 'Find communities on more relays'
+	String get cmSetFindTitle => 'Find communities on more relays';
+
+	/// en: 'Discover also shows communities from these relays. Adding a relay never joins you to anything.'
+	String get cmSetFindDesc => 'Discover also shows communities from these relays. Adding a relay never joins you to anything.';
+
+	/// en: 'Relay address'
+	String get cmSetRelayHint => 'Relay address';
+
+	/// en: 'No communities to show yet'
+	String get cmSetRelayNoNames => 'No communities to show yet';
+
+	/// en: 'Relay added'
+	String get cmSetRelayAdded => 'Relay added';
+
+	/// en: 'Relay removed'
+	String get cmSetRelayRemoved => 'Relay removed';
+
+	/// en: 'You already have this relay'
+	String get cmSetRelayKnown => 'You already have this relay';
+
+	/// en: 'This isn't a relay address'
+	String get cmSetRelayBad => 'This isn\'t a relay address';
+
+	/// en: 'Your list couldn't be saved. Please try again.'
+	String get cmSetRelayNotSaved => 'Your list couldn\'t be saved. Please try again.';
+
+	/// en: 'Notifications from communities'
+	String get cmSetNotifTitle => 'Notifications from communities';
+
+	/// en: 'Shown in your notifications, like replies to your notes. Muted communities stay silent.'
+	String get cmSetNotifDesc => 'Shown in your notifications, like replies to your notes. Muted communities stay silent.';
+
+	/// en: 'Every new message'
+	String get cmSetNotifEvery => 'Every new message';
+
+	/// en: 'Can be a lot in busy communities'
+	String get cmSetNotifEveryDesc => 'Can be a lot in busy communities';
+
+	/// en: 'Only mentions and replies to me'
+	String get cmSetNotifMentions => 'Only mentions and replies to me';
+
+	/// en: 'Off'
+	String get cmSetNotifOff => 'Off';
+
+	/// en: 'You'll still see a dot on communities with new messages'
+	String get cmSetNotifOffDesc => 'You\'ll still see a dot on communities with new messages';
+
+	/// en: 'Relays of communities you're in'
+	String get cmSetOwnTitle => 'Relays of communities you\'re in';
+
+	/// en: 'Added automatically. To remove one, leave the communities that live on it.'
+	String get cmSetOwnDesc => 'Added automatically. To remove one, leave the communities that live on it.';
+
+	/// en: 'Sign in automatically'
+	String get cmSetSignIn => 'Sign in automatically';
+
+	/// en: 'Private communities here open without asking you first.'
+	String get cmSetSignInDesc => 'Private communities here open without asking you first.';
+
+	/// en: '{{name}} replied to you in {{community}}'
+	String cmSetReplied({required Object name, required Object community}) => '${name} replied to you in ${community}';
+
+	/// en: '{{name}} mentioned you in {{community}}'
+	String cmSetMentioned({required Object name, required Object community}) => '${name} mentioned you in ${community}';
+
+	/// en: '{{name}} wrote in {{community}}'
+	String cmSetWrote({required Object name, required Object community}) => '${name} wrote in ${community}';
+
 	/// en: 'Your communities'
 	String get cmYours => 'Your communities';
 
@@ -7010,6 +7097,93 @@ class Translations implements BaseTranslations<AppLocale, Translations> {
 	/// en: 'Only members can read this community'
 	String get cmOnlyMembers => 'Only members can read this community';
 
+	/// en: 'Subscribers'
+	String get cmSubType => 'Subscribers';
+
+	/// en: 'Only your paying subscribers can read and post. They join with their subscription.'
+	String get cmSubTypeDesc => 'Only your paying subscribers can read and post. They join with their subscription.';
+
+	/// en: 'You need subscription plans first. Create them in YakiPro.'
+	String get cmSubNeedsPlans => 'You need subscription plans first. Create them in YakiPro.';
+
+	/// en: 'Your plans couldn't be loaded. Tap to try again.'
+	String get cmSubPlansNotLoaded => 'Your plans couldn\'t be loaded. Tap to try again.';
+
+	/// en: 'Doesn't work with subscriptions'
+	String get cmSubRelayNo => 'Doesn\'t work with subscriptions';
+
+	/// en: 'Your community is made, but it isn't in your plans yet. Tap Create community to finish.'
+	String get cmSubPlansNotUpdated => 'Your community is made, but it isn\'t in your plans yet. Tap Create community to finish.';
+
+	/// en: 'Subscribers only'
+	String get cmSubOnly => 'Subscribers only';
+
+	/// en: 'This chat is for {{name}}'s subscribers'
+	String cmSubLockedTitle({required Object name}) => 'This chat is for ${name}\'s subscribers';
+
+	/// en: 'One subscription gives you all of {{name}}'s subscriber communities and premium posts. You can join right after paying.'
+	String cmSubLockedDesc({required Object name}) => 'One subscription gives you all of ${name}\'s subscriber communities and premium posts. You can join right after paying.';
+
+	/// en: 'No subscription plans available for this creator'
+	String get cmSubNoPrices => 'No subscription plans available for this creator';
+
+	/// en: 'Already subscribed? Connect to YakiHonne to join.'
+	String get cmSubConnectHint => 'Already subscribed? Connect to YakiHonne to join.';
+
+	/// en: 'You're subscribed to {{name}}'
+	String cmSubActiveTitle({required Object name}) => 'You\'re subscribed to ${name}';
+
+	/// en: 'Your subscription includes this community. Join to start reading and posting.'
+	String get cmSubActiveDesc => 'Your subscription includes this community. Join to start reading and posting.';
+
+	/// en: 'Join {{name}}'
+	String cmSubJoin({required Object name}) => 'Join ${name}';
+
+	/// en: 'Joining {{name}}'
+	String cmSubJoining({required Object name}) => 'Joining ${name}';
+
+	/// en: 'Checking your subscription'
+	String get cmSubStepSubscription => 'Checking your subscription';
+
+	/// en: 'Getting your invite'
+	String get cmSubStepInvite => 'Getting your invite';
+
+	/// en: 'Joining the community'
+	String get cmSubStepJoin => 'Joining the community';
+
+	/// en: 'You're on the list'
+	String get cmSubWaitingTitle => 'You\'re on the list';
+
+	/// en: 'Your subscription is confirmed, but there are no invites ready right now. You'll be added the next time {{name}} syncs in YakiPro.'
+	String cmSubWaitingDesc({required Object name}) => 'Your subscription is confirmed, but there are no invites ready right now. You\'ll be added the next time ${name} syncs in YakiPro.';
+
+	/// en: 'Your subscription to {{name}} ended. Renew to stay in this community.'
+	String cmSubEnded({required Object name}) => 'Your subscription to ${name} ended. Renew to stay in this community.';
+
+	/// en: 'Your subscription to {{name}} ended on {{date}}. Renew to stay in this community.'
+	String cmSubEndedOn({required Object name, required Object date}) => 'Your subscription to ${name} ended on ${date}. Renew to stay in this community.';
+
+	/// en: 'Renew'
+	String get cmSubRenew => 'Renew';
+
+	/// en: 'Included with your subscription'
+	String get cmSubIncluded => 'Included with your subscription';
+
+	/// en: 'Premium notes, articles and media'
+	String get cmSubIncludedPosts => 'Premium notes, articles and media';
+
+	/// en: 'Community'
+	String get cmSubCommunity => 'Community';
+
+	/// en: 'Checking your payment'
+	String get cmSubCheckingPayment => 'Checking your payment';
+
+	/// en: 'Your subscription isn't active yet. Try again in a moment.'
+	String get cmSubNotActive => 'Your subscription isn\'t active yet. Try again in a moment.';
+
+	/// en: 'Continue'
+	String get cmSubContinue => 'Continue';
+
 	/// en: 'Sign in to {{relay}}?'
 	String cmSignInTitle({required Object relay}) => 'Sign in to ${relay}?';
 
@@ -7096,6 +7270,108 @@ class Translations implements BaseTranslations<AppLocale, Translations> {
 
 	/// en: 'Poll'
 	String get cmPoll => 'Poll';
+
+	/// en: 'Add to chat'
+	String get cmPstAdd => 'Add to chat';
+
+	/// en: 'Photo or video'
+	String get cmPstMedia => 'Photo or video';
+
+	/// en: 'New poll'
+	String get cmPstNewPoll => 'New poll';
+
+	/// en: 'Question'
+	String get cmPstQuestion => 'Question';
+
+	/// en: 'Option {{number}}'
+	String cmPstOption({required Object number}) => 'Option ${number}';
+
+	/// en: 'Add option'
+	String get cmPstAddOption => 'Add option';
+
+	/// en: 'Allow multiple answers'
+	String get cmPstMultiple => 'Allow multiple answers';
+
+	/// en: 'Ends in'
+	String get cmPstEndsIn => 'Ends in';
+
+	/// en: '1 day'
+	String get cmPstOneDay => '1 day';
+
+	/// en: '{{number}} days'
+	String cmPstDays({required Object number}) => '${number} days';
+
+	/// en: 'No end date'
+	String get cmPstNoEnd => 'No end date';
+
+	/// en: 'Post poll'
+	String get cmPstPostPoll => 'Post poll';
+
+	/// en: 'Vote'
+	String get cmPstVote => 'Vote';
+
+	/// en: 'Ends {{date}}'
+	String cmPstEnds({required Object date}) => 'Ends ${date}';
+
+	/// en: 'Ended'
+	String get cmPstEnded => 'Ended';
+
+	/// en: 'New event'
+	String get cmPstNewEvent => 'New event';
+
+	/// en: 'Location (optional)'
+	String get cmPstLocation => 'Location (optional)';
+
+	/// en: 'Details (optional)'
+	String get cmPstDetails => 'Details (optional)';
+
+	/// en: 'Members can answer Going, Maybe or Can't go. The event also shows in the Events tab.'
+	String get cmPstEventHint => 'Members can answer Going, Maybe or Can\'t go. The event also shows in the Events tab.';
+
+	/// en: 'Choose a time in the future.'
+	String get cmPstPickFuture => 'Choose a time in the future.';
+
+	/// en: 'Post event'
+	String get cmPstPostEvent => 'Post event';
+
+	/// en: 'Upcoming'
+	String get cmPstUpcoming => 'Upcoming';
+
+	/// en: 'Past'
+	String get cmPstPast => 'Past';
+
+	/// en: 'No events yet'
+	String get cmPstNoEvents => 'No events yet';
+
+	/// en: 'All day'
+	String get cmPstAllDay => 'All day';
+
+	/// en: 'Going'
+	String get cmPstGoing => 'Going';
+
+	/// en: 'Maybe'
+	String get cmPstMaybe => 'Maybe';
+
+	/// en: 'Can't go'
+	String get cmPstCantGo => 'Can\'t go';
+
+	/// en: '{{number}} going'
+	String cmPstGoingCount({required Object number}) => '${number} going';
+
+	/// en: 'New zap goal'
+	String get cmPstNewGoal => 'New zap goal';
+
+	/// en: 'Pin above the chat'
+	String get cmPstPinGoal => 'Pin above the chat';
+
+	/// en: 'A community can run several goals at once. Zaps are counted from public relays, because the community relay doesn't accept zap receipts.'
+	String get cmPstGoalHint => 'A community can run several goals at once. Zaps are counted from public relays, because the community relay doesn\'t accept zap receipts.';
+
+	/// en: 'Create goal'
+	String get cmPstCreateGoal => 'Create goal';
+
+	/// en: 'The goal was created, but it couldn't be pinned.'
+	String get cmPstPinFailed => 'The goal was created, but it couldn\'t be pinned.';
 
 	/// en: 'Event'
 	String get cmEvent => 'Event';
@@ -7219,6 +7495,138 @@ class Translations implements BaseTranslations<AppLocale, Translations> {
 
 	/// en: 'Upgrade'
 	String get cmUpgrade => 'Upgrade';
+
+	/// en: 'Manage'
+	String get cmManage => 'Manage';
+
+	/// en: 'Manage community'
+	String get cmManageTitle => 'Manage community';
+
+	/// en: 'Invites'
+	String get cmInvites => 'Invites';
+
+	/// en: 'Pins'
+	String get cmPins => 'Pins';
+
+	/// en: 'Changes saved'
+	String get cmSaved => 'Changes saved';
+
+	/// en: 'Delete community'
+	String get cmDeleteCommunity => 'Delete community';
+
+	/// en: 'Delete {{name}}?'
+	String cmDeleteCommunityTitle({required Object name}) => 'Delete ${name}?';
+
+	/// en: 'It disappears for everyone, with all its messages. This can't be undone.'
+	String get cmDeleteCommunityDesc => 'It disappears for everyone, with all its messages. This can\'t be undone.';
+
+	/// en: 'Community deleted'
+	String get cmCommunityDeleted => 'Community deleted';
+
+	/// en: 'Polls'
+	String get cmPolls => 'Polls';
+
+	/// en: 'Events'
+	String get cmEvents => 'Events';
+
+	/// en: 'Zap goals'
+	String get cmZapGoals => 'Zap goals';
+
+	/// en: 'Reactions'
+	String get cmReactions => 'Reactions';
+
+	/// en: 'Members only'
+	String get cmMembersOnly => 'Members only';
+
+	/// en: 'Only members can read it. Change who can join in YakiPro.'
+	String get cmMembersOnlyDesc => 'Only members can read it. Change who can join in YakiPro.';
+
+	/// en: 'Make it public?'
+	String get cmMakePublicTitle => 'Make it public?';
+
+	/// en: 'Everyone will be able to read it, including older messages.'
+	String get cmMakePublicDesc => 'Everyone will be able to read it, including older messages.';
+
+	/// en: 'Make public'
+	String get cmMakePublic => 'Make public';
+
+	/// en: 'Add someone: name or npub'
+	String get cmAddPerson => 'Add someone: name or npub';
+
+	/// en: 'Add {{name}}?'
+	String cmAddTitle({required Object name}) => 'Add ${name}?';
+
+	/// en: 'They become a member right away.'
+	String get cmAddDesc => 'They become a member right away.';
+
+	/// en: '{{name}} is a member now'
+	String cmMemberAdded({required Object name}) => '${name} is a member now';
+
+	/// en: 'Already a member'
+	String get cmAlreadyMember => 'Already a member';
+
+	/// en: 'Make admin'
+	String get cmMakeAdmin => 'Make admin';
+
+	/// en: 'Make moderator'
+	String get cmMakeModerator => 'Make moderator';
+
+	/// en: 'Remove role'
+	String get cmRemoveRole => 'Remove role';
+
+	/// en: 'Remove from community'
+	String get cmRemoveMember => 'Remove from community';
+
+	/// en: 'Make {{name}} an admin?'
+	String cmMakeAdminTitle({required Object name}) => 'Make ${name} an admin?';
+
+	/// en: 'Admins can change roles, remove people and delete the community.'
+	String get cmMakeAdminDesc => 'Admins can change roles, remove people and delete the community.';
+
+	/// en: 'Remove {{name}}?'
+	String cmRemoveMemberTitle({required Object name}) => 'Remove ${name}?';
+
+	/// en: 'They can't come back with an invite. Someone who manages the community has to add them.'
+	String get cmRemoveMemberDesc => 'They can\'t come back with an invite. Someone who manages the community has to add them.';
+
+	/// en: '{{name}} was removed'
+	String cmMemberRemoved({required Object name}) => '${name} was removed';
+
+	/// en: 'Role changed'
+	String get cmRoleChanged => 'Role changed';
+
+	/// en: 'Each link works once. Whoever opens it can join right away.'
+	String get cmInvitesDesc => 'Each link works once. Whoever opens it can join right away.';
+
+	/// en: 'New invite link'
+	String get cmNewLink => 'New invite link';
+
+	/// en: 'Created {{date}}'
+	String cmCreatedOn({required Object date}) => 'Created ${date}';
+
+	/// en: 'No invite links yet'
+	String get cmNoInvites => 'No invite links yet';
+
+	/// en: 'Anyone can join'
+	String get cmInvitesPublic => 'Anyone can join';
+
+	/// en: 'A public community doesn't need invites. To use them, change it to invite only in Access.'
+	String get cmInvitesPublicDesc => 'A public community doesn\'t need invites. To use them, change it to invite only in Access.';
+
+	/// en: 'The invites couldn't be loaded'
+	String get cmInvitesFailed => 'The invites couldn\'t be loaded';
+
+	/// en: 'Nothing is pinned'
+	String get cmNoPins => 'Nothing is pinned';
+
+	/// en: 'Hold a message in the chat to pin it.'
+	String get cmNoPinsDesc => 'Hold a message in the chat to pin it.';
+
+	/// en: 'Unpinned'
+	String get cmUnpinned => 'Unpinned';
+
+	/// en: 'You can't do this. Your role may have changed.'
+	String get cmNotAllowed => 'You can\'t do this. Your role may have changed.';
 }
 
 /// The flat map containing all translations for locale <en>.
@@ -9540,6 +9948,35 @@ extension on Translations {
 			'cmGetYakiHonne' => 'Get YakiHonne',
 			'cmPacksAndOrbits' => 'Packs and relay orbits',
 			'cmTour' => 'Group chats with people who share your interests. A dot means there are new messages.',
+			'cmSetHowTitle' => 'How community relays work',
+			'cmSetHowHome' => 'Every community lives on one relay. The relay keeps its messages and decides who can read and post.',
+			'cmSetHowJoin' => 'When you join a community, its relay is added for you. Leave all its communities and it goes away.',
+			'cmSetHowBrowse' => 'Add a relay below to browse its communities in Discover, even before you join any of them.',
+			'cmSetCreateTitle' => 'Where new communities are created',
+			'cmSetCreateDesc' => 'New communities go to this relay if you can create there. You can still pick another one each time.',
+			'cmSetFindTitle' => 'Find communities on more relays',
+			'cmSetFindDesc' => 'Discover also shows communities from these relays. Adding a relay never joins you to anything.',
+			'cmSetRelayHint' => 'Relay address',
+			'cmSetRelayNoNames' => 'No communities to show yet',
+			'cmSetRelayAdded' => 'Relay added',
+			'cmSetRelayRemoved' => 'Relay removed',
+			'cmSetRelayKnown' => 'You already have this relay',
+			'cmSetRelayBad' => 'This isn\'t a relay address',
+			'cmSetRelayNotSaved' => 'Your list couldn\'t be saved. Please try again.',
+			'cmSetNotifTitle' => 'Notifications from communities',
+			'cmSetNotifDesc' => 'Shown in your notifications, like replies to your notes. Muted communities stay silent.',
+			'cmSetNotifEvery' => 'Every new message',
+			'cmSetNotifEveryDesc' => 'Can be a lot in busy communities',
+			'cmSetNotifMentions' => 'Only mentions and replies to me',
+			'cmSetNotifOff' => 'Off',
+			'cmSetNotifOffDesc' => 'You\'ll still see a dot on communities with new messages',
+			'cmSetOwnTitle' => 'Relays of communities you\'re in',
+			'cmSetOwnDesc' => 'Added automatically. To remove one, leave the communities that live on it.',
+			'cmSetSignIn' => 'Sign in automatically',
+			'cmSetSignInDesc' => 'Private communities here open without asking you first.',
+			'cmSetReplied' => ({required Object name, required Object community}) => '${name} replied to you in ${community}',
+			'cmSetMentioned' => ({required Object name, required Object community}) => '${name} mentioned you in ${community}',
+			'cmSetWrote' => ({required Object name, required Object community}) => '${name} wrote in ${community}',
 			'cmYours' => 'Your communities',
 			'cmDiscover' => 'Discover',
 			'cmPasteLink' => 'Paste a community link',
@@ -9584,6 +10021,35 @@ extension on Translations {
 			'cmNeedsInvite' => 'Joining needs an invite code.',
 			'cmInviteCode' => 'Invite code',
 			'cmOnlyMembers' => 'Only members can read this community',
+			'cmSubType' => 'Subscribers',
+			'cmSubTypeDesc' => 'Only your paying subscribers can read and post. They join with their subscription.',
+			'cmSubNeedsPlans' => 'You need subscription plans first. Create them in YakiPro.',
+			'cmSubPlansNotLoaded' => 'Your plans couldn\'t be loaded. Tap to try again.',
+			'cmSubRelayNo' => 'Doesn\'t work with subscriptions',
+			'cmSubPlansNotUpdated' => 'Your community is made, but it isn\'t in your plans yet. Tap Create community to finish.',
+			'cmSubOnly' => 'Subscribers only',
+			'cmSubLockedTitle' => ({required Object name}) => 'This chat is for ${name}\'s subscribers',
+			'cmSubLockedDesc' => ({required Object name}) => 'One subscription gives you all of ${name}\'s subscriber communities and premium posts. You can join right after paying.',
+			'cmSubNoPrices' => 'No subscription plans available for this creator',
+			'cmSubConnectHint' => 'Already subscribed? Connect to YakiHonne to join.',
+			'cmSubActiveTitle' => ({required Object name}) => 'You\'re subscribed to ${name}',
+			'cmSubActiveDesc' => 'Your subscription includes this community. Join to start reading and posting.',
+			'cmSubJoin' => ({required Object name}) => 'Join ${name}',
+			'cmSubJoining' => ({required Object name}) => 'Joining ${name}',
+			'cmSubStepSubscription' => 'Checking your subscription',
+			'cmSubStepInvite' => 'Getting your invite',
+			'cmSubStepJoin' => 'Joining the community',
+			'cmSubWaitingTitle' => 'You\'re on the list',
+			'cmSubWaitingDesc' => ({required Object name}) => 'Your subscription is confirmed, but there are no invites ready right now. You\'ll be added the next time ${name} syncs in YakiPro.',
+			'cmSubEnded' => ({required Object name}) => 'Your subscription to ${name} ended. Renew to stay in this community.',
+			'cmSubEndedOn' => ({required Object name, required Object date}) => 'Your subscription to ${name} ended on ${date}. Renew to stay in this community.',
+			'cmSubRenew' => 'Renew',
+			'cmSubIncluded' => 'Included with your subscription',
+			'cmSubIncludedPosts' => 'Premium notes, articles and media',
+			'cmSubCommunity' => 'Community',
+			'cmSubCheckingPayment' => 'Checking your payment',
+			'cmSubNotActive' => 'Your subscription isn\'t active yet. Try again in a moment.',
+			'cmSubContinue' => 'Continue',
 			'cmSignInTitle' => ({required Object relay}) => 'Sign in to ${relay}?',
 			'cmSignInDesc' => 'A private community on this relay needs you to sign in. You turned off automatic sign-in for this relay.',
 			'cmNotNow' => 'Not now',
@@ -9613,6 +10079,40 @@ extension on Translations {
 			'cmNotSent' => 'Not sent',
 			'cmDiscard' => 'Discard',
 			'cmPoll' => 'Poll',
+			'cmPstAdd' => 'Add to chat',
+			'cmPstMedia' => 'Photo or video',
+			'cmPstNewPoll' => 'New poll',
+			'cmPstQuestion' => 'Question',
+			'cmPstOption' => ({required Object number}) => 'Option ${number}',
+			'cmPstAddOption' => 'Add option',
+			'cmPstMultiple' => 'Allow multiple answers',
+			'cmPstEndsIn' => 'Ends in',
+			'cmPstOneDay' => '1 day',
+			'cmPstDays' => ({required Object number}) => '${number} days',
+			'cmPstNoEnd' => 'No end date',
+			'cmPstPostPoll' => 'Post poll',
+			'cmPstVote' => 'Vote',
+			'cmPstEnds' => ({required Object date}) => 'Ends ${date}',
+			'cmPstEnded' => 'Ended',
+			'cmPstNewEvent' => 'New event',
+			'cmPstLocation' => 'Location (optional)',
+			'cmPstDetails' => 'Details (optional)',
+			'cmPstEventHint' => 'Members can answer Going, Maybe or Can\'t go. The event also shows in the Events tab.',
+			'cmPstPickFuture' => 'Choose a time in the future.',
+			'cmPstPostEvent' => 'Post event',
+			'cmPstUpcoming' => 'Upcoming',
+			'cmPstPast' => 'Past',
+			'cmPstNoEvents' => 'No events yet',
+			'cmPstAllDay' => 'All day',
+			'cmPstGoing' => 'Going',
+			'cmPstMaybe' => 'Maybe',
+			'cmPstCantGo' => 'Can\'t go',
+			'cmPstGoingCount' => ({required Object number}) => '${number} going',
+			'cmPstNewGoal' => 'New zap goal',
+			'cmPstPinGoal' => 'Pin above the chat',
+			'cmPstGoalHint' => 'A community can run several goals at once. Zaps are counted from public relays, because the community relay doesn\'t accept zap receipts.',
+			'cmPstCreateGoal' => 'Create goal',
+			'cmPstPinFailed' => 'The goal was created, but it couldn\'t be pinned.',
 			'cmEvent' => 'Event',
 			'cmZapGoal' => 'Zap goal',
 			'cmActionFailed' => 'That didn\'t work. Please try again.',
@@ -9654,6 +10154,50 @@ extension on Translations {
 			'cmInviteCopied' => 'Invite link copied. It works once.',
 			'cmYourPlan' => 'Your plan',
 			'cmUpgrade' => 'Upgrade',
+			'cmManage' => 'Manage',
+			'cmManageTitle' => 'Manage community',
+			'cmInvites' => 'Invites',
+			'cmPins' => 'Pins',
+			'cmSaved' => 'Changes saved',
+			'cmDeleteCommunity' => 'Delete community',
+			'cmDeleteCommunityTitle' => ({required Object name}) => 'Delete ${name}?',
+			'cmDeleteCommunityDesc' => 'It disappears for everyone, with all its messages. This can\'t be undone.',
+			'cmCommunityDeleted' => 'Community deleted',
+			'cmPolls' => 'Polls',
+			'cmEvents' => 'Events',
+			'cmZapGoals' => 'Zap goals',
+			'cmReactions' => 'Reactions',
+			'cmMembersOnly' => 'Members only',
+			'cmMembersOnlyDesc' => 'Only members can read it. Change who can join in YakiPro.',
+			'cmMakePublicTitle' => 'Make it public?',
+			'cmMakePublicDesc' => 'Everyone will be able to read it, including older messages.',
+			'cmMakePublic' => 'Make public',
+			'cmAddPerson' => 'Add someone: name or npub',
+			'cmAddTitle' => ({required Object name}) => 'Add ${name}?',
+			'cmAddDesc' => 'They become a member right away.',
+			'cmMemberAdded' => ({required Object name}) => '${name} is a member now',
+			'cmAlreadyMember' => 'Already a member',
+			'cmMakeAdmin' => 'Make admin',
+			'cmMakeModerator' => 'Make moderator',
+			'cmRemoveRole' => 'Remove role',
+			'cmRemoveMember' => 'Remove from community',
+			'cmMakeAdminTitle' => ({required Object name}) => 'Make ${name} an admin?',
+			'cmMakeAdminDesc' => 'Admins can change roles, remove people and delete the community.',
+			'cmRemoveMemberTitle' => ({required Object name}) => 'Remove ${name}?',
+			'cmRemoveMemberDesc' => 'They can\'t come back with an invite. Someone who manages the community has to add them.',
+			'cmMemberRemoved' => ({required Object name}) => '${name} was removed',
+			'cmRoleChanged' => 'Role changed',
+			'cmInvitesDesc' => 'Each link works once. Whoever opens it can join right away.',
+			'cmNewLink' => 'New invite link',
+			'cmCreatedOn' => ({required Object date}) => 'Created ${date}',
+			'cmNoInvites' => 'No invite links yet',
+			'cmInvitesPublic' => 'Anyone can join',
+			'cmInvitesPublicDesc' => 'A public community doesn\'t need invites. To use them, change it to invite only in Access.',
+			'cmInvitesFailed' => 'The invites couldn\'t be loaded',
+			'cmNoPins' => 'Nothing is pinned',
+			'cmNoPinsDesc' => 'Hold a message in the chat to pin it.',
+			'cmUnpinned' => 'Unpinned',
+			'cmNotAllowed' => 'You can\'t do this. Your role may have changed.',
 			_ => null,
 		};
 	}

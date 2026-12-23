@@ -12,10 +12,9 @@ import '../../models/article_model.dart';
 import '../../utils/utils.dart';
 import '../wallet_view/send_zaps_view/send_zaps_view.dart';
 import 'app_icon.dart';
-import 'data_providers.dart';
 import 'fluid_blur_container.dart';
 import 'fluid_sheet.dart';
-import 'profile_picture.dart';
+import 'overlapping_avatars.dart';
 import 'zap_goal_fields.dart';
 import 'zappers_view.dart';
 
@@ -88,21 +87,6 @@ class _LiveZapGoalCard extends HookWidget {
       return timer.cancel;
     }, [expiresAt]);
 
-    final supporters = totals?.zappers.entries.toList() ?? []
-      ..sort((a, b) => b.value.compareTo(a.value));
-
-    void openZappers() {
-      showAppModalSheet(
-        context: context,
-        builder: (_) => ZappersView(
-          zappers: {
-            for (final entry in supporters)
-              entry.key: MapEntry(entry.key, entry.value ~/ 1000),
-          },
-        ),
-      );
-    }
-
     void contribute() {
       doIfCanSign(
         context: context,
@@ -126,12 +110,9 @@ class _LiveZapGoalCard extends HookWidget {
       loading: progress.connectionState == ConnectionState.waiting,
       fluid: isFluid(),
       onContribute: !goal.closed && totals != null ? contribute : null,
-      supporters: supporters.isEmpty
+      supporters: totals == null || totals.zappers.isEmpty
           ? null
-          : _GoalSupporters(
-              pubkeys: supporters.map((entry) => entry.key).toList(),
-              onTap: openZappers,
-            ),
+          : ZapGoalSupporters(progress: totals),
     );
   }
 }
@@ -278,7 +259,7 @@ class ZapGoalCard extends StatelessWidget {
           ],
         ),
         if (totals != null)
-          _GoalProgressBar(
+          ZapGoalProgressBar(
             ratio: ratio.clamp(0.0, 1.0),
             color: color,
             label: strings.zapGoalTally(
@@ -338,65 +319,35 @@ Widget _zapGoalSurface(
   );
 }
 
-class _GoalSupporters extends StatelessWidget {
-  const _GoalSupporters({required this.pubkeys, required this.onTap});
+class ZapGoalSupporters extends StatelessWidget {
+  const ZapGoalSupporters({super.key, required this.progress});
 
-  final List<String> pubkeys;
-  final VoidCallback onTap;
+  final ZapGoalProgress progress;
 
   @override
   Widget build(BuildContext context) {
-    const diameter = kDefaultPadding * 1.1;
-    const offset = kDefaultPadding * 0.65;
-    final visible = pubkeys.take(5).toList();
+    final supporters = progress.zappers.entries.toList()
+      ..sort((a, b) => b.value.compareTo(a.value));
 
-    return Tooltip(
-      message: context.t.zappers.capitalizeFirst(),
-      child: GestureDetector(
-        onTap: onTap,
-        child: Row(
-          mainAxisSize: MainAxisSize.min,
-          spacing: kDefaultPadding / 4,
-          children: [
-            SizedBox(
-              height: diameter,
-              width: diameter + (visible.length - 1) * offset,
-              child: Stack(
-                children: [
-                  for (final (index, pubkey) in visible.indexed)
-                    PositionedDirectional(
-                      start: index * offset,
-                      child: MetadataProvider(
-                        pubkey: pubkey,
-                        child: (metadata, _) => ProfilePicture2(
-                          image: metadata.picture,
-                          pubkey: metadata.pubkey,
-                          size: diameter,
-                          padding: 0,
-                          strokeWidth: 1,
-                          strokeColor:
-                              Theme.of(context).scaffoldBackgroundColor,
-                          onClicked: onTap,
-                        ),
-                      ),
-                    ),
-                ],
-              ),
-            ),
-            if (pubkeys.length > visible.length)
-              Text(
-                '+${pubkeys.length - visible.length}',
-                style: Theme.of(context).textTheme.labelSmall,
-              ),
-          ],
+    return OverlappingAvatars(
+      pubkeys: [for (final entry in supporters) entry.key],
+      tooltip: context.t.zappers.capitalizeFirst(),
+      onTap: () => showAppModalSheet(
+        context: context,
+        builder: (_) => ZappersView(
+          zappers: {
+            for (final entry in supporters)
+              entry.key: MapEntry(entry.key, entry.value ~/ 1000),
+          },
         ),
       ),
     );
   }
 }
 
-class _GoalProgressBar extends StatelessWidget {
-  const _GoalProgressBar({
+class ZapGoalProgressBar extends StatelessWidget {
+  const ZapGoalProgressBar({
+    super.key,
     required this.ratio,
     required this.color,
     required this.label,

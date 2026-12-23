@@ -1,3 +1,5 @@
+import 'dart:math' as math;
+
 import 'package:flutter/material.dart';
 import 'package:liquid_glass_widgets/liquid_glass_widgets.dart';
 import 'package:nostr_core_enhanced/models/models.dart';
@@ -179,16 +181,56 @@ class CommunityTabs extends StatelessWidget {
   });
 
   static const double height = 40;
+  static const double _labelPadding = 8;
+  static const double _glassBarInset = 40;
+  static const double _barInset = 6;
 
   final TabController controller;
   final List<String> labels;
 
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context) => LayoutBuilder(
+        builder: (context, constraints) {
+          final needed = _neededWidth(context);
+          final bar = _bar(context);
+          return needed <= constraints.maxWidth
+              ? bar
+              : _ScrollingTabs(
+                  controller: controller,
+                  width: needed,
+                  child: bar,
+                );
+        },
+      );
+
+  double _neededWidth(BuildContext context) {
+    final painter = TextPainter(
+      textDirection: Directionality.of(context),
+      textScaler: MediaQuery.textScalerOf(context),
+    );
+    final textTheme = Theme.of(context).textTheme;
+    final style = isFluid() ? textTheme.labelMedium! : textTheme.labelLarge!;
+    var widest = 0.0;
+    for (final label in labels) {
+      painter
+        ..text = TextSpan(
+          text: label,
+          style: style.copyWith(fontWeight: FontWeight.w600),
+        )
+        ..layout();
+      widest = math.max(widest, painter.width);
+    }
+    painter.dispose();
+    return (widest + _labelPadding) * labels.length +
+        (isFluid() ? _glassBarInset : _barInset);
+  }
+
+  Widget _bar(BuildContext context) {
     if (isFluid()) {
       return FluidGlassTabBar(
         floating: true,
         controller: controller,
+        maxWidth: math.max(500, _neededWidth(context)),
         tabs: [for (final label in labels) GlassTab(label: label)],
       );
     }
@@ -204,6 +246,7 @@ class CommunityTabs extends StatelessWidget {
       ),
       child: TabBar(
         controller: controller,
+        labelPadding: EdgeInsets.zero,
         indicatorSize: TabBarIndicatorSize.tab,
         dividerHeight: 0,
         splashBorderRadius: BorderRadius.circular(300),
@@ -221,6 +264,73 @@ class CommunityTabs extends StatelessWidget {
       ),
     );
   }
+}
+
+class _ScrollingTabs extends StatefulWidget {
+  const _ScrollingTabs({
+    required this.controller,
+    required this.width,
+    required this.child,
+  });
+
+  final TabController controller;
+  final double width;
+  final Widget child;
+
+  @override
+  State<_ScrollingTabs> createState() => _ScrollingTabsState();
+}
+
+class _ScrollingTabsState extends State<_ScrollingTabs> {
+  final ScrollController _scroll = ScrollController();
+
+  @override
+  void initState() {
+    super.initState();
+    widget.controller.addListener(_showSelected);
+    WidgetsBinding.instance.addPostFrameCallback((_) => _showSelected());
+  }
+
+  @override
+  void didUpdateWidget(_ScrollingTabs oldWidget) {
+    super.didUpdateWidget(oldWidget);
+    if (oldWidget.controller != widget.controller) {
+      oldWidget.controller.removeListener(_showSelected);
+      widget.controller.addListener(_showSelected);
+    }
+  }
+
+  @override
+  void dispose() {
+    widget.controller.removeListener(_showSelected);
+    _scroll.dispose();
+    super.dispose();
+  }
+
+  void _showSelected() {
+    if (!mounted || !_scroll.hasClients) {
+      return;
+    }
+    final last = widget.controller.length - 1;
+    final position = _scroll.position;
+    final target = last == 0
+        ? 0.0
+        : position.maxScrollExtent * widget.controller.index / last;
+    if (target != position.pixels) {
+      _scroll.animateTo(
+        target,
+        duration: const Duration(milliseconds: 200),
+        curve: Curves.easeOut,
+      );
+    }
+  }
+
+  @override
+  Widget build(BuildContext context) => SingleChildScrollView(
+        controller: _scroll,
+        scrollDirection: Axis.horizontal,
+        child: SizedBox(width: widget.width, child: widget.child),
+      );
 }
 
 class CommunityNotice extends StatelessWidget {

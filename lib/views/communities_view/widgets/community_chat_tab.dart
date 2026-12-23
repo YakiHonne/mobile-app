@@ -6,7 +6,6 @@ import 'package:lucide_icons_flutter/lucide_icons.dart';
 import 'package:nostr_core_enhanced/nostr/nostr.dart';
 import 'package:nostr_core_enhanced/utils/utils.dart';
 
-import '../../../common/nostr_features/zap_goals.dart';
 import '../../../logic/community_room_cubit/community_room_cubit.dart';
 import '../../../models/app_models/diverse_functions.dart';
 import '../../../models/community_models.dart';
@@ -23,6 +22,8 @@ import 'chat/community_message_tile.dart';
 import 'chat/community_pinned_bar.dart';
 import 'chat/community_preview_text.dart';
 import 'community_composer.dart';
+import 'posts/community_post_helpers.dart';
+import 'posts/community_post_sheets.dart';
 
 class CommunityChatTab extends StatefulWidget {
   const CommunityChatTab({super.key, this.topInset = 0});
@@ -35,6 +36,10 @@ class CommunityChatTab extends StatefulWidget {
 
 class _CommunityChatTabState extends State<CommunityChatTab>
     with AutomaticKeepAliveClientMixin {
+  static final Set<int> _postKinds = {
+    ...communityMessageKinds,
+  }..remove(EventKind.CHAT_MESSAGE);
+
   final GlobalKey<CommunityChatListState> _list = GlobalKey();
   final ValueNotifier<CommunityMessage?> _replyTo = ValueNotifier(null);
   final FocusNode _focus = FocusNode();
@@ -71,6 +76,23 @@ class _CommunityChatTabState extends State<CommunityChatTab>
 
   void _openMessage(String id) =>
       unawaited(_list.currentState?.openMessage(id) ?? Future.value());
+
+  void _openPinned(Event event) {
+    final isInChat = _cubit.state.messages.any((m) => m.event.id == event.id);
+    if (isInChat || !_postKinds.contains(event.kind)) {
+      _openMessage(event.id);
+    } else {
+      showCommunityPost(context, _cubit, event);
+    }
+  }
+
+  Future<void> _create(Widget sheet) async {
+    FocusManager.instance.primaryFocus?.unfocus();
+    final created = await showNewCommunityPost(context, sheet);
+    if (created != null && mounted) {
+      _list.currentState?.scrollToNewest();
+    }
+  }
 
   void _onReaction(CommunityMessage message, CommunityReaction reaction) {
     final url = reaction.url;
@@ -183,6 +205,13 @@ class _CommunityChatTabState extends State<CommunityChatTab>
   }
 
   void _zap(Event event) {
+    final goal = event.kind == EventKind.ZAP_GOAL
+        ? _cubit.goals.goalOf(event)
+        : null;
+    if (goal != null && !goal.closed) {
+      contributeToCommunityGoal(context, goal);
+      return;
+    }
     final pin = CommunityRoomState.pinOf(event);
     final isPrivate = _cubit.state.info?.isPrivate ?? false;
     doIfCanSign(
@@ -197,7 +226,7 @@ class _CommunityChatTabState extends State<CommunityChatTab>
             zapSplits: const [],
             eventId: isPrivate ? null : event.id,
             aTag: !isPrivate && pin.isAddress ? pin.value : null,
-            receiptRelays: ZapGoal.parse(event)?.relays ?? const [],
+            receiptRelays: goal?.relays ?? const [],
           ),
         ),
       ),
@@ -231,7 +260,7 @@ class _CommunityChatTabState extends State<CommunityChatTab>
       children: [
         Expanded(
           child: BlocSelector<CommunityRoomCubit, CommunityRoomState, bool>(
-            selector: (state) => state.pinnedEvents.isNotEmpty,
+            selector: (state) => state.activePins(DateTime.now()).isNotEmpty,
             builder: (context, hasPins) => Stack(
               children: [
                 Positioned.fill(
@@ -246,18 +275,20 @@ class _CommunityChatTabState extends State<CommunityChatTab>
                   top: widget.topInset,
                   left: kDefaultPadding / 1.5,
                   right: kDefaultPadding / 1.5,
-                  child: CommunityPinnedBar(
-                    onOpen: (event) => _openMessage(event.id),
-                  ),
+                  child: CommunityPinnedBar(onOpen: _openPinned),
                 ),
               ],
             ),
           ),
         ),
-        BlocSelector<CommunityRoomCubit, CommunityRoomState, (bool, bool)>(
-          selector: (state) =>
-              (state.isMember, state.canPost(EventKind.CHAT_MESSAGE)),
-          builder: (context, access) => switch (access) {
+        BlocBuilder<CommunityRoomCubit, CommunityRoomState>(
+          buildWhen: (previous, current) =>
+              previous.membership != current.membership ||
+              previous.info != current.info,
+          builder: (context, state) => switch ((
+            state.isMember,
+            state.canPost(EventKind.CHAT_MESSAGE),
+          )) {
             (false, _) => const SizedBox.shrink(),
             (true, false) => const _NoPosting(),
             (true, true) => ValueListenableBuilder(
@@ -266,6 +297,11 @@ class _CommunityChatTabState extends State<CommunityChatTab>
                   hint: context.t.message,
                   focusNode: _focus,
                   onSend: _send,
+                  actions: communityPostActions(
+                    context,
+                    state,
+                    onOpen: (sheet) => unawaited(_create(sheet(_cubit))),
+                  ),
                   header: parent == null
                       ? null
                       : _ReplyHeader(

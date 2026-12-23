@@ -9,6 +9,7 @@ enum CreateRelayAccess {
   needsInvite,
   needsPlan,
   noGroups,
+  noSubscriptions,
   unreachable,
 }
 
@@ -17,6 +18,7 @@ enum CreateCommunityResult {
   refused,
   signInNeeded,
   notSigned,
+  plansNotUpdated,
   stopped,
 }
 
@@ -26,8 +28,10 @@ class CreateRelayOption extends Equatable {
     this.access = CreateRelayAccess.checking,
     this.supportsPrivate = false,
     this.isFromCommunity = false,
+    this.worksWithSubscriptions = false,
   });
 
+  final bool worksWithSubscriptions;
   final bool isFromCommunity;
   final String relay;
   final CreateRelayAccess access;
@@ -41,8 +45,29 @@ class CreateRelayOption extends Equatable {
       access == CreateRelayAccess.allowed ||
       access == CreateRelayAccess.asksOnCreate;
 
+  CreateRelayOption get forSubscribers {
+    final isSuitable = (worksWithSubscriptions && supportsPrivate) ||
+        access == CreateRelayAccess.checking ||
+        access == CreateRelayAccess.unreachable;
+    return isSuitable
+        ? this
+        : CreateRelayOption(
+            relay: relay,
+            access: CreateRelayAccess.noSubscriptions,
+            supportsPrivate: supportsPrivate,
+            isFromCommunity: isFromCommunity,
+            worksWithSubscriptions: worksWithSubscriptions,
+          );
+  }
+
   @override
-  List<Object?> get props => [relay, access, supportsPrivate, isFromCommunity];
+  List<Object?> get props => [
+        relay,
+        access,
+        supportsPrivate,
+        isFromCommunity,
+        worksWithSubscriptions,
+      ];
 }
 
 class CreateCommunityState extends Equatable {
@@ -58,6 +83,8 @@ class CreateCommunityState extends Equatable {
     this.isCreating = false,
     this.groupId,
     this.isEdited = false,
+    this.isForSubscribers = false,
+    this.ownPlans,
   });
 
   final CreateCommunityStep step;
@@ -71,15 +98,22 @@ class CreateCommunityState extends Equatable {
   final bool isCreating;
   final GroupId? groupId;
   final bool isEdited;
+  final bool isForSubscribers;
+  final OwnPlansStatus? ownPlans;
 
   bool get hasStarted => groupId != null;
+
+  List<CreateRelayOption> get relayOptions => isForSubscribers
+      ? [for (final relay in relays) relay.forSubscribers]
+      : relays;
 
   bool get canGoOn => switch (step) {
         CreateCommunityStep.basics => name.trim().isNotEmpty,
         CreateCommunityStep.access => true,
         CreateCommunityStep.relay || CreateCommunityStep.review =>
           hasStarted ||
-              relays.any((r) => r.relay == selectedRelay && r.canSelect),
+              relayOptions
+                  .any((r) => r.relay == selectedRelay && r.canSelect),
       };
 
   CreateCommunityState copyWith({
@@ -94,6 +128,8 @@ class CreateCommunityState extends Equatable {
     bool? isCreating,
     GroupId? groupId,
     bool? isEdited,
+    bool? isForSubscribers,
+    OwnPlansStatus? ownPlans,
   }) =>
       CreateCommunityState(
         step: step ?? this.step,
@@ -107,6 +143,8 @@ class CreateCommunityState extends Equatable {
         isCreating: isCreating ?? this.isCreating,
         groupId: groupId ?? this.groupId,
         isEdited: isEdited ?? this.isEdited,
+        isForSubscribers: isForSubscribers ?? this.isForSubscribers,
+        ownPlans: ownPlans ?? this.ownPlans,
       );
 
   @override
@@ -122,5 +160,7 @@ class CreateCommunityState extends Equatable {
         isCreating,
         groupId,
         isEdited,
+        isForSubscribers,
+        ownPlans,
       ];
 }

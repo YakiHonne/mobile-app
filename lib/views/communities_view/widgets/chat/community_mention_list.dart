@@ -8,14 +8,17 @@ import '../../../../logic/community_room_cubit/community_room_cubit.dart';
 import '../../../../models/app_models/diverse_functions.dart';
 import '../../../../utils/utils.dart';
 import '../../../widgets/profile_picture.dart';
+import 'community_preview_text.dart';
 
 class CommunityMentionList extends StatefulWidget {
   const CommunityMentionList({
     super.key,
     required this.query,
     required this.onSelected,
+    this.excludesMembers = false,
   });
 
+  final bool excludesMembers;
   final String query;
   final ValueChanged<Metadata> onSelected;
 
@@ -37,7 +40,9 @@ class _CommunityMentionListState extends State<CommunityMentionList> {
   @override
   void initState() {
     super.initState();
-    unawaited(_loadMembers());
+    if (!widget.excludesMembers) {
+      unawaited(_loadMembers());
+    }
     unawaited(_search());
   }
 
@@ -63,27 +68,60 @@ class _CommunityMentionListState extends State<CommunityMentionList> {
     }
   }
 
+  static final RegExp _hexKey = RegExp(r'^[0-9a-f]{64}$');
+
+  static String? _pubkeyOf(String query) {
+    final value =
+        query.startsWith('nostr:') ? query.substring(6) : query.trim();
+    if (_hexKey.hasMatch(value)) {
+      return value;
+    }
+    return value.startsWith('npub1') || value.startsWith('nprofile1')
+        ? communityMentionPubkey(value)
+        : null;
+  }
+
   Future<void> _search() async {
     final request = ++_request;
     final query = widget.query.toLowerCase();
     final me = currentSigner?.getPublicKey();
     final found = <String, Metadata>{};
+    final excluded = {
+      if (widget.excludesMembers)
+        ...?context.read<CommunityRoomCubit?>()?.state.people,
+    };
 
     void add(Iterable<Metadata> people) {
       for (final person in people) {
-        if (person.pubkey != me && !isUserMuted(person.pubkey)) {
+        if (person.pubkey != me &&
+            !excluded.contains(person.pubkey) &&
+            !isUserMuted(person.pubkey)) {
           found.putIfAbsent(person.pubkey, () => person);
         }
       }
     }
 
-    add(
-      _members.map(metadataCubit.getMemoryMetadata).nonNulls.where(
-            (m) =>
-                m.name.toLowerCase().contains(query) ||
-                m.displayName.toLowerCase().contains(query),
-          ),
-    );
+    final typed = widget.excludesMembers ? _pubkeyOf(query) : null;
+    if (typed != null) {
+      add([
+        await metadataCubit.getFutureMetadata(typed) ??
+            Metadata.empty(pubkey: typed),
+      ]);
+      if (mounted && request == _request) {
+        setState(() => _people = found.values.toList());
+      }
+      return;
+    }
+
+    if (!widget.excludesMembers) {
+      add(
+        _members.map(metadataCubit.getMemoryMetadata).nonNulls.where(
+              (m) =>
+                  m.name.toLowerCase().contains(query) ||
+                  m.displayName.toLowerCase().contains(query),
+            ),
+      );
+    }
     if (query.isNotEmpty && found.length < _limit) {
       add(await metadataCubit.searchCacheMetadatasFromContactList(query));
       if (found.length < _limit) {

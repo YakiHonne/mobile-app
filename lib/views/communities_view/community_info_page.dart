@@ -9,17 +9,18 @@ import 'package:nostr_core_enhanced/models/models.dart';
 
 import '../../common/community_links.dart';
 import '../../logic/community_room_cubit/community_room_cubit.dart';
+import '../../logic/subscriber_community_cubit/subscriber_community_cubit.dart';
 import '../../models/app_models/diverse_functions.dart';
 import '../../repositories/communities_repository.dart';
 import '../../utils/bot_toast_util.dart';
 import '../../utils/utils.dart';
 import '../widgets/common_thumbnail.dart';
-import '../widgets/data_providers.dart';
 import '../widgets/fluid_scaffold.dart';
 import '../widgets/fluid_switch.dart';
-import '../widgets/profile_picture.dart';
 import '../widgets/response_snackbar.dart';
+import 'manage_community_page.dart';
 import 'widgets/community_common.dart';
+import 'widgets/community_person_row.dart';
 
 class CommunityInfoPage extends HookWidget {
   const CommunityInfoPage({super.key});
@@ -32,6 +33,9 @@ class CommunityInfoPage extends HookWidget {
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
     final showAll = useState(false);
+    final isForSubscribers = context.select(
+      (SubscriberCommunityCubit c) => c.state.isForSubscribers,
+    );
 
     return FluidScaffold(
       actions: const [SizedBox.shrink()],
@@ -43,7 +47,7 @@ class CommunityInfoPage extends HookWidget {
             previous.membership != current.membership ||
             previous.isMuted != current.isMuted,
         builder: (context, state) {
-          final people = _people(state);
+          final people = state.people;
           final shown =
               showAll.value ? people : people.take(_membersShown).toList();
           final about = state.info?.about.trim() ?? '';
@@ -70,10 +74,14 @@ class CommunityInfoPage extends HookWidget {
                     const SizedBox(height: kDefaultPadding / 2),
                     Center(
                       child: CommunityBadge(
-                        label: communityTypeLabel(context, state.info),
-                        icon: state.info?.type == CommunityType.public
-                            ? LucideIcons.globe
-                            : LucideIcons.lock,
+                        label: isForSubscribers
+                            ? context.t.cmSubType
+                            : communityTypeLabel(context, state.info),
+                        icon: isForSubscribers
+                            ? LucideIcons.crown
+                            : state.info?.type == CommunityType.public
+                                ? LucideIcons.globe
+                                : LucideIcons.lock,
                       ),
                     ),
                     if (about.isNotEmpty) ...[
@@ -87,6 +95,16 @@ class CommunityInfoPage extends HookWidget {
                       ),
                     ],
                     const SizedBox(height: kDefaultPadding),
+                    if (canSign() &&
+                        state.isModerator(currentSigner?.getPublicKey())) ...[
+                      TextButton.icon(
+                        style: communitySecondaryButtonStyle(context),
+                        onPressed: () => unawaited(_manage(context)),
+                        icon: const Icon(LucideIcons.settings2, size: 16),
+                        label: Text(context.t.cmManage),
+                      ),
+                      const SizedBox(height: kDefaultPadding / 2),
+                    ],
                     TextButton.icon(
                       style: communitySecondaryButtonStyle(context),
                       onPressed: () => unawaited(_copyLink(context, state)),
@@ -126,7 +144,7 @@ class CommunityInfoPage extends HookWidget {
                     height: 0,
                     thickness: 0.5,
                   ),
-                  itemBuilder: (context, index) => _PersonRow(
+                  itemBuilder: (context, index) => CommunityPersonRow(
                     key: ValueKey(shown[index]),
                     pubkey: shown[index],
                     state: state,
@@ -162,13 +180,14 @@ class CommunityInfoPage extends HookWidget {
     );
   }
 
-  static List<String> _people(CommunityRoomState state) {
-    final admins = state.admins?.admins ?? const <GroupAdmin>[];
-    return {
-      ...admins.where((a) => state.isAdmin(a.pubkey)).map((a) => a.pubkey),
-      ...admins.map((a) => a.pubkey),
-      ...?state.members?.pubkeys,
-    }.toList();
+  static Future<void> _manage(BuildContext context) async {
+    final isDeleted = await openManageCommunity(
+      context,
+      context.read<CommunityRoomCubit>(),
+    );
+    if (isDeleted && context.mounted) {
+      Navigator.pop(context, true);
+    }
   }
 
   Widget _header(CommunityRoomState state) {
@@ -410,55 +429,5 @@ class CommunityInfoPage extends HookWidget {
       BotToastUtils.showWarning(context.t.cmLeftNotSaved);
     }
     Navigator.pop(context);
-  }
-}
-
-class _PersonRow extends StatelessWidget {
-  const _PersonRow({super.key, required this.pubkey, required this.state});
-
-  final String pubkey;
-  final CommunityRoomState state;
-
-  @override
-  Widget build(BuildContext context) {
-    final isAdmin = state.isAdmin(pubkey);
-    final isModerator = !isAdmin && state.isModerator(pubkey);
-
-    return MetadataProvider(
-      pubkey: pubkey,
-      child: (metadata, _) => InkWell(
-        onTap: () => openProfileFastAccess(context: context, pubkey: pubkey),
-        child: Padding(
-          padding: const EdgeInsets.symmetric(vertical: kDefaultPadding / 2),
-          child: Row(
-            spacing: kDefaultPadding / 2,
-            children: [
-              ProfilePicture3(
-                size: 36,
-                image: metadata.picture,
-                pubkey: pubkey,
-                padding: 0,
-                strokeWidth: 0,
-                strokeColor: kTransparent,
-                onClicked: () =>
-                    openProfileFastAccess(context: context, pubkey: pubkey),
-              ),
-              Expanded(
-                child: Text(
-                  metadata.getName(),
-                  maxLines: 1,
-                  overflow: TextOverflow.ellipsis,
-                  style: Theme.of(context).textTheme.bodyMedium,
-                ),
-              ),
-              if (isAdmin)
-                CommunityBadge(label: context.t.cmAdmin, isAccent: true)
-              else if (isModerator)
-                CommunityBadge(label: context.t.cmModerator),
-            ],
-          ),
-        ),
-      ),
-    );
   }
 }

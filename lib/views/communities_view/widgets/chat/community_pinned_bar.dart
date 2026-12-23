@@ -27,10 +27,7 @@ class CommunityPinnedBar extends HookWidget {
           previous.pins != current.pins ||
           previous.pinnedEvents != current.pinnedEvents,
       builder: (context, state) {
-        final events = [
-          for (final pin in state.pins)
-            if (state.pinnedEvents[pin] case final event?) event,
-        ];
+        final events = state.activePins(DateTime.now());
         if (events.isEmpty) {
           return const SizedBox.shrink();
         }

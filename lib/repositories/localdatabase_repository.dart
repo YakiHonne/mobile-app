@@ -88,6 +88,7 @@ class LocalDatabaseRepository {
   static const String _unsentEvents = 'unsent_events';
   static const String _unsentEventsPubkeys = 'unsent_events_pubkeys';
   static const String _communitySettings = 'community_settings';
+  static const String _communityNotifications = 'community_notifications';
   static const String _communityRelayDocuments = 'community_relay_documents';
   static const String _previousNotes = 'previous_notes';
   static const String _unpaidNotes = 'unpaid_notes';
@@ -778,6 +779,29 @@ class LocalDatabaseRepository {
     await _setPrefsData(
       '${_communitySettings}_$pubkey',
       jsonEncode(settings.toJson()),
+    );
+  }
+
+  List<Map<String, dynamic>> getCommunityNotifications(String pubkey) {
+    try {
+      final data =
+          _getPrefsData<String>('${_communityNotifications}_$pubkey') ?? '';
+
+      return data.isEmpty
+          ? []
+          : (jsonDecode(data) as List).cast<Map<String, dynamic>>();
+    } catch (e) {
+      return [];
+    }
+  }
+
+  Future<void> setCommunityNotifications(
+    String pubkey,
+    List<Map<String, dynamic>> notifications,
+  ) async {
+    await _setPrefsData(
+      '${_communityNotifications}_$pubkey',
+      jsonEncode(notifications),
     );
   }
 

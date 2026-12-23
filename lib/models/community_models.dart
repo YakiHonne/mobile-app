@@ -3,6 +3,8 @@ import 'package:nostr_core_enhanced/models/models.dart';
 import 'package:nostr_core_enhanced/nostr/nostr.dart';
 import 'package:nostr_core_enhanced/utils/utils.dart';
 
+import 'community_posts.dart';
+
 enum CommunityMembership { unknown, member, visitor }
 
 const communityMessageKinds = [
@@ -125,6 +127,8 @@ class CommunityMessage extends Equatable {
   const CommunityMessage({
     required this.event,
     this.reactions = const [],
+    this.votes = const {},
+    this.answers = const {},
     this.parentId,
     this.parentPubkey,
     this.text = '',
@@ -132,6 +136,8 @@ class CommunityMessage extends Equatable {
 
   final Event event;
   final List<CommunityReaction> reactions;
+  final Map<String, Set<String>> votes;
+  final Map<String, CommunityRsvp> answers;
   final String? parentId;
   final String? parentPubkey;
   final String text;
@@ -143,7 +149,7 @@ class CommunityMessage extends Equatable {
 
   @override
   List<Object?> get props =>
-      [event.id, reactions, parentId, parentPubkey, text];
+      [event.id, reactions, votes, answers, parentId, parentPubkey, text];
 }
 
 enum CommunityPendingStatus { sending, failed }

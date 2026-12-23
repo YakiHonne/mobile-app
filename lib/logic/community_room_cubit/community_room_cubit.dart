@@ -1,4 +1,5 @@
 import 'dart:async';
+import 'dart:math' as math;
 
 import 'package:equatable/equatable.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -7,11 +8,14 @@ import 'package:nostr_core_enhanced/nostr/nostr.dart';
 import 'package:nostr_core_enhanced/services/group_relay_service.dart';
 import 'package:nostr_core_enhanced/utils/utils.dart';
 
+import '../../common/nostr_features/zap_goals.dart';
 import '../../models/app_models/diverse_functions.dart';
 import '../../models/community_models.dart';
+import '../../models/community_posts.dart';
 import '../../repositories/communities_repository.dart';
 import '../../utils/utils.dart';
 import '../communities_cubit/communities_cubit.dart';
+import 'community_goals.dart';
 import 'community_timeline.dart';
 
 part 'community_room_state.dart';
@@ -355,6 +359,8 @@ class CommunityRoomCubit extends Cubit<CommunityRoomState> {
 
   final Map<String, CommunityMessage> _parents = {};
 
+  late final CommunityGoals goals = CommunityGoals(groupId: groupId);
+
   Future<void> send(
     String text, {
     CommunityMessage? parent,
@@ -464,10 +470,144 @@ class CommunityRoomCubit extends Cubit<CommunityRoomState> {
         emojiCode: emojiCode,
         emojiUrl: emojiUrl,
       ),
+    ).then((result) => result.isAccepted);
+  }
+
+  Future<GroupSendResult?> createPoll({
+    required String question,
+    required List<String> options,
+    bool isMultiple = false,
+    DateTime? endsAt,
+  }) async {
+    final labels = {
+      for (final option in options)
+        if (option.trim().isNotEmpty) option.trim(),
+    };
+    if (!state.canPost(EventKind.NIP88_POLL) ||
+        question.trim().isEmpty ||
+        labels.length < 2) {
+      return null;
+    }
+    return _publishAndShow(
+      kind: EventKind.NIP88_POLL,
+      content: question.trim(),
+      tags: CommunityTimeline.pollTags(
+        groupId,
+        options: {for (final label in labels) _randomId(8): label},
+        isMultiple: isMultiple,
+        endsAt: endsAt,
+      ),
     );
   }
 
-  Future<bool> _publishAndShow({
+  Future<GroupSendResult?> vote(Event poll, Iterable<String> options) async {
+    final details = CommunityPoll.of(poll);
+    final chosen = details.options
+        .map((o) => o.id)
+        .where(options.contains)
+        .take(details.isMultiple ? details.options.length : 1)
+        .toList();
+    if (!state.canPost(EventKind.NIP88_POLL_RESPONSE) || chosen.isEmpty) {
+      return null;
+    }
+    await _waitForNewerSecond(poll, EventKind.NIP88_POLL_RESPONSE);
+    if (isClosed || details.isEndedAt(DateTime.now())) {
+      return null;
+    }
+    return _publishAndShow(
+      kind: EventKind.NIP88_POLL_RESPONSE,
+      content: '',
+      tags: CommunityTimeline.voteTags(poll, chosen),
+    );
+  }
+
+  Future<GroupSendResult?> createEvent({
+    required String title,
+    required DateTime start,
+    String location = '',
+    String details = '',
+  }) async {
+    if (!state.canPost(EventKind.CALENDAR_TIME_EVENT) || title.trim().isEmpty) {
+      return null;
+    }
+    final timeZone = start.timeZoneName;
+    return _publishAndShow(
+      kind: EventKind.CALENDAR_TIME_EVENT,
+      content: details.trim(),
+      tags: CommunityTimeline.calendarTags(
+        id: _randomId(16),
+        title: title.trim(),
+        start: start,
+        location: location.trim(),
+        timeZone: timeZone.contains('/') ? timeZone : null,
+      ),
+    );
+  }
+
+  Future<GroupSendResult?> answer(Event event, CommunityRsvp answer) async {
+    if (!state.canPost(EventKind.CALENDAR_RSVP)) {
+      return null;
+    }
+    await _waitForNewerSecond(event, EventKind.CALENDAR_RSVP);
+    if (isClosed) {
+      return null;
+    }
+    return _publishAndShow(
+      kind: EventKind.CALENDAR_RSVP,
+      content: '',
+      tags: CommunityTimeline.answerTags(event, answer),
+    );
+  }
+
+  Future<GroupSendResult?> createGoal(ZapGoalDraft draft) async {
+    if (!state.canPost(EventKind.ZAP_GOAL)) {
+      return null;
+    }
+    return _publishAndShow(
+      kind: EventKind.ZAP_GOAL,
+      content: draft.description,
+      tags: ZapGoals.tagsOf(
+        draft,
+        CommunityGoals.relaysForNewGoal({
+          groupId.relay,
+          for (final group in _repository.groupsList?.groups ?? const [])
+            group.groupId.relay,
+        }),
+      ),
+    );
+  }
+
+  Future<CommunityMessage> loadPost(Event event) async {
+    final filters = CommunityTimeline.responseFilters([event]);
+    if (filters.isEmpty) {
+      return messageOf(event);
+    }
+    final result = await _relays.query(groupId, filters);
+    if (!isClosed && result.events.where(_timeline.add).isNotEmpty) {
+      _emitMessages();
+    }
+    return messageOf(event);
+  }
+
+  CommunityMessage messageOf(Event event) => _timeline.messageOf(event);
+
+  Future<void> _waitForNewerSecond(Event target, int kind) async {
+    final last = _timeline.lastResponseAt(target, kind, _me);
+    while (!isClosed && last != null && last == _now()) {
+      await Future<void>.delayed(const Duration(milliseconds: 100));
+    }
+  }
+
+  static String _randomId(int length) {
+    const characters = 'abcdefghijklmnopqrstuvwxyz0123456789';
+    final random = math.Random.secure();
+    return [
+      for (var i = 0; i < length; i++)
+        characters[random.nextInt(characters.length)],
+    ].join();
+  }
+
+  Future<GroupSendResult> _publishAndShow({
     required int kind,
     required String content,
     required List<List<String>> tags,
@@ -479,7 +619,7 @@ class CommunityRoomCubit extends Cubit<CommunityRoomState> {
       tags: tags,
     );
     if (isClosed) {
-      return result.isAccepted;
+      return result;
     }
     if (result.isAccepted) {
       _timeline.add(result.event!);
@@ -487,7 +627,7 @@ class CommunityRoomCubit extends Cubit<CommunityRoomState> {
     } else {
       _askToSignInAfter(result);
     }
-    return result.isAccepted;
+    return result;
   }
 
   Future<bool> deleteMessage(Event event) async {
@@ -502,7 +642,21 @@ class CommunityRoomCubit extends Cubit<CommunityRoomState> {
     return result.isAccepted;
   }
 
-  Future<bool> setPinned(Event event, {required bool isPinned}) async {
+  Future<bool> refreshInfo() async {
+    final latest = await _relays.query(groupId, [
+      Filter(kinds: communityInfoKinds),
+    ]);
+    if (isClosed || !latest.isComplete) {
+      return false;
+    }
+    latest.events.forEach(_applyInfo);
+    return true;
+  }
+
+  Future<bool> setPinned(Event event, {required bool isPinned}) =>
+      setPin(CommunityRoomState.pinOf(event), isPinned: isPinned);
+
+  Future<bool> setPin(GroupPin pin, {required bool isPinned}) async {
     final latest = await _relays.query(groupId, [
       Filter(kinds: [EventKind.GROUP_PINS]),
     ]);
@@ -511,7 +665,6 @@ class CommunityRoomCubit extends Cubit<CommunityRoomState> {
     }
     latest.events.forEach(_applyInfo);
 
-    final pin = CommunityRoomState.pinOf(event);
     final pins = [...state.pins.where((p) => p != pin), if (isPinned) pin];
     final result = await _relays.send(
       Nip29Builder.updatePins(groupId, pins, tracker: _relays.tracker),
@@ -667,6 +820,7 @@ class CommunityRoomCubit extends Cubit<CommunityRoomState> {
     _generation++;
     _emitTimer?.cancel();
     _cancelSubscriptions();
+    goals.dispose();
     unawaited(_changes.cancel());
     unawaited(_mutes.cancel());
     unawaited(_signer.cancel());

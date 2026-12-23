@@ -22,6 +22,7 @@ class _DiscoverResults {
 class DiscoverCommunitiesCubit extends Cubit<DiscoverCommunitiesState> {
   DiscoverCommunitiesCubit({
     DiscoverCommunitiesSource source = const DiscoverCommunitiesSource(),
+    this.findForSubscribers,
   })  : _source = source,
         super(const DiscoverCommunitiesState()) {
     _account = _source.accountChanges.listen((_) => _onAccountChanged());
@@ -31,6 +32,8 @@ class DiscoverCommunitiesCubit extends Cubit<DiscoverCommunitiesState> {
   static const Duration _maxAge = Duration(minutes: 10);
   static const int _communitiesPerRelay = 50;
 
+  final Future<Set<GroupId>> Function(Iterable<GroupId> groups)?
+      findForSubscribers;
   final DiscoverCommunitiesSource _source;
   late final StreamSubscription<void> _account;
 
@@ -121,6 +124,26 @@ class DiscoverCommunitiesCubit extends Cubit<DiscoverCommunitiesState> {
       _emitResults(results);
     }
     emit(state.copyWith(isLoading: false));
+    unawaited(_findForSubscribers(generation));
+  }
+
+  Future<void> _findForSubscribers(int generation) async {
+    final private = [
+      for (final community in [...state.followed, ...state.newest])
+        if (community.info.isPrivate) community.groupId,
+    ];
+    final find = findForSubscribers;
+    if (find == null || private.isEmpty) {
+      return;
+    }
+    try {
+      final found = await find(private);
+      if (!_isStale(generation)) {
+        emit(state.copyWith(forSubscribers: found));
+      }
+    } catch (e) {
+      lg.i('finding subscriber communities failed: $e');
+    }
   }
 
   Future<FollowsCommunities> _loadFollows(int generation) async {

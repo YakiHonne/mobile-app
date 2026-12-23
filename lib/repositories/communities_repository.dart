@@ -1,5 +1,6 @@
 import 'dart:async';
 
+import 'package:equatable/equatable.dart';
 import 'package:nostr_core_enhanced/models/models.dart';
 import 'package:nostr_core_enhanced/nostr/nostr.dart';
 import 'package:nostr_core_enhanced/nostr_core.dart';
@@ -7,6 +8,7 @@ import 'package:nostr_core_enhanced/services/group_relay_service.dart';
 import 'package:nostr_core_enhanced/services/groups_list_service.dart';
 import 'package:nostr_core_enhanced/utils/utils.dart';
 
+import '../logic/discover_communities_cubit/discover_ranking.dart';
 import '../models/community_settings.dart';
 import '../utils/utils.dart';
 import 'nostr_functions_repository.dart';
@@ -38,6 +40,28 @@ class CommunityPreview {
   final int? membersCount;
 }
 
+class CommunityInvite extends Equatable {
+  const CommunityInvite({required this.code, required this.createdAt});
+
+  final String code;
+  final int createdAt;
+
+  DateTime get date => DateTime.fromMillisecondsSinceEpoch(createdAt * 1000);
+
+  @override
+  List<Object?> get props => [code, createdAt];
+}
+
+enum CommunityRelayStatus { found, badAddress, unreachable, noGroups }
+
+class CommunityRelayCheck {
+  const CommunityRelayCheck(this.status, {this.relay, this.names = const []});
+
+  final CommunityRelayStatus status;
+  final String? relay;
+  final List<String> names;
+}
+
 class CommunitiesRepository {
   CommunitiesRepository({
     this.retryDelays = const [
@@ -49,6 +73,9 @@ class CommunitiesRepository {
   });
 
   static const Duration _documentMaxAge = Duration(days: 1);
+  static const int _relayPreviewLimit = 20;
+  static const int _relayPreviewNames = 3;
+  static const int _invitesLimit = 100;
 
   final List<Duration> retryDelays;
   Timer? _retryTimer;
@@ -253,6 +280,69 @@ class CommunitiesRepository {
       !_declinedSignIn.contains(_declineKey(relay)) &&
       relays.stateOf(relay).auth != GroupAuthStatus.signedIn;
 
+  static String? relayFromAddress(String address) {
+    final value = address
+        .trim()
+        .replaceFirst(RegExp('^https?://', caseSensitive: false), '');
+    if (value.isEmpty || value.contains(RegExp(r'\s'))) {
+      return null;
+    }
+    final relay = GroupId.normalizeRelay(value);
+    final host = Uri.tryParse(relay)?.host ?? '';
+    return host.contains('.') && Relay.clean(relay) != null ? relay : null;
+  }
+
+  Future<CommunityRelayCheck> checkRelay(String address) async {
+    final relay = relayFromAddress(address);
+    if (relay == null) {
+      return const CommunityRelayCheck(CommunityRelayStatus.badAddress);
+    }
+    final document = await relays.documentOf(relay);
+    if (document == null) {
+      return CommunityRelayCheck(
+        CommunityRelayStatus.unreachable,
+        relay: relay,
+      );
+    }
+    if (!document.supportsGroups) {
+      return CommunityRelayCheck(CommunityRelayStatus.noGroups, relay: relay);
+    }
+    final result = await relays.queryRelay(relay, [
+      Filter(kinds: [EventKind.GROUP_METADATA], limit: _relayPreviewLimit),
+    ]);
+    final names = <String, String>{};
+    for (final event in result.events.reversed) {
+      final info = GroupInfo.fromEvent(event, relay);
+      if (info == null) {
+        continue;
+      }
+      if (isListedInDiscover(info)) {
+        names[info.groupId.id] = info.name.trim();
+      } else {
+        names.remove(info.groupId.id);
+      }
+    }
+    return CommunityRelayCheck(
+      result.status == GroupQueryStatus.unreachable
+          ? CommunityRelayStatus.unreachable
+          : CommunityRelayStatus.found,
+      relay: relay,
+      names: names.values.take(_relayPreviewNames).toList(),
+    );
+  }
+
+  Future<bool> addRelay(String relay) async =>
+      (await editGroupsList((list) => list.addRelay(relay))).isSuccess;
+
+  Future<bool> removeRelay(String relay) async {
+    final result = await editGroupsList(
+      (list) => list.groupRelays.contains(GroupId.normalizeRelay(relay))
+          ? list
+          : list.removeRelay(relay),
+    );
+    return result.isSuccess;
+  }
+
   final Map<GroupId, Future<CommunityPreview?>> _previews = {};
 
   Future<CommunityPreview?> previewOf(GroupId groupId) {
@@ -377,6 +467,42 @@ class CommunitiesRepository {
     return result.isAccepted
         ? GroupLink.build(groupId, self, inviteCode: code)
         : null;
+  }
+
+  Future<List<CommunityInvite>?> loadInvites(GroupId groupId) async {
+    final result = await relays.query(groupId, [
+      Filter(kinds: [EventKind.GROUP_CREATE_INVITE], limit: _invitesLimit),
+    ]);
+    if (!result.isComplete) {
+      return null;
+    }
+    final events = [...result.events]
+      ..sort((a, b) => b.createdAt.compareTo(a.createdAt));
+    return [
+      for (final event in events)
+        for (final tag in event.tags)
+          if (tag.length > 1 && tag[0] == 'code' && tag[1].isNotEmpty)
+            CommunityInvite(code: tag[1], createdAt: event.createdAt),
+    ];
+  }
+
+  Future<String?> inviteLinkOf(GroupId groupId, String code) async {
+    final self = (await relays.documentOf(groupId.relay))?.self;
+    return self == null
+        ? null
+        : GroupLink.build(groupId, self, inviteCode: code);
+  }
+
+  Future<GroupSendResult> deleteCommunity(GroupId groupId) async {
+    final result = await sendWhileOpen(
+      groupId,
+      () => Nip29Builder.deleteGroup(groupId, tracker: relays.tracker),
+    );
+    if (result.isAccepted) {
+      _previews.remove(groupId);
+      await removeFromList(groupId);
+    }
+    return result;
   }
 
   Future<bool> removeFromList(GroupId groupId) =>

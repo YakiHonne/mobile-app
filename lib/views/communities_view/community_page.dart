@@ -8,6 +8,7 @@ import 'package:lucide_icons_flutter/lucide_icons.dart';
 import 'package:nostr_core_enhanced/models/models.dart';
 
 import '../../logic/community_room_cubit/community_room_cubit.dart';
+import '../../logic/subscriber_community_cubit/subscriber_community_cubit.dart';
 import '../../routes/navigator.dart';
 import '../../utils/bot_toast_util.dart';
 import '../../utils/utils.dart';
@@ -17,10 +18,13 @@ import '../widgets/fluid_sheet.dart';
 import 'community_info_page.dart';
 import 'widgets/community_chat_tab.dart';
 import 'widgets/community_common.dart';
+import 'widgets/community_events_tab.dart';
 import 'widgets/community_join_bar.dart';
 import 'widgets/community_locked_view.dart';
 import 'widgets/community_sign_in_sheet.dart';
 import 'widgets/community_threads_tab.dart';
+import 'widgets/subscribers/subscriber_locked_view.dart';
+import 'widgets/subscribers/subscription_ended_bar.dart';
 
 void openCommunity(
   BuildContext context,
@@ -41,13 +45,26 @@ class CommunityPage extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return BlocProvider(
-      create: (_) => CommunityRoomCubit(groupId: groupId),
+    return MultiBlocProvider(
+      providers: [
+        BlocProvider(create: (_) => CommunityRoomCubit(groupId: groupId)),
+        BlocProvider(
+          create: (context) => SubscriberCommunityCubit(
+            room: context.read<CommunityRoomCubit>(),
+          ),
+        ),
+      ],
       child: BlocListener<CommunityRoomCubit, CommunityRoomState>(
         listenWhen: (previous, current) =>
             !previous.askToSignIn && current.askToSignIn,
         listener: (context, state) => unawaited(_askToSignIn(context)),
-        child: CommunityPageContent(inviteCode: inviteCode),
+        child: BlocListener<SubscriberCommunityCubit, SubscriberCommunityState>(
+          listenWhen: (previous, current) =>
+              previous.isCheckingPayment && !current.isCheckingPayment,
+          listener: (_, __) =>
+              unawaited(creatorSubscriptionsCubit.fetch(force: true)),
+          child: CommunityPageContent(inviteCode: inviteCode),
+        ),
       ),
     );
   }
@@ -79,8 +96,16 @@ class CommunityPageContent extends HookWidget {
 
   @override
   Widget build(BuildContext context) {
-    final tabs = useTabController(initialLength: 2);
+    final tabs = useTabController(initialLength: 3);
     final cubit = context.read<CommunityRoomCubit>();
+    final subscriber = context.select(
+      (SubscriberCommunityCubit c) => c.state.stage,
+    );
+    useOnAppLifecycleStateChange((_, current) {
+      if (current == AppLifecycleState.resumed) {
+        unawaited(context.read<SubscriberCommunityCubit>().onResumed());
+      }
+    });
 
     return FluidScaffold(
       titleWidget: const _CommunityHeader(),
@@ -98,6 +123,8 @@ class CommunityPageContent extends HookWidget {
               previous.membership != current.membership ||
               previous.needsInvite != current.needsInvite,
           builder: (context, state) => switch (state.status) {
+            _ when subscriber == SubscriberStage.joining =>
+              _subscriberLocked(context, state),
             CommunityRoomStatus.loading => Center(
                 child: SpinKitCircle(
                   color: Theme.of(context).primaryColorDark,
@@ -116,6 +143,9 @@ class CommunityPageContent extends HookWidget {
                 title: context.t.cmNotFound,
                 description: state.groupId.host,
               ),
+            CommunityRoomStatus.locked
+                when subscriber != SubscriberStage.notForSubscribers =>
+              _subscriberLocked(context, state),
             CommunityRoomStatus.locked => Column(
                 children: [
                   SizedBox(height: fluidScaffoldTopInset(context)),
@@ -125,7 +155,17 @@ class CommunityPageContent extends HookWidget {
               ),
             CommunityRoomStatus.ready => Column(
                 children: [
-                  Expanded(child: _FloatingTabsBody(controller: tabs)),
+                  if (subscriber == SubscriberStage.ended) ...[
+                    SizedBox(height: fluidScaffoldTopInset(context)),
+                    const SubscriptionEndedBar(),
+                  ],
+                  Expanded(
+                    key: const ValueKey('tabs'),
+                    child: _FloatingTabsBody(
+                      controller: tabs,
+                      isBelowBar: subscriber == SubscriberStage.ended,
+                    ),
+                  ),
                   if (state.isVisitor) CommunityJoinBar(inviteCode: inviteCode),
                 ],
               ),
@@ -134,19 +174,39 @@ class CommunityPageContent extends HookWidget {
       ),
     );
   }
+
+  Widget _subscriberLocked(BuildContext context, CommunityRoomState state) =>
+      Column(
+        children: [
+          SizedBox(height: fluidScaffoldTopInset(context)),
+          Expanded(
+            child: SubscriberLockedView(
+              groupId: state.groupId,
+              name: state.name,
+            ),
+          ),
+          if (inviteCode != null && !state.isMember)
+            CommunityJoinBar(inviteCode: inviteCode),
+        ],
+      );
 }
 
 class _FloatingTabsBody extends StatelessWidget {
-  const _FloatingTabsBody({required this.controller});
+  const _FloatingTabsBody({required this.controller, this.isBelowBar = false});
 
   static const double _gap = kDefaultPadding / 2;
   static const double _glassTabsPadding = 20;
 
   final TabController controller;
+  final bool isBelowBar;
 
   @override
   Widget build(BuildContext context) {
-    final top = isFluid() ? fluidScaffoldTopInset(context) : _gap;
+    final top = !isFluid()
+        ? _gap
+        : isBelowBar
+            ? _glassTabsPadding
+            : fluidScaffoldTopInset(context);
     final contentTop = top + CommunityTabs.height + _gap;
     final background = Theme.of(context).scaffoldBackgroundColor;
 
@@ -158,6 +218,7 @@ class _FloatingTabsBody extends StatelessWidget {
             children: [
               CommunityChatTab(topInset: contentTop),
               CommunityThreadsTab(topInset: contentTop),
+              CommunityEventsTab(topInset: contentTop),
             ],
           ),
         ),
@@ -190,10 +251,14 @@ class _FloatingTabsBody extends StatelessWidget {
           top: isFluid() ? top - _glassTabsPadding : top,
           child: Align(
             child: SizedBox(
-              width: 60.w,
+              width: 84.w,
               child: CommunityTabs(
                 controller: controller,
-                labels: [context.t.cmChat, context.t.cmThreads],
+                labels: [
+                  context.t.cmChat,
+                  context.t.cmThreads,
+                  context.t.cmEvents,
+                ],
               ),
             ),
           ),
@@ -203,11 +268,21 @@ class _FloatingTabsBody extends StatelessWidget {
   }
 }
 
-void _openInfo(BuildContext context, CommunityRoomCubit cubit) {
-  YNavigator.pushPage(
+Future<void> _openInfo(BuildContext context, CommunityRoomCubit cubit) async {
+  final subscriber = context.read<SubscriberCommunityCubit>();
+  final isDeleted = await YNavigator.pushPage<bool>(
     context,
-    (_) => BlocProvider.value(value: cubit, child: const CommunityInfoPage()),
+    (_) => MultiBlocProvider(
+      providers: [
+        BlocProvider.value(value: cubit),
+        BlocProvider.value(value: subscriber),
+      ],
+      child: const CommunityInfoPage(),
+    ),
   );
+  if ((isDeleted ?? false) && context.mounted) {
+    Navigator.pop(context);
+  }
 }
 
 class _CommunityHeader extends StatelessWidget {
@@ -216,6 +291,9 @@ class _CommunityHeader extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
+    final isForSubscribers = context.select(
+      (SubscriberCommunityCubit c) => c.state.isForSubscribers,
+    );
 
     return BlocBuilder<CommunityRoomCubit, CommunityRoomState>(
       buildWhen: (previous, current) =>
@@ -255,15 +333,21 @@ class _CommunityHeader extends StatelessWidget {
                         ),
                         if (info != null && info.type != CommunityType.public)
                           Icon(
-                            LucideIcons.lock,
+                            isForSubscribers
+                                ? LucideIcons.crown
+                                : LucideIcons.lock,
                             size: 14,
-                            color: theme.primaryColorDark,
+                            color: isForSubscribers
+                                ? theme.primaryColor
+                                : theme.primaryColorDark,
                           ),
                       ],
                     ),
                     Text(
                       count == null
-                          ? state.groupId.host
+                          ? isForSubscribers
+                              ? context.t.cmSubOnly
+                              : state.groupId.host
                           : communityMembersLabel(context, count),
                       maxLines: 1,
                       overflow: TextOverflow.ellipsis,

@@ -11,12 +11,15 @@ import 'package:nostr_core_enhanced/models/models.dart';
 import 'package:nostr_core_enhanced/utils/utils.dart';
 import 'package:url_launcher/url_launcher.dart';
 
+import '../../models/app_models/diverse_functions.dart';
+import '../../models/creator_plans.dart';
 import '../../models/creator_subscription_models.dart';
 import '../../repositories/http_functions_repository.dart';
 import '../../repositories/nostr_functions_repository.dart';
 import '../../routes/navigator.dart';
 import '../../utils/bot_toast_util.dart';
 import '../../utils/utils.dart';
+import '../communities_view/widgets/community_common.dart';
 import '../creators_subscriptions_view/creators_subscriptions_view.dart';
 import '../wallet_view/send_zaps_view/send_zaps_view.dart';
 import '../widgets/fluid_blur_container.dart';
@@ -25,6 +28,7 @@ import '../widgets/fluid_scaffold.dart';
 import '../widgets/fluid_sheet.dart';
 import '../widgets/modal_sheet_container.dart';
 import '../widgets/profile_picture.dart';
+import 'creator_included_communities.dart';
 
 // ---------------------------------------------------------------------------
 // Providers bottom sheet
@@ -225,28 +229,87 @@ class _ProviderCard extends HookWidget {
 // Internal plans screen
 // ---------------------------------------------------------------------------
 
+class CreatorPaymentCallbacks {
+  const CreatorPaymentCallbacks({
+    required this.onStarted,
+    required this.onPaid,
+  });
+
+  final VoidCallback onStarted;
+  final VoidCallback onPaid;
+}
+
+class CreatorPlansSection extends HookWidget {
+  const CreatorPlansSection({
+    super.key,
+    required this.creatorMetadata,
+    required this.gatewayPubkey,
+    required this.methods,
+    required this.payment,
+  });
+
+  final Metadata creatorMetadata;
+  final String gatewayPubkey;
+  final List<CreatorMethod> methods;
+  final CreatorPaymentCallbacks payment;
+
+  @override
+  Widget build(BuildContext context) {
+    final tabController = useTabController(
+      initialLength: methods.length,
+      keys: [methods.length],
+    );
+    final index = useListenableSelector(
+      tabController,
+      () => tabController.index,
+    );
+
+    return Column(
+      spacing: kDefaultPadding / 2,
+      children: [
+        if (methods.length > 1)
+          _MethodTabBar(tabController: tabController, methods: methods),
+        for (final plan in methods[index].plans)
+          _PlanCard(
+            key: ValueKey(plan.id),
+            plan: plan,
+            creatorMetadata: creatorMetadata,
+            gatewayPubkey: gatewayPubkey,
+            payment: payment,
+          ),
+      ],
+    );
+  }
+}
+
 class CreatorSubscribePlansView extends HookWidget {
   const CreatorSubscribePlansView({
     super.key,
     required this.creatorMetadata,
     required this.gatewayPubkey,
+    this.payment,
   });
 
   final Metadata creatorMetadata;
   final String gatewayPubkey;
+  final CreatorPaymentCallbacks? payment;
 
   @override
   Widget build(BuildContext context) {
     final subscriptionData = useState<CreatorSubscriptionData?>(null);
     final isLoading = useState(true);
+    final communities = useState(const <GroupId>[]);
 
     useEffect(() {
-      _fetchPlans(subscriptionData, isLoading);
+      _fetchPlans(subscriptionData, isLoading, communities);
       creatorSubscriptionsCubit.fetch();
       return null;
     }, []);
 
-    final methods = subscriptionData.value?.methods ?? [];
+    final methods = [
+      for (final method in subscriptionData.value?.methods ?? <CreatorMethod>[])
+        if (method.plans.isNotEmpty) method,
+    ];
 
     return FluidScaffold(
       title: context.t.creator_subscription_plans.capitalizeFirst(),
@@ -275,6 +338,8 @@ class CreatorSubscribePlansView extends HookWidget {
                       creatorMetadata: creatorMetadata,
                       gatewayPubkey: gatewayPubkey,
                       methods: methods,
+                      communities: communities.value,
+                      payment: payment,
                     ),
         ),
       ),
@@ -284,6 +349,7 @@ class CreatorSubscribePlansView extends HookWidget {
   Future<void> _fetchPlans(
     ValueNotifier<CreatorSubscriptionData?> subscriptionData,
     ValueNotifier<bool> isLoading,
+    ValueNotifier<List<GroupId>> communities,
   ) async {
     final events = await NostrFunctionsRepository.getEventsAsync(
       kinds: [30164],
@@ -293,9 +359,16 @@ class CreatorSubscribePlansView extends HookWidget {
       source: EventsSource.all,
     );
 
-    subscriptionData.value = events.isNotEmpty
-        ? CreatorSubscriptionData.fromKind30164Tags(events.first.tags)
+    final newest = CreatorPlans.newestOf(
+      events,
+      creators: [creatorMetadata.pubkey],
+    ).where((p) => p.gateway == gatewayPubkey).firstOrNull;
+    final tags = newest?.event.tags ?? events.firstOrNull?.tags;
+
+    subscriptionData.value = tags != null
+        ? CreatorSubscriptionData.fromKind30164Tags(tags)
         : const CreatorSubscriptionData(gatewayPubkey: '', methods: []);
+    communities.value = CreatorPlans.communitiesOf(tags ?? const []);
 
     isLoading.value = false;
   }
@@ -306,11 +379,15 @@ class _PlansTabView extends HookWidget {
     required this.creatorMetadata,
     required this.gatewayPubkey,
     required this.methods,
+    required this.communities,
+    this.payment,
   });
 
   final Metadata creatorMetadata;
   final String gatewayPubkey;
   final List<CreatorMethod> methods;
+  final List<GroupId> communities;
+  final CreatorPaymentCallbacks? payment;
 
   @override
   Widget build(BuildContext context) {
@@ -332,6 +409,8 @@ class _PlansTabView extends HookWidget {
                     plans: method.plans,
                     creatorMetadata: creatorMetadata,
                     gatewayPubkey: gatewayPubkey,
+                    communities: communities,
+                    payment: payment,
                   ),
                 )
                 .toList(),
@@ -447,37 +526,54 @@ class _PlansList extends StatelessWidget {
     required this.plans,
     required this.creatorMetadata,
     required this.gatewayPubkey,
+    required this.communities,
+    this.payment,
   });
 
   final List<CreatorPlan> plans;
   final Metadata creatorMetadata;
   final String gatewayPubkey;
+  final List<GroupId> communities;
+  final CreatorPaymentCallbacks? payment;
 
   @override
   Widget build(BuildContext context) {
-    return ListView.separated(
+    return ListView(
       padding: const EdgeInsets.all(kDefaultPadding),
-      itemCount: plans.length,
-      separatorBuilder: (_, __) => const SizedBox(height: kDefaultPadding / 2),
-      itemBuilder: (context, index) => _PlanCard(
-        plan: plans[index],
-        creatorMetadata: creatorMetadata,
-        gatewayPubkey: gatewayPubkey,
-      ),
+      children: [
+        for (final plan in plans)
+          Padding(
+            padding: const EdgeInsets.only(bottom: kDefaultPadding / 2),
+            child: _PlanCard(
+              plan: plan,
+              creatorMetadata: creatorMetadata,
+              gatewayPubkey: gatewayPubkey,
+              payment: payment,
+              closesPage: true,
+            ),
+          ),
+        const SizedBox(height: kDefaultPadding / 2),
+        CreatorIncludedCommunities(communities: communities),
+      ],
     );
   }
 }
 
 class _PlanCard extends HookWidget {
   const _PlanCard({
+    super.key,
     required this.plan,
     required this.creatorMetadata,
     required this.gatewayPubkey,
+    this.payment,
+    this.closesPage = false,
   });
 
   final CreatorPlan plan;
   final Metadata creatorMetadata;
   final String gatewayPubkey;
+  final CreatorPaymentCallbacks? payment;
+  final bool closesPage;
 
   @override
   Widget build(BuildContext context) {
@@ -548,7 +644,13 @@ class _PlanCard extends HookWidget {
                     size: 20,
                   )
                 : TextButton(
-                    onPressed: () => _onSubscribe(context, isLoading),
+                    style: payment == null
+                        ? null
+                        : communityPrimaryButtonStyle(context),
+                    onPressed: () => doIfCanSign(
+                      context: context,
+                      func: () => _onSubscribe(context, isLoading),
+                    ),
                     child: Text(
                       context.t.creator_subscribe_now.capitalizeFirst(),
                     ),
@@ -571,6 +673,8 @@ class _PlanCard extends HookWidget {
 
   void _openLightningZap(BuildContext context) {
     final amountSats = num.tryParse(plan.amount)?.round() ?? 0;
+    final payment = this.payment;
+    payment?.onStarted();
     showAppModalSheet(
       context: context,
       builder: (sheetContext) => SendZapsView(
@@ -583,8 +687,18 @@ class _PlanCard extends HookWidget {
           ['P', gatewayPubkey],
           ['interval', plan.interval],
         ],
-        successActionLabel: sheetContext.t.creator_view_subscriptions,
+        onSuccess: payment == null ? null : (_, __) => payment.onPaid(),
+        successActionLabel: payment == null
+            ? sheetContext.t.creator_view_subscriptions
+            : sheetContext.t.cmSubContinue,
         onSuccessAction: () {
+          if (payment != null) {
+            Navigator.pop(sheetContext);
+            if (closesPage) {
+              Navigator.pop(context);
+            }
+            return;
+          }
           creatorSubscriptionsCubit.fetch(force: true);
           // Close the sheet, then pop the plans view itself before pushing —
           // pushReplacement races the sheet's still-animating pop and ends up
@@ -625,6 +739,7 @@ class _PlanCard extends HookWidget {
     }
 
     if (url != null) {
+      payment?.onStarted();
       launchUrl(Uri.parse(url), mode: LaunchMode.externalApplication);
     } else {
       BotToastUtils.showError(

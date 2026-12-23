@@ -36,6 +36,7 @@ import 'logic/unsent_events_cubit/unsent_events_cubit.dart';
 import 'logic/video_controller_manager_cubit/video_controller_manager_cubit.dart';
 import 'logic/wallets_manager_cubit/wallets_manager_cubit.dart';
 import 'repositories/communities_repository.dart';
+import 'repositories/community_notifications.dart';
 import 'repositories/connectivity_repository.dart';
 import 'repositories/localdatabase_repository.dart';
 import 'repositories/nostr_data_repository.dart';
@@ -51,6 +52,8 @@ late NostrDataRepository nostrRepository;
 late CommunitiesRepository communitiesRepository;
 
 late CommunitiesCubit communitiesCubit;
+
+late CommunityNotifications communityNotifications;
 
 late RoutingCubit routingCubit;
 

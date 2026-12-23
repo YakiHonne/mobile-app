@@ -4,6 +4,7 @@ import 'package:pull_to_refresh/pull_to_refresh.dart';
 import 'package:responsive_framework/responsive_framework.dart';
 
 import '../../logic/discover_communities_cubit/discover_communities_cubit.dart';
+import '../../repositories/subscriber_communities_repository.dart';
 import '../../utils/utils.dart';
 import '../widgets/classic_footer.dart';
 import '../widgets/fluid_scaffold.dart';
@@ -31,7 +32,11 @@ class CommunitiesView extends HookWidget {
       initialIndex: communitiesTabIndex.value,
     );
     final refreshController = useMemoized(RefreshController.new);
-    final discoverCubit = useMemoized(DiscoverCommunitiesCubit.new);
+    final discoverCubit = useMemoized(
+      () => DiscoverCommunitiesCubit(
+        findForSubscribers: subscriberCommunities.subscriberOnesOf,
+      ),
+    );
     final isVisible = Visibility.of(context);
     useStream(useMemoized(() => nostrRepository.currentSignerStream));
 

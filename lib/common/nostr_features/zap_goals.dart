@@ -74,6 +74,60 @@ class ZapGoalProgress {
   final Map<String, int> zappers;
 }
 
+class ZapGoalTally {
+  ZapGoalTally({
+    required this.provider,
+    required this.recipient,
+    this.goalId,
+    this.articleAddress,
+    this.closedAt,
+  });
+
+  final String provider;
+  final String recipient;
+  final String? goalId;
+  final String? articleAddress;
+  final int? closedAt;
+
+  final Set<String> _seen = {};
+  final Set<String> _invoices = {};
+  final Map<String, int> _zappers = {};
+  int _received = 0;
+
+  bool get isEmpty => _received == 0;
+
+  ZapGoalProgress get progress =>
+      ZapGoalProgress(_received, Map.unmodifiable({..._zappers}));
+
+  bool add(Event receipt) {
+    if (_seen.contains(receipt.id)) {
+      return false;
+    }
+    final zap = ZapGoals.verifiedReceipt(
+      receipt,
+      provider,
+      recipient,
+      goalId: goalId,
+      articleAddress: articleAddress,
+      closedAt: closedAt,
+    );
+    if (zap == null) {
+      return false;
+    }
+    _seen.add(receipt.id);
+    if (!_invoices.add(zap.invoice)) {
+      return false;
+    }
+    _received += zap.millisats;
+    _zappers.update(
+      zap.sender,
+      (value) => value + zap.millisats,
+      ifAbsent: () => zap.millisats,
+    );
+    return true;
+  }
+}
+
 class ZapGoals {
   static bool canCreate(BigInt sats, String pubkey) {
     if (sats <= BigInt.from(freeZapGoalLimit)) {
@@ -150,13 +204,17 @@ class ZapGoals {
       signer: signer,
       content: draft.description,
       tags: [
-        ['amount', (draft.sats * BigInt.from(1000)).toString()],
-        ['relays', ...relays],
-        if (draft.closedAt != null) ['closed_at', draft.closedAt.toString()],
+        ...tagsOf(draft, relays),
         ['a', articleAddress],
       ],
     );
   }
+
+  static List<List<String>> tagsOf(ZapGoalDraft draft, List<String> relays) => [
+        ['amount', (draft.sats * BigInt.from(1000)).toString()],
+        ['relays', ...relays],
+        if (draft.closedAt != null) ['closed_at', draft.closedAt.toString()],
+      ];
 
   static Future<bool> delete(
     String id,
@@ -303,7 +361,7 @@ class ZapGoals {
   static Stream<ZapGoalProgress?> progress(
     ZapGoal? goal,
     Metadata owner, {
-    required String articleAddress,
+    String? articleAddress,
     bool articleTotal = false,
   }) {
     final client = nc;
@@ -322,9 +380,10 @@ class ZapGoals {
         controller.add(null);
         return;
       }
-      final belongsToOwner = articleAddress.startsWith(
-        '${EventKind.LONG_FORM}:${owner.pubkey}:',
-      );
+      final belongsToOwner = articleAddress?.startsWith(
+            '${EventKind.LONG_FORM}:${owner.pubkey}:',
+          ) ??
+          false;
       final coordinate = belongsToOwner ? articleAddress : null;
       final filters = [
         if (goal != null && !articleTotal)
@@ -348,14 +407,15 @@ class ZapGoals {
       if (cancelled) {
         return;
       }
-      var received = 0;
       var relayAnswered = false;
-      final invoices = <String>{};
-      final seen = <String>{};
-      final zappers = <String, int>{};
-      void emit() => controller.add(
-            ZapGoalProgress(received, Map.unmodifiable(zappers)),
-          );
+      final tally = ZapGoalTally(
+        provider: provider,
+        recipient: owner.pubkey,
+        goalId: articleTotal ? null : goal?.event.id,
+        articleAddress: coordinate,
+        closedAt: articleTotal ? null : goal?.closedAt,
+      );
+      void emit() => controller.add(tally.progress);
 
       subscription = client.addSubscription(
         filters,
@@ -364,32 +424,17 @@ class ZapGoals {
           relayAnswered |= ok.status;
           if (!cancelled &&
               relayAnswered &&
-              received == 0 &&
+              tally.isEmpty &&
               remaining.isEmpty) {
             settleTimer?.cancel();
             emit();
           }
         },
         eventCallBack: (receipt, _) {
-          if (cancelled || seen.contains(receipt.id)) {
-            return;
+          if (!cancelled && tally.add(receipt)) {
+            settleTimer?.cancel();
+            emit();
           }
-          final zap = verifiedReceipt(receipt, provider, owner.pubkey,
-              goalId: articleTotal ? null : goal?.event.id,
-              articleAddress: coordinate,
-              closedAt: articleTotal ? null : goal?.closedAt);
-          if (zap == null) {
-            return;
-          }
-          seen.add(receipt.id);
-          if (!invoices.add(zap.invoice)) {
-            return;
-          }
-          settleTimer?.cancel();
-          received += zap.millisats;
-          zappers.update(zap.sender, (value) => value + zap.millisats,
-              ifAbsent: () => zap.millisats);
-          emit();
         },
       );
       // Keep the subscription open through EOSE for slow and live receipts.

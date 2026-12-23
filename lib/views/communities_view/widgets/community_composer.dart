@@ -4,11 +4,13 @@ import 'dart:math' as math;
 import 'package:flutter/material.dart';
 import 'package:flutter_spinkit/flutter_spinkit.dart';
 import 'package:lucide_icons_flutter/lucide_icons.dart';
+import 'package:pull_down_button/pull_down_button.dart';
 
 import '../../../common/media_handler/media_handler.dart';
 import '../../../common/nostr_features/custom_emojis.dart';
 import '../../../utils/utils.dart';
 import '../../widgets/custom_emoji_picker.dart';
+import '../../widgets/fluid_pull_down_button.dart';
 import 'chat/community_composer_controller.dart';
 import 'chat/community_mention_list.dart';
 
@@ -17,6 +19,12 @@ double communityBottomInset(BuildContext context) => math.max(
       MediaQuery.paddingOf(context).bottom,
     );
 
+typedef CommunityComposerAction = ({
+  IconData icon,
+  String label,
+  VoidCallback onTap,
+});
+
 class CommunityComposer extends StatefulWidget {
   const CommunityComposer({
     super.key,
@@ -24,8 +32,10 @@ class CommunityComposer extends StatefulWidget {
     required this.onSend,
     this.header,
     this.focusNode,
+    this.actions = const [],
   });
 
+  final List<CommunityComposerAction> actions;
   final String hint;
   final Future<bool> Function(String text, List<List<String>> extraTags) onSend;
   final Widget? header;
@@ -196,6 +206,7 @@ class _CommunityComposerState extends State<CommunityComposer> {
             crossAxisAlignment: CrossAxisAlignment.end,
             spacing: kDefaultPadding / 2.5,
             children: [
+              if (widget.actions.isNotEmpty) _menuButton(theme),
               Expanded(child: _field(context, theme)),
               _sendButton(context, theme),
             ],
@@ -204,6 +215,50 @@ class _CommunityComposerState extends State<CommunityComposer> {
       ),
     );
   }
+
+  Widget _menuButton(ThemeData theme) => FluidPullDownButton(
+        routeTheme: PullDownMenuRouteTheme(backgroundColor: theme.cardColor),
+        animationBuilder: (context, state, child) => child,
+        itemBuilder: (context) => [
+          _menuItem(
+            theme,
+            (
+              icon: LucideIcons.image,
+              label: context.t.cmPstMedia,
+              onTap: () => unawaited(_pickMedia()),
+            ),
+          ),
+          for (final action in widget.actions) _menuItem(theme, action),
+        ],
+        buttonBuilder: (context, showMenu) => SizedBox.square(
+          dimension: _height,
+          child: IconButton(
+            tooltip: context.t.cmPstAdd,
+            onPressed: showMenu,
+            style: IconButton.styleFrom(
+              shape: const CircleBorder(),
+              backgroundColor: theme.cardColor,
+              side: BorderSide(color: theme.dividerColor, width: 0.5),
+            ),
+            icon: Icon(
+              LucideIcons.plus,
+              size: 20,
+              color: theme.primaryColorDark,
+            ),
+          ),
+        ),
+      );
+
+  PullDownMenuItem _menuItem(
+    ThemeData theme,
+    CommunityComposerAction action,
+  ) =>
+      PullDownMenuItem(
+        title: action.label,
+        onTap: action.onTap,
+        itemTheme: PullDownMenuItemTheme(textStyle: theme.textTheme.labelLarge),
+        iconWidget: Icon(action.icon, size: 18, color: theme.primaryColorDark),
+      );
 
   Widget _field(BuildContext context, ThemeData theme) => Container(
         constraints: const BoxConstraints(minHeight: _height),

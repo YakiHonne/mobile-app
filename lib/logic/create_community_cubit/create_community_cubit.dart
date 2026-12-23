@@ -7,6 +7,7 @@ import 'package:nostr_core_enhanced/models/models.dart';
 import 'package:nostr_core_enhanced/nostr/nostr.dart';
 
 import '../../repositories/communities_repository.dart';
+import '../../repositories/subscriber_communities_repository.dart';
 import '../../utils/utils.dart';
 
 part 'create_community_state.dart';
@@ -15,12 +16,20 @@ class CreateCommunityCubit extends Cubit<CreateCommunityState> {
   CreateCommunityCubit({
     CommunitiesRepository? repository,
     bool Function()? hasPlan,
-    List<String> defaultRelays = const [defaultRelay, _pyramidRelay],
+    List<String> defaultRelays = _knownRelays,
+    List<String> subscriptionRelays = _knownRelays,
+    SubscriberCommunitiesRepository? subscribers,
   })  : _repository = repository ?? communitiesRepository,
         _hasPlan = hasPlan ?? (() => subscriptionCubit.isPaid),
+        _subscriptionRelays =
+            subscriptionRelays.map(GroupId.normalizeRelay).toSet(),
+        _subscribers = subscribers ?? subscriberCommunities,
         super(const CreateCommunityState()) {
     unawaited(_checkRelays(defaultRelays));
+    unawaited(loadPlans());
   }
+
+  static const List<String> _knownRelays = [defaultRelay, _pyramidRelay];
 
   static const String defaultRelay = 'wss://premium.yakihonne.com';
   static const String _pyramidRelay = 'wss://pyramid.fiatjaf.com';
@@ -31,6 +40,8 @@ class CreateCommunityCubit extends Cubit<CreateCommunityState> {
 
   final CommunitiesRepository _repository;
   final bool Function() _hasPlan;
+  final Set<String> _subscriptionRelays;
+  final SubscriberCommunitiesRepository _subscribers;
 
   static String newId([math.Random? random]) {
     final source = random ?? math.Random.secure();
@@ -44,6 +55,7 @@ class CreateCommunityCubit extends Cubit<CreateCommunityState> {
     final list = _repository.groupsList;
     final relays = {
       ...defaults,
+      if (_repository.settings.newCommunitiesRelay case final relay?) relay,
       ...?list?.groupRelays,
       ...?list?.relays,
     }.map(GroupId.normalizeRelay).toSet();
@@ -80,12 +92,13 @@ class CreateCommunityCubit extends Cubit<CreateCommunityState> {
 
   String? _selectedOf(List<CreateRelayOption> options) {
     final available = [
-      for (final option in options)
+      for (final option in state.copyWith(relays: options).relayOptions)
         if (option.canSelect) option.relay,
     ];
-    return available.contains(_pickedRelay)
-        ? _pickedRelay
-        : available.firstOrNull;
+    return [_pickedRelay, _repository.settings.createRelay]
+            .where(available.contains)
+            .firstOrNull ??
+        available.firstOrNull;
   }
 
   Future<CreateRelayOption> _check(String relay) async {
@@ -103,6 +116,7 @@ class CreateCommunityCubit extends Cubit<CreateCommunityState> {
           access: access,
           supportsPrivate: document.supportsAuth,
           isFromCommunity: _repository.isOwnRelay(relay),
+          worksWithSubscriptions: _subscriptionRelays.contains(relay),
         );
 
     if (!document.supportsGroups) {
@@ -148,7 +162,43 @@ class CreateCommunityCubit extends Cubit<CreateCommunityState> {
   void setBanner(String value) => emit(state.copyWith(banner: value));
 
   void setInviteOnly({required bool isInviteOnly}) =>
-      emit(state.copyWith(isInviteOnly: isInviteOnly));
+      _setAccess(isInviteOnly: isInviteOnly, isForSubscribers: false);
+
+  void setForSubscribers() {
+    if (state.ownPlans == OwnPlansStatus.loaded) {
+      _setAccess(isInviteOnly: false, isForSubscribers: true);
+    }
+  }
+
+  void _setAccess({
+    required bool isInviteOnly,
+    required bool isForSubscribers,
+  }) {
+    if (state.hasStarted) {
+      return;
+    }
+    emit(
+      state.copyWith(
+        isInviteOnly: isInviteOnly,
+        isForSubscribers: isForSubscribers,
+      ),
+    );
+    emit(state.copyWith(selectedRelay: _selectedOf(state.relays)));
+  }
+
+  bool _isLoadingPlans = false;
+
+  Future<void> loadPlans() async {
+    if (_isLoadingPlans) {
+      return;
+    }
+    _isLoadingPlans = true;
+    final own = await _subscribers.ownPlans();
+    _isLoadingPlans = false;
+    if (!isClosed) {
+      emit(state.copyWith(ownPlans: own.status));
+    }
+  }
 
   String? _pickedRelay;
 
@@ -178,6 +228,7 @@ class CreateCommunityCubit extends Cubit<CreateCommunityState> {
   }
 
   bool _isMade = false;
+  bool _isListed = false;
 
   Future<CreateCommunityResult> create() async {
     final relay = state.selectedRelay;
@@ -209,6 +260,8 @@ class CreateCommunityCubit extends Cubit<CreateCommunityState> {
         isInviteOnly: state.isInviteOnly,
         relays: state.relays,
         selectedRelay: state.selectedRelay,
+        isForSubscribers: state.isForSubscribers,
+        ownPlans: state.ownPlans,
       );
 
   Future<CreateCommunityResult> _create(
@@ -236,8 +289,9 @@ class CreateCommunityCubit extends Cubit<CreateCommunityState> {
           about: state.about.trim(),
           picture: state.picture,
           banner: state.banner,
-          isClosed: state.isInviteOnly,
-          isRestricted: state.isInviteOnly,
+          isPrivate: state.isForSubscribers,
+          isClosed: state.isInviteOnly || state.isForSubscribers,
+          isRestricted: state.isInviteOnly || state.isForSubscribers,
           supportedKinds: Nip29.defaultContentKinds,
         ),
       );
@@ -250,8 +304,19 @@ class CreateCommunityCubit extends Cubit<CreateCommunityState> {
       emit(state.copyWith(isEdited: true));
     }
 
-    await _repository.addToList(groupId, name: state.name.trim());
-    return CreateCommunityResult.created;
+    if (!_isListed) {
+      await _repository.addToList(groupId, name: state.name.trim());
+      _isListed = true;
+    }
+
+    if (!state.isForSubscribers) {
+      return CreateCommunityResult.created;
+    }
+    return switch (await _subscribers.addToPlans(groupId)) {
+      AddToPlansStatus.added => CreateCommunityResult.created,
+      AddToPlansStatus.notSigned => CreateCommunityResult.notSigned,
+      _ => CreateCommunityResult.plansNotUpdated,
+    };
   }
 
   static bool _alreadyExists(GroupSendResult result) {

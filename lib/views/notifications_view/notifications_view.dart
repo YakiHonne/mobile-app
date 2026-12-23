@@ -12,6 +12,7 @@ import 'package:responsive_framework/responsive_framework.dart';
 import '../../logic/notifications_cubit/notifications_cubit.dart';
 import '../../models/app_models/diverse_functions.dart';
 import '../../models/app_models/extended_model.dart';
+import '../../models/community_notification.dart';
 import '../../models/event_relation.dart';
 import '../../routes/navigator.dart';
 import '../../utils/utils.dart';
@@ -21,6 +22,7 @@ import '../widgets/custom_icon_buttons.dart';
 import '../widgets/empty_list.dart';
 import '../widgets/fluid_blur_container.dart';
 import '../widgets/no_content_widgets.dart';
+import 'widgets/community_notification_container.dart';
 import 'widgets/notification_global_container.dart';
 import 'widgets/notifications_customization.dart';
 
@@ -305,6 +307,12 @@ class SelectedNotifications extends HookWidget {
               ),
               itemBuilder: (context, index) {
                 final ev = usedEvents[index];
+                if (CommunityNotification.isFromCommunity(ev)) {
+                  return CommunityNotificationContainer(
+                    key: ValueKey(ev.id),
+                    event: ev,
+                  );
+                }
                 return NotificationGlobalContainer(
                   key: ValueKey(ev.id),
                   mainEvent: ev,
@@ -324,13 +332,37 @@ class SelectedNotifications extends HookWidget {
         index == 4 && !(c?.notifFollowings ?? false);
   }
 
-  List<Event> getUsedEvents(int index, List<Event> events) {
+  List<Event> getUsedEvents(int index, List<Event> allEvents) {
     if (!canSign()) {
       return [];
     }
 
     final pubkey = currentSigner!.getPublicKey();
+    final community = allEvents.where((event) {
+      if (!CommunityNotification.isFromCommunity(event) ||
+          communityNotifications.of(event) == null) {
+        return false;
+      }
+      final type = CommunityNotification.typeOf(event, pubkey);
+      return index == 0 ||
+          (index == 1 && type == CommunityNotificationType.mention) ||
+          (index == 3 && type == CommunityNotificationType.reply);
+    }).toList();
+    final others = _getOtherEvents(
+      index,
+      allEvents
+          .where((event) => !CommunityNotification.isFromCommunity(event))
+          .toList(),
+      pubkey,
+    );
 
+    return community.isEmpty
+        ? others
+        : ([...others, ...community]
+          ..sort((a, b) => b.createdAt.compareTo(a.createdAt)));
+  }
+
+  List<Event> _getOtherEvents(int index, List<Event> events, String pubkey) {
     return List<Event>.from(
       index == 0
           ? events
