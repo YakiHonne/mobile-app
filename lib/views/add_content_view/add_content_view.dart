@@ -29,6 +29,7 @@ class AddContentView extends StatelessWidget {
     this.onSuccess,
     this.selectedExternalRelay,
     this.isCloning,
+    this.showPublishedSheet = true,
   }) {
     umamiAnalytics.trackEvent(screenName: 'Add content view');
   }
@@ -46,6 +47,7 @@ class AddContentView extends StatelessWidget {
   final String? selectedExternalRelay;
   final Function(Event)? onSuccess;
   final bool? isCloning;
+  final bool showPublishedSheet;
 
   @override
   Widget build(BuildContext context) {
@@ -78,6 +80,7 @@ class AddContentView extends StatelessWidget {
                   curation: curation,
                   video: video,
                   selectedExternalRelay: selectedExternalRelay,
+                  showPublishedSheet: showPublishedSheet,
                 ),
               ),
             ),

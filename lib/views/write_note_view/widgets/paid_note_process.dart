@@ -11,14 +11,12 @@ import 'package:responsive_framework/responsive_framework.dart';
 
 import '../../../logic/wallets_manager_cubit/wallets_manager_cubit.dart';
 import '../../../logic/write_note_cubit/write_note_cubit.dart';
-import '../../../models/detailed_note_model.dart';
 import '../../../routes/navigator.dart';
 import '../../../utils/bot_toast_util.dart';
 import '../../../utils/utils.dart';
 import '../../wallet_view/send_view/send_main_view.dart';
 import '../../widgets/app_icon.dart';
 import '../../widgets/buttons_containers_widgets.dart';
-import '../../widgets/content_published_modal.dart';
 import '../../widgets/dotted_container.dart';
 import '../../widgets/fluid_blur_container.dart';
 import '../../widgets/modal_sheet_container.dart';
@@ -29,9 +27,11 @@ class PaidNoteProcess extends HookWidget {
   const PaidNoteProcess({
     super.key,
     required this.checkZap,
+    this.showPublishedSheet = true,
   });
 
   final bool checkZap;
+  final bool showPublishedSheet;
 
   int get _effectiveSats {
     if (subscriptionCubit.isPremium) {
@@ -119,18 +119,7 @@ class PaidNoteProcess extends HookWidget {
           }
 
           if (event != null) {
-            WidgetsBinding.instance.addPostFrameCallback((_) {
-              final rootContext = YNavigator.navigatorKey.currentContext ??
-                  nostrRepository.currentContext();
-              if (rootContext.mounted) {
-                showContentPublishedModalSheet(
-                  rootContext,
-                  event: DetailedNoteModel.fromEvent(event),
-                  contentType: AppContentType.note,
-                  isPaid: true,
-                );
-              }
-            });
+            BotToastUtils.showSuccess(t.notePublished.capitalizeFirst());
           }
         }
       },

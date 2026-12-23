@@ -150,6 +150,7 @@ class ContentPublishedModalSheet extends StatelessWidget {
                 contentType: AppContentType.note,
                 isMention: true,
                 isQuote: true,
+                showPublishedSheet: false,
               ),
             );
           },
@@ -166,6 +167,7 @@ class ContentPublishedModalSheet extends StatelessWidget {
                 (_) => AddContentView(
                   contentType: AppContentType.note,
                   content: (event as SmartWidget).smartWidgetBox.image.url,
+                  showPublishedSheet: false,
                 ),
               );
             },

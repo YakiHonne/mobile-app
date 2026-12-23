@@ -31,6 +31,7 @@ class AddContentMainView extends StatelessWidget {
     this.video,
     this.selectedExternalRelay,
     this.selectFirstSmartWidgetDraft,
+    this.showPublishedSheet = true,
   });
 
   final String? content;
@@ -45,6 +46,7 @@ class AddContentMainView extends StatelessWidget {
   final bool? isCloning;
   final String? selectedExternalRelay;
   final Function(Event)? onSuccess;
+  final bool showPublishedSheet;
 
   @override
   Widget build(BuildContext context) {
@@ -71,6 +73,7 @@ class AddContentMainView extends StatelessWidget {
           content: content,
           onSuccess: onSuccess,
           selectedExternalRelay: selectedExternalRelay,
+          showPublishedSheet: showPublishedSheet,
         );
       case AppContentType.article:
         return AddArticleMainView(
