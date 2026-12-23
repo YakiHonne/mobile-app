@@ -1211,6 +1211,9 @@ class NotesEventsCubit extends Cubit<NotesEventsState> with LaterFunction {
     updateEventStats(stats);
   }
 
+  static String repostContentOf(List<List<String>> tags, String event) =>
+      tags.any((tag) => tag.isNotEmpty && tag.first == '-') ? '' : event;
+
   /// Repost non-note content using NIP-18's generic repost kind (16).
   Future<void> repostContent(
     Event original, {
@@ -1240,7 +1243,7 @@ class NotesEventsCubit extends Cubit<NotesEventsState> with LaterFunction {
           else
             <String>['e', original.id],
         ],
-        content: original.toJsonString(),
+        content: repostContentOf(original.tags, original.toJsonString()),
         signer: currentSigner,
       );
       cancel.call();
@@ -1281,7 +1284,7 @@ class NotesEventsCubit extends Cubit<NotesEventsState> with LaterFunction {
         <String>['e', note.id],
         <String>['p', note.pubkey],
       ],
-      content: note.stringifiedEvent,
+      content: repostContentOf(note.eventTags, note.stringifiedEvent),
       signer: currentSigner,
     );
 
