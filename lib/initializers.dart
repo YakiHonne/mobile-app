@@ -47,6 +47,7 @@ import 'logic/unsent_events_cubit/unsent_events_cubit.dart';
 import 'logic/video_controller_manager_cubit/video_controller_manager_cubit.dart';
 import 'logic/wallets_manager_cubit/wallets_manager_cubit.dart';
 import 'models/filter_status.dart';
+import 'repositories/communities_repository.dart';
 import 'repositories/connectivity_repository.dart';
 import 'repositories/localdatabase_repository.dart';
 import 'repositories/nostr_data_repository.dart';
@@ -175,6 +176,7 @@ class AppInitializer {
     connectivityService = ConnectivityService();
     connectivityService.startPeriodicChecks();
 
+    communitiesRepository = CommunitiesRepository();
     nostrRepository = NostrDataRepository();
     nostrRepository.loadAppCustomization();
 

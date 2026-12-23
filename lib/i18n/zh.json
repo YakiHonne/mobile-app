@@ -803,6 +803,7 @@
   "loggedToYakiChest": "登录YakiHonne宝箱",
   "errorLoggingYakiChest": "登录YakiHonne宝箱错误",
   "relayInUse": "中继已使用",
+  "communityRelayNotAdded": "这是社区中继。你可以在中继设置中添加它。",
   "errorConnectingRelay": "连接中继错误",
   "submitValidLud": "确保设置有效的lud16/lud06。",
   "errorUpdatingData": "更新数据错误",

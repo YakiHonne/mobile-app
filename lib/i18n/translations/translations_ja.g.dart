@@ -843,6 +843,7 @@ class TranslationsJa extends Translations {
 	@override String get loggedToYakiChest => 'YakiHonneチェストにログイン';
 	@override String get errorLoggingYakiChest => 'YakiHonneチェストログインエラー';
 	@override String get relayInUse => 'リレー使用中';
+	@override String get communityRelayNotAdded => 'これはコミュニティのリレーです。リレー設定から追加できます。';
 	@override String get errorConnectingRelay => 'リレー接続エラー';
 	@override String get submitValidLud => '有効なlud16/lud06を設定してください。';
 	@override String get errorUpdatingData => 'データ更新エラー';
@@ -3067,6 +3068,7 @@ extension on TranslationsJa {
 			'loggedToYakiChest' => 'YakiHonneチェストにログイン',
 			'errorLoggingYakiChest' => 'YakiHonneチェストログインエラー',
 			'relayInUse' => 'リレー使用中',
+			'communityRelayNotAdded' => 'これはコミュニティのリレーです。リレー設定から追加できます。',
 			'errorConnectingRelay' => 'リレー接続エラー',
 			'submitValidLud' => '有効なlud16/lud06を設定してください。',
 			'errorUpdatingData' => 'データ更新エラー',
@@ -3286,13 +3288,13 @@ extension on TranslationsJa {
 			'contractAddress' => 'コントラクトアドレス',
 			'blockHeight' => 'ブロック高さ',
 			'atContractCreation' => ({required Object number}) => '${number} (コントラクト作成時)',
-			'zkProofs' => 'ZK証明',
 			_ => null,
 		};
 	}
 
 	dynamic _flatMapFunction$2(String path) {
 		return switch (path) {
+			'zkProofs' => 'ZK証明',
 			'downloadZkProofs' => '証明ダウンロード',
 			'walletConnectionString' => 'ウォレット接続文字列',
 			'walletConnectionStringDesc' => 'ウォレット接続文字列を安全にコピーまたはエクスポートしてください。私たちはこの情報を保存せず、失われた場合回復できません。',
@@ -3804,13 +3806,13 @@ extension on TranslationsJa {
 			'tokenRedeemed' => 'トークンが正常に換金されました',
 			'noMintsAvailable' => '利用可能なMintがありません',
 			'currencies' => '通貨',
-			'nuts' => 'NUTs',
 			_ => null,
 		};
 	}
 
 	dynamic _flatMapFunction$3(String path) {
 		return switch (path) {
+			'nuts' => 'NUTs',
 			'errorUpdatingMint' => 'Mintリストの更新中にエラーが発生しました',
 			'active' => 'アクティブ',
 			'inactive' => '非アクティブ',
@@ -4322,13 +4324,13 @@ extension on TranslationsJa {
 			'pomRecoverDesc' => ({required Object total, required Object threshold}) => 'オペレーターのサーバーに接続して秘密鍵を復元します。${total}個中${threshold}個のシャードが必要です。',
 			'pomRecoverShard' => 'シャードを復元',
 			'pomShardCollected' => 'シャードを取得しました',
-			'pomShardsProgress' => ({required Object collected, required Object threshold}) => '${collected}/${threshold} 個のシャードを取得',
 			_ => null,
 		};
 	}
 
 	dynamic _flatMapFunction$4(String path) {
 		return switch (path) {
+			'pomShardsProgress' => ({required Object collected, required Object threshold}) => '${collected}/${threshold} 個のシャードを取得',
 			'pomRecoverSuccess' => '秘密鍵を復元しました',
 			'pomDownloadKey' => '鍵をダウンロード',
 			'pomUnlinkTitle' => 'アカウントの連携解除',

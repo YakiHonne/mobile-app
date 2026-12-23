@@ -129,14 +129,13 @@ class UpdateRelaysCubit extends Cubit<UpdateRelaysState> {
       throw Exception('Current signer is null');
     }
 
-    return nc.setNip65Relays(
-      relayMap,
-      [
+    return NostrFunctionsRepository.publishRelayList(
+      relays: relayMap,
+      publishTo: [
         ...(state.activeRelays.isEmpty ? [] : currentUserRelayList.writes),
         ...DEFAULT_BOOTSTRAP_RELAYS,
       ],
-      currentSigner!,
-      (ok, relay, unCompletedRelays) {},
+      addedByUser: state.pendingRelays.keys,
     );
   }
 

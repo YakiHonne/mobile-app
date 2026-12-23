@@ -803,6 +803,7 @@
   "loggedToYakiChest": "Вы вошли в сундук YakiHonne",
   "errorLoggingYakiChest": "Ошибка при входе в сундук YakiHonne",
   "relayInUse": "Релей уже используется",
+  "communityRelayNotAdded": "Это релей сообщества. Его можно добавить в настройках релеев.",
   "errorConnectingRelay": "Ошибка при подключении к релею",
   "submitValidLud": "Убедитесь, что указали корректный lud16/lud06.",
   "errorUpdatingData": "Ошибка при обновлении данных",

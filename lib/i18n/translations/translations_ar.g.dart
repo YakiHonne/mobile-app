@@ -843,6 +843,7 @@ class TranslationsAr extends Translations {
 	@override String get loggedToYakiChest => 'تم تسجيل الدخول إلى صندوق YakiHonne';
 	@override String get errorLoggingYakiChest => 'خطأ في تسجيل الدخول إلى صندوق YakiHonne';
 	@override String get relayInUse => 'الترحيل مستخدم بالفعل';
+	@override String get communityRelayNotAdded => 'هذا مرحّل مجتمع. يمكنك إضافته من إعدادات المرحّلات.';
 	@override String get errorConnectingRelay => 'خطأ في الاتصال بالترحيل';
 	@override String get submitValidLud => 'تأكد من أنك حددت lud16/lud06 صالح.';
 	@override String get errorUpdatingData => 'خطأ في تحديث البيانات';
@@ -3067,6 +3068,7 @@ extension on TranslationsAr {
 			'loggedToYakiChest' => 'تم تسجيل الدخول إلى صندوق YakiHonne',
 			'errorLoggingYakiChest' => 'خطأ في تسجيل الدخول إلى صندوق YakiHonne',
 			'relayInUse' => 'الترحيل مستخدم بالفعل',
+			'communityRelayNotAdded' => 'هذا مرحّل مجتمع. يمكنك إضافته من إعدادات المرحّلات.',
 			'errorConnectingRelay' => 'خطأ في الاتصال بالترحيل',
 			'submitValidLud' => 'تأكد من أنك حددت lud16/lud06 صالح.',
 			'errorUpdatingData' => 'خطأ في تحديث البيانات',
@@ -3286,13 +3288,13 @@ extension on TranslationsAr {
 			'contractAddress' => 'عنوان العقد',
 			'blockHeight' => 'ارتفاع الكتلة',
 			'atContractCreation' => ({required Object number}) => '${number} (عند إنشاء العقد)',
-			'zkProofs' => 'إثباتات ZK',
 			_ => null,
 		};
 	}
 
 	dynamic _flatMapFunction$2(String path) {
 		return switch (path) {
+			'zkProofs' => 'إثباتات ZK',
 			'downloadZkProofs' => 'تنزيل الإثباتات',
 			'walletConnectionString' => 'سلسلة اتصال المحفظة',
 			'walletConnectionStringDesc' => 'تأكد من نسخ أو تصدير سلسلة اتصال المحفظة بشكل آمن. نحن لا نخزن هذه المعلومات، وإذا فقدت، لا يمكن استرجاعها.',
@@ -3804,13 +3806,13 @@ extension on TranslationsAr {
 			'tokenRedeemed' => 'تم استرداد الرمز بنجاح',
 			'noMintsAvailable' => 'لا توجد Mints متاحة',
 			'currencies' => 'عملات',
-			'nuts' => 'NUTs',
 			_ => null,
 		};
 	}
 
 	dynamic _flatMapFunction$3(String path) {
 		return switch (path) {
+			'nuts' => 'NUTs',
 			'errorUpdatingMint' => 'حدث خطأ أثناء تحديث قائمة Mints',
 			'active' => 'نشط',
 			'inactive' => 'غير نشط',
@@ -4322,13 +4324,13 @@ extension on TranslationsAr {
 			'pomRecoverDesc' => ({required Object threshold, required Object total}) => 'اتصل بخوادم المشغّلين لاستعادة مفتاحك الخاص. تحتاج إلى ${threshold} من أصل ${total} أجزاء.',
 			'pomRecoverShard' => 'استعادة الجزء',
 			'pomShardCollected' => 'تم جمع الجزء',
-			'pomShardsProgress' => ({required Object collected, required Object threshold}) => '${collected}/${threshold} أجزاء تم جمعها',
 			_ => null,
 		};
 	}
 
 	dynamic _flatMapFunction$4(String path) {
 		return switch (path) {
+			'pomShardsProgress' => ({required Object collected, required Object threshold}) => '${collected}/${threshold} أجزاء تم جمعها',
 			'pomRecoverSuccess' => 'تمت استعادة المفتاح الخاص',
 			'pomDownloadKey' => 'تنزيل المفتاح',
 			'pomUnlinkTitle' => 'إلغاء ربط الحساب',

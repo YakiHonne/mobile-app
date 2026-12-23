@@ -85,6 +85,7 @@ class LocalDatabaseRepository {
   static const String _dmHistoryProgress = 'dm_history_progress';
   static const String _unsentEvents = 'unsent_events';
   static const String _unsentEventsPubkeys = 'unsent_events_pubkeys';
+  static const String _communityAutoSignIn = 'community_auto_sign_in';
   static const String _previousNotes = 'previous_notes';
   static const String _unpaidNotes = 'unpaid_notes';
   static const String _appViewConfig = 'app_view_config';
@@ -751,6 +752,28 @@ class LocalDatabaseRepository {
     } catch (e) {
       return {};
     }
+  }
+
+  Map<String, List<String>> getCommunityAutoSignIn() {
+    try {
+      final data = _getPrefsData<String>(_communityAutoSignIn) ?? '';
+
+      if (data.isEmpty) {
+        return {};
+      }
+
+      return (jsonDecode(data) as Map<String, dynamic>).map(
+        (pubkey, relays) => MapEntry(pubkey, List<String>.from(relays as List)),
+      );
+    } catch (e) {
+      return {};
+    }
+  }
+
+  Future<void> setCommunityAutoSignIn(
+    Map<String, List<String>> relaysByPubkey,
+  ) async {
+    await _setPrefsData(_communityAutoSignIn, jsonEncode(relaysByPubkey));
   }
 
   /// DM Drafts

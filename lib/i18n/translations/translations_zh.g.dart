@@ -843,6 +843,7 @@ class TranslationsZh extends Translations {
 	@override String get loggedToYakiChest => '登录YakiHonne宝箱';
 	@override String get errorLoggingYakiChest => '登录YakiHonne宝箱错误';
 	@override String get relayInUse => '中继已使用';
+	@override String get communityRelayNotAdded => '这是社区中继。你可以在中继设置中添加它。';
 	@override String get errorConnectingRelay => '连接中继错误';
 	@override String get submitValidLud => '确保设置有效的lud16/lud06。';
 	@override String get errorUpdatingData => '更新数据错误';
@@ -3067,6 +3068,7 @@ extension on TranslationsZh {
 			'loggedToYakiChest' => '登录YakiHonne宝箱',
 			'errorLoggingYakiChest' => '登录YakiHonne宝箱错误',
 			'relayInUse' => '中继已使用',
+			'communityRelayNotAdded' => '这是社区中继。你可以在中继设置中添加它。',
 			'errorConnectingRelay' => '连接中继错误',
 			'submitValidLud' => '确保设置有效的lud16/lud06。',
 			'errorUpdatingData' => '更新数据错误',
@@ -3286,13 +3288,13 @@ extension on TranslationsZh {
 			'contractAddress' => '合同地址',
 			'blockHeight' => '块高度',
 			'atContractCreation' => ({required Object number}) => '${number} （合同创建时）',
-			'zkProofs' => 'ZK证明',
 			_ => null,
 		};
 	}
 
 	dynamic _flatMapFunction$2(String path) {
 		return switch (path) {
+			'zkProofs' => 'ZK证明',
 			'downloadZkProofs' => '下载证明',
 			'walletConnectionString' => '钱包连接字符串',
 			'walletConnectionStringDesc' => '确保安全复制或导出钱包连接字符串。我们不存储此信息，如果丢失，无法恢复。',
@@ -3804,13 +3806,13 @@ extension on TranslationsZh {
 			'tokenRedeemed' => '代币兑换成功',
 			'noMintsAvailable' => '没有可用的 Mints',
 			'currencies' => '货币',
-			'nuts' => 'NUTs',
 			_ => null,
 		};
 	}
 
 	dynamic _flatMapFunction$3(String path) {
 		return switch (path) {
+			'nuts' => 'NUTs',
 			'errorUpdatingMint' => '更新 Mints 列表时出错',
 			'active' => '活跃',
 			'inactive' => '非活跃',
@@ -4322,13 +4324,13 @@ extension on TranslationsZh {
 			'pomRecoverDesc' => ({required Object total, required Object threshold}) => '连接到运营方服务器以恢复你的私钥。你需要 ${total} 个分片中的 ${threshold} 个。',
 			'pomRecoverShard' => '恢复分片',
 			'pomShardCollected' => '已获取分片',
-			'pomShardsProgress' => ({required Object collected, required Object threshold}) => '已获取 ${collected}/${threshold} 个分片',
 			_ => null,
 		};
 	}
 
 	dynamic _flatMapFunction$4(String path) {
 		return switch (path) {
+			'pomShardsProgress' => ({required Object collected, required Object threshold}) => '已获取 ${collected}/${threshold} 个分片',
 			'pomRecoverSuccess' => '私钥已恢复',
 			'pomDownloadKey' => '下载密钥',
 			'pomUnlinkTitle' => '解除账户关联',

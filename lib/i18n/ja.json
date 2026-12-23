@@ -803,6 +803,7 @@
   "loggedToYakiChest": "YakiHonneチェストにログイン",
   "errorLoggingYakiChest": "YakiHonneチェストログインエラー",
   "relayInUse": "リレー使用中",
+  "communityRelayNotAdded": "これはコミュニティのリレーです。リレー設定から追加できます。",
   "errorConnectingRelay": "リレー接続エラー",
   "submitValidLud": "有効なlud16/lud06を設定してください。",
   "errorUpdatingData": "データ更新エラー",

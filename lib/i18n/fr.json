@@ -803,6 +803,7 @@
   "loggedToYakiChest": "Connecté au coffre YakiHonne",
   "errorLoggingYakiChest": "Erreur lors de la connexion au coffre YakiHonne",
   "relayInUse": "Relais déjà en utilisation",
+  "communityRelayNotAdded": "Ceci est un relais de communauté. Vous pouvez l’ajouter depuis les paramètres des relais.",
   "errorConnectingRelay": "Erreur lors de la connexion au relais",
   "submitValidLud": "Assurez-vous de définir un lud16/lud06 valide.",
   "errorUpdatingData": "Erreur lors de la mise à jour des données",

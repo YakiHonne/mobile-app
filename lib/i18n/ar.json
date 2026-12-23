@@ -803,6 +803,7 @@
   "loggedToYakiChest": "تم تسجيل الدخول إلى صندوق YakiHonne",
   "errorLoggingYakiChest": "خطأ في تسجيل الدخول إلى صندوق YakiHonne",
   "relayInUse": "الترحيل مستخدم بالفعل",
+  "communityRelayNotAdded": "هذا مرحّل مجتمع. يمكنك إضافته من إعدادات المرحّلات.",
   "errorConnectingRelay": "خطأ في الاتصال بالترحيل",
   "submitValidLud": "تأكد من أنك حددت lud16/lud06 صالح.",
   "errorUpdatingData": "خطأ في تحديث البيانات",

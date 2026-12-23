@@ -2465,6 +2465,9 @@ class Translations implements BaseTranslations<AppLocale, Translations> {
 	/// en: 'Relay already in use'
 	String get relayInUse => 'Relay already in use';
 
+	/// en: 'This is a community relay. You can add it from Relays settings.'
+	String get communityRelayNotAdded => 'This is a community relay. You can add it from Relays settings.';
+
 	/// en: 'Error occured while connecting to relay'
 	String get errorConnectingRelay => 'Error occured while connecting to relay';
 
@@ -7688,6 +7691,7 @@ extension on Translations {
 			'loggedToYakiChest' => 'You are logged in to Yakihonne\'s chest',
 			'errorLoggingYakiChest' => 'Error occured while logging in to Yakihonne\'s chest',
 			'relayInUse' => 'Relay already in use',
+			'communityRelayNotAdded' => 'This is a community relay. You can add it from Relays settings.',
 			'errorConnectingRelay' => 'Error occured while connecting to relay',
 			'submitValidLud' => 'Make sure to get a valid lud16/lud06.',
 			'errorUpdatingData' => 'Error occured while updating data',
@@ -7903,13 +7907,13 @@ extension on Translations {
 			'roundStart' => 'Round start',
 			'roundEnd' => 'Round end',
 			'operator' => 'Operator',
-			'contractCreator' => 'Contract creator',
 			_ => null,
 		};
 	}
 
 	dynamic _flatMapFunction$2(String path) {
 		return switch (path) {
+			'contractCreator' => 'Contract creator',
 			'contractAddress' => 'Contract address',
 			'blockHeight' => 'Block height',
 			'atContractCreation' => ({required Object number}) => '${number} (at contract creation)',
@@ -8421,13 +8425,13 @@ extension on Translations {
 			'scanToken' => 'Scan',
 			'tokenDetails' => 'Token Details',
 			'issuingMint' => 'Issuing Mint',
-			'proofs' => 'Proofs',
 			_ => null,
 		};
 	}
 
 	dynamic _flatMapFunction$3(String path) {
 		return switch (path) {
+			'proofs' => 'Proofs',
 			'redeemToken' => 'Redeem Token',
 			'invalidToken' => 'Invalid token',
 			'tokenRedeemed' => 'Token redeemed successfully',
@@ -8939,13 +8943,13 @@ extension on Translations {
 			'pomLoginDesc' => 'Sign in using your Google account via the Pomegranate protocol',
 			'pomAuthenticating' => 'Authenticating with Google…',
 			'pomCheckingAccount' => 'Checking account…',
-			'pomCreatingAccount' => 'Creating account…',
 			_ => null,
 		};
 	}
 
 	dynamic _flatMapFunction$4(String path) {
 		return switch (path) {
+			'pomCreatingAccount' => 'Creating account…',
 			'pomNewAccountTitle' => 'Save your private key',
 			'pomSaveKeyDesc' => 'Your private key has been generated. Save it securely before creating your account.',
 			'pomCreateAccount' => 'Create Account',

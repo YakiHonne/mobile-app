@@ -807,6 +807,7 @@
   "loggedToYakiChest": "You are logged in to Yakihonne's chest",
   "errorLoggingYakiChest": "Error occured while logging in to Yakihonne's chest",
   "relayInUse": "Relay already in use",
+  "communityRelayNotAdded": "This is a community relay. You can add it from Relays settings.",
   "errorConnectingRelay": "Error occured while connecting to relay",
   "submitValidLud": "Make sure to get a valid lud16/lud06.",
   "errorUpdatingData": "Error occured while updating data",

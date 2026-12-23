@@ -120,6 +120,10 @@ class UnsentEventsCubit extends Cubit<UnsentEventsState> {
   }
 
   void addUnsentEvent(Event event, {String? pubkey}) {
+    if (Nip29.isImmediateKind(event.kind)) {
+      return;
+    }
+
     final events = Map<String, Event>.from(state.events);
     events[event.id] = event;
     final pubkeys = Map<String, String>.from(state.pubkeys);

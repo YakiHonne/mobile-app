@@ -664,6 +664,13 @@ class ProfileCubit extends Cubit<ProfileState> {
       return;
     }
 
+    if (!currentUserRelayList.urls.contains(relay) &&
+        (await communitiesRepository.communityRelays())
+            .contains(GroupId.normalizeRelay(relay))) {
+      BotToastUtils.showError(t.communityRelayNotAdded);
+      return;
+    }
+
     final cancel = BotToastUtils.showLoading();
 
     final isSuccessful = await NostrFunctionsRepository.connectToRelay(relay);

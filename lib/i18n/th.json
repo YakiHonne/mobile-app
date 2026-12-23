@@ -803,6 +803,7 @@
   "loggedToYakiChest": "เข้าสู่ระบบหีบ YakiHonne",
   "errorLoggingYakiChest": "เกิดข้อผิดพลาดขณะเข้าสู่ระบบหีบ YakiHonne",
   "relayInUse": "รีเลย์ใช้งานอยู่แล้ว",
+  "communityRelayNotAdded": "นี่คือรีเลย์ของชุมชน คุณสามารถเพิ่มได้จากการตั้งค่ารีเลย์",
   "errorConnectingRelay": "เกิดข้อผิดพลาดขณะเชื่อมต่อรีเลย์",
   "submitValidLud": "ตรวจสอบให้แน่ใจว่าตั้งค่า lud16/lud06 ที่ถูกต้อง",
   "errorUpdatingData": "เกิดข้อผิดพลาดขณะอัปเดตข้อมูล",

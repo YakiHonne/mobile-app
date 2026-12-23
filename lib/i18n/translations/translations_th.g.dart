@@ -843,6 +843,7 @@ class TranslationsTh extends Translations {
 	@override String get loggedToYakiChest => 'เข้าสู่ระบบหีบ YakiHonne';
 	@override String get errorLoggingYakiChest => 'เกิดข้อผิดพลาดขณะเข้าสู่ระบบหีบ YakiHonne';
 	@override String get relayInUse => 'รีเลย์ใช้งานอยู่แล้ว';
+	@override String get communityRelayNotAdded => 'นี่คือรีเลย์ของชุมชน คุณสามารถเพิ่มได้จากการตั้งค่ารีเลย์';
 	@override String get errorConnectingRelay => 'เกิดข้อผิดพลาดขณะเชื่อมต่อรีเลย์';
 	@override String get submitValidLud => 'ตรวจสอบให้แน่ใจว่าตั้งค่า lud16/lud06 ที่ถูกต้อง';
 	@override String get errorUpdatingData => 'เกิดข้อผิดพลาดขณะอัปเดตข้อมูล';
@@ -3067,6 +3068,7 @@ extension on TranslationsTh {
 			'loggedToYakiChest' => 'เข้าสู่ระบบหีบ YakiHonne',
 			'errorLoggingYakiChest' => 'เกิดข้อผิดพลาดขณะเข้าสู่ระบบหีบ YakiHonne',
 			'relayInUse' => 'รีเลย์ใช้งานอยู่แล้ว',
+			'communityRelayNotAdded' => 'นี่คือรีเลย์ของชุมชน คุณสามารถเพิ่มได้จากการตั้งค่ารีเลย์',
 			'errorConnectingRelay' => 'เกิดข้อผิดพลาดขณะเชื่อมต่อรีเลย์',
 			'submitValidLud' => 'ตรวจสอบให้แน่ใจว่าตั้งค่า lud16/lud06 ที่ถูกต้อง',
 			'errorUpdatingData' => 'เกิดข้อผิดพลาดขณะอัปเดตข้อมูล',
@@ -3286,13 +3288,13 @@ extension on TranslationsTh {
 			'contractAddress' => 'ที่อยู่สัญญา',
 			'blockHeight' => 'ความสูงบล็อก',
 			'atContractCreation' => ({required Object number}) => '${number} (ที่การสร้างสัญญา)',
-			'zkProofs' => 'หลักฐาน ZK',
 			_ => null,
 		};
 	}
 
 	dynamic _flatMapFunction$2(String path) {
 		return switch (path) {
+			'zkProofs' => 'หลักฐาน ZK',
 			'downloadZkProofs' => 'ดาวน์โหลดหลักฐาน',
 			'walletConnectionString' => 'สตริงการเชื่อมต่อกระเป๋าเงิน',
 			'walletConnectionStringDesc' => 'ตรวจสอบให้แน่ใจว่าคัดลอกหรือส่งออกสตริงการเชื่อมต่อกระเป๋าเงินอย่างปลอดภัย เราไม่เก็บข้อมูลนี้ และหากสูญหายจะไม่สามารถกู้คืนได้',
@@ -3804,13 +3806,13 @@ extension on TranslationsTh {
 			'tokenRedeemed' => 'แลกโทเค็นสำเร็จ',
 			'noMintsAvailable' => 'ไม่มี Mints ที่ใช้ได้',
 			'currencies' => 'สกุลเงิน',
-			'nuts' => 'NUTs',
 			_ => null,
 		};
 	}
 
 	dynamic _flatMapFunction$3(String path) {
 		return switch (path) {
+			'nuts' => 'NUTs',
 			'errorUpdatingMint' => 'เกิดข้อผิดพลาดขณะอัปเดตรายการ Mints',
 			'active' => 'ใช้งานอยู่',
 			'inactive' => 'ไม่ใช้งาน',
@@ -4322,13 +4324,13 @@ extension on TranslationsTh {
 			'pomRecoverDesc' => ({required Object threshold, required Object total}) => 'เชื่อมต่อกับเซิร์ฟเวอร์ของผู้ให้บริการเพื่อกู้คืนคีย์ส่วนตัวของคุณ คุณต้องมี ${threshold} จาก ${total} ชิ้นส่วน',
 			'pomRecoverShard' => 'กู้คืนชิ้นส่วน',
 			'pomShardCollected' => 'เก็บชิ้นส่วนแล้ว',
-			'pomShardsProgress' => ({required Object collected, required Object threshold}) => 'เก็บชิ้นส่วนแล้ว ${collected}/${threshold}',
 			_ => null,
 		};
 	}
 
 	dynamic _flatMapFunction$4(String path) {
 		return switch (path) {
+			'pomShardsProgress' => ({required Object collected, required Object threshold}) => 'เก็บชิ้นส่วนแล้ว ${collected}/${threshold}',
 			'pomRecoverSuccess' => 'กู้คืนคีย์ส่วนตัวแล้ว',
 			'pomDownloadKey' => 'ดาวน์โหลดคีย์',
 			'pomUnlinkTitle' => 'ยกเลิกการเชื่อมโยงบัญชี',

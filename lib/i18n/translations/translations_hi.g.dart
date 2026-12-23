@@ -843,6 +843,7 @@ class TranslationsHi extends Translations {
 	@override String get loggedToYakiChest => 'YakiHonne चेस्ट में लॉग्ड इन';
 	@override String get errorLoggingYakiChest => 'YakiHonne चेस्ट में लॉग इन करने में त्रुटि';
 	@override String get relayInUse => 'रिले पहले से उपयोग में है';
+	@override String get communityRelayNotAdded => 'यह एक समुदाय रिले है। आप इसे रिले सेटिंग्स से जोड़ सकते हैं।';
 	@override String get errorConnectingRelay => 'रिले से कनेक्ट करने में त्रुटि';
 	@override String get submitValidLud => 'सुनिश्चित करें कि आप वैध lud16/lud06 सेट करते हैं.';
 	@override String get errorUpdatingData => 'डेटा अपडेट करने में त्रुटि';
@@ -3067,6 +3068,7 @@ extension on TranslationsHi {
 			'loggedToYakiChest' => 'YakiHonne चेस्ट में लॉग्ड इन',
 			'errorLoggingYakiChest' => 'YakiHonne चेस्ट में लॉग इन करने में त्रुटि',
 			'relayInUse' => 'रिले पहले से उपयोग में है',
+			'communityRelayNotAdded' => 'यह एक समुदाय रिले है। आप इसे रिले सेटिंग्स से जोड़ सकते हैं।',
 			'errorConnectingRelay' => 'रिले से कनेक्ट करने में त्रुटि',
 			'submitValidLud' => 'सुनिश्चित करें कि आप वैध lud16/lud06 सेट करते हैं.',
 			'errorUpdatingData' => 'डेटा अपडेट करने में त्रुटि',
@@ -3286,13 +3288,13 @@ extension on TranslationsHi {
 			'contractAddress' => 'कॉन्ट्रैक्ट पता',
 			'blockHeight' => 'ब्लॉक हाइट',
 			'atContractCreation' => ({required Object number}) => '${number} (कॉन्ट्रैक्ट क्रिएशन पर)',
-			'zkProofs' => 'ZK प्रूफ्स',
 			_ => null,
 		};
 	}
 
 	dynamic _flatMapFunction$2(String path) {
 		return switch (path) {
+			'zkProofs' => 'ZK प्रूफ्स',
 			'downloadZkProofs' => 'प्रूफ्स डाउनलोड करें',
 			'walletConnectionString' => 'वॉलेट कनेक्शन स्ट्रिंग',
 			'walletConnectionStringDesc' => 'सुनिश्चित करें कि वॉलेट कनेक्शन स्ट्रिंग को सुरक्षित रूप से कॉपी या एक्सपोर्ट करें. हम इस जानकारी को स्टोर नहीं करते, और अगर खो गई तो इसे रिकवर नहीं किया जा सकता.',
@@ -3804,13 +3806,13 @@ extension on TranslationsHi {
 			'tokenRedeemed' => 'टोकन सफलतापूर्वक रिडीम किया गया',
 			'noMintsAvailable' => 'कोई मिंट उपलब्ध नहीं है',
 			'currencies' => 'मुद्राएं',
-			'nuts' => 'NUTs',
 			_ => null,
 		};
 	}
 
 	dynamic _flatMapFunction$3(String path) {
 		return switch (path) {
+			'nuts' => 'NUTs',
 			'errorUpdatingMint' => 'मिंट सूची अपडेट करते समय त्रुटि हुई',
 			'active' => 'सक्रिय',
 			'inactive' => 'निष्क्रिय',
@@ -4322,13 +4324,13 @@ extension on TranslationsHi {
 			'pomRecoverDesc' => ({required Object total, required Object threshold}) => 'अपनी निजी कुंजी पुनर्प्राप्त करने के लिए ऑपरेटर सर्वरों से कनेक्ट करें। आपको ${total} में से ${threshold} शार्ड चाहिए।',
 			'pomRecoverShard' => 'शार्ड पुनर्प्राप्त करें',
 			'pomShardCollected' => 'शार्ड प्राप्त हुआ',
-			'pomShardsProgress' => ({required Object collected, required Object threshold}) => '${collected}/${threshold} शार्ड प्राप्त हुए',
 			_ => null,
 		};
 	}
 
 	dynamic _flatMapFunction$4(String path) {
 		return switch (path) {
+			'pomShardsProgress' => ({required Object collected, required Object threshold}) => '${collected}/${threshold} शार्ड प्राप्त हुए',
 			'pomRecoverSuccess' => 'निजी कुंजी पुनर्प्राप्त हो गई',
 			'pomDownloadKey' => 'कुंजी डाउनलोड करें',
 			'pomUnlinkTitle' => 'खाता अनलिंक करें',

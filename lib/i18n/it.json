@@ -803,6 +803,7 @@
   "loggedToYakiChest": "Loggato nella cassa YakiHonne",
   "errorLoggingYakiChest": "Errore durante il login nella cassa YakiHonne",
   "relayInUse": "Relais già in uso",
+  "communityRelayNotAdded": "Questo è un relay di una comunità. Puoi aggiungerlo dalle impostazioni dei relay.",
   "errorConnectingRelay": "Errore durante la connessione al relais",
   "submitValidLud": "Assicurati di impostare un lud16/lud06 valido.",
   "errorUpdatingData": "Errore durante l'aggiornamento dei dati",

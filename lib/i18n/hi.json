@@ -803,6 +803,7 @@
   "loggedToYakiChest": "YakiHonne चेस्ट में लॉग्ड इन",
   "errorLoggingYakiChest": "YakiHonne चेस्ट में लॉग इन करने में त्रुटि",
   "relayInUse": "रिले पहले से उपयोग में है",
+  "communityRelayNotAdded": "यह एक समुदाय रिले है। आप इसे रिले सेटिंग्स से जोड़ सकते हैं।",
   "errorConnectingRelay": "रिले से कनेक्ट करने में त्रुटि",
   "submitValidLud": "सुनिश्चित करें कि आप वैध lud16/lud06 सेट करते हैं.",
   "errorUpdatingData": "डेटा अपडेट करने में त्रुटि",

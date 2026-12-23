@@ -843,6 +843,7 @@ class TranslationsFr extends Translations {
 	@override String get loggedToYakiChest => 'Connecté au coffre YakiHonne';
 	@override String get errorLoggingYakiChest => 'Erreur lors de la connexion au coffre YakiHonne';
 	@override String get relayInUse => 'Relais déjà en utilisation';
+	@override String get communityRelayNotAdded => 'Ceci est un relais de communauté. Vous pouvez l’ajouter depuis les paramètres des relais.';
 	@override String get errorConnectingRelay => 'Erreur lors de la connexion au relais';
 	@override String get submitValidLud => 'Assurez-vous de définir un lud16/lud06 valide.';
 	@override String get errorUpdatingData => 'Erreur lors de la mise à jour des données';
@@ -3067,6 +3068,7 @@ extension on TranslationsFr {
 			'loggedToYakiChest' => 'Connecté au coffre YakiHonne',
 			'errorLoggingYakiChest' => 'Erreur lors de la connexion au coffre YakiHonne',
 			'relayInUse' => 'Relais déjà en utilisation',
+			'communityRelayNotAdded' => 'Ceci est un relais de communauté. Vous pouvez l’ajouter depuis les paramètres des relais.',
 			'errorConnectingRelay' => 'Erreur lors de la connexion au relais',
 			'submitValidLud' => 'Assurez-vous de définir un lud16/lud06 valide.',
 			'errorUpdatingData' => 'Erreur lors de la mise à jour des données',
@@ -3286,13 +3288,13 @@ extension on TranslationsFr {
 			'contractAddress' => 'Adresse de contrat',
 			'blockHeight' => 'Hauteur de bloc',
 			'atContractCreation' => ({required Object number}) => '${number} (à la création du contrat)',
-			'zkProofs' => 'Preuves ZK',
 			_ => null,
 		};
 	}
 
 	dynamic _flatMapFunction$2(String path) {
 		return switch (path) {
+			'zkProofs' => 'Preuves ZK',
 			'downloadZkProofs' => 'Télécharger les preuves',
 			'walletConnectionString' => 'Chaîne de connexion de portefeuille',
 			'walletConnectionStringDesc' => 'Assurez-vous de copier ou exporter en toute sécurité la chaîne de connexion de portefeuille. Nous ne stockons pas cette information, et si elle est perdue, elle ne peut pas être récupérée.',
@@ -3804,13 +3806,13 @@ extension on TranslationsFr {
 			'tokenRedeemed' => 'Jeton échangé avec succès',
 			'noMintsAvailable' => 'Aucun mint disponible',
 			'currencies' => 'Devises',
-			'nuts' => 'NUTs',
 			_ => null,
 		};
 	}
 
 	dynamic _flatMapFunction$3(String path) {
 		return switch (path) {
+			'nuts' => 'NUTs',
 			'errorUpdatingMint' => 'Erreur lors de la mise à jour de la liste des mints',
 			'active' => 'Actif',
 			'inactive' => 'Inactif',
@@ -4322,13 +4324,13 @@ extension on TranslationsFr {
 			'pomRecoverDesc' => ({required Object threshold, required Object total}) => 'Connectez-vous aux serveurs des opérateurs pour récupérer votre clé privée. Il vous faut ${threshold} fragments sur ${total}.',
 			'pomRecoverShard' => 'Récupérer le fragment',
 			'pomShardCollected' => 'Fragment collecté',
-			'pomShardsProgress' => ({required Object collected, required Object threshold}) => '${collected}/${threshold} fragments collectés',
 			_ => null,
 		};
 	}
 
 	dynamic _flatMapFunction$4(String path) {
 		return switch (path) {
+			'pomShardsProgress' => ({required Object collected, required Object threshold}) => '${collected}/${threshold} fragments collectés',
 			'pomRecoverSuccess' => 'Clé privée récupérée',
 			'pomDownloadKey' => 'Télécharger la clé',
 			'pomUnlinkTitle' => 'Dissocier le compte',

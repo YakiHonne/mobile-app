@@ -843,6 +843,7 @@ class TranslationsRu extends Translations {
 	@override String get loggedToYakiChest => 'Вы вошли в сундук YakiHonne';
 	@override String get errorLoggingYakiChest => 'Ошибка при входе в сундук YakiHonne';
 	@override String get relayInUse => 'Релей уже используется';
+	@override String get communityRelayNotAdded => 'Это релей сообщества. Его можно добавить в настройках релеев.';
 	@override String get errorConnectingRelay => 'Ошибка при подключении к релею';
 	@override String get submitValidLud => 'Убедитесь, что указали корректный lud16/lud06.';
 	@override String get errorUpdatingData => 'Ошибка при обновлении данных';
@@ -3067,6 +3068,7 @@ extension on TranslationsRu {
 			'loggedToYakiChest' => 'Вы вошли в сундук YakiHonne',
 			'errorLoggingYakiChest' => 'Ошибка при входе в сундук YakiHonne',
 			'relayInUse' => 'Релей уже используется',
+			'communityRelayNotAdded' => 'Это релей сообщества. Его можно добавить в настройках релеев.',
 			'errorConnectingRelay' => 'Ошибка при подключении к релею',
 			'submitValidLud' => 'Убедитесь, что указали корректный lud16/lud06.',
 			'errorUpdatingData' => 'Ошибка при обновлении данных',
@@ -3286,13 +3288,13 @@ extension on TranslationsRu {
 			'contractAddress' => 'Адрес контракта',
 			'blockHeight' => 'Высота блока',
 			'atContractCreation' => ({required Object number}) => '${number} (при создании контракта)',
-			'zkProofs' => 'ZK-доказательства',
 			_ => null,
 		};
 	}
 
 	dynamic _flatMapFunction$2(String path) {
 		return switch (path) {
+			'zkProofs' => 'ZK-доказательства',
 			'downloadZkProofs' => 'Скачать доказательства',
 			'walletConnectionString' => 'Строка подключения кошелька',
 			'walletConnectionStringDesc' => 'Обязательно безопасно скопируйте или экспортируйте строку подключения кошелька. Мы не храним эту информацию, и если она будет утеряна, её нельзя будет восстановить.',
@@ -3804,13 +3806,13 @@ extension on TranslationsRu {
 			'tokenRedeemed' => 'Токен успешно погашен',
 			'noMintsAvailable' => 'Нет доступных mints',
 			'currencies' => 'Валюты',
-			'nuts' => 'NUTs',
 			_ => null,
 		};
 	}
 
 	dynamic _flatMapFunction$3(String path) {
 		return switch (path) {
+			'nuts' => 'NUTs',
 			'errorUpdatingMint' => 'Ошибка при обновлении списка mints',
 			'active' => 'Активный',
 			'inactive' => 'Неактивный',
@@ -4322,13 +4324,13 @@ extension on TranslationsRu {
 			'pomRecoverDesc' => ({required Object threshold, required Object total}) => 'Подключитесь к серверам операторов, чтобы восстановить приватный ключ. Нужно ${threshold} из ${total} фрагментов.',
 			'pomRecoverShard' => 'Восстановить фрагмент',
 			'pomShardCollected' => 'Фрагмент получен',
-			'pomShardsProgress' => ({required Object collected, required Object threshold}) => 'Получено фрагментов: ${collected}/${threshold}',
 			_ => null,
 		};
 	}
 
 	dynamic _flatMapFunction$4(String path) {
 		return switch (path) {
+			'pomShardsProgress' => ({required Object collected, required Object threshold}) => 'Получено фрагментов: ${collected}/${threshold}',
 			'pomRecoverSuccess' => 'Приватный ключ восстановлен',
 			'pomDownloadKey' => 'Скачать ключ',
 			'pomUnlinkTitle' => 'Отвязать аккаунт',

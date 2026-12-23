@@ -803,6 +803,7 @@
   "loggedToYakiChest": "Logged in a cofre YakiHonne",
   "errorLoggingYakiChest": "Error al log in a cofre YakiHonne",
   "relayInUse": "Relay ya en uso",
+  "communityRelayNotAdded": "Este es un relay de comunidad. Puedes añadirlo desde los ajustes de relays.",
   "errorConnectingRelay": "Error al conectar relay",
   "submitValidLud": "Asegúrate de establecer un lud16/lud06 válido.",
   "errorUpdatingData": "Error al actualizar datos",

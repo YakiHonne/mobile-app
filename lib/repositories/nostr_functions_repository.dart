@@ -2533,6 +2533,31 @@ class NostrFunctionsRepository {
     );
   }
 
+  static Future<UserRelayList?> publishRelayList({
+    required Map<String, ReadWriteMarker> relays,
+    required List<String> publishTo,
+    Iterable<String> addedByUser = const [],
+  }) async {
+    final leaked = Nip29.communityRelaysAddedTo(
+      current: currentUserRelayList.urls,
+      updated: relays.keys,
+      communityRelays: await communitiesRepository.communityRelays(),
+      addedByUser: addedByUser,
+    );
+
+    if (leaked.isNotEmpty) {
+      lg.e('community relays kept out of the relay list: $leaked');
+      return null;
+    }
+
+    return nc.setNip65Relays(
+      relays,
+      publishTo,
+      currentSigner!,
+      (ok, relay, unCompletedRelays) {},
+    );
+  }
+
 // * connect to relay /
   static Future<bool> connectToRelay(String relay) async {
     try {
@@ -2542,11 +2567,9 @@ class NostrFunctionsRepository {
 
       r[relay] = ReadWriteMarker.readWrite;
 
-      final userRelaySet = await nc.setNip65Relays(
-        r,
-        currentUserRelayList.urls.toList(),
-        currentSigner!,
-        (ok, relay, unCompletedRelays) {},
+      final userRelaySet = await publishRelayList(
+        relays: r,
+        publishTo: currentUserRelayList.urls.toList(),
       );
 
       if (userRelaySet != null) {

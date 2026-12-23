@@ -1039,6 +1039,7 @@ class NostrDataRepository {
       dmsCubit.initDmSessions(),
       mediaServersCubit.init(),
       getCurrentUserRelatedData(),
+      communitiesRepository.loadGroupsList(),
     ]);
   }
 
@@ -1205,6 +1206,7 @@ class NostrDataRepository {
       await NotificationHelper.sharedInstance.logout();
     }
     await PushCore.sharedInstance.disable();
+    unawaited(communitiesRepository.onSignerChanged());
 
     bookmarksLists.clear();
     pinnedNotes.clear();

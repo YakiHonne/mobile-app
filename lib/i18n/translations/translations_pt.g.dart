@@ -843,6 +843,7 @@ class TranslationsPt extends Translations {
 	@override String get loggedToYakiChest => 'Logado no baú YakiHonne';
 	@override String get errorLoggingYakiChest => 'Erro ao logar no baú YakiHonne';
 	@override String get relayInUse => 'Relay já em uso';
+	@override String get communityRelayNotAdded => 'Este é um relay de comunidade. Você pode adicioná-lo nas configurações de relays.';
 	@override String get errorConnectingRelay => 'Erro ao conectar relay';
 	@override String get submitValidLud => 'Certifique-se de definir um lud16/lud06 válido.';
 	@override String get errorUpdatingData => 'Erro ao atualizar dados';
@@ -3067,6 +3068,7 @@ extension on TranslationsPt {
 			'loggedToYakiChest' => 'Logado no baú YakiHonne',
 			'errorLoggingYakiChest' => 'Erro ao logar no baú YakiHonne',
 			'relayInUse' => 'Relay já em uso',
+			'communityRelayNotAdded' => 'Este é um relay de comunidade. Você pode adicioná-lo nas configurações de relays.',
 			'errorConnectingRelay' => 'Erro ao conectar relay',
 			'submitValidLud' => 'Certifique-se de definir um lud16/lud06 válido.',
 			'errorUpdatingData' => 'Erro ao atualizar dados',
@@ -3286,13 +3288,13 @@ extension on TranslationsPt {
 			'contractAddress' => 'Endereço do contrato',
 			'blockHeight' => 'Altura do bloco',
 			'atContractCreation' => ({required Object number}) => '${number} (na criação do contrato)',
-			'zkProofs' => 'Provas ZK',
 			_ => null,
 		};
 	}
 
 	dynamic _flatMapFunction$2(String path) {
 		return switch (path) {
+			'zkProofs' => 'Provas ZK',
 			'downloadZkProofs' => 'Baixar provas',
 			'walletConnectionString' => 'String de conexão da carteira',
 			'walletConnectionStringDesc' => 'Certifique-se de copiar ou exportar com segurança a string de conexão da carteira. Não armazenamos esta informação, e se perdida, não pode ser recuperada.',
@@ -3804,13 +3806,13 @@ extension on TranslationsPt {
 			'tokenRedeemed' => 'Token resgatado com sucesso',
 			'noMintsAvailable' => 'Nenhum mint disponível',
 			'currencies' => 'Moedas',
-			'nuts' => 'NUTs',
 			_ => null,
 		};
 	}
 
 	dynamic _flatMapFunction$3(String path) {
 		return switch (path) {
+			'nuts' => 'NUTs',
 			'errorUpdatingMint' => 'Erro ao atualizar a lista de mints',
 			'active' => 'Ativo',
 			'inactive' => 'Inativo',
@@ -4322,13 +4324,13 @@ extension on TranslationsPt {
 			'pomRecoverDesc' => ({required Object threshold, required Object total}) => 'Conecte-se aos servidores dos operadores para recuperar sua chave privada. Você precisa de ${threshold} de ${total} fragmentos.',
 			'pomRecoverShard' => 'Recuperar fragmento',
 			'pomShardCollected' => 'Fragmento recuperado',
-			'pomShardsProgress' => ({required Object collected, required Object threshold}) => '${collected}/${threshold} fragmentos recuperados',
 			_ => null,
 		};
 	}
 
 	dynamic _flatMapFunction$4(String path) {
 		return switch (path) {
+			'pomShardsProgress' => ({required Object collected, required Object threshold}) => '${collected}/${threshold} fragmentos recuperados',
 			'pomRecoverSuccess' => 'Chave privada recuperada',
 			'pomDownloadKey' => 'Baixar chave',
 			'pomUnlinkTitle' => 'Desvincular conta',
