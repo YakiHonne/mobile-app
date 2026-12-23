@@ -97,12 +97,12 @@ dependencies:
   mention_tag_text_field: ^0.0.8
   modal_bottom_sheet: ^3.0.0
   nested_scroll_view_plus: ^2.0.0
-  nostr_core_enhanced:
-    path: ../nostr_core_enhanced/
   # nostr_core_enhanced:
-  #   git:
-  #     url: https://github.com/YakiHonne/nostr_core_enhanced.git
-  #     ref: eb16ac79e759bb5b39ad6c0b65aae9435bd75a65
+  #   path: ../nostr_core_enhanced/
+  nostr_core_enhanced:
+    git:
+      url: https://github.com/YakiHonne/nostr_core_enhanced.git
+      ref: 50feaa400c6c20971257b40e1d88f0931368faaf
   numeral: ^3.0.0
   open_filex: ^4.7.0
   override_text_scale_factor: ^1.0.2
