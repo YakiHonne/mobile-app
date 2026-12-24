@@ -4,7 +4,6 @@ import 'package:nostr_core_enhanced/nostr/nostr.dart';
 
 import '../../../../logic/community_room_cubit/community_room_cubit.dart';
 import '../../../../utils/utils.dart';
-import '../../../widgets/fluid_sheet.dart';
 import '../../../widgets/form_sheet.dart';
 import '../chat/community_event_card.dart';
 import 'community_post_form.dart';
@@ -53,20 +52,10 @@ class _NewCommunityEventSheetState extends State<NewCommunityEventSheet> {
   }
 
   Future<void> _pickDate() async {
-    final today = DateUtils.dateOnly(DateTime.now());
-    final picked = await showAppModalSheet<DateTime>(
-      context: context,
-      backgroundColor: kTransparent,
-      builder: (context) => FormSheet(
-        title: context.t.cmPstNewEvent,
-        child: CalendarDatePicker(
-          firstDate: today,
-          lastDate: DateTime(today.year + 10, 12, 31),
-          initialDate:
-              _start.isBefore(today) ? today : DateUtils.dateOnly(_start),
-          onDateChanged: (date) => Navigator.pop(context, date),
-        ),
-      ),
+    final picked = await pickCommunityDay(
+      context,
+      title: context.t.cmPstNewEvent,
+      initial: _start,
     );
     if (picked != null && mounted) {
       setState(
@@ -82,9 +71,10 @@ class _NewCommunityEventSheetState extends State<NewCommunityEventSheet> {
   }
 
   Future<void> _pickTime() async {
-    final picked = await showTimePicker(
-      context: context,
-      initialTime: TimeOfDay.fromDateTime(_start),
+    final picked = await pickCommunityTime(
+      context,
+      title: context.t.cmPstNewEvent,
+      initial: _start,
     );
     if (picked != null && mounted) {
       setState(
@@ -111,60 +101,75 @@ class _NewCommunityEventSheetState extends State<NewCommunityEventSheet> {
         ),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
-          spacing: kDefaultPadding / 2,
+          spacing: kDefaultPadding / 1.25,
           children: [
-            TextField(
+            CommunityPostTitle(
               controller: _title,
-              autofocus: true,
-              textCapitalization: TextCapitalization.sentences,
-              textInputAction: TextInputAction.next,
-              decoration: InputDecoration(hintText: context.t.cmThreadTitle),
+              hint: context.t.cmThreadTitle,
             ),
-            Row(
-              spacing: kDefaultPadding / 2,
+            CommunityPostCard(
               children: [
-                Expanded(
-                  child: OutlinedButton.icon(
-                    onPressed: _pickDate,
-                    icon: const Icon(LucideIcons.calendar, size: 16),
-                    label: Text(
-                      communityDateLabel(context, _start),
-                      maxLines: 1,
-                      overflow: TextOverflow.ellipsis,
-                    ),
-                  ),
+                _picker(
+                  context,
+                  icon: LucideIcons.calendar,
+                  label: MaterialLocalizations.of(context)
+                      .formatFullDate(_start),
+                  onTap: _pickDate,
                 ),
-                Expanded(
-                  child: OutlinedButton.icon(
-                    onPressed: _pickTime,
-                    icon: const Icon(LucideIcons.clock, size: 16),
-                    label: Text(
-                      communityTimeLabel(context, _start),
-                      maxLines: 1,
-                      overflow: TextOverflow.ellipsis,
-                    ),
-                  ),
+                _picker(
+                  context,
+                  icon: LucideIcons.clock,
+                  label: communityTimeLabel(context, _start),
+                  onTap: _pickTime,
                 ),
               ],
             ),
             if (!_isInFuture)
-              CommunityPostHint(context.t.cmPstPickFuture, color: kRed),
-            TextField(
-              controller: _location,
-              textCapitalization: TextCapitalization.sentences,
-              textInputAction: TextInputAction.next,
-              decoration: InputDecoration(hintText: context.t.cmPstLocation),
-            ),
-            TextField(
-              controller: _details,
-              textCapitalization: TextCapitalization.sentences,
-              keyboardType: TextInputType.multiline,
-              minLines: 3,
-              maxLines: 6,
-              decoration: InputDecoration(hintText: context.t.cmPstDetails),
+              CommunityPostHint(context.t.cmPstPickFuture, isError: true),
+            CommunityPostCard(
+              children: [
+                CommunityPostRow.icon(
+                  icon: LucideIcons.mapPin,
+                  child: CommunityPostInput(
+                    controller: _location,
+                    hint: context.t.cmPstLocation,
+                    textInputAction: TextInputAction.next,
+                  ),
+                ),
+                CommunityPostRow.icon(
+                  icon: LucideIcons.textAlignStart,
+                  isTall: true,
+                  child: CommunityPostInput(
+                    controller: _details,
+                    hint: context.t.cmPstDetails,
+                    keyboardType: TextInputType.multiline,
+                    minLines: 3,
+                    maxLines: 6,
+                  ),
+                ),
+              ],
             ),
             CommunityPostHint(context.t.cmPstEventHint),
           ],
         ),
       );
+
+  Widget _picker(
+    BuildContext context, {
+    required IconData icon,
+    required String label,
+    required VoidCallback onTap,
+  }) {
+    final theme = Theme.of(context);
+    return CommunityPostRow.icon(
+      icon: icon,
+      onTap: onTap,
+      trailing: Icon(
+        LucideIcons.chevronRight,
+        size: 16,
+        color: theme.highlightColor,
+      ),
+      child: Text(label, style: theme.textTheme.bodyMedium),
+    );
+  }
 }

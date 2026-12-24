@@ -266,6 +266,45 @@ void main() {
     expect(filters(), hasLength(2));
   });
 
+  test('what came while the app was closed arrives at the next start',
+      () async {
+    final g = GroupId('g', relay.url);
+    await start();
+    await eventually(
+      () => repository.relays.stateOf(g.relay).isOnline,
+    );
+    await notifications.saveProgress();
+    await notifications.dispose();
+
+    final closedAt = now();
+    relay.stored.addAll([
+      message('reply while away', at: closedAt + 20),
+      message('already read', at: closedAt + 5),
+      message('thread while away', at: closedAt + 4, kind: 1111),
+      message('before closing', at: closedAt - 100),
+    ]);
+    await repository
+        .updateSettings((s) => s.withLastRead({g: closedAt + 10}));
+    startedAt = closedAt + 60;
+    await start(subscriptions: 2);
+    await eventually(() => delivered.length == 2);
+    await settle();
+    expect(contents(), unorderedEquals([
+      'reply while away',
+      'thread while away',
+    ]));
+  });
+
+  test('catching up is limited to a week', () async {
+    await localDatabaseRepository.setCommunityNotificationsUntil(
+      me,
+      {GroupId('g', relay.url).relay: 1000},
+    );
+    await start();
+    final since = filters().single['since'] as int;
+    expect(since, closeTo(now() - 7 * 86400, 5));
+  });
+
   test('tells replies, mentions and messages apart', () {
     CommunityNotificationType typeOf(Map<String, dynamic> json) =>
         CommunityNotification.typeOf(Event.fromJson(json), me);

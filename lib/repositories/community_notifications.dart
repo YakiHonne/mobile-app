@@ -43,6 +43,8 @@ class CommunityNotifications {
   static const int _maxSaved = 200;
   static const int _maxSeen = 2000;
   static const int _overlap = 60;
+  static const int _catchUpMessages = 50;
+  static const Duration _longestCatchUp = Duration(days: 7);
   static const Duration _saveDelay = Duration(seconds: 1);
 
   final CommunityNotificationDelivery deliver;
@@ -60,6 +62,7 @@ class CommunityNotifications {
   final Map<String, GroupSubscription> _live = {};
   final Map<String, Set<GroupId>> _liveGroups = {};
 
+  Map<String, int> _until = {};
   int _startedAt;
   String? _owner;
   CommunityNotificationsMode? _mode;
@@ -117,6 +120,7 @@ class CommunityNotifications {
     if (_owner != pubkey) {
       _stop();
       _owner = pubkey;
+      _until = localDatabaseRepository.getCommunityNotificationsUntil(pubkey);
       _seen.addAll(_savedOf(pubkey).keys);
     }
 
@@ -135,11 +139,18 @@ class CommunityNotifications {
             for (final group in list.groups)
               if (!settings.isMuted(group.groupId)) group.groupId,
           };
-    final since = isFirst ? _startedAt : _now();
+    final now = _now();
+    int resumeFrom(String relay) => math.max(
+          _until.putIfAbsent(relay, () => _startedAt),
+          now - _longestCatchUp.inSeconds,
+        );
     _watchedSince.removeWhere((id, _) => !watched.contains(id));
     final byRelay = <String, Set<GroupId>>{};
     for (final id in watched) {
-      _watchedSince.putIfAbsent(id, () => since);
+      _watchedSince.putIfAbsent(
+        id,
+        () => isFirst ? resumeFrom(id.relay) : now,
+      );
       byRelay.putIfAbsent(id.relay, () => {}).add(id);
     }
 
@@ -173,6 +184,9 @@ class CommunityNotifications {
           kinds: CommunityNotification.kinds,
           h: ids.map((e) => e.id).toList(),
           p: _mode == CommunityNotificationsMode.every ? null : [pubkey],
+          limit: _mode == CommunityNotificationsMode.every
+              ? _catchUpMessages
+              : null,
           since: math.max(
             ids.map((id) => _watchedSince[id]!).reduce(math.min),
             (_newest[relay] ?? 0) - _overlap,
@@ -214,8 +228,8 @@ class CommunityNotifications {
       _seen.remove(_seen.first);
     }
     if (event.kind == EventKind.CHAT_MESSAGE &&
-        _repository.relays.isOpened(groupId) &&
-        _isInFront()) {
+        (_isRead(groupId, event) ||
+            (_repository.relays.isOpened(groupId) && _isInFront()))) {
       return;
     }
 
@@ -233,6 +247,23 @@ class CommunityNotifications {
       saved.remove(saved.keys.first);
     }
     _saveTimer ??= Timer(_saveDelay, () => unawaited(_save(pubkey)));
+  }
+
+  bool _isRead(GroupId groupId, Event event) =>
+      event.createdAt <= (_repository.settings.lastReadOf(groupId) ?? 0);
+
+  Future<void> saveProgress() async {
+    final owner = _owner;
+    if (owner == null) {
+      return;
+    }
+    final now = _now();
+    for (final relay in _live.keys) {
+      if (_repository.relays.stateOf(relay).isOnline) {
+        _until[relay] = now;
+      }
+    }
+    await localDatabaseRepository.setCommunityNotificationsUntil(owner, _until);
   }
 
   String _listedName(GroupId groupId) {
@@ -272,6 +303,7 @@ class CommunityNotifications {
     if (_saveTimer != null) {
       unawaited(_save(owner));
     }
+    unawaited(saveProgress());
     _cancelAll();
     _seen.clear();
     _owner = null;

@@ -156,6 +156,83 @@ void main() {
     expect(relay.written.single['kind'], 9021);
   });
 
+  test('opens with what was already downloaded, then refreshes', () async {
+    addInfo(members: [me, 'b' * 64]);
+    relay.stored.add(relay.event(9, content: 'Morning!'));
+    final first = open();
+    expect(first.state.status, CommunityRoomStatus.loading);
+    await eventually(() => first.state.messages.isNotEmpty);
+    await first.close();
+
+    relay.stored
+      ..add(
+        relay.event(39000, tags: [
+          ['name', 'Garden Society'],
+        ]),
+      )
+      ..add(relay.event(9, content: 'While away'));
+    final again = open();
+    expect(again.state.status, CommunityRoomStatus.ready);
+    expect(again.state.name, 'Garden Club');
+    expect(again.state.members?.count, 2);
+    expect(again.state.isMember, isTrue);
+    expect(again.state.messages.single.text, 'Morning!');
+
+    final statuses = <CommunityRoomStatus>{};
+    final states = again.stream.listen((s) => statuses.add(s.status));
+    await eventually(
+      () =>
+          again.state.name == 'Garden Society' &&
+          again.state.messages.length == 2,
+    );
+    await states.cancel();
+    expect(statuses, {CommunityRoomStatus.ready});
+  });
+
+  test('a long absence does not leave a gap in the messages', () async {
+    addInfo(members: [me]);
+    relay.stored.add(relay.event(9, content: 'old', createdAt: 1600000000));
+    final first = open();
+    await eventually(() => first.state.messages.isNotEmpty);
+    await first.close();
+
+    for (var i = 0; i < 60; i++) {
+      relay.stored.add(relay.event(9, content: 'new $i'));
+    }
+    final again = open();
+    expect(again.state.messages.single.text, 'old');
+    await eventually(() => again.state.messages.length == 50);
+    expect(again.state.messages.any((m) => m.text == 'old'), isFalse);
+    expect(again.state.hasOlder, isTrue);
+    await again.loadOlder();
+    expect(again.state.messages, hasLength(61));
+  });
+
+  test('a known community that was deleted is reported as gone', () async {
+    addInfo(members: [me]);
+    final first = open();
+    await eventually(() => first.state.status == CommunityRoomStatus.ready);
+    await first.close();
+    relay.stored.clear();
+    final again = open();
+    expect(again.state.status, CommunityRoomStatus.ready);
+    await eventually(
+      () => again.state.status == CommunityRoomStatus.notFound,
+    );
+  });
+
+  test('nothing is kept for another account', () async {
+    addInfo(members: [me]);
+    relay.stored.add(relay.event(9, content: 'Morning!'));
+    final first = open();
+    await eventually(() => first.state.messages.isNotEmpty);
+    final keys = Keychain.generate();
+    currentSigner = Bip340EventSigner(keys.private, keys.public);
+    await first.close();
+    repository.known.clear();
+    expect(open().state.messages, isEmpty);
+  });
+
   test('a used invite gives a clear answer and changes nothing', () async {
     addInfo(flags: [
       ['closed'],

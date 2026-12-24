@@ -12,6 +12,7 @@ import 'package:nostr_core_enhanced/utils/utils.dart';
 import '../logic/discover_communities_cubit/discover_ranking.dart';
 import '../models/community_settings.dart';
 import '../utils/utils.dart';
+import 'known_communities.dart';
 import 'nostr_functions_repository.dart';
 
 enum CommunityJoinStatus {
@@ -365,6 +366,7 @@ class CommunitiesRepository {
     return result.isSuccess;
   }
 
+  final KnownCommunities known = KnownCommunities();
   final Map<GroupId, Future<CommunityPreview?>> _previews = {};
 
   Future<CommunityPreview?> previewOf(GroupId groupId) {
@@ -388,6 +390,7 @@ class CommunitiesRepository {
     final result = await relays.query(groupId, [
       Filter(kinds: [EventKind.GROUP_METADATA, EventKind.GROUP_MEMBERS]),
     ]);
+    known.addAll(result.events, groupId.relay);
     GroupInfo? info;
     int? membersCount;
     for (final event in result.events.reversed) {
@@ -522,6 +525,7 @@ class CommunitiesRepository {
     );
     if (result.isAccepted) {
       _previews.remove(groupId);
+      known.forget(groupId);
       await removeFromList(groupId);
     }
     return result;
@@ -645,6 +649,7 @@ class CommunitiesRepository {
     _retryTimer?.cancel();
     _retries = 0;
     _listChanges.add(null);
+    known.clear();
     await relays.reset();
   }
 

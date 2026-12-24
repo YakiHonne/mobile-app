@@ -1,6 +1,11 @@
 import 'dart:async';
+import 'dart:io';
+import 'dart:ui' as ui;
 
+import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter/rendering.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:lucide_icons_flutter/lucide_icons.dart';
@@ -30,6 +35,8 @@ import 'package:yakihonne/views/communities_view/widgets/posts/new_community_eve
 import 'package:yakihonne/views/communities_view/widgets/posts/new_community_goal_sheet.dart';
 import 'package:yakihonne/views/communities_view/widgets/posts/new_community_poll_sheet.dart';
 import 'package:yakihonne/views/widgets/zap_goal_view.dart';
+
+const _previews = String.fromEnvironment('previews');
 
 final _groupId = GroupId('g', 'wss://groups.example');
 final _bob = 'b' * 64;
@@ -456,9 +463,47 @@ void main() {
       await tester.pump();
       expect(room.calls, ['event Meetup Online']);
     });
+
+    testWidgets('the time is chosen in a sheet', (tester) async {
+      final room = _Room(stateOf([]));
+      await pump(tester, room, child: NewCommunityEventSheet(room: room));
+      await tester.tap(find.byIcon(LucideIcons.clock));
+      await tester.pumpAndSettle();
+      expect(find.byType(CupertinoDatePicker), findsOneWidget);
+      tester
+          .widget<CupertinoDatePicker>(find.byType(CupertinoDatePicker))
+          .onDateTimeChanged(DateTime(2030, 1, 1, 18, 30));
+      await tester.tap(find.text(t.tourDone));
+      await tester.pumpAndSettle();
+      expect(find.text('6:30 PM'), findsOneWidget);
+      expect(tester.takeException(), isNull);
+    });
   });
 
   group('zap goals', () {
+    testWidgets('the amount is grouped while typing and read as sats',
+        (tester) async {
+      final room = _Room(stateOf([]));
+      await pump(tester, room, child: NewCommunityGoalSheet(room: room));
+      final field = find.byType(TextField).first;
+      final controller = tester.widget<TextField>(field).controller!;
+      await tester.enterText(field, '0250000');
+      expect(controller.text, '250,000');
+      expect(find.text(t.zapGoalUpgrade), findsNothing);
+
+      tester.testTextInput.updateEditingValue(
+        const TextEditingValue(
+          text: '2950,000',
+          selection: TextSelection.collapsed(offset: 2),
+        ),
+      );
+      await tester.pump();
+      expect(controller.text, '2,950,000');
+      expect(controller.selection.baseOffset, 3);
+      expect(find.text(t.zapGoalUpgrade), findsOneWidget);
+      expect(tester.takeException(), isNull);
+    });
+
     late Event goal;
     late CommunityGoals goals;
 
@@ -567,5 +612,70 @@ void main() {
       }
     }
     await tester.pumpWidget(const SizedBox.shrink());
+  });
+
+  testWidgets('previews', skip: _previews.isEmpty, (tester) async {
+    await tester.runAsync(() async {
+      Future<void> load(String family, String path) async {
+        final bytes = await File(path).readAsBytes();
+        await (FontLoader(family)
+              ..addFont(Future.value(ByteData.sublistView(bytes))))
+            .load();
+      }
+
+      await load('DMSans', 'assets/fonts/DMSans-Medium.ttf');
+      await load(
+        'packages/lucide_icons_flutter/Lucide',
+        Platform.environment['LUCIDE']!,
+      );
+    });
+    for (final mode in [AppThemeMode.graphite, AppThemeMode.ivory]) {
+      for (final isGlass in [false, true]) {
+        themeCubit
+          ..setTheme(mode: mode, primaryColor: themeCubit.state.primaryColor)
+          ..setFluidMode(isGlass);
+        final room = _Room(stateOf([]));
+        final sheets = <String, (Widget, List<String>)>{
+          'poll-empty': (NewCommunityPollSheet(room: room), []),
+          'poll-filled': (
+            NewCommunityPollSheet(room: room),
+            ['Where should we meet next month?', 'The park', 'Bitcoin Embassy'],
+          ),
+          'event-filled': (
+            NewCommunityEventSheet(room: room),
+            ['Monthly meetup', 'Bitcoin Embassy', 'Bring a friend.'],
+          ),
+          'goal-empty': (NewCommunityGoalSheet(room: room), []),
+          'goal-filled': (
+            NewCommunityGoalSheet(room: room),
+            ['250000', 'Relay hosting for 2027'],
+          ),
+        };
+        for (final sheet in sheets.entries) {
+          final (view, texts) = sheet.value;
+          await pump(
+            tester,
+            room,
+            child: Align(
+              alignment: Alignment.bottomCenter,
+              child: KeyedSubtree(key: UniqueKey(), child: view),
+            ),
+          );
+          for (final (index, text) in texts.indexed) {
+            await tester.enterText(find.byType(TextField).at(index), text);
+          }
+          await tester.pump(const Duration(milliseconds: 300));
+          final boundary = tester.renderObject<RenderRepaintBoundary>(
+            find.byType(RepaintBoundary).first,
+          );
+          await tester.runAsync(() async {
+            final image = await boundary.toImage();
+            final data = await image.toByteData(format: ui.ImageByteFormat.png);
+            await File('$_previews/${mode.name}-$isGlass-${sheet.key}.png')
+                .writeAsBytes(data!.buffer.asUint8List());
+          });
+        }
+      }
+    }
   });
 }

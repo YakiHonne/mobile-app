@@ -40,6 +40,7 @@ class YakihonneCycle with WidgetsBindingObserver {
             if (canSign()) {
               NotificationHelper.sharedInstance.setOffline();
               unawaited(notificationsCubit.closeNotifications());
+              unawaited(communityNotifications.saveProgress());
             }
 
             _hasGoneOffline = true;

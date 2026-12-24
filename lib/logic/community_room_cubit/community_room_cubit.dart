@@ -25,14 +25,22 @@ class CommunityRoomCubit extends Cubit<CommunityRoomState> {
     required GroupId groupId,
     CommunitiesRepository? repository,
     CommunitiesCubit? communities,
-  })  : _repository = repository ?? communitiesRepository,
-        _communities = communities ?? communitiesCubit,
+  }) : this._(
+          groupId,
+          repository ?? communitiesRepository,
+          communities ?? communitiesCubit,
+          (repository ?? communitiesRepository).known.takeTimeline(groupId) ??
+              CommunityTimeline(),
+        );
+
+  CommunityRoomCubit._(
+    GroupId groupId,
+    this._repository,
+    this._communities,
+    this._timeline,
+  )   : _owner = currentSigner?.getPublicKey(),
         super(
-          _initialState(
-            groupId,
-            repository ?? communitiesRepository,
-            communities ?? communitiesCubit,
-          ),
+          _initialState(groupId, _repository, _communities, _timeline),
         ) {
     _openRooms[groupId] = (_openRooms[groupId] ?? 0) + 1;
     _changes = _relays.changes.listen(_onRelayChanged);
@@ -47,7 +55,8 @@ class CommunityRoomCubit extends Cubit<CommunityRoomState> {
 
   final CommunitiesRepository _repository;
   final CommunitiesCubit _communities;
-  final CommunityTimeline _timeline = CommunityTimeline();
+  final String? _owner;
+  CommunityTimeline _timeline;
   final List<GroupSubscription> _subscriptions = [];
 
   late final StreamSubscription<String> _changes;
@@ -70,12 +79,37 @@ class CommunityRoomCubit extends Cubit<CommunityRoomState> {
     GroupId groupId,
     CommunitiesRepository repository,
     CommunitiesCubit communities,
+    CommunityTimeline timeline,
   ) {
     final entry = communities.entryOf(groupId);
+    final known = repository.known[groupId];
+    final saved = known?.info;
+    final listed = entry?.info;
+    final info = (listed?.createdAt ?? 0) > (saved?.createdAt ?? 0)
+        ? listed
+        : saved ?? listed;
+    final membership = communityMembershipOf(
+      pubkey: currentSigner?.getPublicKey(),
+      info: info,
+      admins: known?.admins,
+      members: known?.members,
+      isInList: repository.isInList(groupId),
+    );
+    final canRead = info?.event != null &&
+        (!info!.isPrivate || membership == CommunityMembership.member);
+    final messages = canRead
+        ? timeline.messages(hide: (e) => isUserMuted(e.pubkey))
+        : const <CommunityMessage>[];
     return CommunityRoomState(
       groupId: groupId,
       savedName: entry?.savedName ?? '',
-      info: entry?.info,
+      status: canRead ? CommunityRoomStatus.ready : CommunityRoomStatus.loading,
+      info: info,
+      admins: known?.admins,
+      members: known?.members,
+      membership: info?.event == null ? CommunityMembership.unknown : membership,
+      messages: messages,
+      isLoadingMessages: messages.isEmpty,
       lastReadAtOpen: repository.isInList(groupId)
           ? repository.settings.lastReadOf(groupId)
           : null,
@@ -88,11 +122,19 @@ class CommunityRoomCubit extends Cubit<CommunityRoomState> {
     _isOpening = true;
     _messagesStarted = false;
     _cancelSubscriptions();
-    if (state.status != CommunityRoomStatus.ready) {
+    if (state.status != CommunityRoomStatus.ready &&
+        state.info?.event == null) {
       emit(state.copyWith(status: CommunityRoomStatus.loading));
     }
 
     await _relays.open(groupId);
+    if (isClosed || generation != _generation) {
+      return;
+    }
+    if (state.status == CommunityRoomStatus.ready &&
+        !(state.info?.isPrivate ?? true)) {
+      _refreshAccess();
+    }
     final result = await _relays.query(groupId, [
       Filter(kinds: communityInfoKinds),
     ]);
@@ -108,7 +150,13 @@ class CommunityRoomCubit extends Cubit<CommunityRoomState> {
       emit(state.copyWith(isRelayDown: isRelayDown));
     }
     result.events.forEach(_applyInfo);
-    if (state.info?.event == null) {
+    final isDeleted = result.isComplete &&
+        !(state.info?.isHidden ?? false) &&
+        !result.events.any((e) => e.kind == EventKind.GROUP_METADATA);
+    if (isDeleted) {
+      _repository.known.forget(groupId);
+    }
+    if (state.info?.event == null || isDeleted) {
       final isGone = result.isComplete || result.isLocked;
       emit(
         state.copyWith(
@@ -137,6 +185,7 @@ class CommunityRoomCubit extends Cubit<CommunityRoomState> {
 
   bool _applyInfo(Event event) {
     final relay = groupId.relay;
+    _repository.known.add(event, relay);
     switch (event.kind) {
       case EventKind.GROUP_METADATA:
         final info = GroupInfo.fromEvent(event, relay);
@@ -223,10 +272,14 @@ class CommunityRoomCubit extends Cubit<CommunityRoomState> {
       return;
     }
 
-    result.events.forEach(_timeline.add);
-    final loaded = result.events
+    final page = result.events
         .where((e) => communityMessageKinds.contains(e.kind))
-        .length;
+        .toList();
+    final loaded = page.length;
+    if (loaded >= pageSize && page.every((e) => _timeline[e.id] == null)) {
+      _timeline = CommunityTimeline();
+    }
+    result.events.forEach(_timeline.add);
     emit(
       state.copyWith(
         isLoadingMessages: false,
@@ -827,6 +880,9 @@ class CommunityRoomCubit extends Cubit<CommunityRoomState> {
     _generation++;
     _emitTimer?.cancel();
     _cancelSubscriptions();
+    if (_owner == _me && state.canRead) {
+      _repository.known.keepTimeline(groupId, _timeline);
+    }
     goals.dispose();
     unawaited(_changes.cancel());
     unawaited(_mutes.cancel());

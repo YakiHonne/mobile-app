@@ -89,6 +89,8 @@ class LocalDatabaseRepository {
   static const String _unsentEventsPubkeys = 'unsent_events_pubkeys';
   static const String _communitySettings = 'community_settings';
   static const String _communityNotifications = 'community_notifications';
+  static const String _communityNotificationsUntil =
+      'community_notifications_until';
   static const String _communityRelayDocuments = 'community_relay_documents';
   static const String _previousNotes = 'previous_notes';
   static const String _unpaidNotes = 'unpaid_notes';
@@ -804,6 +806,28 @@ class LocalDatabaseRepository {
       jsonEncode(notifications),
     );
   }
+
+  Map<String, int> getCommunityNotificationsUntil(String pubkey) {
+    try {
+      final data =
+          _getPrefsData<String>('${_communityNotificationsUntil}_$pubkey') ??
+              '';
+      return data.isEmpty
+          ? {}
+          : (jsonDecode(data) as Map<String, dynamic>).cast<String, int>();
+    } catch (e) {
+      return {};
+    }
+  }
+
+  Future<void> setCommunityNotificationsUntil(
+    String pubkey,
+    Map<String, int> until,
+  ) =>
+      _setPrefsData(
+        '${_communityNotificationsUntil}_$pubkey',
+        jsonEncode(until),
+      );
 
   Map<String, GroupRelayDocument> getCommunityRelayDocuments() {
     try {

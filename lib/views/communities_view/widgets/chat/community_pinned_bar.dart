@@ -10,6 +10,7 @@ import 'package:nostr_core_enhanced/utils/utils.dart';
 import '../../../../logic/community_room_cubit/community_room_cubit.dart';
 import '../../../../logic/community_room_cubit/community_timeline.dart';
 import '../../../../utils/utils.dart';
+import '../community_common.dart';
 import 'community_chat_rows.dart';
 import 'community_preview_text.dart';
 
@@ -122,31 +123,34 @@ class CommunityPinnedItem extends StatelessWidget {
               ),
               Icon(icon, size: 18, color: theme.primaryColor),
               Expanded(
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Text(
-                      context.t.cmPinnedOf(
-                        index: '${index + 1}',
-                        total: '$total',
+                child: CommunityFitHeight(
+                  child: Column(
+                    mainAxisSize: MainAxisSize.min,
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Text(
+                        context.t.cmPinnedOf(
+                          index: '${index + 1}',
+                          total: '$total',
+                        ),
+                        maxLines: 1,
+                        overflow: TextOverflow.ellipsis,
+                        style: theme.textTheme.labelMedium!.copyWith(
+                          color: theme.highlightColor,
+                        ),
                       ),
-                      maxLines: 1,
-                      overflow: TextOverflow.ellipsis,
-                      style: theme.textTheme.labelMedium!.copyWith(
-                        color: theme.highlightColor,
+                      CommunityPreviewText(
+                        text: communityTitleOf(
+                          event,
+                          text: CommunityTimeline().messageOf(event).text,
+                        ),
+                        tags: event.tags,
+                        style: theme.textTheme.labelLarge!.copyWith(
+                          fontWeight: FontWeight.w600,
+                        ),
                       ),
-                    ),
-                    CommunityPreviewText(
-                      text: communityTitleOf(
-                        event,
-                        text: CommunityTimeline().messageOf(event).text,
-                      ),
-                      tags: event.tags,
-                      style: theme.textTheme.labelLarge!.copyWith(
-                        fontWeight: FontWeight.w600,
-                      ),
-                    ),
-                  ],
+                    ],
+                  ),
                 ),
               ),
             ],

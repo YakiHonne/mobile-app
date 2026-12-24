@@ -333,6 +333,21 @@ class _ScrollingTabsState extends State<_ScrollingTabs> {
       );
 }
 
+class CommunityFitHeight extends StatelessWidget {
+  const CommunityFitHeight({super.key, required this.child});
+
+  final Widget child;
+
+  @override
+  Widget build(BuildContext context) => LayoutBuilder(
+        builder: (context, constraints) => FittedBox(
+          fit: BoxFit.scaleDown,
+          alignment: AlignmentDirectional.centerStart,
+          child: SizedBox(width: constraints.maxWidth, child: child),
+        ),
+      );
+}
+
 class CommunityNotice extends StatelessWidget {
   const CommunityNotice({
     super.key,

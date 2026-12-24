@@ -61,6 +61,12 @@ class DiscoverCommunitiesSource {
     }
   }
 
-  Future<GroupQueryResult> query(String relay, List<Filter> filters) =>
-      communitiesRepository.relays.queryRelay(relay, filters);
+  Future<GroupQueryResult> query(String relay, List<Filter> filters) async {
+    final result = await communitiesRepository.relays.queryRelay(
+      relay,
+      filters,
+    );
+    communitiesRepository.known.addAll(result.events, relay);
+    return result;
+  }
 }

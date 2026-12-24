@@ -195,6 +195,19 @@ void main() {
     }
   });
 
+  testWidgets('the header fits taller letters and larger text', (tester) async {
+    for (final isFluid in [false, true]) {
+      themeCubit.setFluidMode(isFluid);
+      for (final scale in [1.0, 1.15, 1.5]) {
+        tester.platformDispatcher.textScaleFactorTestValue = scale;
+        addTearDown(tester.platformDispatcher.clearTextScaleFactorTestValue);
+        await pump(tester, CommunityRoomStatus.notFound);
+        expect(tester.takeException(), isNull, reason: '$isFluid $scale');
+        expect(find.text('Garden Club'), findsOneWidget);
+      }
+    }
+  });
+
   testWidgets('names people I follow when no admin moved', (tester) async {
     await pump(
       tester,

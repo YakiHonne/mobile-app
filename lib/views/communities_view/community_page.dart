@@ -262,10 +262,10 @@ class _FloatingTabsBody extends StatelessWidget {
                   gradient: LinearGradient(
                     begin: Alignment.topCenter,
                     end: Alignment.bottomCenter,
-                    stops: [0, top / contentTop * 0.9, 1],
+                    stops: [0, top / contentTop, 1],
                     colors: [
                       background,
-                      background.withValues(alpha: 0.94),
+                      background,
                       background.withValues(alpha: 0),
                     ],
                   ),
@@ -342,48 +342,50 @@ class _CommunityHeader extends StatelessWidget {
                 size: 40,
               ),
               Expanded(
-                child: Column(
-                  mainAxisSize: MainAxisSize.min,
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Row(
-                      spacing: kDefaultPadding / 4,
-                      children: [
-                        Flexible(
-                          child: Text(
-                            state.name,
-                            maxLines: 1,
-                            overflow: TextOverflow.ellipsis,
-                            style: theme.textTheme.titleMedium!.copyWith(
-                              fontWeight: FontWeight.w700,
+                child: CommunityFitHeight(
+                  child: Column(
+                    mainAxisSize: MainAxisSize.min,
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Row(
+                        spacing: kDefaultPadding / 4,
+                        children: [
+                          Flexible(
+                            child: Text(
+                              state.name,
+                              maxLines: 1,
+                              overflow: TextOverflow.ellipsis,
+                              style: theme.textTheme.titleMedium!.copyWith(
+                                fontWeight: FontWeight.w700,
+                              ),
                             ),
                           ),
-                        ),
-                        if (info != null && info.type != CommunityType.public)
-                          Icon(
-                            isForSubscribers
-                                ? LucideIcons.crown
-                                : LucideIcons.lock,
-                            size: 14,
-                            color: isForSubscribers
-                                ? theme.primaryColor
-                                : theme.primaryColorDark,
-                          ),
-                      ],
-                    ),
-                    Text(
-                      count == null
-                          ? isForSubscribers
-                              ? context.t.cmSubOnly
-                              : state.groupId.host
-                          : communityMembersLabel(context, count),
-                      maxLines: 1,
-                      overflow: TextOverflow.ellipsis,
-                      style: theme.textTheme.labelMedium!.copyWith(
-                        color: theme.highlightColor,
+                          if (info != null && info.type != CommunityType.public)
+                            Icon(
+                              isForSubscribers
+                                  ? LucideIcons.crown
+                                  : LucideIcons.lock,
+                              size: 14,
+                              color: isForSubscribers
+                                  ? theme.primaryColor
+                                  : theme.primaryColorDark,
+                            ),
+                        ],
                       ),
-                    ),
-                  ],
+                      Text(
+                        count == null
+                            ? isForSubscribers
+                                ? context.t.cmSubOnly
+                                : state.groupId.host
+                            : communityMembersLabel(context, count),
+                        maxLines: 1,
+                        overflow: TextOverflow.ellipsis,
+                        style: theme.textTheme.labelMedium!.copyWith(
+                          color: theme.highlightColor,
+                        ),
+                      ),
+                    ],
+                  ),
                 ),
               ),
             ],

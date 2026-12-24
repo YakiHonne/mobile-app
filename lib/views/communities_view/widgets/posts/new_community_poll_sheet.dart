@@ -8,7 +8,6 @@ import 'package:pull_down_button/pull_down_button.dart';
 import '../../../../logic/community_room_cubit/community_room_cubit.dart';
 import '../../../../utils/utils.dart';
 import '../../../widgets/fluid_pull_down_button.dart';
-import '../../../widgets/fluid_switch.dart';
 import '../../../widgets/form_sheet.dart';
 import 'community_post_form.dart';
 
@@ -87,78 +86,131 @@ class _NewCommunityPollSheetState extends State<NewCommunityPollSheet> {
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
-        spacing: kDefaultPadding / 2,
+        spacing: kDefaultPadding / 1.25,
         children: [
-          TextField(
+          CommunityPostTitle(
             controller: _question,
-            autofocus: true,
-            minLines: 1,
-            maxLines: 4,
-            textCapitalization: TextCapitalization.sentences,
-            decoration: InputDecoration(hintText: context.t.cmPstQuestion),
+            hint: context.t.cmPstQuestion,
           ),
-          for (final (index, option) in _options.indexed)
-            TextField(
-              key: ObjectKey(option),
-              controller: option,
-              textCapitalization: TextCapitalization.sentences,
-              textInputAction: TextInputAction.next,
-              decoration: InputDecoration(
-                hintText: context.t.cmPstOption(number: '${index + 1}'),
-                suffixIcon: _options.length <= _minOptions
-                    ? null
-                    : IconButton(
-                        tooltip: context.t.delete.capitalizeFirst(),
-                        onPressed: () => _removeOption(index),
-                        icon: Icon(
-                          LucideIcons.x,
-                          size: 18,
+          CommunityPostCard(
+            children: [
+              for (final (index, option) in _options.indexed)
+                CommunityPostRow(
+                  key: ObjectKey(option),
+                  leading: _OptionNumber(index + 1),
+                  trailing: _options.length <= _minOptions
+                      ? null
+                      : IconButton(
+                          tooltip: context.t.delete.capitalizeFirst(),
+                          visualDensity: VisualDensity.compact,
+                          onPressed: () => _removeOption(index),
+                          icon: Icon(
+                            LucideIcons.x,
+                            size: 18,
+                            color: theme.highlightColor,
+                          ),
+                        ),
+                  child: CommunityPostInput(
+                    controller: option,
+                    hint: context.t.cmPstOption(number: '${index + 1}'),
+                    textInputAction: TextInputAction.next,
+                  ),
+                ),
+              if (_options.length < _maxOptions)
+                CommunityPostRow(
+                  leading: Icon(
+                    LucideIcons.plus,
+                    size: 20,
+                    color: theme.primaryColor,
+                  ),
+                  onTap: () =>
+                      setState(() => _options.add(TextEditingController())),
+                  child: Text(
+                    context.t.cmPstAddOption,
+                    style: theme.textTheme.bodyMedium!.copyWith(
+                      color: theme.primaryColor,
+                      fontWeight: FontWeight.w600,
+                    ),
+                  ),
+                ),
+            ],
+          ),
+          CommunityPostCard(
+            children: [
+              CommunityPostSwitch(
+                icon: LucideIcons.listChecks,
+                label: context.t.cmPstMultiple,
+                value: _isMultiple,
+                onChanged: (value) => setState(() => _isMultiple = value),
+              ),
+              FluidPullDownButton(
+                routeTheme: PullDownMenuRouteTheme(
+                  backgroundColor: theme.cardColor,
+                ),
+                itemBuilder: (context) => [
+                  for (final days in _durations)
+                    PullDownMenuItem.selectable(
+                      title: _durationLabel(days),
+                      selected: days == _days,
+                      onTap: () => setState(() => _days = days),
+                      itemTheme: PullDownMenuItemTheme(
+                        textStyle: theme.textTheme.labelLarge,
+                      ),
+                    ),
+                ],
+                buttonBuilder: (context, showMenu) => CommunityPostRow.icon(
+                  icon: LucideIcons.clock,
+                  onTap: showMenu,
+                  trailing: Row(
+                    spacing: kDefaultPadding / 4,
+                    children: [
+                      Text(
+                        _durationLabel(_days),
+                        style: theme.textTheme.bodyMedium!.copyWith(
                           color: theme.highlightColor,
                         ),
                       ),
-              ),
-            ),
-          if (_options.length < _maxOptions)
-            OutlinedButton.icon(
-              onPressed: () =>
-                  setState(() => _options.add(TextEditingController())),
-              icon: const Icon(LucideIcons.plus, size: 16),
-              label: Text(context.t.cmPstAddOption),
-            ),
-          CommunityPostRow(
-            label: context.t.cmPstMultiple,
-            child: FluidSwitch(
-              value: _isMultiple,
-              activeTrackColor: theme.primaryColor,
-              onChanged: (value) => setState(() => _isMultiple = value),
-            ),
-          ),
-          CommunityPostRow(
-            label: context.t.cmPstEndsIn,
-            child: FluidPullDownButton(
-              routeTheme: PullDownMenuRouteTheme(
-                backgroundColor: theme.cardColor,
-              ),
-              itemBuilder: (context) => [
-                for (final days in _durations)
-                  PullDownMenuItem.selectable(
-                    title: _durationLabel(days),
-                    selected: days == _days,
-                    onTap: () => setState(() => _days = days),
-                    itemTheme: PullDownMenuItemTheme(
-                      textStyle: theme.textTheme.labelLarge,
-                    ),
+                      Icon(
+                        LucideIcons.chevronsUpDown,
+                        size: 14,
+                        color: theme.highlightColor,
+                      ),
+                    ],
                   ),
-              ],
-              buttonBuilder: (context, showMenu) => OutlinedButton.icon(
-                onPressed: showMenu,
-                iconAlignment: IconAlignment.end,
-                icon: const Icon(LucideIcons.chevronsUpDown, size: 14),
-                label: Text(_durationLabel(_days)),
+                  child: Text(
+                    context.t.cmPstEndsIn,
+                    style: theme.textTheme.bodyMedium,
+                  ),
+                ),
               ),
-            ),
+            ],
           ),
         ],
+      ),
+    );
+  }
+}
+
+class _OptionNumber extends StatelessWidget {
+  const _OptionNumber(this.number);
+
+  final int number;
+
+  @override
+  Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    return Container(
+      alignment: Alignment.center,
+      decoration: BoxDecoration(
+        shape: BoxShape.circle,
+        border: Border.all(color: theme.highlightColor, width: 0.5),
+      ),
+      child: Text(
+        '$number',
+        style: theme.textTheme.labelMedium!.copyWith(
+          color: theme.highlightColor,
+          height: 1,
+        ),
       ),
     );
   }

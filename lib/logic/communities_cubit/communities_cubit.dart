@@ -161,6 +161,7 @@ class CommunitiesCubit extends Cubit<CommunitiesState> {
       for (final id in chunk) {
         _update(id, (e) => e.copyWith(isReachable: isReachable));
       }
+      _repository.known.addAll(result.events, relay);
       final admins = <GroupId, List<String>>{};
       for (final event in result.events.reversed) {
         _apply(relay, event);

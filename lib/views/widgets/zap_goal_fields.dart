@@ -109,37 +109,47 @@ class ZapGoalFields extends StatelessWidget {
               ),
           ],
         ),
-        StreamBuilder(
-          stream: subscriptionCubit.stream,
-          builder: (context, _) => ListenableBuilder(
-            listenable: amount,
-            builder: (context, _) {
-              final value = BigInt.tryParse(amount.text) ?? BigInt.zero;
-              if (ZapGoals.canCreate(value, pubkey)) {
-                return const SizedBox.shrink();
-              }
-              return Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Text(strings.zapGoalUpgrade),
-                  TextButton(
-                    onPressed: () async {
-                      await YNavigator.pushPage(
-                        context,
-                        (_) => const PricingScreen(),
-                      );
-                      await subscriptionCubit.refreshStatus();
-                    },
-                    child: Text(strings.usage_upgrade),
-                  ),
-                ],
-              );
-            },
-          ),
-        ),
+        ZapGoalUpgrade(pubkey: pubkey, amount: amount),
       ],
     );
   }
+}
+
+class ZapGoalUpgrade extends StatelessWidget {
+  const ZapGoalUpgrade({super.key, required this.pubkey, required this.amount});
+
+  final String pubkey;
+  final TextEditingController amount;
+
+  @override
+  Widget build(BuildContext context) => StreamBuilder(
+        stream: subscriptionCubit.stream,
+        builder: (context, _) => ListenableBuilder(
+          listenable: amount,
+          builder: (context, _) {
+            final value = BigInt.tryParse(amount.text) ?? BigInt.zero;
+            if (ZapGoals.canCreate(value, pubkey)) {
+              return const SizedBox.shrink();
+            }
+            return Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(context.t.zapGoalUpgrade),
+                TextButton(
+                  onPressed: () async {
+                    await YNavigator.pushPage(
+                      context,
+                      (_) => const PricingScreen(),
+                    );
+                    await subscriptionCubit.refreshStatus();
+                  },
+                  child: Text(context.t.usage_upgrade),
+                ),
+              ],
+            );
+          },
+        ),
+      );
 }
 
 String formatZapGoalSats(ZapGoal goal, NumberFormat format) {
