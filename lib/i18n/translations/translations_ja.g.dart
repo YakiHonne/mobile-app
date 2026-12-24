@@ -2587,6 +2587,35 @@ class TranslationsJa extends Translations {
 	@override String get yourNumbers => 'あなたの数字';
 	@override String get unfinished => '未完成';
 	@override String get picture => '画像';
+	@override String get rsMessages => 'メッセージ';
+	@override String get rsContentDesc => '投稿の保存先と、アプリの読み込み元です。';
+	@override String get rsMessagesDesc => 'プライベートメッセージの受け取り先です。';
+	@override String get rsSearchDesc => 'アプリがユーザーや投稿を検索する場所です。';
+	@override String get rsSavedNow => 'ここでの変更はすぐに保存されます。';
+	@override String get rsContentSaving => '入力したアドレスは、ほかの変更と一緒にすぐ保存されます。それ以外は保存するまで反映されません。';
+	@override String get rsAddHint => 'リレーのアドレスを追加';
+	@override String get rsBrowse => 'オンラインのリレーを探す';
+	@override String get rsBrowseSearch => '検索リレーを探す';
+	@override String get rsWaiting => '保存待ち';
+	@override String get rsNotConnected => '未接続';
+	@override String get rsChecking => '確認中';
+	@override String get rsReadAndWrite => '読み書き';
+	@override String get rsWillAdd => '追加予定';
+	@override String get rsWillRemove => '削除予定';
+	@override String rsSaveChanges({required Object count}) => '変更を保存（${count}）';
+	@override String get rsLeaveTitle => '保存せずに移動しますか？';
+	@override String get rsLeaveDesc => 'コンテンツリレーの変更は失われます。';
+	@override String get rsLeave => '移動する';
+	@override String get rsRead => '読み取り';
+	@override String get rsWrite => '書き込み';
+	@override String get rsKeepOne => '読み取りか書き込みのどちらかはオンにしてください。使わない場合はリレーを削除してください。';
+	@override String get rsOpenFeed => 'フィードを開く';
+	@override String get rsDetails => 'リレーの詳細';
+	@override String get rsCopyAddress => 'アドレスをコピー';
+	@override String get rsCopied => 'アドレスをコピーしました';
+	@override String get rsNoMatch => '検索に一致するリレーはありません';
+	@override String get rsUnreachable => 'このリレーに接続できません';
+	@override String rsConnectedCount({required Object total, required Object count}) => '${total}件中${count}件接続済み';
 }
 
 /// The flat map containing all translations for locale <ja>.
@@ -2600,7 +2629,8 @@ extension on TranslationsJa {
 			?? _flatMapFunction$1(path)
 			?? _flatMapFunction$2(path)
 			?? _flatMapFunction$3(path)
-			?? _flatMapFunction$4(path);
+			?? _flatMapFunction$4(path)
+			?? _flatMapFunction$5(path);
 	}
 
 	dynamic _flatMapFunction$0(String path) {
@@ -5177,6 +5207,41 @@ extension on TranslationsJa {
 			'yourNumbers' => 'あなたの数字',
 			'unfinished' => '未完成',
 			'picture' => '画像',
+			'rsMessages' => 'メッセージ',
+			'rsContentDesc' => '投稿の保存先と、アプリの読み込み元です。',
+			'rsMessagesDesc' => 'プライベートメッセージの受け取り先です。',
+			'rsSearchDesc' => 'アプリがユーザーや投稿を検索する場所です。',
+			'rsSavedNow' => 'ここでの変更はすぐに保存されます。',
+			'rsContentSaving' => '入力したアドレスは、ほかの変更と一緒にすぐ保存されます。それ以外は保存するまで反映されません。',
+			'rsAddHint' => 'リレーのアドレスを追加',
+			'rsBrowse' => 'オンラインのリレーを探す',
+			'rsBrowseSearch' => '検索リレーを探す',
+			'rsWaiting' => '保存待ち',
+			'rsNotConnected' => '未接続',
+			'rsChecking' => '確認中',
+			_ => null,
+		};
+	}
+
+	dynamic _flatMapFunction$5(String path) {
+		return switch (path) {
+			'rsReadAndWrite' => '読み書き',
+			'rsWillAdd' => '追加予定',
+			'rsWillRemove' => '削除予定',
+			'rsSaveChanges' => ({required Object count}) => '変更を保存（${count}）',
+			'rsLeaveTitle' => '保存せずに移動しますか？',
+			'rsLeaveDesc' => 'コンテンツリレーの変更は失われます。',
+			'rsLeave' => '移動する',
+			'rsRead' => '読み取り',
+			'rsWrite' => '書き込み',
+			'rsKeepOne' => '読み取りか書き込みのどちらかはオンにしてください。使わない場合はリレーを削除してください。',
+			'rsOpenFeed' => 'フィードを開く',
+			'rsDetails' => 'リレーの詳細',
+			'rsCopyAddress' => 'アドレスをコピー',
+			'rsCopied' => 'アドレスをコピーしました',
+			'rsNoMatch' => '検索に一致するリレーはありません',
+			'rsUnreachable' => 'このリレーに接続できません',
+			'rsConnectedCount' => ({required Object total, required Object count}) => '${total}件中${count}件接続済み',
 			_ => null,
 		};
 	}

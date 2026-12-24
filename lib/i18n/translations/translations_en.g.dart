@@ -7684,6 +7684,93 @@ class Translations implements BaseTranslations<AppLocale, Translations> {
 
 	/// en: 'picture'
 	String get picture => 'picture';
+
+	/// en: 'Messages'
+	String get rsMessages => 'Messages';
+
+	/// en: 'Where your posts are saved and where the app reads from.'
+	String get rsContentDesc => 'Where your posts are saved and where the app reads from.';
+
+	/// en: 'Where people send you private messages.'
+	String get rsMessagesDesc => 'Where people send you private messages.';
+
+	/// en: 'Where the app searches for people and posts.'
+	String get rsSearchDesc => 'Where the app searches for people and posts.';
+
+	/// en: 'Changes here are saved right away.'
+	String get rsSavedNow => 'Changes here are saved right away.';
+
+	/// en: 'An address you type is saved right away, along with your other changes. Everything else waits for Save.'
+	String get rsContentSaving => 'An address you type is saved right away, along with your other changes. Everything else waits for Save.';
+
+	/// en: 'Add a relay address'
+	String get rsAddHint => 'Add a relay address';
+
+	/// en: 'Browse online relays'
+	String get rsBrowse => 'Browse online relays';
+
+	/// en: 'Browse search relays'
+	String get rsBrowseSearch => 'Browse search relays';
+
+	/// en: 'Waiting to be saved'
+	String get rsWaiting => 'Waiting to be saved';
+
+	/// en: 'Not connected'
+	String get rsNotConnected => 'Not connected';
+
+	/// en: 'Checking'
+	String get rsChecking => 'Checking';
+
+	/// en: 'Read and write'
+	String get rsReadAndWrite => 'Read and write';
+
+	/// en: 'Will be added'
+	String get rsWillAdd => 'Will be added';
+
+	/// en: 'Will be removed'
+	String get rsWillRemove => 'Will be removed';
+
+	/// en: 'Save changes ({{count}})'
+	String rsSaveChanges({required Object count}) => 'Save changes (${count})';
+
+	/// en: 'Leave without saving?'
+	String get rsLeaveTitle => 'Leave without saving?';
+
+	/// en: 'Your changes to your content relays will be lost.'
+	String get rsLeaveDesc => 'Your changes to your content relays will be lost.';
+
+	/// en: 'Leave'
+	String get rsLeave => 'Leave';
+
+	/// en: 'Read'
+	String get rsRead => 'Read';
+
+	/// en: 'Write'
+	String get rsWrite => 'Write';
+
+	/// en: 'Keep reading or writing on. To stop using this relay, remove it.'
+	String get rsKeepOne => 'Keep reading or writing on. To stop using this relay, remove it.';
+
+	/// en: 'Open its feed'
+	String get rsOpenFeed => 'Open its feed';
+
+	/// en: 'Relay details'
+	String get rsDetails => 'Relay details';
+
+	/// en: 'Copy address'
+	String get rsCopyAddress => 'Copy address';
+
+	/// en: 'Address copied'
+	String get rsCopied => 'Address copied';
+
+	/// en: 'No relay matches your search'
+	String get rsNoMatch => 'No relay matches your search';
+
+	/// en: 'This relay can't be reached'
+	String get rsUnreachable => 'This relay can\'t be reached';
+
+	/// en: '{{count}} of {{total}} connected'
+	String rsConnectedCount({required Object count, required Object total}) => '${count} of ${total} connected';
 }
 
 /// The flat map containing all translations for locale <en>.
@@ -7697,7 +7784,8 @@ extension on Translations {
 			?? _flatMapFunction$1(path)
 			?? _flatMapFunction$2(path)
 			?? _flatMapFunction$3(path)
-			?? _flatMapFunction$4(path);
+			?? _flatMapFunction$4(path)
+			?? _flatMapFunction$5(path);
 	}
 
 	dynamic _flatMapFunction$0(String path) {
@@ -10274,6 +10362,41 @@ extension on Translations {
 			'yourNumbers' => 'Your numbers',
 			'unfinished' => 'Unfinished',
 			'picture' => 'picture',
+			'rsMessages' => 'Messages',
+			'rsContentDesc' => 'Where your posts are saved and where the app reads from.',
+			'rsMessagesDesc' => 'Where people send you private messages.',
+			'rsSearchDesc' => 'Where the app searches for people and posts.',
+			'rsSavedNow' => 'Changes here are saved right away.',
+			'rsContentSaving' => 'An address you type is saved right away, along with your other changes. Everything else waits for Save.',
+			'rsAddHint' => 'Add a relay address',
+			'rsBrowse' => 'Browse online relays',
+			'rsBrowseSearch' => 'Browse search relays',
+			'rsWaiting' => 'Waiting to be saved',
+			'rsNotConnected' => 'Not connected',
+			'rsChecking' => 'Checking',
+			_ => null,
+		};
+	}
+
+	dynamic _flatMapFunction$5(String path) {
+		return switch (path) {
+			'rsReadAndWrite' => 'Read and write',
+			'rsWillAdd' => 'Will be added',
+			'rsWillRemove' => 'Will be removed',
+			'rsSaveChanges' => ({required Object count}) => 'Save changes (${count})',
+			'rsLeaveTitle' => 'Leave without saving?',
+			'rsLeaveDesc' => 'Your changes to your content relays will be lost.',
+			'rsLeave' => 'Leave',
+			'rsRead' => 'Read',
+			'rsWrite' => 'Write',
+			'rsKeepOne' => 'Keep reading or writing on. To stop using this relay, remove it.',
+			'rsOpenFeed' => 'Open its feed',
+			'rsDetails' => 'Relay details',
+			'rsCopyAddress' => 'Copy address',
+			'rsCopied' => 'Address copied',
+			'rsNoMatch' => 'No relay matches your search',
+			'rsUnreachable' => 'This relay can\'t be reached',
+			'rsConnectedCount' => ({required Object count, required Object total}) => '${count} of ${total} connected',
 			_ => null,
 		};
 	}

@@ -2587,6 +2587,35 @@ class TranslationsIt extends Translations {
 	@override String get yourNumbers => 'I tuoi numeri';
 	@override String get unfinished => 'Da completare';
 	@override String get picture => 'immagine';
+	@override String get rsMessages => 'Messaggi';
+	@override String get rsContentDesc => 'Dove vengono salvati i tuoi post e da dove legge l\'app.';
+	@override String get rsMessagesDesc => 'Dove le persone ti inviano messaggi privati.';
+	@override String get rsSearchDesc => 'Dove l\'app cerca persone e post.';
+	@override String get rsSavedNow => 'Qui le modifiche vengono salvate subito.';
+	@override String get rsContentSaving => 'Un indirizzo digitato viene salvato subito, insieme alle altre modifiche. Tutto il resto attende il salvataggio.';
+	@override String get rsAddHint => 'Aggiungi l\'indirizzo di un relais';
+	@override String get rsBrowse => 'Sfoglia i relais online';
+	@override String get rsBrowseSearch => 'Sfoglia i relais di ricerca';
+	@override String get rsWaiting => 'In attesa di salvataggio';
+	@override String get rsNotConnected => 'Non connesso';
+	@override String get rsChecking => 'Verifica in corso';
+	@override String get rsReadAndWrite => 'Lettura e scrittura';
+	@override String get rsWillAdd => 'Verrà aggiunto';
+	@override String get rsWillRemove => 'Verrà rimosso';
+	@override String rsSaveChanges({required Object count}) => 'Salva modifiche (${count})';
+	@override String get rsLeaveTitle => 'Uscire senza salvare?';
+	@override String get rsLeaveDesc => 'Le modifiche ai tuoi relais dei contenuti andranno perse.';
+	@override String get rsLeave => 'Esci';
+	@override String get rsRead => 'Leggi';
+	@override String get rsWrite => 'Scrivi';
+	@override String get rsKeepOne => 'Lascia attiva la lettura o la scrittura. Per non usare più questo relais, rimuovilo.';
+	@override String get rsOpenFeed => 'Apri il suo feed';
+	@override String get rsDetails => 'Dettagli del relais';
+	@override String get rsCopyAddress => 'Copia indirizzo';
+	@override String get rsCopied => 'Indirizzo copiato';
+	@override String get rsNoMatch => 'Nessun relais corrisponde alla ricerca';
+	@override String get rsUnreachable => 'Questo relais non è raggiungibile';
+	@override String rsConnectedCount({required Object count, required Object total}) => '${count} di ${total} connessi';
 }
 
 /// The flat map containing all translations for locale <it>.
@@ -2600,7 +2629,8 @@ extension on TranslationsIt {
 			?? _flatMapFunction$1(path)
 			?? _flatMapFunction$2(path)
 			?? _flatMapFunction$3(path)
-			?? _flatMapFunction$4(path);
+			?? _flatMapFunction$4(path)
+			?? _flatMapFunction$5(path);
 	}
 
 	dynamic _flatMapFunction$0(String path) {
@@ -5177,6 +5207,41 @@ extension on TranslationsIt {
 			'yourNumbers' => 'I tuoi numeri',
 			'unfinished' => 'Da completare',
 			'picture' => 'immagine',
+			'rsMessages' => 'Messaggi',
+			'rsContentDesc' => 'Dove vengono salvati i tuoi post e da dove legge l\'app.',
+			'rsMessagesDesc' => 'Dove le persone ti inviano messaggi privati.',
+			'rsSearchDesc' => 'Dove l\'app cerca persone e post.',
+			'rsSavedNow' => 'Qui le modifiche vengono salvate subito.',
+			'rsContentSaving' => 'Un indirizzo digitato viene salvato subito, insieme alle altre modifiche. Tutto il resto attende il salvataggio.',
+			'rsAddHint' => 'Aggiungi l\'indirizzo di un relais',
+			'rsBrowse' => 'Sfoglia i relais online',
+			'rsBrowseSearch' => 'Sfoglia i relais di ricerca',
+			'rsWaiting' => 'In attesa di salvataggio',
+			'rsNotConnected' => 'Non connesso',
+			'rsChecking' => 'Verifica in corso',
+			_ => null,
+		};
+	}
+
+	dynamic _flatMapFunction$5(String path) {
+		return switch (path) {
+			'rsReadAndWrite' => 'Lettura e scrittura',
+			'rsWillAdd' => 'Verrà aggiunto',
+			'rsWillRemove' => 'Verrà rimosso',
+			'rsSaveChanges' => ({required Object count}) => 'Salva modifiche (${count})',
+			'rsLeaveTitle' => 'Uscire senza salvare?',
+			'rsLeaveDesc' => 'Le modifiche ai tuoi relais dei contenuti andranno perse.',
+			'rsLeave' => 'Esci',
+			'rsRead' => 'Leggi',
+			'rsWrite' => 'Scrivi',
+			'rsKeepOne' => 'Lascia attiva la lettura o la scrittura. Per non usare più questo relais, rimuovilo.',
+			'rsOpenFeed' => 'Apri il suo feed',
+			'rsDetails' => 'Dettagli del relais',
+			'rsCopyAddress' => 'Copia indirizzo',
+			'rsCopied' => 'Indirizzo copiato',
+			'rsNoMatch' => 'Nessun relais corrisponde alla ricerca',
+			'rsUnreachable' => 'Questo relais non è raggiungibile',
+			'rsConnectedCount' => ({required Object count, required Object total}) => '${count} di ${total} connessi',
 			_ => null,
 		};
 	}

@@ -32,12 +32,13 @@ class PropertyRelaySettings extends StatelessWidget {
             child: PropertyRow(
               isToggled: false,
               icon: FeatureIcons.relays,
-              title: context.t
-                  .relaySettings(
-                    number:
-                        '${currentUserRelayList.urls.length} / ${state.relays.length}',
-                  )
-                  .capitalizeFirst(),
+              title: context.t.relays.capitalizeFirst(),
+              description: context.t.rsConnectedCount(
+                count: state.relays
+                    .where((relay) => state.activeRelays.contains(relay))
+                    .length,
+                total: state.relays.length,
+              ),
               isRaw: true,
             ),
           ),

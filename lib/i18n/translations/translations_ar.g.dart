@@ -2587,6 +2587,35 @@ class TranslationsAr extends Translations {
 	@override String get yourNumbers => 'أرقامك';
 	@override String get unfinished => 'غير مكتملة';
 	@override String get picture => 'صورة';
+	@override String get rsMessages => 'الرسائل';
+	@override String get rsContentDesc => 'حيث تُحفظ منشوراتك ومن حيث يقرأ التطبيق.';
+	@override String get rsMessagesDesc => 'حيث يرسل إليك الآخرون الرسائل الخاصة.';
+	@override String get rsSearchDesc => 'حيث يبحث التطبيق عن الأشخاص والمنشورات.';
+	@override String get rsSavedNow => 'تُحفظ التغييرات هنا فورًا.';
+	@override String get rsContentSaving => 'العنوان الذي تكتبه يُحفظ فورًا مع تغييراتك الأخرى. كل ما عدا ذلك ينتظر الحفظ.';
+	@override String get rsAddHint => 'أضف عنوان مُرحِّل';
+	@override String get rsBrowse => 'تصفح الترحيلات المتصلة';
+	@override String get rsBrowseSearch => 'تصفح ترحيلات البحث';
+	@override String get rsWaiting => 'في انتظار الحفظ';
+	@override String get rsNotConnected => 'غير متصل';
+	@override String get rsChecking => 'جارٍ التحقق';
+	@override String get rsReadAndWrite => 'قراءة وكتابة';
+	@override String get rsWillAdd => 'ستتم إضافته';
+	@override String get rsWillRemove => 'ستتم إزالته';
+	@override String rsSaveChanges({required Object count}) => 'حفظ التغييرات (${count})';
+	@override String get rsLeaveTitle => 'المغادرة دون حفظ؟';
+	@override String get rsLeaveDesc => 'ستفقد تغييراتك على ترحيلات المحتوى.';
+	@override String get rsLeave => 'مغادرة';
+	@override String get rsRead => 'قراءة';
+	@override String get rsWrite => 'كتابة';
+	@override String get rsKeepOne => 'أبقِ القراءة أو الكتابة مفعّلة. للتوقف عن استخدام هذا المُرحِّل، أزله.';
+	@override String get rsOpenFeed => 'افتح منشوراته';
+	@override String get rsDetails => 'تفاصيل المُرحِّل';
+	@override String get rsCopyAddress => 'نسخ العنوان';
+	@override String get rsCopied => 'تم نسخ العنوان';
+	@override String get rsNoMatch => 'لا يوجد مُرحِّل يطابق بحثك';
+	@override String get rsUnreachable => 'تعذر الوصول إلى هذا المُرحِّل';
+	@override String rsConnectedCount({required Object count, required Object total}) => '${count} من ${total} متصل';
 }
 
 /// The flat map containing all translations for locale <ar>.
@@ -2600,7 +2629,8 @@ extension on TranslationsAr {
 			?? _flatMapFunction$1(path)
 			?? _flatMapFunction$2(path)
 			?? _flatMapFunction$3(path)
-			?? _flatMapFunction$4(path);
+			?? _flatMapFunction$4(path)
+			?? _flatMapFunction$5(path);
 	}
 
 	dynamic _flatMapFunction$0(String path) {
@@ -5177,6 +5207,41 @@ extension on TranslationsAr {
 			'yourNumbers' => 'أرقامك',
 			'unfinished' => 'غير مكتملة',
 			'picture' => 'صورة',
+			'rsMessages' => 'الرسائل',
+			'rsContentDesc' => 'حيث تُحفظ منشوراتك ومن حيث يقرأ التطبيق.',
+			'rsMessagesDesc' => 'حيث يرسل إليك الآخرون الرسائل الخاصة.',
+			'rsSearchDesc' => 'حيث يبحث التطبيق عن الأشخاص والمنشورات.',
+			'rsSavedNow' => 'تُحفظ التغييرات هنا فورًا.',
+			'rsContentSaving' => 'العنوان الذي تكتبه يُحفظ فورًا مع تغييراتك الأخرى. كل ما عدا ذلك ينتظر الحفظ.',
+			'rsAddHint' => 'أضف عنوان مُرحِّل',
+			'rsBrowse' => 'تصفح الترحيلات المتصلة',
+			'rsBrowseSearch' => 'تصفح ترحيلات البحث',
+			'rsWaiting' => 'في انتظار الحفظ',
+			'rsNotConnected' => 'غير متصل',
+			'rsChecking' => 'جارٍ التحقق',
+			_ => null,
+		};
+	}
+
+	dynamic _flatMapFunction$5(String path) {
+		return switch (path) {
+			'rsReadAndWrite' => 'قراءة وكتابة',
+			'rsWillAdd' => 'ستتم إضافته',
+			'rsWillRemove' => 'ستتم إزالته',
+			'rsSaveChanges' => ({required Object count}) => 'حفظ التغييرات (${count})',
+			'rsLeaveTitle' => 'المغادرة دون حفظ؟',
+			'rsLeaveDesc' => 'ستفقد تغييراتك على ترحيلات المحتوى.',
+			'rsLeave' => 'مغادرة',
+			'rsRead' => 'قراءة',
+			'rsWrite' => 'كتابة',
+			'rsKeepOne' => 'أبقِ القراءة أو الكتابة مفعّلة. للتوقف عن استخدام هذا المُرحِّل، أزله.',
+			'rsOpenFeed' => 'افتح منشوراته',
+			'rsDetails' => 'تفاصيل المُرحِّل',
+			'rsCopyAddress' => 'نسخ العنوان',
+			'rsCopied' => 'تم نسخ العنوان',
+			'rsNoMatch' => 'لا يوجد مُرحِّل يطابق بحثك',
+			'rsUnreachable' => 'تعذر الوصول إلى هذا المُرحِّل',
+			'rsConnectedCount' => ({required Object count, required Object total}) => '${count} من ${total} متصل',
 			_ => null,
 		};
 	}

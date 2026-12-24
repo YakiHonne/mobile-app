@@ -3,6 +3,7 @@
 import 'dart:async';
 
 import 'package:equatable/equatable.dart';
+import 'package:flutter/foundation.dart' show mapEquals;
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:nostr_core_enhanced/models/models.dart';
 import 'package:nostr_core_enhanced/nostr/event.dart';
@@ -32,6 +33,7 @@ class UpdateRelaysCubit extends Cubit<UpdateRelaysState> {
             dmRelays: nostrRepository.dmRelays,
             searchRelays: nostrRepository.searchRelays,
             activeSearchRelays: const [],
+            savedRelays: currentUserRelayList.relays,
           ),
         ) {
     _initializeState();
@@ -42,12 +44,9 @@ class UpdateRelaysCubit extends Cubit<UpdateRelaysState> {
 
   final NostrDataRepository nostrRepository;
   Timer? _statusTimer;
-  List<String> _currentRelays = [];
-  bool _isSameAsOriginal = true;
 
   /// Initialize the cubit state and start relay status monitoring
   void _initializeState() {
-    _currentRelays = currentUserRelayList.urls.toList();
     _startRelayStatusMonitoring();
   }
 
@@ -208,10 +207,9 @@ class UpdateRelaysCubit extends Cubit<UpdateRelaysState> {
 
   /// Update active search relays
   Future<void> _updateActiveSearchRelays() async {
-    final activeSearchRelays = List<String>.from(state.activeSearchRelays);
     final nonCheckedSearchRelays = List<String>.from(state.searchRelays)
       ..removeWhere(
-        (element) => activeSearchRelays.contains(element),
+        (element) => state.activeSearchRelays.contains(element),
       );
 
     if (nonCheckedSearchRelays.isNotEmpty) {
@@ -221,19 +219,21 @@ class UpdateRelaysCubit extends Cubit<UpdateRelaysState> {
         ),
       );
 
-      for (int i = 0; i < res.length; i++) {
-        if (res[i]) {
-          activeSearchRelays.add(nonCheckedSearchRelays[i]);
-        }
-      }
+      final activeSearchRelays = {
+        ...state.activeSearchRelays,
+        for (int i = 0; i < res.length; i++)
+          if (res[i]) nonCheckedSearchRelays[i],
+      };
 
-      if (activeSearchRelays.isNotEmpty) {
-        _emitIfNotClosed(
-          state.copyWith(
-            activeSearchRelays: activeSearchRelays,
-          ),
-        );
-      }
+      _emitIfNotClosed(
+        state.copyWith(
+          activeSearchRelays: activeSearchRelays.toList(),
+          checkedSearchRelays: {
+            ...state.checkedSearchRelays,
+            ...nonCheckedSearchRelays,
+          },
+        ),
+      );
     }
   }
 
@@ -293,8 +293,6 @@ class UpdateRelaysCubit extends Cubit<UpdateRelaysState> {
     Function() onSuccess,
   ) async {
     currentUserRelayList = userRelaySet;
-    _currentRelays = userRelaySet.urls.toList();
-    _isSameAsOriginal = true;
 
     // Connect to new relays
     nc.connectNonConnectedRelays(userRelaySet.urls.toSet());
@@ -302,6 +300,7 @@ class UpdateRelaysCubit extends Cubit<UpdateRelaysState> {
     _emitIfNotClosed(
       state.copyWith(
         relays: userRelaySet.relays,
+        savedRelays: userRelaySet.relays,
         isSameRelays: true,
         pendingRelays: {},
         toBeDeleted: {},
@@ -314,7 +313,6 @@ class UpdateRelaysCubit extends Cubit<UpdateRelaysState> {
 
   /// Handle failed relay update
   void _handleUpdateFailure() {
-    _emitIfNotClosed(state.copyWith(isSameRelays: true));
     _showErrorMessage(t.couldNotUpdateRelaysList.capitalizeFirst());
   }
 
@@ -338,6 +336,17 @@ class UpdateRelaysCubit extends Cubit<UpdateRelaysState> {
 
   /// Toggle relay deletion status
   void setToBeDeleted(String relay) {
+    if (state.pendingRelays.containsKey(relay)) {
+      if (state.savedRelays.isNotEmpty &&
+          state.relays.length == state.toBeDeleted.length + 1) {
+        BotToastUtils.showError(t.useOneRelay);
+        return;
+      }
+
+      _removeRelayFromState(relay);
+      return;
+    }
+
     final currentToBeDeleted = Set<String>.from(state.toBeDeleted);
 
     if (currentToBeDeleted.contains(relay)) {
@@ -351,12 +360,10 @@ class UpdateRelaysCubit extends Cubit<UpdateRelaysState> {
       currentToBeDeleted.add(relay);
     }
 
-    final isSameRelays = currentToBeDeleted.isEmpty && _isSameAsOriginal;
-
     _emitIfNotClosed(
       state.copyWith(
         toBeDeleted: currentToBeDeleted,
-        isSameRelays: isSameRelays,
+        isSameRelays: _isSaved(state.relays, currentToBeDeleted),
       ),
     );
   }
@@ -372,17 +379,9 @@ class UpdateRelaysCubit extends Cubit<UpdateRelaysState> {
       return;
     }
 
-    if (onSuccess == null) {
-      if (_isRelayAlreadyActive(processedRelay)) {
-        BotToastUtils.showError(t.relayInUse.capitalizeFirst());
-        return;
-      }
-    } else {
-      if (_isRelayActiveInCommon(processedRelay) &&
-          _isRelayAlreadyActive(processedRelay)) {
-        BotToastUtils.showError(t.relayInUse.capitalizeFirst());
-        return;
-      }
+    if (_isRelayAlreadyActive(processedRelay)) {
+      BotToastUtils.showError(t.relayInUse.capitalizeFirst());
+      return;
     }
 
     if (!_isValidRelayUrl(processedRelay)) {
@@ -390,10 +389,18 @@ class UpdateRelaysCubit extends Cubit<UpdateRelaysState> {
       return;
     }
 
-    if (state.relays.containsKey(processedRelay)) {
-      _removeRelayFromState(processedRelay, onSuccess);
-    } else {
-      _addRelayToState(processedRelay, onSuccess);
+    _addRelayToState(processedRelay, onSuccess);
+  }
+
+  Future<void> addTypedRelay(
+    String relay, {
+    required Function() onSuccess,
+  }) async {
+    var isAdded = false;
+    setRelay(relay, textfield: true, onSuccess: () => isAdded = true);
+
+    if (isAdded) {
+      await updateRelays(onSuccess: onSuccess);
     }
   }
 
@@ -403,11 +410,6 @@ class UpdateRelaysCubit extends Cubit<UpdateRelaysState> {
       return addedRelay.removeLastBackSlashes();
     }
     return addedRelay;
-  }
-
-  /// Check if relay is already active
-  bool _isRelayActiveInCommon(String relay) {
-    return state.onlineRelays.contains(relay);
   }
 
   /// Check if relay is already active
@@ -421,25 +423,19 @@ class UpdateRelaysCubit extends Cubit<UpdateRelaysState> {
   }
 
   /// Remove relay from state
-  void _removeRelayFromState(String relay, Function()? onSuccess) {
+  void _removeRelayFromState(String relay) {
     final updatedRelays = Map<String, ReadWriteMarker>.from(state.relays)
       ..remove(relay);
     final updatedPending =
         Map<String, ReadWriteMarker>.from(state.pendingRelays)..remove(relay);
 
-    final isSame = _checkIfRelaysAreSame(updatedRelays);
-
     _emitIfNotClosed(
       state.copyWith(
         relays: updatedRelays,
         pendingRelays: updatedPending,
-        isSameRelays: isSame,
+        isSameRelays: _isSaved(updatedRelays, state.toBeDeleted),
       ),
     );
-
-    if (!isSame) {
-      onSuccess?.call();
-    }
   }
 
   /// Add relay to state
@@ -454,37 +450,22 @@ class UpdateRelaysCubit extends Cubit<UpdateRelaysState> {
       ...Map<String, ReadWriteMarker>.from(state.pendingRelays),
     };
 
-    final isSame = _checkIfRelaysAreSame(updatedRelays, updatedPending);
-
     _emitIfNotClosed(
       state.copyWith(
         relays: updatedRelays,
         pendingRelays: updatedPending,
-        isSameRelays: isSame,
+        isSameRelays: _isSaved(updatedRelays, state.toBeDeleted),
       ),
     );
 
-    if (!isSame) {
-      onSuccess?.call();
-    }
+    onSuccess?.call();
   }
 
-  /// Check if current relays match original relays
-  bool _checkIfRelaysAreSame(
-    Map<String, ReadWriteMarker> relays, [
-    Map<String, ReadWriteMarker>? pending,
-  ]) {
-    final currentRelaysSet = _currentRelays.toSet();
-    final relayKeysSet = relays.keys.toSet();
-
-    if (pending != null) {
-      return relayKeysSet.containsAll(pending.keys.toSet()) &&
-          pending.length == relays.length;
-    }
-
-    return relayKeysSet.containsAll(currentRelaysSet) &&
-        _currentRelays.length == relays.length;
-  }
+  bool _isSaved(
+    Map<String, ReadWriteMarker> relays,
+    Set<String> toBeDeleted,
+  ) =>
+      toBeDeleted.isEmpty && mapEquals(relays, state.savedRelays);
 
   /// Update relay read/write marker
   void updateRelayMarker({
@@ -503,20 +484,20 @@ class UpdateRelaysCubit extends Cubit<UpdateRelaysState> {
       updatedPending[relay] = rwMarker;
     }
 
-    final isSame = _checkIfRelaysAreSame(updatedRelays, updatedPending);
-
     _emitIfNotClosed(
       state.copyWith(
         relays: updatedRelays,
         pendingRelays: updatedPending,
-        isSameRelays: isSame,
+        isSameRelays: _isSaved(updatedRelays, state.toBeDeleted),
       ),
     );
   }
 
   /// Fetch and set online relays with improved error handling
   Future<void> setOnlineRelays({bool isSearch = false}) async {
-    _emitIfNotClosed(state.copyWith(onlineRelays: []));
+    _emitIfNotClosed(
+      state.copyWith(onlineRelays: [], isLoadingOnlineRelays: true),
+    );
 
     try {
       List<String> onlineRelays = [];
@@ -529,10 +510,17 @@ class UpdateRelaysCubit extends Cubit<UpdateRelaysState> {
         onlineRelays = await relayInfoCubit.getActiveGlobalRelays();
       }
 
-      _emitIfNotClosed(state.copyWith(onlineRelays: onlineRelays));
+      _emitIfNotClosed(
+        state.copyWith(
+          onlineRelays: onlineRelays,
+          isLoadingOnlineRelays: false,
+        ),
+      );
     } catch (e) {
       // Log error if needed and set empty list as fallback
-      _emitIfNotClosed(state.copyWith(onlineRelays: []));
+      _emitIfNotClosed(
+        state.copyWith(onlineRelays: [], isLoadingOnlineRelays: false),
+      );
     }
   }
 

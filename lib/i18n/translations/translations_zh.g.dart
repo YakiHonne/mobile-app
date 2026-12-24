@@ -2587,6 +2587,35 @@ class TranslationsZh extends Translations {
 	@override String get yourNumbers => '你的数据';
 	@override String get unfinished => '未完成';
 	@override String get picture => '图片';
+	@override String get rsMessages => '消息';
+	@override String get rsContentDesc => '保存你的帖子以及应用读取内容的地方。';
+	@override String get rsMessagesDesc => '别人给你发送私信的地方。';
+	@override String get rsSearchDesc => '应用搜索用户和帖子的地方。';
+	@override String get rsSavedNow => '此处的更改会立即保存。';
+	@override String get rsContentSaving => '你输入的地址会连同其他更改立即保存。其余更改需点击保存。';
+	@override String get rsAddHint => '添加中继地址';
+	@override String get rsBrowse => '浏览在线中继';
+	@override String get rsBrowseSearch => '浏览搜索中继';
+	@override String get rsWaiting => '等待保存';
+	@override String get rsNotConnected => '未连接';
+	@override String get rsChecking => '正在检查';
+	@override String get rsReadAndWrite => '读写';
+	@override String get rsWillAdd => '将添加';
+	@override String get rsWillRemove => '将移除';
+	@override String rsSaveChanges({required Object count}) => '保存更改（${count}）';
+	@override String get rsLeaveTitle => '不保存就离开？';
+	@override String get rsLeaveDesc => '你对内容中继的更改将会丢失。';
+	@override String get rsLeave => '离开';
+	@override String get rsRead => '读取';
+	@override String get rsWrite => '写入';
+	@override String get rsKeepOne => '请至少保留读取或写入。若不再使用此中继，请将其移除。';
+	@override String get rsOpenFeed => '打开其动态';
+	@override String get rsDetails => '中继详情';
+	@override String get rsCopyAddress => '复制地址';
+	@override String get rsCopied => '地址已复制';
+	@override String get rsNoMatch => '没有匹配的中继';
+	@override String get rsUnreachable => '无法连接此中继';
+	@override String rsConnectedCount({required Object count, required Object total}) => '已连接 ${count}/${total}';
 }
 
 /// The flat map containing all translations for locale <zh>.
@@ -2600,7 +2629,8 @@ extension on TranslationsZh {
 			?? _flatMapFunction$1(path)
 			?? _flatMapFunction$2(path)
 			?? _flatMapFunction$3(path)
-			?? _flatMapFunction$4(path);
+			?? _flatMapFunction$4(path)
+			?? _flatMapFunction$5(path);
 	}
 
 	dynamic _flatMapFunction$0(String path) {
@@ -5177,6 +5207,41 @@ extension on TranslationsZh {
 			'yourNumbers' => '你的数据',
 			'unfinished' => '未完成',
 			'picture' => '图片',
+			'rsMessages' => '消息',
+			'rsContentDesc' => '保存你的帖子以及应用读取内容的地方。',
+			'rsMessagesDesc' => '别人给你发送私信的地方。',
+			'rsSearchDesc' => '应用搜索用户和帖子的地方。',
+			'rsSavedNow' => '此处的更改会立即保存。',
+			'rsContentSaving' => '你输入的地址会连同其他更改立即保存。其余更改需点击保存。',
+			'rsAddHint' => '添加中继地址',
+			'rsBrowse' => '浏览在线中继',
+			'rsBrowseSearch' => '浏览搜索中继',
+			'rsWaiting' => '等待保存',
+			'rsNotConnected' => '未连接',
+			'rsChecking' => '正在检查',
+			_ => null,
+		};
+	}
+
+	dynamic _flatMapFunction$5(String path) {
+		return switch (path) {
+			'rsReadAndWrite' => '读写',
+			'rsWillAdd' => '将添加',
+			'rsWillRemove' => '将移除',
+			'rsSaveChanges' => ({required Object count}) => '保存更改（${count}）',
+			'rsLeaveTitle' => '不保存就离开？',
+			'rsLeaveDesc' => '你对内容中继的更改将会丢失。',
+			'rsLeave' => '离开',
+			'rsRead' => '读取',
+			'rsWrite' => '写入',
+			'rsKeepOne' => '请至少保留读取或写入。若不再使用此中继，请将其移除。',
+			'rsOpenFeed' => '打开其动态',
+			'rsDetails' => '中继详情',
+			'rsCopyAddress' => '复制地址',
+			'rsCopied' => '地址已复制',
+			'rsNoMatch' => '没有匹配的中继',
+			'rsUnreachable' => '无法连接此中继',
+			'rsConnectedCount' => ({required Object count, required Object total}) => '已连接 ${count}/${total}',
 			_ => null,
 		};
 	}

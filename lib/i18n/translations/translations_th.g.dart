@@ -2587,6 +2587,35 @@ class TranslationsTh extends Translations {
 	@override String get yourNumbers => 'ตัวเลขของคุณ';
 	@override String get unfinished => 'ยังไม่เสร็จ';
 	@override String get picture => 'รูปภาพ';
+	@override String get rsMessages => 'ข้อความ';
+	@override String get rsContentDesc => 'ที่เก็บโพสต์ของคุณและที่ที่แอปอ่านข้อมูล';
+	@override String get rsMessagesDesc => 'ที่ที่ผู้คนส่งข้อความส่วนตัวถึงคุณ';
+	@override String get rsSearchDesc => 'ที่ที่แอปค้นหาผู้คนและโพสต์';
+	@override String get rsSavedNow => 'การเปลี่ยนแปลงที่นี่จะบันทึกทันที';
+	@override String get rsContentSaving => 'ที่อยู่ที่คุณพิมพ์จะบันทึกทันทีพร้อมการเปลี่ยนแปลงอื่นของคุณ ส่วนที่เหลือจะรอให้คุณกดบันทึก';
+	@override String get rsAddHint => 'เพิ่มที่อยู่รีเลย์';
+	@override String get rsBrowse => 'ดูรีเลย์ที่ออนไลน์';
+	@override String get rsBrowseSearch => 'ดูรีเลย์สำหรับค้นหา';
+	@override String get rsWaiting => 'รอการบันทึก';
+	@override String get rsNotConnected => 'ไม่ได้เชื่อมต่อ';
+	@override String get rsChecking => 'กำลังตรวจสอบ';
+	@override String get rsReadAndWrite => 'อ่านและเขียน';
+	@override String get rsWillAdd => 'จะถูกเพิ่ม';
+	@override String get rsWillRemove => 'จะถูกลบ';
+	@override String rsSaveChanges({required Object count}) => 'บันทึกการเปลี่ยนแปลง (${count})';
+	@override String get rsLeaveTitle => 'ออกโดยไม่บันทึก?';
+	@override String get rsLeaveDesc => 'การเปลี่ยนแปลงรีเลย์เนื้อหาของคุณจะหายไป';
+	@override String get rsLeave => 'ออก';
+	@override String get rsRead => 'อ่าน';
+	@override String get rsWrite => 'เขียน';
+	@override String get rsKeepOne => 'เปิดการอ่านหรือการเขียนไว้อย่างน้อยหนึ่งอย่าง หากไม่ต้องการใช้รีเลย์นี้ให้ลบออก';
+	@override String get rsOpenFeed => 'เปิดฟีดของรีเลย์';
+	@override String get rsDetails => 'รายละเอียดรีเลย์';
+	@override String get rsCopyAddress => 'คัดลอกที่อยู่';
+	@override String get rsCopied => 'คัดลอกที่อยู่แล้ว';
+	@override String get rsNoMatch => 'ไม่มีรีเลย์ที่ตรงกับการค้นหา';
+	@override String get rsUnreachable => 'ไม่สามารถเข้าถึงรีเลย์นี้ได้';
+	@override String rsConnectedCount({required Object count, required Object total}) => 'เชื่อมต่อแล้ว ${count} จาก ${total}';
 }
 
 /// The flat map containing all translations for locale <th>.
@@ -2600,7 +2629,8 @@ extension on TranslationsTh {
 			?? _flatMapFunction$1(path)
 			?? _flatMapFunction$2(path)
 			?? _flatMapFunction$3(path)
-			?? _flatMapFunction$4(path);
+			?? _flatMapFunction$4(path)
+			?? _flatMapFunction$5(path);
 	}
 
 	dynamic _flatMapFunction$0(String path) {
@@ -5177,6 +5207,41 @@ extension on TranslationsTh {
 			'yourNumbers' => 'ตัวเลขของคุณ',
 			'unfinished' => 'ยังไม่เสร็จ',
 			'picture' => 'รูปภาพ',
+			'rsMessages' => 'ข้อความ',
+			'rsContentDesc' => 'ที่เก็บโพสต์ของคุณและที่ที่แอปอ่านข้อมูล',
+			'rsMessagesDesc' => 'ที่ที่ผู้คนส่งข้อความส่วนตัวถึงคุณ',
+			'rsSearchDesc' => 'ที่ที่แอปค้นหาผู้คนและโพสต์',
+			'rsSavedNow' => 'การเปลี่ยนแปลงที่นี่จะบันทึกทันที',
+			'rsContentSaving' => 'ที่อยู่ที่คุณพิมพ์จะบันทึกทันทีพร้อมการเปลี่ยนแปลงอื่นของคุณ ส่วนที่เหลือจะรอให้คุณกดบันทึก',
+			'rsAddHint' => 'เพิ่มที่อยู่รีเลย์',
+			'rsBrowse' => 'ดูรีเลย์ที่ออนไลน์',
+			'rsBrowseSearch' => 'ดูรีเลย์สำหรับค้นหา',
+			'rsWaiting' => 'รอการบันทึก',
+			'rsNotConnected' => 'ไม่ได้เชื่อมต่อ',
+			'rsChecking' => 'กำลังตรวจสอบ',
+			_ => null,
+		};
+	}
+
+	dynamic _flatMapFunction$5(String path) {
+		return switch (path) {
+			'rsReadAndWrite' => 'อ่านและเขียน',
+			'rsWillAdd' => 'จะถูกเพิ่ม',
+			'rsWillRemove' => 'จะถูกลบ',
+			'rsSaveChanges' => ({required Object count}) => 'บันทึกการเปลี่ยนแปลง (${count})',
+			'rsLeaveTitle' => 'ออกโดยไม่บันทึก?',
+			'rsLeaveDesc' => 'การเปลี่ยนแปลงรีเลย์เนื้อหาของคุณจะหายไป',
+			'rsLeave' => 'ออก',
+			'rsRead' => 'อ่าน',
+			'rsWrite' => 'เขียน',
+			'rsKeepOne' => 'เปิดการอ่านหรือการเขียนไว้อย่างน้อยหนึ่งอย่าง หากไม่ต้องการใช้รีเลย์นี้ให้ลบออก',
+			'rsOpenFeed' => 'เปิดฟีดของรีเลย์',
+			'rsDetails' => 'รายละเอียดรีเลย์',
+			'rsCopyAddress' => 'คัดลอกที่อยู่',
+			'rsCopied' => 'คัดลอกที่อยู่แล้ว',
+			'rsNoMatch' => 'ไม่มีรีเลย์ที่ตรงกับการค้นหา',
+			'rsUnreachable' => 'ไม่สามารถเข้าถึงรีเลย์นี้ได้',
+			'rsConnectedCount' => ({required Object count, required Object total}) => 'เชื่อมต่อแล้ว ${count} จาก ${total}',
 			_ => null,
 		};
 	}

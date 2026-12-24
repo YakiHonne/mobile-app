@@ -2587,6 +2587,35 @@ class TranslationsRu extends Translations {
 	@override String get yourNumbers => 'Ваши показатели';
 	@override String get unfinished => 'Незавершённые';
 	@override String get picture => 'изображение';
+	@override String get rsMessages => 'Сообщения';
+	@override String get rsContentDesc => 'Здесь хранятся ваши публикации, и отсюда читает приложение.';
+	@override String get rsMessagesDesc => 'Сюда вам отправляют личные сообщения.';
+	@override String get rsSearchDesc => 'Здесь приложение ищет людей и публикации.';
+	@override String get rsSavedNow => 'Изменения здесь сохраняются сразу.';
+	@override String get rsContentSaving => 'Введённый адрес сохраняется сразу вместе с другими изменениями. Всё остальное ждёт сохранения.';
+	@override String get rsAddHint => 'Добавьте адрес релея';
+	@override String get rsBrowse => 'Релеи в сети';
+	@override String get rsBrowseSearch => 'Поисковые релеи';
+	@override String get rsWaiting => 'Ожидают сохранения';
+	@override String get rsNotConnected => 'Не подключено';
+	@override String get rsChecking => 'Проверка';
+	@override String get rsReadAndWrite => 'Чтение и запись';
+	@override String get rsWillAdd => 'Будет добавлен';
+	@override String get rsWillRemove => 'Будет удалён';
+	@override String rsSaveChanges({required Object count}) => 'Сохранить изменения (${count})';
+	@override String get rsLeaveTitle => 'Выйти без сохранения?';
+	@override String get rsLeaveDesc => 'Изменения релеев контента будут потеряны.';
+	@override String get rsLeave => 'Выйти';
+	@override String get rsRead => 'Чтение';
+	@override String get rsWrite => 'Запись';
+	@override String get rsKeepOne => 'Оставьте включённым чтение или запись. Чтобы больше не использовать релей, удалите его.';
+	@override String get rsOpenFeed => 'Открыть его ленту';
+	@override String get rsDetails => 'Сведения о релее';
+	@override String get rsCopyAddress => 'Скопировать адрес';
+	@override String get rsCopied => 'Адрес скопирован';
+	@override String get rsNoMatch => 'Нет релеев по вашему запросу';
+	@override String get rsUnreachable => 'Этот релей недоступен';
+	@override String rsConnectedCount({required Object count, required Object total}) => 'Подключено: ${count} из ${total}';
 }
 
 /// The flat map containing all translations for locale <ru>.
@@ -2600,7 +2629,8 @@ extension on TranslationsRu {
 			?? _flatMapFunction$1(path)
 			?? _flatMapFunction$2(path)
 			?? _flatMapFunction$3(path)
-			?? _flatMapFunction$4(path);
+			?? _flatMapFunction$4(path)
+			?? _flatMapFunction$5(path);
 	}
 
 	dynamic _flatMapFunction$0(String path) {
@@ -5177,6 +5207,41 @@ extension on TranslationsRu {
 			'yourNumbers' => 'Ваши показатели',
 			'unfinished' => 'Незавершённые',
 			'picture' => 'изображение',
+			'rsMessages' => 'Сообщения',
+			'rsContentDesc' => 'Здесь хранятся ваши публикации, и отсюда читает приложение.',
+			'rsMessagesDesc' => 'Сюда вам отправляют личные сообщения.',
+			'rsSearchDesc' => 'Здесь приложение ищет людей и публикации.',
+			'rsSavedNow' => 'Изменения здесь сохраняются сразу.',
+			'rsContentSaving' => 'Введённый адрес сохраняется сразу вместе с другими изменениями. Всё остальное ждёт сохранения.',
+			'rsAddHint' => 'Добавьте адрес релея',
+			'rsBrowse' => 'Релеи в сети',
+			'rsBrowseSearch' => 'Поисковые релеи',
+			'rsWaiting' => 'Ожидают сохранения',
+			'rsNotConnected' => 'Не подключено',
+			'rsChecking' => 'Проверка',
+			_ => null,
+		};
+	}
+
+	dynamic _flatMapFunction$5(String path) {
+		return switch (path) {
+			'rsReadAndWrite' => 'Чтение и запись',
+			'rsWillAdd' => 'Будет добавлен',
+			'rsWillRemove' => 'Будет удалён',
+			'rsSaveChanges' => ({required Object count}) => 'Сохранить изменения (${count})',
+			'rsLeaveTitle' => 'Выйти без сохранения?',
+			'rsLeaveDesc' => 'Изменения релеев контента будут потеряны.',
+			'rsLeave' => 'Выйти',
+			'rsRead' => 'Чтение',
+			'rsWrite' => 'Запись',
+			'rsKeepOne' => 'Оставьте включённым чтение или запись. Чтобы больше не использовать релей, удалите его.',
+			'rsOpenFeed' => 'Открыть его ленту',
+			'rsDetails' => 'Сведения о релее',
+			'rsCopyAddress' => 'Скопировать адрес',
+			'rsCopied' => 'Адрес скопирован',
+			'rsNoMatch' => 'Нет релеев по вашему запросу',
+			'rsUnreachable' => 'Этот релей недоступен',
+			'rsConnectedCount' => ({required Object count, required Object total}) => 'Подключено: ${count} из ${total}',
 			_ => null,
 		};
 	}

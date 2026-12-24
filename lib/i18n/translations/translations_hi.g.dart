@@ -2587,6 +2587,35 @@ class TranslationsHi extends Translations {
 	@override String get yourNumbers => 'आपके आँकड़े';
 	@override String get unfinished => 'अधूरे';
 	@override String get picture => 'चित्र';
+	@override String get rsMessages => 'मैसेज';
+	@override String get rsContentDesc => 'जहाँ आपकी पोस्ट सेव होती हैं और जहाँ से ऐप पढ़ता है।';
+	@override String get rsMessagesDesc => 'जहाँ लोग आपको प्राइवेट मैसेज भेजते हैं।';
+	@override String get rsSearchDesc => 'जहाँ ऐप लोगों और पोस्ट को खोजता है।';
+	@override String get rsSavedNow => 'यहाँ के बदलाव तुरंत सेव हो जाते हैं।';
+	@override String get rsContentSaving => 'आपका टाइप किया हुआ पता आपके बाकी बदलावों के साथ तुरंत सेव हो जाता है। बाकी सब सेव करने का इंतज़ार करता है।';
+	@override String get rsAddHint => 'रिले का पता जोड़ें';
+	@override String get rsBrowse => 'ऑनलाइन रिले देखें';
+	@override String get rsBrowseSearch => 'खोज रिले देखें';
+	@override String get rsWaiting => 'सेव होना बाकी है';
+	@override String get rsNotConnected => 'कनेक्टेड नहीं';
+	@override String get rsChecking => 'जाँच हो रही है';
+	@override String get rsReadAndWrite => 'पढ़ें और लिखें';
+	@override String get rsWillAdd => 'जोड़ा जाएगा';
+	@override String get rsWillRemove => 'हटाया जाएगा';
+	@override String rsSaveChanges({required Object count}) => 'बदलाव सेव करें (${count})';
+	@override String get rsLeaveTitle => 'बिना सेव किए बाहर जाएँ?';
+	@override String get rsLeaveDesc => 'आपके सामग्री रिले में किए गए बदलाव खो जाएँगे।';
+	@override String get rsLeave => 'बाहर जाएँ';
+	@override String get rsRead => 'पढ़ें';
+	@override String get rsWrite => 'लिखें';
+	@override String get rsKeepOne => 'पढ़ना या लिखना चालू रखें। इस रिले का इस्तेमाल बंद करने के लिए इसे हटाएँ।';
+	@override String get rsOpenFeed => 'इसका फ़ीड खोलें';
+	@override String get rsDetails => 'रिले की जानकारी';
+	@override String get rsCopyAddress => 'पता कॉपी करें';
+	@override String get rsCopied => 'पता कॉपी हो गया';
+	@override String get rsNoMatch => 'आपकी खोज से कोई रिले मेल नहीं खाता';
+	@override String get rsUnreachable => 'इस रिले तक पहुँचा नहीं जा सका';
+	@override String rsConnectedCount({required Object total, required Object count}) => '${total} में से ${count} कनेक्टेड';
 }
 
 /// The flat map containing all translations for locale <hi>.
@@ -2600,7 +2629,8 @@ extension on TranslationsHi {
 			?? _flatMapFunction$1(path)
 			?? _flatMapFunction$2(path)
 			?? _flatMapFunction$3(path)
-			?? _flatMapFunction$4(path);
+			?? _flatMapFunction$4(path)
+			?? _flatMapFunction$5(path);
 	}
 
 	dynamic _flatMapFunction$0(String path) {
@@ -5177,6 +5207,41 @@ extension on TranslationsHi {
 			'yourNumbers' => 'आपके आँकड़े',
 			'unfinished' => 'अधूरे',
 			'picture' => 'चित्र',
+			'rsMessages' => 'मैसेज',
+			'rsContentDesc' => 'जहाँ आपकी पोस्ट सेव होती हैं और जहाँ से ऐप पढ़ता है।',
+			'rsMessagesDesc' => 'जहाँ लोग आपको प्राइवेट मैसेज भेजते हैं।',
+			'rsSearchDesc' => 'जहाँ ऐप लोगों और पोस्ट को खोजता है।',
+			'rsSavedNow' => 'यहाँ के बदलाव तुरंत सेव हो जाते हैं।',
+			'rsContentSaving' => 'आपका टाइप किया हुआ पता आपके बाकी बदलावों के साथ तुरंत सेव हो जाता है। बाकी सब सेव करने का इंतज़ार करता है।',
+			'rsAddHint' => 'रिले का पता जोड़ें',
+			'rsBrowse' => 'ऑनलाइन रिले देखें',
+			'rsBrowseSearch' => 'खोज रिले देखें',
+			'rsWaiting' => 'सेव होना बाकी है',
+			'rsNotConnected' => 'कनेक्टेड नहीं',
+			'rsChecking' => 'जाँच हो रही है',
+			_ => null,
+		};
+	}
+
+	dynamic _flatMapFunction$5(String path) {
+		return switch (path) {
+			'rsReadAndWrite' => 'पढ़ें और लिखें',
+			'rsWillAdd' => 'जोड़ा जाएगा',
+			'rsWillRemove' => 'हटाया जाएगा',
+			'rsSaveChanges' => ({required Object count}) => 'बदलाव सेव करें (${count})',
+			'rsLeaveTitle' => 'बिना सेव किए बाहर जाएँ?',
+			'rsLeaveDesc' => 'आपके सामग्री रिले में किए गए बदलाव खो जाएँगे।',
+			'rsLeave' => 'बाहर जाएँ',
+			'rsRead' => 'पढ़ें',
+			'rsWrite' => 'लिखें',
+			'rsKeepOne' => 'पढ़ना या लिखना चालू रखें। इस रिले का इस्तेमाल बंद करने के लिए इसे हटाएँ।',
+			'rsOpenFeed' => 'इसका फ़ीड खोलें',
+			'rsDetails' => 'रिले की जानकारी',
+			'rsCopyAddress' => 'पता कॉपी करें',
+			'rsCopied' => 'पता कॉपी हो गया',
+			'rsNoMatch' => 'आपकी खोज से कोई रिले मेल नहीं खाता',
+			'rsUnreachable' => 'इस रिले तक पहुँचा नहीं जा सका',
+			'rsConnectedCount' => ({required Object total, required Object count}) => '${total} में से ${count} कनेक्टेड',
 			_ => null,
 		};
 	}

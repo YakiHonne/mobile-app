@@ -2587,6 +2587,35 @@ class TranslationsEs extends Translations {
 	@override String get yourNumbers => 'Tus números';
 	@override String get unfinished => 'Sin terminar';
 	@override String get picture => 'imagen';
+	@override String get rsMessages => 'Mensajes';
+	@override String get rsContentDesc => 'Donde se guardan tus publicaciones y de donde lee la app.';
+	@override String get rsMessagesDesc => 'Donde la gente te envía mensajes privados.';
+	@override String get rsSearchDesc => 'Donde la app busca personas y publicaciones.';
+	@override String get rsSavedNow => 'Los cambios aquí se guardan al instante.';
+	@override String get rsContentSaving => 'Una dirección que escribas se guarda al instante, junto con tus otros cambios. Todo lo demás espera a que guardes.';
+	@override String get rsAddHint => 'Añade la dirección de un relay';
+	@override String get rsBrowse => 'Explorar relays en línea';
+	@override String get rsBrowseSearch => 'Explorar relays de búsqueda';
+	@override String get rsWaiting => 'Pendiente de guardar';
+	@override String get rsNotConnected => 'Sin conexión';
+	@override String get rsChecking => 'Comprobando';
+	@override String get rsReadAndWrite => 'Lectura y escritura';
+	@override String get rsWillAdd => 'Se añadirá';
+	@override String get rsWillRemove => 'Se eliminará';
+	@override String rsSaveChanges({required Object count}) => 'Guardar cambios (${count})';
+	@override String get rsLeaveTitle => '¿Salir sin guardar?';
+	@override String get rsLeaveDesc => 'Perderás los cambios en tus relays de contenido.';
+	@override String get rsLeave => 'Salir';
+	@override String get rsRead => 'Leer';
+	@override String get rsWrite => 'Escribir';
+	@override String get rsKeepOne => 'Mantén activa la lectura o la escritura. Para dejar de usar este relay, elimínalo.';
+	@override String get rsOpenFeed => 'Abrir su feed';
+	@override String get rsDetails => 'Detalles del relay';
+	@override String get rsCopyAddress => 'Copiar dirección';
+	@override String get rsCopied => 'Dirección copiada';
+	@override String get rsNoMatch => 'Ningún relay coincide con tu búsqueda';
+	@override String get rsUnreachable => 'No se puede acceder a este relay';
+	@override String rsConnectedCount({required Object count, required Object total}) => '${count} de ${total} conectados';
 }
 
 /// The flat map containing all translations for locale <es>.
@@ -2600,7 +2629,8 @@ extension on TranslationsEs {
 			?? _flatMapFunction$1(path)
 			?? _flatMapFunction$2(path)
 			?? _flatMapFunction$3(path)
-			?? _flatMapFunction$4(path);
+			?? _flatMapFunction$4(path)
+			?? _flatMapFunction$5(path);
 	}
 
 	dynamic _flatMapFunction$0(String path) {
@@ -5177,6 +5207,41 @@ extension on TranslationsEs {
 			'yourNumbers' => 'Tus números',
 			'unfinished' => 'Sin terminar',
 			'picture' => 'imagen',
+			'rsMessages' => 'Mensajes',
+			'rsContentDesc' => 'Donde se guardan tus publicaciones y de donde lee la app.',
+			'rsMessagesDesc' => 'Donde la gente te envía mensajes privados.',
+			'rsSearchDesc' => 'Donde la app busca personas y publicaciones.',
+			'rsSavedNow' => 'Los cambios aquí se guardan al instante.',
+			'rsContentSaving' => 'Una dirección que escribas se guarda al instante, junto con tus otros cambios. Todo lo demás espera a que guardes.',
+			'rsAddHint' => 'Añade la dirección de un relay',
+			'rsBrowse' => 'Explorar relays en línea',
+			'rsBrowseSearch' => 'Explorar relays de búsqueda',
+			'rsWaiting' => 'Pendiente de guardar',
+			'rsNotConnected' => 'Sin conexión',
+			'rsChecking' => 'Comprobando',
+			_ => null,
+		};
+	}
+
+	dynamic _flatMapFunction$5(String path) {
+		return switch (path) {
+			'rsReadAndWrite' => 'Lectura y escritura',
+			'rsWillAdd' => 'Se añadirá',
+			'rsWillRemove' => 'Se eliminará',
+			'rsSaveChanges' => ({required Object count}) => 'Guardar cambios (${count})',
+			'rsLeaveTitle' => '¿Salir sin guardar?',
+			'rsLeaveDesc' => 'Perderás los cambios en tus relays de contenido.',
+			'rsLeave' => 'Salir',
+			'rsRead' => 'Leer',
+			'rsWrite' => 'Escribir',
+			'rsKeepOne' => 'Mantén activa la lectura o la escritura. Para dejar de usar este relay, elimínalo.',
+			'rsOpenFeed' => 'Abrir su feed',
+			'rsDetails' => 'Detalles del relay',
+			'rsCopyAddress' => 'Copiar dirección',
+			'rsCopied' => 'Dirección copiada',
+			'rsNoMatch' => 'Ningún relay coincide con tu búsqueda',
+			'rsUnreachable' => 'No se puede acceder a este relay',
+			'rsConnectedCount' => ({required Object count, required Object total}) => '${count} de ${total} conectados',
 			_ => null,
 		};
 	}

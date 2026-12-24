@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_hooks/flutter_hooks.dart';
 import 'package:flutter_spinkit/flutter_spinkit.dart';
+import 'package:lucide_icons_flutter/lucide_icons.dart';
 import 'package:nostr_core_enhanced/models/models.dart';
 
 import '../../../logic/properties_cubit/update_relays_cubit/update_relays_cubit.dart';
@@ -14,6 +15,7 @@ import '../../widgets/dotted_container.dart';
 import '../../widgets/empty_list.dart';
 import '../../widgets/modal_sheet_container.dart';
 import 'relay_info_view.dart';
+import 'relay_settings_widgets.dart';
 
 class RelaysList extends HookWidget {
   const RelaysList({required this.index, super.key});
@@ -23,6 +25,7 @@ class RelaysList extends HookWidget {
   @override
   Widget build(BuildContext context) {
     final searchController = useState('');
+    final busy = useState<String?>(null);
 
     return BlocBuilder<UpdateRelaysCubit, UpdateRelaysState>(
       builder: (context, state) {
@@ -40,9 +43,12 @@ class RelaysList extends HookWidget {
                 child: CustomScrollView(
                   controller: scrollController,
                   slivers: [
-                    const SliverToBoxAdapter(
-                      child: Center(
-                        child: ModalBottomSheetHandle(),
+                    SliverToBoxAdapter(
+                      child: ModalBottomSheetAppbar(
+                        title: index == 2
+                            ? context.t.rsBrowseSearch
+                            : context.t.rsBrowse,
+                        isBack: false,
                       ),
                     ),
                     SliverToBoxAdapter(
@@ -60,7 +66,10 @@ class RelaysList extends HookWidget {
                         ),
                       ),
                     ),
-                    _relaysList(state, searchController),
+                    _relaysList(context, state, searchController.value, busy),
+                    const SliverToBoxAdapter(
+                      child: SizedBox(height: kDefaultPadding * 2),
+                    ),
                   ],
                 ),
               ),
@@ -71,56 +80,175 @@ class RelaysList extends HookWidget {
     );
   }
 
-  SliverList _relaysList(
-      UpdateRelaysState state, ValueNotifier<String> searchController) {
-    return SliverList.builder(
-      itemBuilder: (context, i) {
-        final relay = state.onlineRelays[i];
-        final isDisplayed = searchController.value.trim().isNotEmpty &&
-            !relay.contains(searchController.value.trim());
+  Widget _relaysList(
+    BuildContext context,
+    UpdateRelaysState state,
+    String search,
+    ValueNotifier<String?> busy,
+  ) {
+    if (state.isLoadingOnlineRelays) {
+      return SliverToBoxAdapter(
+        child: Padding(
+          padding: const EdgeInsets.all(kDefaultPadding * 2),
+          child: SpinKitCircle(
+            color: Theme.of(context).primaryColorDark,
+            size: 32,
+          ),
+        ),
+      );
+    }
 
-        if (isDisplayed) {
-          return const SizedBox.shrink();
-        } else {
-          final isAvailable = index == 0
-              ? state.relays.keys.contains(relay) ||
-                  state.pendingRelays.keys.contains(relay)
-              : index == 1
-                  ? state.dmRelays.contains(relay)
-                  : state.searchRelays.contains(relay);
+    if (state.onlineRelays.isEmpty) {
+      return SliverToBoxAdapter(
+        child: Column(
+          children: [
+            EmptyList(
+              description: context.t.relaysNotReached,
+              icon: FeatureIcons.relays,
+            ),
+            OutlinedButton(
+              onPressed: () => context
+                  .read<UpdateRelaysCubit>()
+                  .setOnlineRelays(isSearch: index == 2),
+              child: Text(context.t.tryAgain.capitalizeFirst()),
+            ),
+          ],
+        ),
+      );
+    }
 
-          return Padding(
-            padding: const EdgeInsets.symmetric(
-              horizontal: kDefaultPadding / 2,
-              vertical: kDefaultPadding / 8,
+    final query = search.trim().toLowerCase();
+    final relays = [
+      for (final relay in state.onlineRelays)
+        if (relay.toLowerCase().contains(query)) relay,
+    ];
+
+    if (relays.isEmpty) {
+      return SliverToBoxAdapter(
+        child: Padding(
+          padding: const EdgeInsets.all(kDefaultPadding),
+          child: Text(
+            context.t.rsNoMatch,
+            textAlign: TextAlign.center,
+            style: Theme.of(context).textTheme.labelLarge!.copyWith(
+                  color: Theme.of(context).highlightColor,
+                ),
+          ),
+        ),
+      );
+    }
+
+    final used = switch (index) {
+      0 => state.relays.keys.toSet(),
+      1 => state.dmRelays.toSet(),
+      _ => state.searchRelays.toSet(),
+    };
+
+    return SliverList.separated(
+      itemCount: relays.length,
+      separatorBuilder: (_, __) => const Divider(
+        height: 0.5,
+        thickness: 0.5,
+        indent: RelaySettingsRow.textStart,
+      ),
+      itemBuilder: (context, i) => _BrowsedRelay(
+        key: ValueKey(relays[i]),
+        relay: relays[i],
+        isUsed: used.contains(relays[i]),
+        isBusy: busy.value == relays[i],
+        onAdd: () => _add(context, relays[i], busy),
+      ),
+    );
+  }
+
+  Future<void> _add(
+    BuildContext context,
+    String relay,
+    ValueNotifier<String?> busy,
+  ) async {
+    final cubit = context.read<UpdateRelaysCubit>();
+    if (index == 0) {
+      cubit.setRelay(relay, textfield: true);
+      return;
+    }
+    if (busy.value != null) {
+      return;
+    }
+    busy.value = relay;
+    try {
+      await (index == 1
+          ? cubit.updateDmRelay(relay: relay, isAdding: true)
+          : cubit.updateSearchRelay(relay: relay, isAdding: true));
+    } finally {
+      if (context.mounted) {
+        busy.value = null;
+      }
+    }
+  }
+}
+
+class _BrowsedRelay extends StatelessWidget {
+  const _BrowsedRelay({
+    super.key,
+    required this.relay,
+    required this.isUsed,
+    required this.isBusy,
+    required this.onAdd,
+  });
+
+  final String relay;
+  final bool isUsed;
+  final bool isBusy;
+  final VoidCallback onAdd;
+
+  @override
+  Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    return RelayInfoProvider(
+      relay: relay,
+      child: (info) => RelaySettingsRow(
+        leading: RelayImage(
+          relay: relay,
+          relayInfo: info,
+          size: RelaySettingsRow.leadingSize,
+        ),
+        title: relayLabel(relay),
+        subtitle: info == null || info.name == relay || info.name.isEmpty
+            ? null
+            : info.name,
+        onTap: info == null
+            ? null
+            : () => Navigator.pushNamed(
+                  context,
+                  RelayInfoView.routeName,
+                  arguments: info,
+                ),
+        trailing: [
+          if (isBusy)
+            SizedBox(
+              width: 38,
+              height: 44,
+              child: SpinKitCircle(color: theme.primaryColorDark, size: 18),
+            )
+          else if (isUsed)
+            SizedBox(
+              width: 38,
+              height: 44,
+              child: Icon(
+                LucideIcons.check,
+                size: 17,
+                color: theme.highlightColor,
+              ),
+            )
+          else
+            RelayRowAction(
+              icon: LucideIcons.plus,
+              label: context.t.add.capitalizeFirst(),
+              color: theme.primaryColorDark,
+              onTap: onAdd,
             ),
-            child: RelayListTile(
-              relay: relay,
-              isAvailable: isAvailable,
-              canRemove: false,
-              setAction: () {
-                if (index == 1) {
-                  context.read<UpdateRelaysCubit>().updateDmRelay(
-                        relay: relay,
-                        isAdding: !isAvailable,
-                      );
-                } else if (index == 2) {
-                  context.read<UpdateRelaysCubit>().updateSearchRelay(
-                        relay: relay,
-                        isAdding: !isAvailable,
-                      );
-                } else {
-                  context.read<UpdateRelaysCubit>().setRelay(
-                        relay,
-                        textfield: true,
-                      );
-                }
-              },
-            ),
-          );
-        }
-      },
-      itemCount: state.onlineRelays.length,
+        ],
+      ),
     );
   }
 }
@@ -474,35 +602,37 @@ class RelayImage extends StatelessWidget {
     required this.relay,
     required this.relayInfo,
     this.backgroundColor,
+    this.size = 40,
   });
 
   final String relay;
   final RelayInfo? relayInfo;
   final Color? backgroundColor;
+  final double size;
 
   @override
   Widget build(BuildContext context) {
     return Container(
-      width: 40,
-      height: 40,
+      width: size,
+      height: size,
       decoration: BoxDecoration(
-        borderRadius: BorderRadius.circular(
-          kDefaultPadding / 2,
-        ),
+        borderRadius: BorderRadius.circular(size / 4),
         color: backgroundColor ?? Theme.of(context).cardColor,
       ),
       alignment: Alignment.center,
       child: relayInfo != null && relayInfo!.icon.isNotEmpty
           ? CommonThumbnail(
               image: relayInfo!.icon,
-              width: 35,
-              height: 35,
+              width: size * 0.875,
+              height: size * 0.875,
               isRound: true,
-              radius: kDefaultPadding / 2,
+              radius: size / 4,
             )
           : Text(
               relay.split('wss://').last.characters.first.capitalizeFirst(),
+              textScaler: TextScaler.noScaling,
               style: Theme.of(context).textTheme.titleMedium!.copyWith(
+                    fontSize: size < 40 ? size / 2 : null,
                     fontWeight: FontWeight.w900,
                   ),
             ),
