@@ -2318,6 +2318,7 @@ class TranslationsTh extends Translations {
 	@override String get cmGetYakiHonne => 'รับ YakiHonne';
 	@override String get cmPacksAndOrbits => 'แพ็กและวงโคจรรีเลย์';
 	@override String get cmTour => 'แชตกลุ่มกับคนที่สนใจเรื่องเดียวกัน จุดหมายถึงมีข้อความใหม่';
+	@override String get cmNewDesc => 'แชตกลุ่ม เธรด และกิจกรรมกับคนที่สนใจเรื่องเดียวกัน';
 	@override String get cmSetHowTitle => 'รีเลย์ของชุมชนทำงานอย่างไร';
 	@override String get cmSetHowHome => 'ทุกชุมชนอยู่บนรีเลย์เดียว รีเลย์เก็บข้อความและกำหนดว่าใครอ่านและโพสต์ได้';
 	@override String get cmSetHowJoin => 'เมื่อคุณเข้าร่วมชุมชน รีเลย์ของชุมชนจะถูกเพิ่มให้เอง หากออกจากทุกชุมชนบนรีเลย์นั้น รีเลย์จะหายไป';
@@ -4969,6 +4970,7 @@ extension on TranslationsTh {
 			'cmGetYakiHonne' => 'รับ YakiHonne',
 			'cmPacksAndOrbits' => 'แพ็กและวงโคจรรีเลย์',
 			'cmTour' => 'แชตกลุ่มกับคนที่สนใจเรื่องเดียวกัน จุดหมายถึงมีข้อความใหม่',
+			'cmNewDesc' => 'แชตกลุ่ม เธรด และกิจกรรมกับคนที่สนใจเรื่องเดียวกัน',
 			'cmSetHowTitle' => 'รีเลย์ของชุมชนทำงานอย่างไร',
 			'cmSetHowHome' => 'ทุกชุมชนอยู่บนรีเลย์เดียว รีเลย์เก็บข้อความและกำหนดว่าใครอ่านและโพสต์ได้',
 			'cmSetHowJoin' => 'เมื่อคุณเข้าร่วมชุมชน รีเลย์ของชุมชนจะถูกเพิ่มให้เอง หากออกจากทุกชุมชนบนรีเลย์นั้น รีเลย์จะหายไป',
@@ -5249,13 +5251,13 @@ extension on TranslationsTh {
 			'rsBrowseSearch' => 'ดูรีเลย์สำหรับค้นหา',
 			'rsWaiting' => 'รอการบันทึก',
 			'rsNotConnected' => 'ไม่ได้เชื่อมต่อ',
-			'rsChecking' => 'กำลังตรวจสอบ',
 			_ => null,
 		};
 	}
 
 	dynamic _flatMapFunction$5(String path) {
 		return switch (path) {
+			'rsChecking' => 'กำลังตรวจสอบ',
 			'rsReadAndWrite' => 'อ่านและเขียน',
 			'rsWillAdd' => 'จะถูกเพิ่ม',
 			'rsWillRemove' => 'จะถูกลบ',

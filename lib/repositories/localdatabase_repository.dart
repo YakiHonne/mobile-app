@@ -71,7 +71,7 @@ class LocalDatabaseRepository {
   static const String _showNewSettingPopup = 'show_new_setting_popup';
   static const String _showCachePopup = 'show_cache_popup';
   static const String _versionNews = 'version_news';
-  static const String _featureTour = 'feature_tour_v2';
+  static const String _featureTour = 'feature_tour_v3';
   static const String _pointsSystem = 'points_system';
 
   // Content & Communication

@@ -2278,6 +2278,7 @@
   "cmGetYakiHonne": "Obtenir YakiHonne",
   "cmPacksAndOrbits": "Packs et orbites de relais",
   "cmTour": "Des discussions de groupe avec des gens qui partagent vos centres d'intérêt. Un point signale de nouveaux messages.",
+  "cmNewDesc": "Des discussions de groupe, des fils et des événements avec des gens qui partagent vos centres d'intérêt.",
   "cmSetHowTitle": "Comment marchent les relais de communautés",
   "cmSetHowHome": "Chaque communauté vit sur un seul relais. Il garde ses messages et décide qui peut lire et publier.",
   "cmSetHowJoin": "Quand vous rejoignez une communauté, son relais est ajouté pour vous. Quittez toutes ses communautés et il disparaît.",

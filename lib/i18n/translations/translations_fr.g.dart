@@ -2318,6 +2318,7 @@ class TranslationsFr extends Translations {
 	@override String get cmGetYakiHonne => 'Obtenir YakiHonne';
 	@override String get cmPacksAndOrbits => 'Packs et orbites de relais';
 	@override String get cmTour => 'Des discussions de groupe avec des gens qui partagent vos centres d\'intérêt. Un point signale de nouveaux messages.';
+	@override String get cmNewDesc => 'Des discussions de groupe, des fils et des événements avec des gens qui partagent vos centres d\'intérêt.';
 	@override String get cmSetHowTitle => 'Comment marchent les relais de communautés';
 	@override String get cmSetHowHome => 'Chaque communauté vit sur un seul relais. Il garde ses messages et décide qui peut lire et publier.';
 	@override String get cmSetHowJoin => 'Quand vous rejoignez une communauté, son relais est ajouté pour vous. Quittez toutes ses communautés et il disparaît.';
@@ -4969,6 +4970,7 @@ extension on TranslationsFr {
 			'cmGetYakiHonne' => 'Obtenir YakiHonne',
 			'cmPacksAndOrbits' => 'Packs et orbites de relais',
 			'cmTour' => 'Des discussions de groupe avec des gens qui partagent vos centres d\'intérêt. Un point signale de nouveaux messages.',
+			'cmNewDesc' => 'Des discussions de groupe, des fils et des événements avec des gens qui partagent vos centres d\'intérêt.',
 			'cmSetHowTitle' => 'Comment marchent les relais de communautés',
 			'cmSetHowHome' => 'Chaque communauté vit sur un seul relais. Il garde ses messages et décide qui peut lire et publier.',
 			'cmSetHowJoin' => 'Quand vous rejoignez une communauté, son relais est ajouté pour vous. Quittez toutes ses communautés et il disparaît.',
@@ -5249,13 +5251,13 @@ extension on TranslationsFr {
 			'rsBrowseSearch' => 'Parcourir les relais de recherche',
 			'rsWaiting' => 'En attente d\'enregistrement',
 			'rsNotConnected' => 'Non connecté',
-			'rsChecking' => 'Vérification',
 			_ => null,
 		};
 	}
 
 	dynamic _flatMapFunction$5(String path) {
 		return switch (path) {
+			'rsChecking' => 'Vérification',
 			'rsReadAndWrite' => 'Lecture et écriture',
 			'rsWillAdd' => 'Sera ajouté',
 			'rsWillRemove' => 'Sera supprimé',

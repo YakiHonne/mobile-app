@@ -2318,6 +2318,7 @@ class TranslationsPt extends Translations {
 	@override String get cmGetYakiHonne => 'Obter YakiHonne';
 	@override String get cmPacksAndOrbits => 'Pacotes e órbitas de relays';
 	@override String get cmTour => 'Chats em grupo com pessoas que têm os mesmos interesses. Um ponto indica novas mensagens.';
+	@override String get cmNewDesc => 'Chats em grupo, tópicos e eventos com pessoas que têm os mesmos interesses.';
 	@override String get cmSetHowTitle => 'Como funcionam os relays de comunidades';
 	@override String get cmSetHowHome => 'Cada comunidade vive em um só relay. O relay guarda as mensagens e decide quem pode ler e publicar.';
 	@override String get cmSetHowJoin => 'Quando você entra em uma comunidade, o relay dela é adicionado para você. Saia de todas as comunidades dele e ele some.';
@@ -4969,6 +4970,7 @@ extension on TranslationsPt {
 			'cmGetYakiHonne' => 'Obter YakiHonne',
 			'cmPacksAndOrbits' => 'Pacotes e órbitas de relays',
 			'cmTour' => 'Chats em grupo com pessoas que têm os mesmos interesses. Um ponto indica novas mensagens.',
+			'cmNewDesc' => 'Chats em grupo, tópicos e eventos com pessoas que têm os mesmos interesses.',
 			'cmSetHowTitle' => 'Como funcionam os relays de comunidades',
 			'cmSetHowHome' => 'Cada comunidade vive em um só relay. O relay guarda as mensagens e decide quem pode ler e publicar.',
 			'cmSetHowJoin' => 'Quando você entra em uma comunidade, o relay dela é adicionado para você. Saia de todas as comunidades dele e ele some.',
@@ -5249,13 +5251,13 @@ extension on TranslationsPt {
 			'rsBrowseSearch' => 'Explorar relays de busca',
 			'rsWaiting' => 'Aguardando salvar',
 			'rsNotConnected' => 'Não conectado',
-			'rsChecking' => 'Verificando',
 			_ => null,
 		};
 	}
 
 	dynamic _flatMapFunction$5(String path) {
 		return switch (path) {
+			'rsChecking' => 'Verificando',
 			'rsReadAndWrite' => 'Leitura e escrita',
 			'rsWillAdd' => 'Será adicionado',
 			'rsWillRemove' => 'Será removido',

@@ -2318,6 +2318,7 @@ class TranslationsAr extends Translations {
 	@override String get cmGetYakiHonne => 'احصل على YakiHonne';
 	@override String get cmPacksAndOrbits => 'الحزم ومدارات المرحلات';
 	@override String get cmTour => 'دردشات جماعية مع أشخاص يشاركونك اهتماماتك. النقطة تعني وجود رسائل جديدة.';
+	@override String get cmNewDesc => 'دردشات جماعية ومواضيع وفعاليات مع أشخاص يشاركونك اهتماماتك.';
 	@override String get cmSetHowTitle => 'كيف تعمل مرحلات المجتمعات';
 	@override String get cmSetHowHome => 'كل مجتمع موجود على مرحل واحد. يحفظ المرحل رسائله ويقرر من يمكنه القراءة والنشر.';
 	@override String get cmSetHowJoin => 'عند انضمامك إلى مجتمع يُضاف مرحله تلقائيًا. وإذا غادرت كل مجتمعاته يُزال.';
@@ -4969,6 +4970,7 @@ extension on TranslationsAr {
 			'cmGetYakiHonne' => 'احصل على YakiHonne',
 			'cmPacksAndOrbits' => 'الحزم ومدارات المرحلات',
 			'cmTour' => 'دردشات جماعية مع أشخاص يشاركونك اهتماماتك. النقطة تعني وجود رسائل جديدة.',
+			'cmNewDesc' => 'دردشات جماعية ومواضيع وفعاليات مع أشخاص يشاركونك اهتماماتك.',
 			'cmSetHowTitle' => 'كيف تعمل مرحلات المجتمعات',
 			'cmSetHowHome' => 'كل مجتمع موجود على مرحل واحد. يحفظ المرحل رسائله ويقرر من يمكنه القراءة والنشر.',
 			'cmSetHowJoin' => 'عند انضمامك إلى مجتمع يُضاف مرحله تلقائيًا. وإذا غادرت كل مجتمعاته يُزال.',
@@ -5249,13 +5251,13 @@ extension on TranslationsAr {
 			'rsBrowseSearch' => 'تصفح ترحيلات البحث',
 			'rsWaiting' => 'في انتظار الحفظ',
 			'rsNotConnected' => 'غير متصل',
-			'rsChecking' => 'جارٍ التحقق',
 			_ => null,
 		};
 	}
 
 	dynamic _flatMapFunction$5(String path) {
 		return switch (path) {
+			'rsChecking' => 'جارٍ التحقق',
 			'rsReadAndWrite' => 'قراءة وكتابة',
 			'rsWillAdd' => 'ستتم إضافته',
 			'rsWillRemove' => 'ستتم إزالته',

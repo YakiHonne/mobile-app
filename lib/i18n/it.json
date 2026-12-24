@@ -2278,6 +2278,7 @@
   "cmGetYakiHonne": "Ottieni YakiHonne",
   "cmPacksAndOrbits": "Pacchetti e orbite dei relay",
   "cmTour": "Chat di gruppo con persone che condividono i tuoi interessi. Un punto indica nuovi messaggi.",
+  "cmNewDesc": "Chat di gruppo, discussioni ed eventi con persone che condividono i tuoi interessi.",
   "cmSetHowTitle": "Come funzionano i relay delle comunità",
   "cmSetHowHome": "Ogni comunità vive su un solo relay. Il relay conserva i messaggi e decide chi può leggere e pubblicare.",
   "cmSetHowJoin": "Quando entri in una comunità, il suo relay viene aggiunto per te. Se lasci tutte le sue comunità, sparisce.",

@@ -2318,6 +2318,7 @@ class TranslationsZh extends Translations {
 	@override String get cmGetYakiHonne => '获取 YakiHonne';
 	@override String get cmPacksAndOrbits => '合集与中继轨道';
 	@override String get cmTour => '与志趣相投的人群聊。圆点表示有新消息。';
+	@override String get cmNewDesc => '与志趣相投的人一起群聊、发帖和参加活动。';
 	@override String get cmSetHowTitle => '社区中继如何运作';
 	@override String get cmSetHowHome => '每个社区都在一个中继上。中继保存社区的消息，并决定谁可以阅读和发布。';
 	@override String get cmSetHowJoin => '加入社区时，它的中继会自动添加。离开该中继上的所有社区后，它会自动移除。';
@@ -4969,6 +4970,7 @@ extension on TranslationsZh {
 			'cmGetYakiHonne' => '获取 YakiHonne',
 			'cmPacksAndOrbits' => '合集与中继轨道',
 			'cmTour' => '与志趣相投的人群聊。圆点表示有新消息。',
+			'cmNewDesc' => '与志趣相投的人一起群聊、发帖和参加活动。',
 			'cmSetHowTitle' => '社区中继如何运作',
 			'cmSetHowHome' => '每个社区都在一个中继上。中继保存社区的消息，并决定谁可以阅读和发布。',
 			'cmSetHowJoin' => '加入社区时，它的中继会自动添加。离开该中继上的所有社区后，它会自动移除。',
@@ -5249,13 +5251,13 @@ extension on TranslationsZh {
 			'rsBrowseSearch' => '浏览搜索中继',
 			'rsWaiting' => '等待保存',
 			'rsNotConnected' => '未连接',
-			'rsChecking' => '正在检查',
 			_ => null,
 		};
 	}
 
 	dynamic _flatMapFunction$5(String path) {
 		return switch (path) {
+			'rsChecking' => '正在检查',
 			'rsReadAndWrite' => '读写',
 			'rsWillAdd' => '将添加',
 			'rsWillRemove' => '将移除',

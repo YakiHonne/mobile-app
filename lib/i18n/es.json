@@ -2278,6 +2278,7 @@
   "cmGetYakiHonne": "Obtén YakiHonne",
   "cmPacksAndOrbits": "Paquetes y órbitas de relés",
   "cmTour": "Chats de grupo con personas que comparten tus intereses. Un punto indica mensajes nuevos.",
+  "cmNewDesc": "Chats de grupo, hilos y eventos con personas que comparten tus intereses.",
   "cmSetHowTitle": "Cómo funcionan los relés de comunidades",
   "cmSetHowHome": "Cada comunidad vive en un solo relé. El relé guarda sus mensajes y decide quién puede leer y publicar.",
   "cmSetHowJoin": "Al unirte a una comunidad, su relé se añade solo. Si sales de todas sus comunidades, desaparece.",

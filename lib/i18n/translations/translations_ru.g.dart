@@ -2318,6 +2318,7 @@ class TranslationsRu extends Translations {
 	@override String get cmGetYakiHonne => 'Получить YakiHonne';
 	@override String get cmPacksAndOrbits => 'Наборы и орбиты релеев';
 	@override String get cmTour => 'Групповые чаты с людьми, у которых те же интересы. Точка означает новые сообщения.';
+	@override String get cmNewDesc => 'Групповые чаты, темы и события с людьми, у которых те же интересы.';
 	@override String get cmSetHowTitle => 'Как работают релеи сообществ';
 	@override String get cmSetHowHome => 'Каждое сообщество живёт на одном релее. Релей хранит сообщения и решает, кто может читать и писать.';
 	@override String get cmSetHowJoin => 'Когда вы вступаете в сообщество, его релей добавляется сам. Выйдете из всех его сообществ — он исчезнет.';
@@ -4969,6 +4970,7 @@ extension on TranslationsRu {
 			'cmGetYakiHonne' => 'Получить YakiHonne',
 			'cmPacksAndOrbits' => 'Наборы и орбиты релеев',
 			'cmTour' => 'Групповые чаты с людьми, у которых те же интересы. Точка означает новые сообщения.',
+			'cmNewDesc' => 'Групповые чаты, темы и события с людьми, у которых те же интересы.',
 			'cmSetHowTitle' => 'Как работают релеи сообществ',
 			'cmSetHowHome' => 'Каждое сообщество живёт на одном релее. Релей хранит сообщения и решает, кто может читать и писать.',
 			'cmSetHowJoin' => 'Когда вы вступаете в сообщество, его релей добавляется сам. Выйдете из всех его сообществ — он исчезнет.',
@@ -5249,13 +5251,13 @@ extension on TranslationsRu {
 			'rsBrowseSearch' => 'Поисковые релеи',
 			'rsWaiting' => 'Ожидают сохранения',
 			'rsNotConnected' => 'Не подключено',
-			'rsChecking' => 'Проверка',
 			_ => null,
 		};
 	}
 
 	dynamic _flatMapFunction$5(String path) {
 		return switch (path) {
+			'rsChecking' => 'Проверка',
 			'rsReadAndWrite' => 'Чтение и запись',
 			'rsWillAdd' => 'Будет добавлен',
 			'rsWillRemove' => 'Будет удалён',

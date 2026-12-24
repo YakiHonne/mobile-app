@@ -2278,6 +2278,7 @@
   "cmGetYakiHonne": "Get YakiHonne",
   "cmPacksAndOrbits": "Packs and relay orbits",
   "cmTour": "Group chats with people who share your interests. A dot means there are new messages.",
+  "cmNewDesc": "Group chats, threads and events with people who share your interests.",
   "cmSetHowTitle": "How community relays work",
   "cmSetHowHome": "Every community lives on one relay. The relay keeps its messages and decides who can read and post.",
   "cmSetHowJoin": "When you join a community, its relay is added for you. Leave all its communities and it goes away.",

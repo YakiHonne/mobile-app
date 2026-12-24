@@ -6878,6 +6878,9 @@ class Translations implements BaseTranslations<AppLocale, Translations> {
 	/// en: 'Group chats with people who share your interests. A dot means there are new messages.'
 	String get cmTour => 'Group chats with people who share your interests. A dot means there are new messages.';
 
+	/// en: 'Group chats, threads and events with people who share your interests.'
+	String get cmNewDesc => 'Group chats, threads and events with people who share your interests.';
+
 	/// en: 'How community relays work'
 	String get cmSetHowTitle => 'How community relays work';
 
@@ -10186,6 +10189,7 @@ extension on Translations {
 			'cmGetYakiHonne' => 'Get YakiHonne',
 			'cmPacksAndOrbits' => 'Packs and relay orbits',
 			'cmTour' => 'Group chats with people who share your interests. A dot means there are new messages.',
+			'cmNewDesc' => 'Group chats, threads and events with people who share your interests.',
 			'cmSetHowTitle' => 'How community relays work',
 			'cmSetHowHome' => 'Every community lives on one relay. The relay keeps its messages and decides who can read and post.',
 			'cmSetHowJoin' => 'When you join a community, its relay is added for you. Leave all its communities and it goes away.',
@@ -10466,13 +10470,13 @@ extension on Translations {
 			'rsBrowseSearch' => 'Browse search relays',
 			'rsWaiting' => 'Waiting to be saved',
 			'rsNotConnected' => 'Not connected',
-			'rsChecking' => 'Checking',
 			_ => null,
 		};
 	}
 
 	dynamic _flatMapFunction$5(String path) {
 		return switch (path) {
+			'rsChecking' => 'Checking',
 			'rsReadAndWrite' => 'Read and write',
 			'rsWillAdd' => 'Will be added',
 			'rsWillRemove' => 'Will be removed',

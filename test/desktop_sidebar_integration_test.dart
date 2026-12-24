@@ -244,6 +244,39 @@ void main() {
     );
     expect(tester.takeException(), isNull);
   });
+  testWidgets('the intro lists communities, stays narrow and fits large text',
+      (tester) async {
+    themeCubit = _Theme();
+    tester.view.devicePixelRatio = 1;
+    addTearDown(tester.view.reset);
+    for (final (size, scale) in [
+      (const Size(1024, 1366), 1.0),
+      (const Size(320, 568), 1.0),
+      (const Size(320, 568), 2.0),
+    ]) {
+      tester.view.physicalSize = size;
+      await tester.pumpWidget(TranslationProvider(
+        child: MaterialApp(
+          home: Scaffold(
+            body: MediaQuery(
+              data: MediaQueryData(
+                size: size,
+                textScaler: TextScaler.linear(scale),
+              ),
+              child: const NewFeaturesIntro(),
+            ),
+          ),
+        ),
+      ));
+      expect(find.text('Communities'), findsOneWidget);
+      expect(find.text('Redesigned navigation'), findsNothing);
+      expect(
+        tester.getSize(find.widgetWithText(TextButton, 'Take the tour')).width,
+        lessThanOrEqualTo(420),
+      );
+      expect(tester.takeException(), isNull);
+    }
+  });
   testWidgets('signed-in More exposes account destinations', (tester) async {
     final main = _Main();
     final dms = _Dms();

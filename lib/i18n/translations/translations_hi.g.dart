@@ -2318,6 +2318,7 @@ class TranslationsHi extends Translations {
 	@override String get cmGetYakiHonne => 'YakiHonne पाएँ';
 	@override String get cmPacksAndOrbits => 'पैक और रिले ऑर्बिट';
 	@override String get cmTour => 'आपकी रुचियों वाले लोगों के साथ समूह चैट। बिंदु का मतलब है नए संदेश।';
+	@override String get cmNewDesc => 'आपकी रुचियों वाले लोगों के साथ समूह चैट, थ्रेड और इवेंट।';
 	@override String get cmSetHowTitle => 'समुदाय रिले कैसे काम करते हैं';
 	@override String get cmSetHowHome => 'हर समुदाय एक ही रिले पर रहता है। रिले उसके संदेश रखता है और तय करता है कि कौन पढ़ और पोस्ट कर सकता है।';
 	@override String get cmSetHowJoin => 'किसी समुदाय से जुड़ने पर उसका रिले अपने आप जुड़ जाता है। उसके सभी समुदाय छोड़ने पर वह हट जाता है।';
@@ -4969,6 +4970,7 @@ extension on TranslationsHi {
 			'cmGetYakiHonne' => 'YakiHonne पाएँ',
 			'cmPacksAndOrbits' => 'पैक और रिले ऑर्बिट',
 			'cmTour' => 'आपकी रुचियों वाले लोगों के साथ समूह चैट। बिंदु का मतलब है नए संदेश।',
+			'cmNewDesc' => 'आपकी रुचियों वाले लोगों के साथ समूह चैट, थ्रेड और इवेंट।',
 			'cmSetHowTitle' => 'समुदाय रिले कैसे काम करते हैं',
 			'cmSetHowHome' => 'हर समुदाय एक ही रिले पर रहता है। रिले उसके संदेश रखता है और तय करता है कि कौन पढ़ और पोस्ट कर सकता है।',
 			'cmSetHowJoin' => 'किसी समुदाय से जुड़ने पर उसका रिले अपने आप जुड़ जाता है। उसके सभी समुदाय छोड़ने पर वह हट जाता है।',
@@ -5249,13 +5251,13 @@ extension on TranslationsHi {
 			'rsBrowseSearch' => 'खोज रिले देखें',
 			'rsWaiting' => 'सेव होना बाकी है',
 			'rsNotConnected' => 'कनेक्टेड नहीं',
-			'rsChecking' => 'जाँच हो रही है',
 			_ => null,
 		};
 	}
 
 	dynamic _flatMapFunction$5(String path) {
 		return switch (path) {
+			'rsChecking' => 'जाँच हो रही है',
 			'rsReadAndWrite' => 'पढ़ें और लिखें',
 			'rsWillAdd' => 'जोड़ा जाएगा',
 			'rsWillRemove' => 'हटाया जाएगा',

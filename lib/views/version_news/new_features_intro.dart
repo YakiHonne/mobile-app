@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:lucide_icons_flutter/lucide_icons.dart';
 
 import '../../utils/utils.dart';
 import '../main_view/widgets/feature_tour.dart';
@@ -11,20 +12,24 @@ import '../widgets/fluid_blur_container.dart';
 class NewFeaturesIntro extends StatelessWidget {
   const NewFeaturesIntro({super.key});
 
+  static const double _maxWidth = 420;
+
   @override
   Widget build(BuildContext context) {
     final features = [
+      (LucideIcons.users, context.t.cmTitle, context.t.cmNewDesc),
       (FeatureIcons.ai, context.t.aiToolsTitle, context.t.aiToolsDesc),
       (
         FeatureIcons.appearance,
         context.t.fluidModeTitle,
         context.t.fluidModeDesc
       ),
-      (
-        FeatureIcons.home,
-        context.t.redesignedNavTitle,
-        context.t.redesignedNavDesc
-      ),
+      if (!isDesktopPlatform)
+        (
+          FeatureIcons.home,
+          context.t.redesignedNavTitle,
+          context.t.redesignedNavDesc
+        ),
     ];
 
     return Dialog(
@@ -32,61 +37,76 @@ class NewFeaturesIntro extends StatelessWidget {
       // The glass surface carries the shape and fill — keep the dialog bare.
       backgroundColor: kTransparent,
       elevation: 0,
-      child: Stack(
-        clipBehavior: Clip.none,
-        children: [
-          FluidBlurContainer(
-            sigma: 20,
-            borderRadius: kDefaultPadding,
-            backgroundAlpha: 1,
-            padding: const EdgeInsets.all(kDefaultPadding),
-            child: Column(
-              mainAxisSize: MainAxisSize.min,
-              crossAxisAlignment: CrossAxisAlignment.stretch,
-              children: [
-                Text(
-                  context.t.newInYakihonne,
-                  textAlign: TextAlign.center,
-                  style: Theme.of(context).textTheme.titleMedium!.copyWith(
-                        fontWeight: FontWeight.w700,
+      child: ConstrainedBox(
+        constraints: const BoxConstraints(maxWidth: _maxWidth),
+        child: Stack(
+          clipBehavior: Clip.none,
+          children: [
+            FluidBlurContainer(
+              sigma: 20,
+              borderRadius: kDefaultPadding,
+              backgroundAlpha: 1,
+              padding: const EdgeInsets.all(kDefaultPadding),
+              child: Column(
+                mainAxisSize: MainAxisSize.min,
+                crossAxisAlignment: CrossAxisAlignment.stretch,
+                children: [
+                  Text(
+                    context.t.newInYakihonne,
+                    textAlign: TextAlign.center,
+                    style: Theme.of(context).textTheme.titleMedium!.copyWith(
+                          fontWeight: FontWeight.w700,
+                        ),
+                  ),
+                  const SizedBox(height: kDefaultPadding),
+                  Flexible(
+                    child: SingleChildScrollView(
+                      child: Column(
+                        mainAxisSize: MainAxisSize.min,
+                        children: [
+                          for (final (icon, title, subtitle) in features)
+                            _FeatureRow(
+                              icon: icon,
+                              title: title,
+                              subtitle: subtitle,
+                            ),
+                        ],
                       ),
-                ),
-                const SizedBox(height: kDefaultPadding),
-                ...features.map(
-                  (f) => _FeatureRow(icon: f.$1, title: f.$2, subtitle: f.$3),
-                ),
-                const SizedBox(height: kDefaultPadding / 2),
-                // The caller starts the tour — this context dies on pop.
-                TextButton(
-                  onPressed: () => Navigator.of(context).pop(true),
-                  child: Text(context.t.takeTheTour),
-                ),
-                const SizedBox(height: kDefaultPadding / 2),
-                TextButton(
-                  onPressed: () {
-                    markFeatureTourSeen();
-                    Navigator.of(context).pop(false);
-                  },
-                  child: Text(context.t.maybeLater),
-                ),
-              ],
+                    ),
+                  ),
+                  const SizedBox(height: kDefaultPadding / 2),
+                  // The caller starts the tour — this context dies on pop.
+                  TextButton(
+                    onPressed: () => Navigator.of(context).pop(true),
+                    child: Text(context.t.takeTheTour),
+                  ),
+                  const SizedBox(height: kDefaultPadding / 2),
+                  TextButton(
+                    onPressed: () {
+                      markFeatureTourSeen();
+                      Navigator.of(context).pop(false);
+                    },
+                    child: Text(context.t.maybeLater),
+                  ),
+                ],
+              ),
             ),
-          ),
-          Positioned(
-            right: -12,
-            top: -12,
-            child: CustomIconButton(
-              onClicked: () {
-                markFeatureTourSeen();
-                Navigator.of(context).pop(false);
-              },
-              icon: FeatureIcons.closeRaw,
-              size: 15,
-              vd: -2,
-              backgroundColor: Theme.of(context).scaffoldBackgroundColor,
+            Positioned(
+              right: -12,
+              top: -12,
+              child: CustomIconButton(
+                onClicked: () {
+                  markFeatureTourSeen();
+                  Navigator.of(context).pop(false);
+                },
+                icon: FeatureIcons.closeRaw,
+                size: 15,
+                vd: -2,
+                backgroundColor: Theme.of(context).scaffoldBackgroundColor,
+              ),
             ),
-          ),
-        ],
+          ],
+        ),
       ),
     );
   }

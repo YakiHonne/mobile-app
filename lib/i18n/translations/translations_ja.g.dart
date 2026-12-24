@@ -2318,6 +2318,7 @@ class TranslationsJa extends Translations {
 	@override String get cmGetYakiHonne => 'YakiHonneを入手';
 	@override String get cmPacksAndOrbits => 'パックとリレーオービット';
 	@override String get cmTour => '同じ興味を持つ人たちとのグループチャット。点は新着メッセージを示します。';
+	@override String get cmNewDesc => '同じ興味を持つ人たちとのグループチャット、スレッド、イベント。';
 	@override String get cmSetHowTitle => 'コミュニティリレーの仕組み';
 	@override String get cmSetHowHome => '各コミュニティは1つのリレーにあります。リレーはメッセージを保存し、誰が読めて投稿できるかを決めます。';
 	@override String get cmSetHowJoin => 'コミュニティに参加すると、そのリレーが自動で追加されます。そのリレーのコミュニティをすべて退出すると削除されます。';
@@ -4969,6 +4970,7 @@ extension on TranslationsJa {
 			'cmGetYakiHonne' => 'YakiHonneを入手',
 			'cmPacksAndOrbits' => 'パックとリレーオービット',
 			'cmTour' => '同じ興味を持つ人たちとのグループチャット。点は新着メッセージを示します。',
+			'cmNewDesc' => '同じ興味を持つ人たちとのグループチャット、スレッド、イベント。',
 			'cmSetHowTitle' => 'コミュニティリレーの仕組み',
 			'cmSetHowHome' => '各コミュニティは1つのリレーにあります。リレーはメッセージを保存し、誰が読めて投稿できるかを決めます。',
 			'cmSetHowJoin' => 'コミュニティに参加すると、そのリレーが自動で追加されます。そのリレーのコミュニティをすべて退出すると削除されます。',
@@ -5249,13 +5251,13 @@ extension on TranslationsJa {
 			'rsBrowseSearch' => '検索リレーを探す',
 			'rsWaiting' => '保存待ち',
 			'rsNotConnected' => '未接続',
-			'rsChecking' => '確認中',
 			_ => null,
 		};
 	}
 
 	dynamic _flatMapFunction$5(String path) {
 		return switch (path) {
+			'rsChecking' => '確認中',
 			'rsReadAndWrite' => '読み書き',
 			'rsWillAdd' => '追加予定',
 			'rsWillRemove' => '削除予定',

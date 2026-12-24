@@ -2318,6 +2318,7 @@ class TranslationsEs extends Translations {
 	@override String get cmGetYakiHonne => 'Obtén YakiHonne';
 	@override String get cmPacksAndOrbits => 'Paquetes y órbitas de relés';
 	@override String get cmTour => 'Chats de grupo con personas que comparten tus intereses. Un punto indica mensajes nuevos.';
+	@override String get cmNewDesc => 'Chats de grupo, hilos y eventos con personas que comparten tus intereses.';
 	@override String get cmSetHowTitle => 'Cómo funcionan los relés de comunidades';
 	@override String get cmSetHowHome => 'Cada comunidad vive en un solo relé. El relé guarda sus mensajes y decide quién puede leer y publicar.';
 	@override String get cmSetHowJoin => 'Al unirte a una comunidad, su relé se añade solo. Si sales de todas sus comunidades, desaparece.';
@@ -4969,6 +4970,7 @@ extension on TranslationsEs {
 			'cmGetYakiHonne' => 'Obtén YakiHonne',
 			'cmPacksAndOrbits' => 'Paquetes y órbitas de relés',
 			'cmTour' => 'Chats de grupo con personas que comparten tus intereses. Un punto indica mensajes nuevos.',
+			'cmNewDesc' => 'Chats de grupo, hilos y eventos con personas que comparten tus intereses.',
 			'cmSetHowTitle' => 'Cómo funcionan los relés de comunidades',
 			'cmSetHowHome' => 'Cada comunidad vive en un solo relé. El relé guarda sus mensajes y decide quién puede leer y publicar.',
 			'cmSetHowJoin' => 'Al unirte a una comunidad, su relé se añade solo. Si sales de todas sus comunidades, desaparece.',
@@ -5249,13 +5251,13 @@ extension on TranslationsEs {
 			'rsBrowseSearch' => 'Explorar relays de búsqueda',
 			'rsWaiting' => 'Pendiente de guardar',
 			'rsNotConnected' => 'Sin conexión',
-			'rsChecking' => 'Comprobando',
 			_ => null,
 		};
 	}
 
 	dynamic _flatMapFunction$5(String path) {
 		return switch (path) {
+			'rsChecking' => 'Comprobando',
 			'rsReadAndWrite' => 'Lectura y escritura',
 			'rsWillAdd' => 'Se añadirá',
 			'rsWillRemove' => 'Se eliminará',
