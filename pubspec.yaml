@@ -102,7 +102,7 @@ dependencies:
   nostr_core_enhanced:
     git:
       url: https://github.com/YakiHonne/nostr_core_enhanced.git
-      ref: 0fbcccce2ea7e37b80aae4bc6d1ca29752aa3c08
+      ref: 9cdb7e0ef7ceb47d172b4a1770f5ce925b094765
   numeral: ^3.0.0
   open_filex: ^4.7.0
   override_text_scale_factor: ^1.0.2
