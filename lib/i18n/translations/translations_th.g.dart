@@ -2582,6 +2582,11 @@ class TranslationsTh extends Translations {
 	@override String cmMoveNotThere({required Object relay}) => 'ไม่พบชุมชนนี้บน ${relay} ไม่มีอะไรเปลี่ยนแปลง';
 	@override String cmMoveSwitched({required Object relay}) => 'คุณเปลี่ยนไปใช้ ${relay} แล้ว';
 	@override String get cmMoveNotSaved => 'เปลี่ยนแล้ว รายการของคุณจะถูกบันทึกเมื่อรีเลย์ของคุณตอบสนอง';
+	@override String get unpaidNotes => 'โน้ตที่ยังไม่ได้ชำระ';
+	@override String get noUnpaidNotes => 'คุณไม่มีโน้ตที่ยังไม่ได้ชำระ';
+	@override String get yourNumbers => 'ตัวเลขของคุณ';
+	@override String get unfinished => 'ยังไม่เสร็จ';
+	@override String get picture => 'รูปภาพ';
 }
 
 /// The flat map containing all translations for locale <th>.
@@ -5167,6 +5172,11 @@ extension on TranslationsTh {
 			'cmMoveNotThere' => ({required Object relay}) => 'ไม่พบชุมชนนี้บน ${relay} ไม่มีอะไรเปลี่ยนแปลง',
 			'cmMoveSwitched' => ({required Object relay}) => 'คุณเปลี่ยนไปใช้ ${relay} แล้ว',
 			'cmMoveNotSaved' => 'เปลี่ยนแล้ว รายการของคุณจะถูกบันทึกเมื่อรีเลย์ของคุณตอบสนอง',
+			'unpaidNotes' => 'โน้ตที่ยังไม่ได้ชำระ',
+			'noUnpaidNotes' => 'คุณไม่มีโน้ตที่ยังไม่ได้ชำระ',
+			'yourNumbers' => 'ตัวเลขของคุณ',
+			'unfinished' => 'ยังไม่เสร็จ',
+			'picture' => 'รูปภาพ',
 			_ => null,
 		};
 	}

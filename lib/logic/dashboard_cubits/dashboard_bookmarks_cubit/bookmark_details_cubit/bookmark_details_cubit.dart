@@ -68,6 +68,8 @@ class BookmarkDetailsCubit extends Cubit<BookmarkDetailsState> {
   late StreamSubscription bookmarksListsSubcription;
   late StreamSubscription muteListSubscription;
   List<dynamic> globalContent = <dynamic>[];
+  static const _loadingLimit = Duration(seconds: 10);
+  Timer? _loadingTimer;
 
   void getBookmarks() {
     final String requestId = NostrFunctionsRepository.getBookmarks(
@@ -91,14 +93,27 @@ class BookmarkDetailsCubit extends Cubit<BookmarkDetailsState> {
     );
 
     if (requestId.isEmpty) {
-      if (!isClosed) {
-        emit(
-          state.copyWith(
-            content: <dynamic>[],
-          ),
-        );
-      }
+      _showTagsAndLinks();
+    } else {
+      _loadingTimer?.cancel();
+      _loadingTimer = Timer(_loadingLimit, () {
+        if (state.isLoading) {
+          _showTagsAndLinks();
+        }
+      });
     }
+  }
+
+  void _showTagsAndLinks() {
+    if (isClosed) {
+      return;
+    }
+
+    globalContent = [
+      ...state.bookmarkListModel.bookmarkedTags,
+      ...state.bookmarkListModel.bookmarkedUrls,
+    ];
+    emit(state.copyWith(content: globalContent, isLoading: false));
   }
 
   void filterBookmarksByType(String bookmarkType) {
@@ -176,6 +191,7 @@ class BookmarkDetailsCubit extends Cubit<BookmarkDetailsState> {
 
   @override
   Future<void> close() {
+    _loadingTimer?.cancel();
     bookmarksListsSubcription.cancel();
     muteListSubscription.cancel();
     return super.close();

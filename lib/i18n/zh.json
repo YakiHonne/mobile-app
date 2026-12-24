@@ -2541,5 +2541,10 @@
   "cmMoveWarning": "它也可能是由其他人运营的副本。仅在信任时切换。",
   "cmMoveNotThere": "在 {{relay}} 上未找到该社区。未做任何更改。",
   "cmMoveSwitched": "已切换到 {{relay}}",
-  "cmMoveNotSaved": "已切换。你的中继响应后将保存列表。"
+  "cmMoveNotSaved": "已切换。你的中继响应后将保存列表。",
+  "unpaidNotes": "未付款的笔记",
+  "noUnpaidNotes": "你没有未付款的笔记。",
+  "yourNumbers": "你的数据",
+  "unfinished": "未完成",
+  "picture": "图片"
 }

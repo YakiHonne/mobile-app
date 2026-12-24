@@ -436,29 +436,41 @@ class ToolContainer extends StatelessWidget {
     );
   }
 
-  void onView(BuildContext context) {
-    final url = appSmartWidget?.url ?? tool.getAppUrl() ?? '';
-
-    if (url.isNotEmpty) {
-      openApp(
-        context: context,
-        url: url,
-        app: appSmartWidget,
-        title: tool.title,
-        onCustomDataAdded: (data) {
-          onContentAdded(data);
-          YNavigator.pop(context);
-        },
-      );
-    } else {
-      YNavigator.pushPage(
+  void onView(BuildContext context) => openSmartWidgetTool(
         context,
-        (context) => SmartWidgetChecker(
-          swm: tool,
-          naddr: tool.getScheme(),
-          viewMode: true,
-        ),
+        tool: tool,
+        app: appSmartWidget,
+        onContentAdded: onContentAdded,
       );
-    }
+}
+
+void openSmartWidgetTool(
+  BuildContext context, {
+  required SmartWidget tool,
+  AppSmartWidget? app,
+  Function(String)? onContentAdded,
+}) {
+  final url = app?.url ?? tool.getAppUrl() ?? '';
+
+  if (url.isNotEmpty) {
+    openApp(
+      context: context,
+      url: url,
+      app: app,
+      title: tool.title,
+      onCustomDataAdded: (data) {
+        onContentAdded?.call(data);
+        YNavigator.pop(context);
+      },
+    );
+  } else {
+    YNavigator.pushPage(
+      context,
+      (context) => SmartWidgetChecker(
+        swm: tool,
+        naddr: tool.getScheme(),
+        viewMode: true,
+      ),
+    );
   }
 }

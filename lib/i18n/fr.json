@@ -2541,5 +2541,10 @@
   "cmMoveWarning": "Il peut aussi s'agir d'une copie gérée par d'autres personnes. Changez seulement si vous lui faites confiance.",
   "cmMoveNotThere": "La communauté est introuvable sur {{relay}}. Rien n'a été modifié.",
   "cmMoveSwitched": "Vous êtes passé à {{relay}}",
-  "cmMoveNotSaved": "Changement effectué. Votre liste sera enregistrée quand vos relais répondront."
+  "cmMoveNotSaved": "Changement effectué. Votre liste sera enregistrée quand vos relais répondront.",
+  "unpaidNotes": "Notes impayées",
+  "noUnpaidNotes": "Vous n'avez aucune note impayée.",
+  "yourNumbers": "Vos chiffres",
+  "unfinished": "Non terminés",
+  "picture": "image"
 }

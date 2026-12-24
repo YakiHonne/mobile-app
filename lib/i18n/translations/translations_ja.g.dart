@@ -2582,6 +2582,11 @@ class TranslationsJa extends Translations {
 	@override String cmMoveNotThere({required Object relay}) => '${relay}にコミュニティが見つかりませんでした。何も変更されていません。';
 	@override String cmMoveSwitched({required Object relay}) => '${relay}に切り替えました';
 	@override String get cmMoveNotSaved => '切り替えました。リレーが応答したらリストが保存されます。';
+	@override String get unpaidNotes => '未払いのノート';
+	@override String get noUnpaidNotes => '未払いのノートはありません。';
+	@override String get yourNumbers => 'あなたの数字';
+	@override String get unfinished => '未完成';
+	@override String get picture => '画像';
 }
 
 /// The flat map containing all translations for locale <ja>.
@@ -5167,6 +5172,11 @@ extension on TranslationsJa {
 			'cmMoveNotThere' => ({required Object relay}) => '${relay}にコミュニティが見つかりませんでした。何も変更されていません。',
 			'cmMoveSwitched' => ({required Object relay}) => '${relay}に切り替えました',
 			'cmMoveNotSaved' => '切り替えました。リレーが応答したらリストが保存されます。',
+			'unpaidNotes' => '未払いのノート',
+			'noUnpaidNotes' => '未払いのノートはありません。',
+			'yourNumbers' => 'あなたの数字',
+			'unfinished' => '未完成',
+			'picture' => '画像',
 			_ => null,
 		};
 	}

@@ -2582,6 +2582,11 @@ class TranslationsIt extends Translations {
 	@override String cmMoveNotThere({required Object relay}) => 'La comunità non è stata trovata su ${relay}. Non è cambiato nulla.';
 	@override String cmMoveSwitched({required Object relay}) => 'Sei passato a ${relay}';
 	@override String get cmMoveNotSaved => 'Cambio effettuato. Il tuo elenco verrà salvato quando i tuoi relay risponderanno.';
+	@override String get unpaidNotes => 'Note non pagate';
+	@override String get noUnpaidNotes => 'Non hai note non pagate.';
+	@override String get yourNumbers => 'I tuoi numeri';
+	@override String get unfinished => 'Da completare';
+	@override String get picture => 'immagine';
 }
 
 /// The flat map containing all translations for locale <it>.
@@ -5167,6 +5172,11 @@ extension on TranslationsIt {
 			'cmMoveNotThere' => ({required Object relay}) => 'La comunità non è stata trovata su ${relay}. Non è cambiato nulla.',
 			'cmMoveSwitched' => ({required Object relay}) => 'Sei passato a ${relay}',
 			'cmMoveNotSaved' => 'Cambio effettuato. Il tuo elenco verrà salvato quando i tuoi relay risponderanno.',
+			'unpaidNotes' => 'Note non pagate',
+			'noUnpaidNotes' => 'Non hai note non pagate.',
+			'yourNumbers' => 'I tuoi numeri',
+			'unfinished' => 'Da completare',
+			'picture' => 'immagine',
 			_ => null,
 		};
 	}

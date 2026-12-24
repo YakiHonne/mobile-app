@@ -169,8 +169,6 @@ enum ExploreType { all, articles, videos, curations }
 
 enum RelayContentType { notes, articles, media, curations }
 
-enum DashboardType { home, content, scheduled, smart, bookmarks, interests, paidNotes }
-
 enum InterestStatus { add, delete, available }
 
 enum AppContentType { note, article, smartWidget, video, curation, picture }

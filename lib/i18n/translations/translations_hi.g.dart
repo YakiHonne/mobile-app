@@ -2582,6 +2582,11 @@ class TranslationsHi extends Translations {
 	@override String cmMoveNotThere({required Object relay}) => '${relay} पर यह समुदाय नहीं मिला। कुछ भी नहीं बदला गया।';
 	@override String cmMoveSwitched({required Object relay}) => 'अब आप ${relay} पर हैं';
 	@override String get cmMoveNotSaved => 'बदल दिया गया। आपके रिले के जवाब देने पर सूची सहेजी जाएगी।';
+	@override String get unpaidNotes => 'बिना भुगतान वाले नोट';
+	@override String get noUnpaidNotes => 'आपके पास बिना भुगतान वाला कोई नोट नहीं है।';
+	@override String get yourNumbers => 'आपके आँकड़े';
+	@override String get unfinished => 'अधूरे';
+	@override String get picture => 'चित्र';
 }
 
 /// The flat map containing all translations for locale <hi>.
@@ -5167,6 +5172,11 @@ extension on TranslationsHi {
 			'cmMoveNotThere' => ({required Object relay}) => '${relay} पर यह समुदाय नहीं मिला। कुछ भी नहीं बदला गया।',
 			'cmMoveSwitched' => ({required Object relay}) => 'अब आप ${relay} पर हैं',
 			'cmMoveNotSaved' => 'बदल दिया गया। आपके रिले के जवाब देने पर सूची सहेजी जाएगी।',
+			'unpaidNotes' => 'बिना भुगतान वाले नोट',
+			'noUnpaidNotes' => 'आपके पास बिना भुगतान वाला कोई नोट नहीं है।',
+			'yourNumbers' => 'आपके आँकड़े',
+			'unfinished' => 'अधूरे',
+			'picture' => 'चित्र',
 			_ => null,
 		};
 	}

@@ -2582,6 +2582,11 @@ class TranslationsAr extends Translations {
 	@override String cmMoveNotThere({required Object relay}) => 'لم يُعثر على المجتمع على ${relay}. لم يتغير شيء.';
 	@override String cmMoveSwitched({required Object relay}) => 'انتقلت إلى ${relay}';
 	@override String get cmMoveNotSaved => 'تم الانتقال. ستُحفظ قائمتك عندما تستجيب مرحلاتك.';
+	@override String get unpaidNotes => 'ملاحظات غير مدفوعة';
+	@override String get noUnpaidNotes => 'ليس لديك ملاحظات غير مدفوعة.';
+	@override String get yourNumbers => 'أرقامك';
+	@override String get unfinished => 'غير مكتملة';
+	@override String get picture => 'صورة';
 }
 
 /// The flat map containing all translations for locale <ar>.
@@ -5167,6 +5172,11 @@ extension on TranslationsAr {
 			'cmMoveNotThere' => ({required Object relay}) => 'لم يُعثر على المجتمع على ${relay}. لم يتغير شيء.',
 			'cmMoveSwitched' => ({required Object relay}) => 'انتقلت إلى ${relay}',
 			'cmMoveNotSaved' => 'تم الانتقال. ستُحفظ قائمتك عندما تستجيب مرحلاتك.',
+			'unpaidNotes' => 'ملاحظات غير مدفوعة',
+			'noUnpaidNotes' => 'ليس لديك ملاحظات غير مدفوعة.',
+			'yourNumbers' => 'أرقامك',
+			'unfinished' => 'غير مكتملة',
+			'picture' => 'صورة',
 			_ => null,
 		};
 	}

@@ -478,7 +478,7 @@ Update this as views are completed. "Done" means both the bottom inset AND any f
 | `threads_view` | ❌ pending | |
 | `search_view` | ✅ done | floating glass search bar + glass tab pill below it |
 | `curation_view` | ❌ pending | |
-| `dashboard_view` | ❌ pending | |
+| `dashboard_view` | ✅ done | overview plus one page per section, all built from `widgets/dashboard_layout.dart` rows |
 | `add_content_view` | ❌ pending | |
 | `add_bookmark_view` | ❌ pending | |
 | `polls_view` | ❌ pending | |

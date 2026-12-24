@@ -6,12 +6,16 @@ class DashboardHomeState extends Equatable {
   final List<DetailedNoteModel> popular;
   final List<Article> drafts;
   final List<BaseEventModel> latest;
+  final bool isLoading;
+  final bool isLoadingDrafts;
 
   const DashboardHomeState({
-    required this.stats,
-    required this.popular,
-    required this.drafts,
-    required this.latest,
+    this.stats = const {},
+    this.popular = const [],
+    this.drafts = const [],
+    this.latest = const [],
+    this.isLoading = true,
+    this.isLoadingDrafts = true,
   });
 
   @override
@@ -20,6 +24,8 @@ class DashboardHomeState extends Equatable {
         popular,
         drafts,
         latest,
+        isLoading,
+        isLoadingDrafts,
       ];
 
   DashboardHomeState copyWith({
@@ -27,12 +33,16 @@ class DashboardHomeState extends Equatable {
     List<DetailedNoteModel>? popular,
     List<Article>? drafts,
     List<BaseEventModel>? latest,
+    bool? isLoading,
+    bool? isLoadingDrafts,
   }) {
     return DashboardHomeState(
       stats: stats ?? this.stats,
       popular: popular ?? this.popular,
       drafts: drafts ?? this.drafts,
       latest: latest ?? this.latest,
+      isLoading: isLoading ?? this.isLoading,
+      isLoadingDrafts: isLoadingDrafts ?? this.isLoadingDrafts,
     );
   }
 }

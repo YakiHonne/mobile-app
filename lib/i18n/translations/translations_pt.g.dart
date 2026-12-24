@@ -2582,6 +2582,11 @@ class TranslationsPt extends Translations {
 	@override String cmMoveNotThere({required Object relay}) => 'A comunidade não foi encontrada em ${relay}. Nada foi alterado.';
 	@override String cmMoveSwitched({required Object relay}) => 'Você mudou para ${relay}';
 	@override String get cmMoveNotSaved => 'Mudança feita. A sua lista será salva quando os seus relays responderem.';
+	@override String get unpaidNotes => 'Notas não pagas';
+	@override String get noUnpaidNotes => 'Você não tem notas não pagas.';
+	@override String get yourNumbers => 'Seus números';
+	@override String get unfinished => 'Não concluídos';
+	@override String get picture => 'imagem';
 }
 
 /// The flat map containing all translations for locale <pt>.
@@ -5167,6 +5172,11 @@ extension on TranslationsPt {
 			'cmMoveNotThere' => ({required Object relay}) => 'A comunidade não foi encontrada em ${relay}. Nada foi alterado.',
 			'cmMoveSwitched' => ({required Object relay}) => 'Você mudou para ${relay}',
 			'cmMoveNotSaved' => 'Mudança feita. A sua lista será salva quando os seus relays responderem.',
+			'unpaidNotes' => 'Notas não pagas',
+			'noUnpaidNotes' => 'Você não tem notas não pagas.',
+			'yourNumbers' => 'Seus números',
+			'unfinished' => 'Não concluídos',
+			'picture' => 'imagem',
 			_ => null,
 		};
 	}

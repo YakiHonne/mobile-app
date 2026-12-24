@@ -1,29 +1,24 @@
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:flutter_spinkit/flutter_spinkit.dart';
-import 'package:flutter_staggered_grid_view/flutter_staggered_grid_view.dart';
+import 'package:lucide_icons_flutter/lucide_icons.dart';
 import 'package:nostr_core_enhanced/services/schedule_dvm_service.dart';
-import 'package:nostr_core_enhanced/utils/static_properties.dart';
-import 'package:responsive_framework/responsive_framework.dart';
 
 import '../../../../logic/dashboard_cubits/dashboard_scheduled_cubit/dashboard_scheduled_cubit.dart';
 import '../../../../models/detailed_note_model.dart';
 import '../../../../routes/navigator.dart';
 import '../../../../utils/utils.dart';
 import '../../../widgets/dotted_container.dart';
-import '../../../widgets/empty_list.dart';
-import '../../../widgets/fluid_scaffold.dart';
 import '../../../widgets/fluid_sheet.dart';
 import '../../../widgets/modal_sheet_container.dart';
 import '../../../widgets/parsed_content_display.dart';
-import '../home/dashboard_containers.dart';
+import '../../../widgets/pull_down_global_button.dart';
+import '../dashboard_items.dart';
+import '../dashboard_layout.dart';
 
 class ScheduledDashboard extends StatefulWidget {
   const ScheduledDashboard({super.key, this.isModal = false});
 
-  /// Rendered in a sheet rather than a FluidScaffold — no glass app bar to
-  /// clear, so the top inset is skipped.
   final bool isModal;
 
   @override
@@ -33,17 +28,100 @@ class ScheduledDashboard extends StatefulWidget {
 class _ScheduledDashboardState extends State<ScheduledDashboard> {
   @override
   void initState() {
-    context.read<DashboardScheduledCubit>().getScheduledNotes();
     super.initState();
+    context.read<DashboardScheduledCubit>().getScheduledNotes();
   }
 
-  void _showRescheduleDatePicker(BuildContext context, DvmPendingItem result) {
-    DateTime? selectedDate =
-        DateTime.fromMillisecondsSinceEpoch(result.scheduledAt * 1000);
+  @override
+  Widget build(BuildContext context) =>
+      BlocBuilder<DashboardScheduledCubit, DashboardScheduledState>(
+        builder: (context, state) {
+          final content = _content(context, state);
+
+          if (!widget.isModal) {
+            return DashboardPage(
+              title: context.t.scheduled.capitalizeFirst(),
+              slivers: [content],
+            );
+          }
+
+          return DraggableScrollableSheet(
+            initialChildSize: 0.7,
+            maxChildSize: 0.9,
+            snap: true,
+            snapSizes: const [0.7],
+            expand: false,
+            builder: (_, scrollController) => CustomScrollView(
+              controller: scrollController,
+              slivers: [
+                SliverPadding(
+                  padding:
+                      const EdgeInsets.symmetric(vertical: kDefaultPadding),
+                  sliver: content,
+                ),
+              ],
+            ),
+          );
+        },
+      );
+
+  Widget _content(BuildContext context, DashboardScheduledState state) {
+    if (state.notes.isNotEmpty) {
+      return DashboardSliverCard(
+        itemCount: state.notes.length,
+        itemBuilder: (_, index) => _ScheduledRow(note: state.notes[index]),
+      );
+    }
+
+    return state.isLoading
+        ? const DashboardLoading()
+        : DashboardEmpty(
+            title: context.t.noScheduledNotesFound,
+            description: context.t.noScheduledNotesFoundDesc,
+            icon: LucideIcons.calendar,
+          );
+  }
+}
+
+class _ScheduledRow extends StatelessWidget {
+  const _ScheduledRow({required this.note});
+
+  final DvmPendingItem note;
+
+  void _open(BuildContext context, DetailedNoteModel model) =>
+      showAppModalSheet(
+        context: context,
+        backgroundColor: Theme.of(context).scaffoldBackgroundColor,
+        builder: (_) => ParsedContentDisplay(
+          content: model.content,
+          emojis: model.emojis,
+        ),
+      );
+
+  void _delete(BuildContext context) => confirmDashboardDelete(
+        context,
+        type: context.t.note,
+        onDelete: () async {
+          final isDeleted = await context
+              .read<DashboardScheduledCubit>()
+              .deleteNote(note.jobId);
+
+          if (isDeleted && context.mounted) {
+            YNavigator.pop(context);
+          }
+        },
+      );
+
+  void _reschedule(BuildContext context) {
+    final now = DateTime.now();
+    final scheduled =
+        DateTime.fromMillisecondsSinceEpoch(note.scheduledAt * 1000);
+    var selected = scheduled.isBefore(now) ? now : scheduled;
+
     showCupertinoModalPopup(
       context: context,
-      builder: (_) => ModalSheetContainer(
-        height: MediaQuery.of(context).size.height * 0.4,
+      builder: (sheetContext) => ModalSheetContainer(
+        height: MediaQuery.sizeOf(context).height * 0.4,
         padding: const EdgeInsets.symmetric(horizontal: kDefaultPadding / 2),
         child: Column(
           children: [
@@ -56,12 +134,9 @@ class _ScheduledDashboardState extends State<ScheduledDashboard> {
             ),
             Expanded(
               child: CupertinoDatePicker(
-                initialDateTime: selectedDate,
-                minimumDate:
-                    DateTime.now().subtract(const Duration(seconds: 1)),
-                onDateTimeChanged: (value) {
-                  selectedDate = value;
-                },
+                initialDateTime: selected,
+                minimumDate: now.subtract(const Duration(seconds: 1)),
+                onDateTimeChanged: (value) => selected = value,
               ),
             ),
             SafeArea(
@@ -70,19 +145,15 @@ class _ScheduledDashboardState extends State<ScheduledDashboard> {
                 width: double.infinity,
                 child: TextButton(
                   onPressed: () async {
-                    if (selectedDate != null) {
-                      await context
-                          .read<DashboardScheduledCubit>()
-                          .rescheduleNote(result, selectedDate!);
+                    await context
+                        .read<DashboardScheduledCubit>()
+                        .rescheduleNote(note, selected);
 
-                      if (context.mounted) {
-                        Navigator.pop(context);
-                      }
+                    if (sheetContext.mounted) {
+                      Navigator.pop(sheetContext);
                     }
                   },
-                  child: Text(
-                    context.t.reschedule.capitalizeFirst(),
-                  ),
+                  child: Text(context.t.reschedule.capitalizeFirst()),
                 ),
               ),
             ),
@@ -94,161 +165,30 @@ class _ScheduledDashboardState extends State<ScheduledDashboard> {
 
   @override
   Widget build(BuildContext context) {
-    if (widget.isModal) {
-      return DraggableScrollableSheet(
-        initialChildSize: 0.7,
-        // minChildSize left at its 0.25 default: a downward drag runs well past
-        // the initial size, then the host sheet's drag-to-dismiss takes over,
-        // instead of jamming against a high floor.
-        maxChildSize: 0.9,
-        snap: true,
-        snapSizes: const [0.7],
-        expand: false,
-        builder: (context, scrollController) => _content(context,
-            scrollController: scrollController),
-      );
-    }
-
-    return _content(context);
-  }
-
-  Widget _content(BuildContext context, {ScrollController? scrollController}) {
-    final isTablet = ResponsiveBreakpoints.of(context).largerThan(MOBILE);
-
-    return BlocBuilder<DashboardScheduledCubit, DashboardScheduledState>(
-      builder: (context, state) {
-        if (state.isLoading) {
-          return _centered(
-            scrollController,
-            SpinKitCircle(
-              color: Theme.of(context).primaryColor,
-              size: 25,
-            ),
-          );
-        }
-
-        if (state.notes.isEmpty) {
-          return _centered(
-            scrollController,
-            EmptyList(
-              title: context.t.noScheduledNotesFound,
-              description: context.t.noScheduledNotesFoundDesc,
-              icon: FeatureIcons.calendar,
-            ),
-          );
-        }
-
-        return isTablet
-            ? _itemsGrid(state.notes, scrollController)
-            : _itemsList(state.notes, scrollController);
-      },
+    final model = DetailedNoteModel.fromEvent(
+      note.toPreviewEvent(currentSigner!.getPublicKey()),
     );
-  }
+    final cubit = context.read<DashboardScheduledCubit>();
 
-  /// In a drag sheet the placeholder has to sit in a scrollable, otherwise the
-  /// sheet has nothing to attach the drag gesture to.
-  Widget _centered(ScrollController? scrollController, Widget child) {
-    if (scrollController == null) {
-      return Center(child: child);
-    }
-
-    return LayoutBuilder(
-      builder: (context, constraints) => SingleChildScrollView(
-        controller: scrollController,
-        child: ConstrainedBox(
-          constraints: BoxConstraints(minHeight: constraints.maxHeight),
-          child: Center(child: child),
-        ),
+    return DashboardItemRow(
+      item: DashboardItem.of(model)!,
+      showStats: false,
+      date: dateFormat3.format(model.createdAt),
+      onTap: () => _open(context, model),
+      menu: PullDownGlobalButton(
+        model: model,
+        icon: LucideIcons.ellipsis,
+        iconColor: Theme.of(context).highlightColor,
+        iconSize: 20,
+        size: 32,
+        enableRepublish: true,
+        publishTitle: context.t.publish.capitalizeFirst(),
+        onRepublish: () => cubit.publishNote(note),
+        enableReschedule: true,
+        onReschedule: () => _reschedule(context),
+        enableDelete: true,
+        onDelete: () => _delete(context),
       ),
-    );
-  }
-
-  Widget _buildDashboardItem(BuildContext context, DvmPendingItem result) {
-    String? image;
-
-    final note = DetailedNoteModel.fromEvent(
-      result.toPreviewEvent(currentSigner!.getPublicKey()),
-    );
-
-    final content = note.content;
-    final id = note.id;
-    final isPaid = note.isPaid;
-    void onClick() {
-      showAppModalSheet(
-        context: context,
-        builder: (_) {
-          return ParsedContentDisplay(
-            content: content,
-            emojis: note.emojis,
-          );
-        },
-        backgroundColor: Theme.of(context).scaffoldBackgroundColor,
-      );
-    }
-
-    return DashboardContentContainer(
-      image: image,
-      id: id,
-      content: content,
-      kind: EventKind.TEXT_NOTE,
-      onClick: onClick,
-      createdAt: note.createdAt,
-      enableStats: false,
-      date: context.t.scheduledOn(date: dateFormat3.format(note.createdAt)),
-      item: note,
-      isPaid: isPaid,
-      isScheduled: true,
-      isHiddenType: true,
-      onPublish: () {
-        context.read<DashboardScheduledCubit>().publishNote(result);
-      },
-      onReschedule: () {
-        _showRescheduleDatePicker(context, result);
-      },
-      onDeleteItem: (id) async {
-        final isSuccessful = await context
-            .read<DashboardScheduledCubit>()
-            .deleteNote(result.jobId);
-
-        if (isSuccessful && context.mounted) {
-          YNavigator.pop(context);
-        }
-      },
-      onRefresh: () {},
-    );
-  }
-
-  ListView _itemsList(
-      List<DvmPendingItem> notes, ScrollController? scrollController) {
-    return ListView.separated(
-      controller: scrollController,
-      itemBuilder: (context, index) =>
-          _buildDashboardItem(context, notes[index]),
-      padding: EdgeInsets.symmetric(
-        vertical: kDefaultPadding +
-            (widget.isModal ? 0 : fluidScaffoldTopInset(context)),
-        horizontal: kDefaultPadding / 2,
-      ),
-      itemCount: notes.length,
-      separatorBuilder: (context, index) =>
-          const SizedBox(height: kDefaultPadding / 2),
-    );
-  }
-
-  MasonryGridView _itemsGrid(
-      List<DvmPendingItem> notes, ScrollController? scrollController) {
-    return MasonryGridView.count(
-      controller: scrollController,
-      crossAxisCount: 2,
-      crossAxisSpacing: kDefaultPadding / 2,
-      mainAxisSpacing: kDefaultPadding / 2,
-      itemCount: notes.length,
-      padding: const EdgeInsets.symmetric(
-        vertical: kDefaultPadding,
-        horizontal: kDefaultPadding / 2,
-      ),
-      itemBuilder: (context, index) =>
-          _buildDashboardItem(context, notes[index]),
     );
   }
 }

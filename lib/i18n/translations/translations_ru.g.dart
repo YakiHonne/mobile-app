@@ -2582,6 +2582,11 @@ class TranslationsRu extends Translations {
 	@override String cmMoveNotThere({required Object relay}) => 'Сообщество не найдено на ${relay}. Ничего не изменилось.';
 	@override String cmMoveSwitched({required Object relay}) => 'Вы перешли на ${relay}';
 	@override String get cmMoveNotSaved => 'Вы перешли. Список сохранится, когда ваши релеи ответят.';
+	@override String get unpaidNotes => 'Неоплаченные заметки';
+	@override String get noUnpaidNotes => 'У вас нет неоплаченных заметок.';
+	@override String get yourNumbers => 'Ваши показатели';
+	@override String get unfinished => 'Незавершённые';
+	@override String get picture => 'изображение';
 }
 
 /// The flat map containing all translations for locale <ru>.
@@ -5167,6 +5172,11 @@ extension on TranslationsRu {
 			'cmMoveNotThere' => ({required Object relay}) => 'Сообщество не найдено на ${relay}. Ничего не изменилось.',
 			'cmMoveSwitched' => ({required Object relay}) => 'Вы перешли на ${relay}',
 			'cmMoveNotSaved' => 'Вы перешли. Список сохранится, когда ваши релеи ответят.',
+			'unpaidNotes' => 'Неоплаченные заметки',
+			'noUnpaidNotes' => 'У вас нет неоплаченных заметок.',
+			'yourNumbers' => 'Ваши показатели',
+			'unfinished' => 'Незавершённые',
+			'picture' => 'изображение',
 			_ => null,
 		};
 	}

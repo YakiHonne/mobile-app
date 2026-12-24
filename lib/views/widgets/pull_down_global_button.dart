@@ -92,7 +92,10 @@ class PullDownGlobalButton extends StatelessWidget {
     this.customItems,
     this.useFluidMode = false,
     this.iconBackgroundColor,
+    this.icon = LucideIcons.ellipsisVertical,
   });
+
+  final IconData icon;
 
   final BaseEventModel? model;
   final BaseEventModel? altModel;
@@ -502,7 +505,7 @@ class PullDownGlobalButton extends StatelessWidget {
       },
       buttonBuilder: (context, showMenu) => AppIconButton(
         onClicked: showMenu,
-        icon: LucideIcons.ellipsisVertical,
+        icon: icon,
         iconColor: iconColor ?? Theme.of(context).primaryColorDark,
         iconSize: iconSize,
         backgroundColor: iconBackgroundColor,

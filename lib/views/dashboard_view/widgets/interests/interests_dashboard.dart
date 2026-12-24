@@ -1,161 +1,78 @@
 import 'package:flutter/material.dart';
-import 'package:flutter_hooks/flutter_hooks.dart';
 import 'package:lucide_icons_flutter/lucide_icons.dart';
 
 import '../../../../routes/navigator.dart';
 import '../../../../utils/utils.dart';
 import '../../../widgets/common_thumbnail.dart';
 import '../../../widgets/custom_icon_buttons.dart';
-import '../../../widgets/fluid_scaffold.dart';
 import '../../../widgets/manage_interests.dart';
+import '../dashboard_items.dart';
+import '../dashboard_layout.dart';
 
-class InterestsDashboard extends HookWidget {
+class InterestsDashboard extends StatelessWidget {
   const InterestsDashboard({super.key});
 
   @override
   Widget build(BuildContext context) {
-    const spacer = SliverToBoxAdapter(
-      child: SizedBox(
-        height: kDefaultPadding / 2,
-      ),
-    );
-
-    final emptyBox = SliverToBoxAdapter(
-      child: Container(
-        decoration: BoxDecoration(
-          borderRadius: BorderRadius.circular(kDefaultPadding / 2),
-          color: Theme.of(context).scaffoldBackgroundColor,
-          border: Border.all(
-            color: Theme.of(context).dividerColor,
-            width: 0.5,
-          ),
-        ),
-        padding: const EdgeInsets.all(kDefaultPadding),
-        child: Column(
-          children: [
-            Text(
-              context.t.getStartedNow.capitalize(),
-              style: Theme.of(context).textTheme.titleLarge!.copyWith(
-                    fontWeight: FontWeight.w800,
-                  ),
-            ),
-            const SizedBox(
-              height: kDefaultPadding,
-            ),
-            Text(
-              context.t.expandWorld.capitalize(),
-              style: Theme.of(context).textTheme.labelMedium!.copyWith(
-                    color: Theme.of(context).highlightColor,
-                  ),
-              textAlign: TextAlign.center,
-            ),
-            const SizedBox(
-              height: kDefaultPadding,
-            ),
-            TextButton.icon(
-              onPressed: () {
-                YNavigator.pushPage(
-                  context,
-                  (context) => ManageInterests(),
-                );
-              },
-              style: TextButton.styleFrom(
-                backgroundBuilder: (_, __, child) => child!,
-                visualDensity: VisualDensity.comfortable,
-              ),
-              label: Text(
-                context.t.addInterests.capitalize(),
-                style: Theme.of(context).textTheme.labelMedium!.copyWith(
-                      fontWeight: FontWeight.w600,
-                      color: kWhite,
-                    ),
-              ),
-              icon: const Icon(
-                LucideIcons.plus,
-                size: 15,
-              ),
-            ),
-          ],
-        ),
-      ),
-    );
+    void manage() => YNavigator.pushPage(context, (_) => ManageInterests());
 
     return StreamBuilder<List<String>>(
       stream: nostrRepository.interestsStream,
       initialData: nostrRepository.interests,
       builder: (context, snapshot) {
-        final hideData = snapshot.data == null || snapshot.data!.isEmpty;
+        final interests = snapshot.data ?? const [];
 
-        return Padding(
-          padding: const EdgeInsets.symmetric(horizontal: kDefaultPadding / 2),
-          child: CustomScrollView(
-            slivers: [
-              SliverToBoxAdapter(
-                child: SizedBox(height: fluidScaffoldTopInset(context)),
+        return DashboardPage(
+          title: context.t.interests.capitalizeFirst(),
+          actions: [
+            if (interests.isNotEmpty)
+              DashboardAction(
+                icon: LucideIcons.pencil,
+                tooltip: context.t.manageInterests.capitalizeFirst(),
+                onTap: manage,
               ),
-              spacer,
-              _interestsContainer(context, hideData),
-              spacer,
-              if (hideData)
-                emptyBox
-              else ...[
-                SliverList.separated(
-                  separatorBuilder: (context, index) => const SizedBox(
-                    height: kDefaultPadding / 2,
-                  ),
-                  itemBuilder: (context, index) {
-                    final interest = snapshot.data![index];
+          ],
+          slivers: [
+            if (interests.isEmpty)
+              DashboardEmpty(
+                title: context.t.getStartedNow.capitalizeFirst(),
+                description: context.t.expandWorld.capitalizeFirst(),
+                icon: LucideIcons.heart,
+                action: context.t.addInterests.capitalizeFirst(),
+                onAction: manage,
+              )
+            else
+              DashboardSliverCard(
+                itemCount: interests.length,
+                itemBuilder: (_, index) {
+                  final interest = interests[index];
 
-                    return DashboardInterestContainer(
-                      interest: interest,
-                    );
-                  },
-                  itemCount: snapshot.data!.length,
-                ),
-              ],
-            ],
-          ),
+                  return DashboardRow(
+                    leading: DashboardThumbnail(
+                      image: interestImage(interest),
+                      icon: LucideIcons.hash,
+                      letter: interest.characters.firstOrNull?.toUpperCase(),
+                    ),
+                    title: DashboardItemTitle(interest.capitalizeFirst()),
+                  );
+                },
+              ),
+          ],
         );
       },
     );
   }
+}
 
-  SliverToBoxAdapter _interestsContainer(BuildContext context, bool hideData) {
-    return SliverToBoxAdapter(
-      child: Row(
-        children: [
-          Expanded(
-            child: Text(
-              context.t.interests.capitalize(),
-              style: Theme.of(context).textTheme.headlineSmall!.copyWith(
-                    fontWeight: FontWeight.w800,
-                  ),
-            ),
-          ),
-          if (!hideData)
-            TextButton(
-              onPressed: () {
-                YNavigator.pushPage(
-                  context,
-                  (context) => ManageInterests(),
-                );
-              },
-              style: TextButton.styleFrom(
-                  backgroundBuilder: (_, __, child) => child!,
-                  backgroundColor: Theme.of(context).primaryColor,
-                  visualDensity: VisualDensity.comfortable),
-              child: Text(
-                context.t.manageInterests.capitalize(),
-                style: Theme.of(context).textTheme.labelMedium!.copyWith(
-                      fontWeight: FontWeight.w600,
-                      color: kWhite,
-                    ),
-              ),
-            ),
-        ],
-      ),
-    );
+String? interestImage(String interest) {
+  for (final topic in nostrRepository.topics) {
+    if (topic.topic.toLowerCase() == interest ||
+        topic.subTopics.any((e) => e.toLowerCase() == interest)) {
+      return topic.icon;
+    }
   }
+
+  return null;
 }
 
 class DashboardInterestContainer extends StatelessWidget {
@@ -179,7 +96,7 @@ class DashboardInterestContainer extends StatelessWidget {
         children: [
           Builder(
             builder: (context) {
-              final image = getImage();
+              final image = interestImage(interest);
 
               if (image != null) {
                 return CommonThumbnail(
@@ -258,18 +175,5 @@ class DashboardInterestContainer extends StatelessWidget {
         ],
       ),
     );
-  }
-
-  String? getImage() {
-    for (final topic in nostrRepository.topics) {
-      if (topic.topic.toLowerCase() == interest ||
-          topic.subTopics.any(
-            (e) => e.toLowerCase() == interest,
-          )) {
-        return topic.icon;
-      }
-    }
-
-    return null;
   }
 }

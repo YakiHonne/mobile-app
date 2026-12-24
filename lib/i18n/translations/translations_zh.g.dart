@@ -2582,6 +2582,11 @@ class TranslationsZh extends Translations {
 	@override String cmMoveNotThere({required Object relay}) => '在 ${relay} 上未找到该社区。未做任何更改。';
 	@override String cmMoveSwitched({required Object relay}) => '已切换到 ${relay}';
 	@override String get cmMoveNotSaved => '已切换。你的中继响应后将保存列表。';
+	@override String get unpaidNotes => '未付款的笔记';
+	@override String get noUnpaidNotes => '你没有未付款的笔记。';
+	@override String get yourNumbers => '你的数据';
+	@override String get unfinished => '未完成';
+	@override String get picture => '图片';
 }
 
 /// The flat map containing all translations for locale <zh>.
@@ -5167,6 +5172,11 @@ extension on TranslationsZh {
 			'cmMoveNotThere' => ({required Object relay}) => '在 ${relay} 上未找到该社区。未做任何更改。',
 			'cmMoveSwitched' => ({required Object relay}) => '已切换到 ${relay}',
 			'cmMoveNotSaved' => '已切换。你的中继响应后将保存列表。',
+			'unpaidNotes' => '未付款的笔记',
+			'noUnpaidNotes' => '你没有未付款的笔记。',
+			'yourNumbers' => '你的数据',
+			'unfinished' => '未完成',
+			'picture' => '图片',
 			_ => null,
 		};
 	}

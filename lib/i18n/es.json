@@ -2541,5 +2541,10 @@
   "cmMoveWarning": "También podría ser una copia gestionada por otras personas. Cambia solo si te fías.",
   "cmMoveNotThere": "No se encontró la comunidad en {{relay}}. No se ha cambiado nada.",
   "cmMoveSwitched": "Has cambiado a {{relay}}",
-  "cmMoveNotSaved": "Has cambiado. Tu lista se guardará cuando tus relés respondan."
+  "cmMoveNotSaved": "Has cambiado. Tu lista se guardará cuando tus relés respondan.",
+  "unpaidNotes": "Notas sin pagar",
+  "noUnpaidNotes": "No tienes notas sin pagar.",
+  "yourNumbers": "Tus números",
+  "unfinished": "Sin terminar",
+  "picture": "imagen"
 }

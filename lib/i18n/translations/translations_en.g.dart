@@ -7669,6 +7669,21 @@ class Translations implements BaseTranslations<AppLocale, Translations> {
 
 	/// en: 'You switched. Your list will be saved when your relays answer.'
 	String get cmMoveNotSaved => 'You switched. Your list will be saved when your relays answer.';
+
+	/// en: 'Unpaid notes'
+	String get unpaidNotes => 'Unpaid notes';
+
+	/// en: 'You have no unpaid notes.'
+	String get noUnpaidNotes => 'You have no unpaid notes.';
+
+	/// en: 'Your numbers'
+	String get yourNumbers => 'Your numbers';
+
+	/// en: 'Unfinished'
+	String get unfinished => 'Unfinished';
+
+	/// en: 'picture'
+	String get picture => 'picture';
 }
 
 /// The flat map containing all translations for locale <en>.
@@ -10254,6 +10269,11 @@ extension on Translations {
 			'cmMoveNotThere' => ({required Object relay}) => 'The community wasn\'t found on ${relay}. Nothing was changed.',
 			'cmMoveSwitched' => ({required Object relay}) => 'You switched to ${relay}',
 			'cmMoveNotSaved' => 'You switched. Your list will be saved when your relays answer.',
+			'unpaidNotes' => 'Unpaid notes',
+			'noUnpaidNotes' => 'You have no unpaid notes.',
+			'yourNumbers' => 'Your numbers',
+			'unfinished' => 'Unfinished',
+			'picture' => 'picture',
 			_ => null,
 		};
 	}

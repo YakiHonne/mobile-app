@@ -2541,5 +2541,10 @@
   "cmMoveWarning": "他の人が運営するコピーの可能性もあります。信頼できる場合のみ切り替えてください。",
   "cmMoveNotThere": "{{relay}}にコミュニティが見つかりませんでした。何も変更されていません。",
   "cmMoveSwitched": "{{relay}}に切り替えました",
-  "cmMoveNotSaved": "切り替えました。リレーが応答したらリストが保存されます。"
+  "cmMoveNotSaved": "切り替えました。リレーが応答したらリストが保存されます。",
+  "unpaidNotes": "未払いのノート",
+  "noUnpaidNotes": "未払いのノートはありません。",
+  "yourNumbers": "あなたの数字",
+  "unfinished": "未完成",
+  "picture": "画像"
 }

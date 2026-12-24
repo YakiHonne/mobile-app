@@ -2582,6 +2582,11 @@ class TranslationsFr extends Translations {
 	@override String cmMoveNotThere({required Object relay}) => 'La communauté est introuvable sur ${relay}. Rien n\'a été modifié.';
 	@override String cmMoveSwitched({required Object relay}) => 'Vous êtes passé à ${relay}';
 	@override String get cmMoveNotSaved => 'Changement effectué. Votre liste sera enregistrée quand vos relais répondront.';
+	@override String get unpaidNotes => 'Notes impayées';
+	@override String get noUnpaidNotes => 'Vous n\'avez aucune note impayée.';
+	@override String get yourNumbers => 'Vos chiffres';
+	@override String get unfinished => 'Non terminés';
+	@override String get picture => 'image';
 }
 
 /// The flat map containing all translations for locale <fr>.
@@ -5167,6 +5172,11 @@ extension on TranslationsFr {
 			'cmMoveNotThere' => ({required Object relay}) => 'La communauté est introuvable sur ${relay}. Rien n\'a été modifié.',
 			'cmMoveSwitched' => ({required Object relay}) => 'Vous êtes passé à ${relay}',
 			'cmMoveNotSaved' => 'Changement effectué. Votre liste sera enregistrée quand vos relais répondront.',
+			'unpaidNotes' => 'Notes impayées',
+			'noUnpaidNotes' => 'Vous n\'avez aucune note impayée.',
+			'yourNumbers' => 'Vos chiffres',
+			'unfinished' => 'Non terminés',
+			'picture' => 'image',
 			_ => null,
 		};
 	}

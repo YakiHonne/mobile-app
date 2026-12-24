@@ -1,5 +1,6 @@
 import 'package:equatable/equatable.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:nostr_core_enhanced/nostr/nostr.dart';
 import 'package:nostr_core_enhanced/utils/utils.dart';
 
 import '../../../models/article_model.dart';
@@ -16,175 +17,113 @@ import '../../../utils/utils.dart';
 part 'dashboard_content_state.dart';
 
 class DashboardContentCubit extends Cubit<DashboardContentState> {
-  DashboardContentCubit()
-      : super(
-          const DashboardContentState(
-            content: [],
-            savedTools: [],
-            isLoading: true,
-            updatingState: UpdatingState.success,
-            chosenRE: AppContentType.article,
-          ),
-        );
-
-  Future<void> getSmartWidgetsSavedTools() async {
-    emit(
-      state.copyWith(
-        isLoading: true,
-        updatingState: UpdatingState.success,
-      ),
-    );
-
-    final bookmark = nostrRepository.bookmarksLists[smartWidgetSavedTools];
-    if (bookmark != null && bookmark.bookmarkedReplaceableEvents.isNotEmpty) {
-      final sws = await NostrFunctionsRepository.getSmartWidgetBookmark(
-        bookmarksModel: bookmark,
-      );
-
-      emit(
-        state.copyWith(
-          isLoading: false,
-          savedTools: sws,
-          updatingState: UpdatingState.idle,
-        ),
-      );
-    } else {
-      emit(
-        state.copyWith(
-          isLoading: false,
-          savedTools: [],
-          updatingState: UpdatingState.idle,
-        ),
-      );
-    }
+  DashboardContentCubit(this.type) : super(const DashboardContentState()) {
+    load();
   }
 
-  Future<void> buildContent({
-    required AppContentType re,
-    required bool onAdd,
-    required bool isPublished,
-  }) async {
+  static const int _pageSize = 20;
+
+  final AppContentType type;
+  int _lastLoad = 0;
+
+  Future<void> load({bool isMore = false}) async {
+    final signer = currentSigner;
+
     if (isClosed) {
       return;
     }
-    if (onAdd && state.content.isEmpty) {
-      emit(state.copyWith(updatingState: UpdatingState.idle));
+
+    if (signer == null || (isMore && state.content.isEmpty)) {
+      emit(state.copyWith(isLoading: false, updatingState: UpdatingState.idle));
       return;
     }
-    if (!onAdd) {
-      if (!isClosed) {
-        emit(
-          state.copyWith(
-            chosenRE: re,
-            content: [],
-            isLoading: true,
-            updatingState: UpdatingState.success,
-          ),
-        );
-      }
-    } else {
-      if (!isClosed) {
-        emit(
-          state.copyWith(
-            chosenRE: re,
-            updatingState: UpdatingState.progress,
-          ),
-        );
-      }
-    }
 
-    final evs = await NostrFunctionsRepository.getEventsAsync(
-      kinds: [
-        if (re == AppContentType.article) ...[
-          if (isPublished) EventKind.LONG_FORM,
-          if (!isPublished) EventKind.LONG_FORM_DRAFT,
-        ],
-        if (re == AppContentType.curation) ...[
-          EventKind.CURATION_ARTICLES,
-          EventKind.CURATION_VIDEOS,
-        ],
-        if (re == AppContentType.video) ...[
-          EventKind.VIDEO_HORIZONTAL,
-          EventKind.VIDEO_VERTICAL,
-          EventKind.LEGACY_VIDEO_HORIZONTAL,
-          EventKind.LEGACY_VIDEO_VERTICAL,
-        ],
-        if (re == AppContentType.smartWidget) ...[
-          EventKind.SMART_WIDGET_ENH,
-        ],
-        if (re == AppContentType.note) ...[
-          EventKind.TEXT_NOTE,
-          EventKind.REPOST,
-        ],
-        if (re == AppContentType.picture) ...[
-          EventKind.PICTURE,
-        ],
-      ],
-      pubkeys: [currentSigner!.getPublicKey()],
-      limit: 20,
-      until:
-          onAdd ? state.content.last.createdAt.toSecondsSinceEpoch() - 1 : null,
+    final loadId = ++_lastLoad;
+    emit(
+      state.copyWith(
+        updatingState: isMore ? UpdatingState.progress : UpdatingState.success,
+      ),
     );
 
-    if (!isClosed) {
-      emit(
-        state.copyWith(
-          content: [
-            ...state.content,
-            ...evs.map(
-              (e) {
-                if (re == AppContentType.article) {
-                  return Article.fromEvent(
-                    e,
-                    isDraft: e.kind == EventKind.LONG_FORM_DRAFT,
-                  );
-                } else if (re == AppContentType.curation) {
-                  return Curation.fromEvent(e, '');
-                } else if (re == AppContentType.video) {
-                  return VideoModel.fromEvent(e);
-                } else if (re == AppContentType.smartWidget) {
-                  return SmartWidget.fromEvent(e);
-                } else if (re == AppContentType.picture) {
-                  return PictureModel.fromEvent(e);
-                } else {
-                  if (e.kind == EventKind.TEXT_NOTE) {
-                    return DetailedNoteModel.fromEvent(e);
-                  } else {
-                    return RepostModel.fromEvent(e);
-                  }
-                }
-              },
-            ),
-          ],
-          isLoading: false,
-          updatingState:
-              evs.isEmpty ? UpdatingState.idle : UpdatingState.success,
-        ),
+    List<Event> events = [];
+
+    try {
+      events = await NostrFunctionsRepository.getEventsAsync(
+        kinds: _kinds,
+        pubkeys: [signer.getPublicKey()],
+        limit: _pageSize,
+        until: isMore
+            ? state.content.last.createdAt.toSecondsSinceEpoch() - 1
+            : null,
       );
+    } catch (error, stack) {
+      lg.w('Dashboard could not load ${type.name}: $error\n$stack');
+    }
+
+    if (isClosed || loadId != _lastLoad) {
+      return;
+    }
+
+    emit(
+      state.copyWith(
+        content: [
+          if (isMore) ...state.content,
+          ...events.map(_tryModelOf).nonNulls,
+        ],
+        isLoading: false,
+        updatingState:
+            events.isEmpty ? UpdatingState.idle : UpdatingState.success,
+      ),
+    );
+  }
+
+  List<int> get _kinds => switch (type) {
+        AppContentType.article => [EventKind.LONG_FORM],
+        AppContentType.note => [EventKind.TEXT_NOTE, EventKind.REPOST],
+        AppContentType.curation => [
+            EventKind.CURATION_ARTICLES,
+            EventKind.CURATION_VIDEOS,
+          ],
+        AppContentType.video => [
+            EventKind.VIDEO_HORIZONTAL,
+            EventKind.VIDEO_VERTICAL,
+            EventKind.LEGACY_VIDEO_HORIZONTAL,
+            EventKind.LEGACY_VIDEO_VERTICAL,
+          ],
+        AppContentType.picture => [EventKind.PICTURE],
+        AppContentType.smartWidget => [EventKind.SMART_WIDGET_ENH],
+      };
+
+  BaseEventModel? _tryModelOf(Event event) {
+    try {
+      return _modelOf(event);
+    } catch (error) {
+      lg.w('Dashboard skipped event ${event.id}: $error');
+      return null;
     }
   }
 
-  Future<void> onDeleteContent(String id, {bool isNote = false}) async {
+  BaseEventModel _modelOf(Event event) => switch (type) {
+        AppContentType.article => Article.fromEvent(event),
+        AppContentType.curation => Curation.fromEvent(event, ''),
+        AppContentType.video => VideoModel.fromEvent(event),
+        AppContentType.picture => PictureModel.fromEvent(event),
+        AppContentType.smartWidget => SmartWidget.fromEvent(event),
+        AppContentType.note => event.kind == EventKind.TEXT_NOTE
+            ? DetailedNoteModel.fromEvent(event)
+            : RepostModel.fromEvent(event),
+      };
+
+  Future<void> onDeleteContent(String id) async {
     final cancel = BotToastUtils.showLoading();
-
-    bool isSuccessful = false;
-
-    if (isNote) {
-      isSuccessful = await notesEventsCubit.deleteNote(id);
-    } else {
-      isSuccessful = await NostrFunctionsRepository.deleteEvent(eventId: id);
-    }
+    final isSuccessful = type == AppContentType.note
+        ? await notesEventsCubit.deleteNote(id)
+        : await NostrFunctionsRepository.deleteEvent(eventId: id);
 
     if (isSuccessful) {
-      buildContent(
-        re: state.chosenRE,
-        onAdd: false,
-        isPublished: true,
-      );
+      load();
     } else {
-      BotToastUtils.showError(
-        t.errorDeletingContent.capitalizeFirst(),
-      );
+      BotToastUtils.showError(t.errorDeletingContent.capitalizeFirst());
     }
 
     cancel.call();

@@ -2541,5 +2541,10 @@
   "cmMoveWarning": "It could also be a copy run by other people. Switch only if you trust it.",
   "cmMoveNotThere": "The community wasn't found on {{relay}}. Nothing was changed.",
   "cmMoveSwitched": "You switched to {{relay}}",
-  "cmMoveNotSaved": "You switched. Your list will be saved when your relays answer."
+  "cmMoveNotSaved": "You switched. Your list will be saved when your relays answer.",
+  "unpaidNotes": "Unpaid notes",
+  "noUnpaidNotes": "You have no unpaid notes.",
+  "yourNumbers": "Your numbers",
+  "unfinished": "Unfinished",
+  "picture": "picture"
 }

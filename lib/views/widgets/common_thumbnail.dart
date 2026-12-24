@@ -28,8 +28,10 @@ class CommonThumbnail extends StatelessWidget {
     this.isPfp = false,
     this.fullResolution = false,
     this.backgroundColor,
+    this.errorPlaceholder,
   });
 
+  final Widget? errorPlaceholder;
   final String image;
   final String? memoryUrl;
   final String? assetUrl;
@@ -176,6 +178,10 @@ class CommonThumbnail extends StatelessWidget {
   }
 
   Widget _buildPlaceholder(PlaceholderType type) {
+    if (type == PlaceholderType.error && errorPlaceholder != null) {
+      return errorPlaceholder!;
+    }
+
     final effectiveHeight = _getEffectiveHeight();
     final placeholderWidget = _getPlaceholderWidget(type);
 
