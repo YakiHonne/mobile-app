@@ -1,3 +1,5 @@
+import 'dart:math' as math;
+
 import 'package:flutter/material.dart';
 import 'package:flutter_hooks/flutter_hooks.dart';
 import 'package:pull_to_refresh/pull_to_refresh.dart';
@@ -21,6 +23,11 @@ class CommunitiesView extends HookWidget {
     required this.scrollController,
     required this.barsVisible,
   });
+
+  static const double _maxContentWidth = 720;
+  static const double _maxTabsWidth = 400;
+  static const double _desktopTabsTop = kDefaultPadding / 1.25;
+  static const double _glassTabsPadding = 20;
 
   final ScrollController scrollController;
   final ValueNotifier<bool> barsVisible;
@@ -94,9 +101,17 @@ class CommunitiesView extends HookWidget {
 
     final theme = Theme.of(context);
     final mediaPadding = MediaQuery.paddingOf(context);
+    final width = MediaQuery.sizeOf(context).width;
     final side = ResponsiveBreakpoints.of(context).isMobile
         ? kDefaultPadding / 2
-        : 20.w;
+        : math.max(kDefaultPadding, (width - _maxContentWidth) / 2);
+    final tabs = SizedBox(
+      width: math.min(width * 0.8, _maxTabsWidth),
+      child: CommunityTabs(
+        controller: tabController,
+        labels: [context.t.cmYours, context.t.cmDiscover],
+      ),
+    );
 
     final list = Material(
       type: MaterialType.transparency,
@@ -104,14 +119,21 @@ class CommunitiesView extends HookWidget {
         controller: refreshController,
         header: const RefresherClassicHeader(),
         onRefresh: refresh,
+        showDesktopRefresh: false,
         child: CustomScrollView(
           controller: scrollController,
           slivers: [
-            if (isFluid())
+            if (isDesktopPlatform)
+              const SliverToBoxAdapter(
+                child: SizedBox(
+                  height: _desktopTabsTop + CommunityTabs.height,
+                ),
+              )
+            else if (isFluid())
               SliverToBoxAdapter(
                 child: SizedBox(height: mediaPadding.top + kToolbarHeight),
-              ),
-            if (!isFluid())
+              )
+            else
               SliverToBoxAdapter(
                 child: TabBar(
                   controller: tabController,
@@ -138,7 +160,7 @@ class CommunitiesView extends HookWidget {
             ),
             SliverToBoxAdapter(
               child: SizedBox(
-                height: isFluid()
+                height: isFluid() && !isDesktopPlatform
                     ? fluidBottomBarInset(
                         context,
                         above: CommunityTabs.height + kDefaultPadding,
@@ -151,6 +173,29 @@ class CommunitiesView extends HookWidget {
       ),
     );
 
+    if (isDesktopPlatform) {
+      return Stack(
+        children: [
+          Positioned.fill(child: list),
+          Positioned(
+            left: kDefaultPadding / 2,
+            right: kDefaultPadding / 2,
+            top: _desktopTabsTop - (isFluid() ? _glassTabsPadding : 0),
+            child: Row(
+              mainAxisAlignment: MainAxisAlignment.center,
+              spacing: kDefaultPadding / 2,
+              children: [
+                Flexible(child: tabs),
+                DesktopRefreshButton(
+                  controller: refreshController,
+                  compact: true,
+                ),
+              ],
+            ),
+          ),
+        ],
+      );
+    }
     if (!isFluid()) {
       return list;
     }
@@ -162,15 +207,7 @@ class CommunitiesView extends HookWidget {
           left: kDefaultPadding / 2,
           right: kDefaultPadding / 2,
           bottom: fluidBottomBarInset(context),
-          child: Align(
-            child: SizedBox(
-              width: 80.w,
-              child: CommunityTabs(
-                controller: tabController,
-                labels: [context.t.cmYours, context.t.cmDiscover],
-              ),
-            ),
-          ),
+          child: Align(child: tabs),
         ),
       ],
     );

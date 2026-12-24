@@ -1,4 +1,5 @@
 import 'dart:async';
+import 'dart:math' as math;
 
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -224,6 +225,7 @@ class _FloatingTabsBody extends StatelessWidget {
 
   static const double _gap = kDefaultPadding / 2;
   static const double _glassTabsPadding = 20;
+  static const double _maxTabsWidth = 500;
 
   final TabController controller;
   final bool isBelowBar;
@@ -279,7 +281,10 @@ class _FloatingTabsBody extends StatelessWidget {
           top: isFluid() ? top - _glassTabsPadding : top,
           child: Align(
             child: SizedBox(
-              width: 84.w,
+              width: math.min(
+                MediaQuery.sizeOf(context).width * 0.84,
+                _maxTabsWidth,
+              ),
               child: CommunityTabs(
                 controller: controller,
                 labels: [

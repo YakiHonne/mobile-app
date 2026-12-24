@@ -27,7 +27,10 @@ import 'custom_app_bar.dart';
 double fluidScaffoldTopInset(BuildContext context) => isFluid()
     ? MediaQuery.paddingOf(context).top +
         _kGlassAppBarHeight +
-        kDefaultPadding / 2
+        kDefaultPadding / 2 +
+        (isDesktopPlatform && DetailPaneScope.contains(context)
+            ? kDefaultPadding / 2
+            : 0)
     : 0;
 
 /// Height of the glass bottom nav bar's floating pill: the expanded

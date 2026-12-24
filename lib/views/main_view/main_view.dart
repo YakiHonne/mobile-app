@@ -945,6 +945,9 @@ class _BackToHome extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    if (isDesktopPlatform) {
+      return child;
+    }
     return PopScope(
       canPop: !isActive,
       onPopInvokedWithResult: (didPop, _) {

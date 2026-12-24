@@ -59,6 +59,8 @@ class DashboardPage extends StatelessWidget {
     return FluidScaffold(
       title: title,
       actions: [
+        if (isDesktopPlatform && controller != null && onRefresh != null)
+          DesktopRefreshButton(controller: controller, compact: true),
         ...actions,
         if (!isFluid()) const SizedBox(width: kDefaultPadding / 2),
       ],
@@ -95,6 +97,8 @@ class DashboardPage extends StatelessWidget {
 
           return AdaptiveSmartRefresher(
             controller: controller,
+            showDesktopRefresh: false,
+            desktopHasResults: onLoading != null,
             enablePullUp: onLoading != null,
             header: const RefresherClassicHeader(),
             footer: const RefresherClassicFooter(),

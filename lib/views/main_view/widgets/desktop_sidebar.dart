@@ -15,6 +15,7 @@ import '../../../utils/theme/glass_settings.dart';
 import '../../../utils/utils.dart';
 import '../../add_content_view/add_content_view.dart';
 import '../../add_content_view/add_media_view.dart';
+import '../../communities_view/create_community_page.dart';
 import '../../creators_subscriptions_view/creators_subscriptions_view.dart';
 import '../../dashboard_view/dashboard_view.dart';
 import '../../explore_packs_view/explore_packs_view.dart';
@@ -548,6 +549,12 @@ class _DesktopComposeButtonState extends State<DesktopComposeButton> {
         () => AddMediaView()
       ),
       (
+        LucideIcons.usersRound,
+        context.t.community.capitalizeFirst(),
+        context.t.cmGroupChat,
+        () => const CreateCommunityPage()
+      ),
+      (
         FeatureIcons.smartWidget,
         context.t.widgets.capitalizeFirst(),
         context.t.smartEmbed,
@@ -563,7 +570,7 @@ class _DesktopComposeButtonState extends State<DesktopComposeButton> {
       menuWidth: 260,
       // A bounded, scrollable menu keeps all choices available in short windows
       // and enables the package's keyboard activation path.
-      menuHeight: 200,
+      menuHeight: 330,
       onClose: () {
         if (!_navigating && mounted) {
           _triggerFocus.requestFocus();
