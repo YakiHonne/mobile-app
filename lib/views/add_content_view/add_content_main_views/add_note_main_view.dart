@@ -11,9 +11,9 @@ import '../../../logic/add_content_cubit/add_content_cubit.dart';
 import '../../../logic/write_note_cubit/write_note_cubit.dart';
 import '../../../models/flash_news_model.dart';
 import '../../../utils/utils.dart';
+import '../../main_view/widgets/detail_pane_scope.dart';
 import '../../widgets/app_icon.dart';
 import '../../widgets/custom_icon_buttons.dart';
-import '../../widgets/fluid_sheet.dart';
 import '../../widgets/parsed_content_display.dart';
 import '../../write_note_view/widgets/paid_note_process.dart';
 import '../../write_note_view/write_note_view.dart';
@@ -94,8 +94,10 @@ class AddNoteMainView extends HookWidget {
                       selectedExternalRelay: selectedExternalRelay,
                       scheduled: scheduled.value,
                       onPaymentProcess: () {
-                        showAppModalSheet(
-                          context: context,
+                        showAdaptiveModal(
+                          context,
+                          useRootNavigator: !DetailPaneScope.contains(context),
+                          dialogHeight: 620,
                           builder: (_) {
                             return BlocProvider.value(
                               value: context.read<WriteNoteCubit>(),
@@ -237,8 +239,8 @@ class AddNoteMainView extends HookWidget {
               if (!context.mounted) {
                 return;
               }
-              showAppModalSheet(
-                context: context,
+              showAdaptiveModal(
+                context,
                 builder: (_) {
                   return ParsedContentDisplay(
                     content: content,

@@ -13,7 +13,6 @@ import '../../../../utils/utils.dart';
 import '../../../widgets/app_icon.dart';
 import '../../../widgets/common_thumbnail.dart';
 import '../../../widgets/fluid_scaffold.dart';
-import '../../../widgets/fluid_sheet.dart';
 import '../../../widgets/single_image_selector.dart';
 
 class AddBookmarksListView extends HookWidget {
@@ -63,7 +62,9 @@ class AddBookmarksListView extends HookWidget {
         body: BlocBuilder<DashboardBookmarksCubit, DashboardBookmarksState>(
           builder: (context, state) {
             return ListView(
-              padding: EdgeInsets.all(isTablet ? 15.w : kDefaultPadding / 2)
+              padding: EdgeInsets.all(isDesktopPlatform
+                      ? kDefaultPadding
+                      : (isTablet ? 15.w : kDefaultPadding / 2))
                   .copyWith(top: fluidScaffoldTopInset(context)),
               children: [
                 const SizedBox(
@@ -115,8 +116,8 @@ class AddBookmarksListView extends HookWidget {
                 Builder(
                   builder: (context) {
                     void addImage() {
-                      showAppModalSheet(
-                        context: context,
+                      showAdaptiveModal(
+                        context,
                         builder: (_) {
                           return SingleImageSelector(
                             onUrlProvided: (url, {imeta}) {

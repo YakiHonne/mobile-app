@@ -11,6 +11,7 @@ import '../../../logic/leading_cubit/leading_cubit.dart';
 import '../../../logic/theme_cubit/theme_cubit.dart';
 import '../../../models/detailed_note_model.dart';
 import '../../../utils/utils.dart';
+import '../../main_view/desktop/desktop_density.dart';
 import '../../widgets/fluid_content_card.dart';
 import '../../widgets/note_stats.dart';
 import '../../widgets/suggestions_box/multi_suggestion_box.dart';
@@ -27,6 +28,13 @@ class LeadingFeed extends StatelessWidget {
 
     return BlocBuilder<LeadingCubit, LeadingState>(
       builder: (context, state) {
+        if (isDesktopPlatform && !useSingleColumn) {
+          return DesktopPaneSliverGridBuilder(
+            maxColumns: 3,
+            builder: (context, columns) =>
+                _gridItems(context, state, columns: columns),
+          );
+        }
         if (isTablet && !useSingleColumn) {
           return _gridItems(context, state);
         } else {
@@ -43,7 +51,8 @@ class LeadingFeed extends StatelessWidget {
       sliver: SliverList.separated(
         itemCount: state.content.length,
         separatorBuilder: (context, index) {
-          if (index >= suggestionLeadingSeparatorCount - 3 &&
+          if (!isDesktopPlatform &&
+              index >= suggestionLeadingSeparatorCount - 3 &&
               index < suggestionLeadingSeparatorCount * 6) {
             _scheduleLeadingSuggestions(context);
           }
@@ -51,7 +60,8 @@ class LeadingFeed extends StatelessWidget {
             _schedulePaidNoteAds(context);
           }
 
-          if (index > 0 &&
+          if (!isDesktopPlatform &&
+              index > 0 &&
               index % suggestionLeadingSeparatorCount == 0 &&
               index < suggestionLeadingSeparatorCount * 6) {
             return MultiSuggestionBox(
@@ -74,9 +84,11 @@ class LeadingFeed extends StatelessWidget {
             buildWhen: (previous, current) =>
                 previous.fluidCards != current.fluidCards,
             builder: (context, state) {
-              return useFluidCards()
-                  ? const SizedBox(
-                      height: kDefaultPadding / 2,
+              return (isDesktopPlatform || useFluidCards())
+                  ? SizedBox(
+                      height: isDesktopPlatform
+                          ? DesktopDensityScope.of(context).gap / 2
+                          : kDefaultPadding / 2,
                     )
                   : const Divider(
                       thickness: 0.3,
@@ -124,13 +136,14 @@ class LeadingFeed extends StatelessWidget {
             }
           }
 
-          return FluidContentCard(child: child);
+          return FluidContentCard(desktopContainer: true, child: child);
         },
       ),
     );
   }
 
-  SliverPadding _gridItems(BuildContext context, LeadingState state) {
+  SliverPadding _gridItems(BuildContext context, LeadingState state,
+      {int? columns}) {
     final adGap = subscriptionCubit.isBasic ? 15 : 7;
     final showAds =
         !subscriptionCubit.isPremium && state.paidNoteAds.isNotEmpty;
@@ -151,7 +164,7 @@ class LeadingFeed extends StatelessWidget {
     return SliverPadding(
       padding: const EdgeInsets.all(kDefaultPadding / 2),
       sliver: SliverMasonryGrid.count(
-        crossAxisCount: 2,
+        crossAxisCount: columns ?? feedGridColumns(context),
         itemBuilder: (context, index) {
           if (!subscriptionCubit.isPremium && index >= adGap - 4) {
             _schedulePaidNoteAds(context);
@@ -166,6 +179,7 @@ class LeadingFeed extends StatelessWidget {
           }
 
           return FluidContentCard(
+            desktopContainer: true,
             child: event.kind == EventKind.REPOST
                 ? RepostNoteContainer(
                     key: PageStorageKey<String>('item_${event.id}'),
@@ -184,8 +198,12 @@ class LeadingFeed extends StatelessWidget {
           );
         },
         childCount: cells.length,
-        crossAxisSpacing: kDefaultPadding,
-        mainAxisSpacing: kDefaultPadding,
+        crossAxisSpacing: isDesktopPlatform
+            ? DesktopDensityScope.of(context).gap
+            : kDefaultPadding,
+        mainAxisSpacing: isDesktopPlatform
+            ? DesktopDensityScope.of(context).gap
+            : kDefaultPadding,
       ),
     );
   }

@@ -14,6 +14,7 @@ import '../../routes/navigator.dart';
 import '../../utils/utils.dart';
 import '../gallery_view/gallery_view.dart';
 import '../profile_view/widgets/profile_media.dart';
+import '../widgets/adaptive_smart_refresher.dart';
 import '../widgets/app_icon.dart';
 import '../widgets/classic_footer.dart';
 import '../widgets/common_thumbnail.dart';
@@ -77,8 +78,10 @@ class _MediaViewState extends State<MediaView> {
           builder: (context, state) {
             final refresher = Padding(
               padding: EdgeInsets.zero,
-              child: SmartRefresher(
+              child: AdaptiveSmartRefresher(
                 controller: refreshController,
+                desktopHasResults: !state.onLoading && state.content.isNotEmpty,
+                showDesktopRefresh: !isFluid(),
                 scrollController: widget.scrollController,
                 enablePullUp: true,
                 header: const RefresherClassicHeader(
@@ -92,8 +95,7 @@ class _MediaViewState extends State<MediaView> {
                     if (isFluid())
                       SliverToBoxAdapter(
                         child: SizedBox(
-                          height: MediaQuery.of(context).padding.top +
-                              kToolbarHeight,
+                          height: fluidFeedTopInset(context),
                         ),
                       ),
                     if (state.onLoading)
@@ -137,9 +139,7 @@ class _MediaViewState extends State<MediaView> {
                 Positioned(
                   left: kDefaultPadding / 2,
                   right: kDefaultPadding / 2,
-                  top: MediaQuery.of(context).padding.top +
-                      kToolbarHeight +
-                      kDefaultPadding / 2,
+                  top: fluidFilterRowTop(context),
                   child: Align(
                     child: ValueListenableBuilder<bool>(
                       valueListenable:
@@ -160,6 +160,7 @@ class _MediaViewState extends State<MediaView> {
                       ),
                       child: FluidSourceFilterRow(
                         viewType: ViewDataTypes.media,
+                        refreshController: refreshController,
                         onSourceChanged: () =>
                             mediaCubit.buildMediaFeed(isAdding: false),
                       ),
@@ -191,28 +192,27 @@ class MediaGrid extends StatelessWidget {
     final autoPlay =
         nostrRepository.currentAppCustomization?.enableAutoPlay ?? true;
 
-    return BlocProvider.value(
-      value: nostrRepository.mainCubit,
-      child: SliverGrid(
+    Widget grid(int columns) {
+      final cycle = mediaGridCycle(columns);
+      final invertedLargeOffset = mediaGridLargeTileOffset(columns);
+      return SliverGrid(
         gridDelegate: SliverQuiltedGridDelegate(
-          crossAxisCount: 3,
+          crossAxisCount: columns,
           mainAxisSpacing: 2,
           crossAxisSpacing: 2,
           repeatPattern: QuiltedGridRepeatPattern.inverted,
           pattern: [
             const QuiltedGridTile(2, 1),
-            const QuiltedGridTile(1, 1),
-            const QuiltedGridTile(1, 1),
-            const QuiltedGridTile(1, 1),
-            const QuiltedGridTile(1, 1),
+            for (var i = 0; i < columns * 2 - 2; i++)
+              const QuiltedGridTile(1, 1),
           ],
         ),
         delegate: SliverChildBuilderDelegate(
           (context, index) {
             final item = sortedContent.elementAt(index);
-            final positionInPattern = index % 10;
-            final isLargeTile =
-                positionInPattern == 0 || positionInPattern == 7;
+            final positionInPattern = index % cycle;
+            final isLargeTile = positionInPattern == 0 ||
+                positionInPattern == invertedLargeOffset;
 
             if (item is PictureModel) {
               return PremiumMarkedTile(
@@ -236,7 +236,18 @@ class MediaGrid extends StatelessWidget {
           },
           childCount: sortedContent.length,
         ),
-      ),
+      );
+    }
+
+    return BlocProvider.value(
+      value: nostrRepository.mainCubit,
+      child: isDesktopPlatform
+          ? SliverLayoutBuilder(
+              builder: (context, constraints) => grid(
+                desktopMediaGridColumns(constraints.crossAxisExtent),
+              ),
+            )
+          : grid(mediaGridColumns(context)),
     );
   }
 }

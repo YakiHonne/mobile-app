@@ -22,6 +22,7 @@ import '../../models/flash_news_model.dart';
 import '../../models/picture_model.dart';
 import '../../models/video_model.dart';
 import '../../repositories/nostr_data_repository.dart';
+import '../../routes/navigator.dart';
 import '../../utils/bot_toast_util.dart';
 import '../../utils/utils.dart';
 import '../threads_view/threads_view.dart';
@@ -34,6 +35,7 @@ import 'fluid_blur_container.dart';
 import 'fluid_pull_down_button.dart';
 import 'fluid_sheet.dart';
 import 'loading_indicators.dart';
+import 'modal_sheet_container.dart';
 import 'note_stats.dart';
 import 'note_stats_view.dart';
 import 'pull_down_global_button.dart';
@@ -545,14 +547,16 @@ class ContentStats extends HookWidget {
       backgroundColor: kTransparent,
       icon: FeatureIcons.quote,
       onLongPress: () {
-        showAppModalSheet(
-          context: context,
+        showAdaptiveModal(
+          context,
           builder: (_) {
             return NetStatsView(
               id: aTag,
               type: NoteRelatedEventsType.quotes,
             );
           },
+          dialogHeight: 620,
+          backgroundColor: Theme.of(context).scaffoldBackgroundColor,
         );
       },
       onClicked: () {
@@ -574,8 +578,9 @@ class ContentStats extends HookWidget {
   }
 
   void _openQuoteSheet(BuildContext context, String aTag) {
-    showAppModalSheet(
-      context: context,
+    showAdaptiveModal(
+      context,
+      dialogHeight: 640,
       builder: (_) => AddReply(
         attachedEvent: attachedEvent,
         isMention: false,
@@ -622,7 +627,7 @@ class ContentStats extends HookWidget {
       backgroundColor: kTransparent,
       icon: FeatureIcons.comments,
       onLongPress: () {
-        Navigator.push(
+        YNavigator.push(
           context,
           CupertinoPageRoute(
             builder: (_) => ContentThreadsView(aTag: aTag),
@@ -650,8 +655,8 @@ class ContentStats extends HookWidget {
   }
 
   Future<dynamic> _addReply(BuildContext context, bool isVideo, String aTag) {
-    return showAppModalSheet(
-      context: context,
+    return showAdaptiveModal(
+      context,
       builder: (_) {
         return AddReply(
           isComment: true,
@@ -674,6 +679,8 @@ class ContentStats extends HookWidget {
           },
         );
       },
+      dialogHeight: 640,
+      backgroundColor: Theme.of(context).scaffoldBackgroundColor,
     );
   }
 
@@ -709,8 +716,9 @@ class ContentStats extends HookWidget {
       size: 16,
       iconColor: Theme.of(context).highlightColor,
       onClicked: () {
-        showAppModalSheet(
-          context: context,
+        showAdaptiveModal(
+          context,
+          dialogHeight: 620,
           builder: (_) => _ContentStatsModal(
             aTag: aTag,
             zappers: zappers,
@@ -802,28 +810,29 @@ class ContentZapButton extends HookWidget {
             final m = await metadataCubit.getAvailableMetadata(pubkey);
 
             if (context.mounted) {
-              showAppModalSheet(
-                  context: context,
-                  builder: (_) {
-                    return SendZapsView(
-                      metadata: m,
-                      eventId: goal?.event.id ?? (isVideo ? aTag : null),
-                      receiptRelays: goal?.relays ?? const [],
-                      aTag: isVideo ? null : aTag,
-                      isZapSplit: zs.isNotEmpty,
-                      zapSplits: zs,
-                      onSuccess: (_, amount) {
-                        notesEventsCubit.handleSubmittedZap(
-                          recipientPubkey: pubkey,
-                          eventId: aTag,
-                          amount: amount,
-                          senderPubkey: currentSigner!.getPublicKey(),
-                          isIdentifier: true,
-                        );
-                      },
-                    );
-                  },
-                  backgroundColor: Theme.of(context).scaffoldBackgroundColor);
+              showAdaptiveModal(
+                context,
+                builder: (_) {
+                  return SendZapsView(
+                    metadata: m,
+                    eventId: goal?.event.id ?? (isVideo ? aTag : null),
+                    receiptRelays: goal?.relays ?? const [],
+                    aTag: isVideo ? null : aTag,
+                    isZapSplit: zs.isNotEmpty,
+                    zapSplits: zs,
+                    onSuccess: (_, amount) {
+                      notesEventsCubit.handleSubmittedZap(
+                        recipientPubkey: pubkey,
+                        eventId: aTag,
+                        amount: amount,
+                        senderPubkey: currentSigner!.getPublicKey(),
+                        isIdentifier: true,
+                      );
+                    },
+                  );
+                },
+                backgroundColor: Theme.of(context).scaffoldBackgroundColor,
+              );
             }
           },
           context: context,
@@ -854,13 +863,15 @@ class ContentZapButton extends HookWidget {
       icon: selfZaps ? FeatureIcons.zapFilled : FeatureIcons.zap,
       onLongPress: () {
         if (zappers.isNotEmpty) {
-          showAppModalSheet(
-            context: context,
+          showAdaptiveModal(
+            context,
             builder: (_) {
               return ZappersView(
                 zappers: zappers,
               );
             },
+            dialogHeight: 620,
+            backgroundColor: Theme.of(context).scaffoldBackgroundColor,
           );
         }
       },
@@ -946,7 +957,7 @@ class _ContentStatsModal extends HookWidget {
           right: BorderSide(color: Theme.of(context).dividerColor, width: 0.5),
         ),
         backgroundAlpha: isFluid() ? 0.55 : 1,
-        child: DraggableScrollableSheet(
+        child: AdaptiveDraggableSheet(
           initialChildSize: 0.9,
           minChildSize: 0.60,
           maxChildSize: 0.9,

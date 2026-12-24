@@ -1,6 +1,6 @@
 import 'dart:io';
-import 'dart:typed_data';
 
+import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_hooks/flutter_hooks.dart';
@@ -19,7 +19,6 @@ import '../../../utils/utils.dart';
 import '../../widgets/app_icon.dart';
 import '../../widgets/common_thumbnail.dart';
 import '../../widgets/dotted_container.dart';
-import '../../widgets/fluid_sheet.dart';
 import '../../widgets/modal_sheet_container.dart';
 import '../../widgets/single_image_selector.dart';
 import '../../write_note_view/widgets/mention_text_field.dart';
@@ -184,7 +183,9 @@ class MediaOptionsRow extends StatelessWidget {
   Widget build(BuildContext context) {
     return Row(
       children: [
-        if (isVideo.value) ...[
+        if (isVideo.value &&
+            defaultTargetPlatform != TargetPlatform.windows &&
+            defaultTargetPlatform != TargetPlatform.linux) ...[
           GestureDetector(
             onTap: () async {
               final edited = await Navigator.push<File?>(
@@ -276,8 +277,8 @@ class MediaOptionsRow extends StatelessWidget {
                 onMediaSelected(file, false);
               }
             } else {
-              showAppModalSheet(
-                context: context,
+              showAdaptiveModal(
+                context,
                 builder: (_) {
                   return SingleImageSelector(
                     onUrlProvided: (url, {imeta}) {

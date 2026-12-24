@@ -6,6 +6,7 @@ import 'package:responsive_framework/responsive_framework.dart';
 
 import '../../../logic/profile_cubit/profile_cubit.dart';
 import '../../../models/curation_model.dart';
+import '../../../routes/navigator.dart';
 import '../../../utils/utils.dart';
 import '../../curation_view/curation_view.dart';
 import '../../widgets/curation_container.dart';
@@ -38,6 +39,11 @@ class ProfileCurations extends StatelessWidget {
                   .capitalizeFirst(),
             );
           } else {
+            if (isDesktopPlatform && !useSingleColumn) {
+              return DesktopPaneGridBuilder(
+                  builder: (context, columns) =>
+                      _itemsGrid(state, columns: columns));
+            }
             if (isTablet && !useSingleColumn) {
               return _itemsGrid(state);
             } else {
@@ -69,7 +75,7 @@ class ProfileCurations extends StatelessWidget {
           isBookmarked: state.bookmarks.contains(curation.identifier),
           isProfileAccessible: false,
           onClicked: () {
-            Navigator.pushNamed(
+            YNavigator.pushNamed(
               context,
               CurationView.routeName,
               arguments: curation,
@@ -82,10 +88,10 @@ class ProfileCurations extends StatelessWidget {
     );
   }
 
-  MasonryGridView _itemsGrid(ProfileState state) {
+  MasonryGridView _itemsGrid(ProfileState state, {int columns = 2}) {
     return MasonryGridView.builder(
-      gridDelegate: const SliverSimpleGridDelegateWithFixedCrossAxisCount(
-        crossAxisCount: 2,
+      gridDelegate: SliverSimpleGridDelegateWithFixedCrossAxisCount(
+        crossAxisCount: columns,
       ),
       crossAxisSpacing: kDefaultPadding / 2,
       mainAxisSpacing: kDefaultPadding / 2,
@@ -103,7 +109,7 @@ class ProfileCurations extends StatelessWidget {
           isProfileAccessible: false,
           isBookmarked: state.bookmarks.contains(curation.identifier),
           onClicked: () {
-            Navigator.pushNamed(
+            YNavigator.pushNamed(
               context,
               CurationView.routeName,
               arguments: curation,

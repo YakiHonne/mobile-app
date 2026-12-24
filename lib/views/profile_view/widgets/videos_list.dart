@@ -6,6 +6,7 @@ import 'package:responsive_framework/responsive_framework.dart';
 
 import '../../../logic/profile_cubit/profile_cubit.dart';
 import '../../../models/video_model.dart';
+import '../../../routes/navigator.dart';
 import '../../../utils/utils.dart';
 import '../../widgets/content_placeholder.dart';
 import '../../widgets/empty_list.dart';
@@ -50,6 +51,11 @@ class ProfileVideos extends StatelessWidget {
                 icon: FeatureIcons.videoOcta,
               );
             } else {
+              if (isDesktopPlatform && !useSingleColumn) {
+                return DesktopPaneGridBuilder(
+                    builder: (context, columns) =>
+                        _itemsGrid(state, columns: columns));
+              }
               if (isTablet && !useSingleColumn) {
                 return _itemsGrid(state);
               } else {
@@ -83,7 +89,7 @@ class ProfileVideos extends StatelessWidget {
           isMuted: state.mutes.contains(video.pubkey),
           isFollowing: false,
           onTap: () {
-            Navigator.pushNamed(
+            YNavigator.pushNamed(
               context,
               video.isHorizontal
                   ? HorizontalVideoView.routeName
@@ -97,11 +103,11 @@ class ProfileVideos extends StatelessWidget {
     );
   }
 
-  MasonryGridView _itemsGrid(ProfileState state) {
+  MasonryGridView _itemsGrid(ProfileState state, {int columns = 2}) {
     return MasonryGridView.builder(
       physics: const AlwaysScrollableScrollPhysics(),
-      gridDelegate: const SliverSimpleGridDelegateWithFixedCrossAxisCount(
-        crossAxisCount: 2,
+      gridDelegate: SliverSimpleGridDelegateWithFixedCrossAxisCount(
+        crossAxisCount: columns,
       ),
       crossAxisSpacing: kDefaultPadding,
       mainAxisSpacing: kDefaultPadding,
@@ -119,7 +125,7 @@ class ProfileVideos extends StatelessWidget {
           isFollowing: false,
           video: video,
           onTap: () {
-            Navigator.pushNamed(
+            YNavigator.pushNamed(
               context,
               video.isHorizontal
                   ? HorizontalVideoView.routeName

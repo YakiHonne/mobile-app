@@ -7,7 +7,6 @@ import '../../../utils/utils.dart';
 import '../../subscription_view/pricing/subscription_gate.dart';
 import '../../widgets/app_icon.dart';
 import '../../widgets/dotted_container.dart';
-import '../../widgets/fluid_sheet.dart' show showAppModalSheet;
 import '../../widgets/modal_sheet_container.dart';
 import 'widgets/energy_chart.dart';
 import 'widgets/energy_chip_row.dart';
@@ -32,8 +31,8 @@ Future<void> showEnergyMapper(BuildContext context, String content) {
     return Future<void>.value();
   }
 
-  return showAppModalSheet<void>(
-    context: context,
+  return showAdaptiveModal<void>(
+    context,
     backgroundColor: Colors.transparent,
     builder: (_) => _EnergyMapperSheet(content: content),
   );

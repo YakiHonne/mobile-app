@@ -20,7 +20,6 @@ import '../../gallery_view/gallery_view.dart';
 import '../../wallet_view/send_zaps_view/send_zaps_view.dart';
 import '../../widgets/app_icon.dart';
 import '../../widgets/common_thumbnail.dart';
-import '../../widgets/fluid_sheet.dart';
 import '../../widgets/note_container.dart';
 
 class SmartWidgetComponent extends HookWidget {
@@ -277,8 +276,8 @@ class SmartWidgetComponentData extends HookWidget {
     if (button.type == SWBType.Zap && usedUrl.isNotEmpty) {
       final lnbc = extractLnbc(usedUrl.toLowerCase());
       if (lnbc != null) {
-        showAppModalSheet(
-          context: context,
+        showAdaptiveModal(
+          context,
           builder: (_) => SendZapsView(
             metadata: Metadata.empty().copyWith(
               lud06: usedUrl,
@@ -297,13 +296,16 @@ class SmartWidgetComponentData extends HookWidget {
         );
 
         if (context.mounted) {
-          showAppModalSheet(
-            context: context,
-            builder: (_) => SendZapsView(
-              metadata: metadata,
-              zapSplits: const [],
-              isZapSplit: false,
-            ),
+          showAdaptiveModal(
+            context,
+            builder: (_) {
+              return SendZapsView(
+                metadata: metadata,
+                zapSplits: const [],
+                isZapSplit: false,
+              );
+            },
+            backgroundColor: Theme.of(context).scaffoldBackgroundColor,
           );
         }
       } else {
@@ -681,8 +683,8 @@ class PollContainer extends HookWidget {
                         context.t.alreadyVoted.capitalizeFirst(),
                       );
                     } else {
-                      showAppModalSheet(
-                        context: context,
+                      showAdaptiveModal(
+                        context,
                         builder: (_) {
                           return SendZapsView(
                             metadata: user,
@@ -708,6 +710,8 @@ class PollContainer extends HookWidget {
                             },
                           );
                         },
+                        backgroundColor:
+                            Theme.of(context).scaffoldBackgroundColor,
                       );
                     }
                   },

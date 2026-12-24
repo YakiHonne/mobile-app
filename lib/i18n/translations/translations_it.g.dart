@@ -2616,6 +2616,37 @@ class TranslationsIt extends Translations {
 	@override String get rsNoMatch => 'Nessun relais corrisponde alla ricerca';
 	@override String get rsUnreachable => 'Questo relais non è raggiungibile';
 	@override String rsConnectedCount({required Object count, required Object total}) => '${count} di ${total} connessi';
+	@override String get accountStorageUnavailable => 'Impossibile aprire l’archivio degli account. Gli account non sono stati modificati.';
+	@override String get accountStorageLinuxHelp => 'Sblocca o avvia il portachiavi di sistema e riprova.';
+	@override String get accountStorageSaveFailed => 'Impossibile salvare le modifiche. Riavvia l’app prima di riprovare.';
+	@override String get accountStorageRecoveryTitle => 'I tuoi account richiedono attenzione';
+	@override String get accountStorageRecoveryCorrupt => 'Impossibile leggere i dati dell’account salvati. Non è stato eliminato nulla.';
+	@override String get accountStorageRecoveryLegacy => 'I dati dell’account sono stati modificati da un’altra versione o processo. Scegli quale copia conservare.';
+	@override String get accountStorageRestoreBackup => 'Ripristina gli account salvati precedenti';
+	@override String get accountStorageKeepSaved => 'Mantieni gli account salvati';
+	@override String get accountStorageKeepLegacy => 'Usa gli altri dati dell’account';
+	@override String get accountStorageBackupMissing => 'Nessun backup precedente valido disponibile.';
+	@override String get accountStorageRecoveryFailed => 'Impossibile completare il ripristino. I dati dell’account non sono stati modificati.';
+	@override String get selectConversation => 'Select a conversation';
+	@override String get selectContentToView => 'Select something to open it here';
+	@override String get desktopPlay => 'Riproduci';
+	@override String get desktopPause => 'Pausa';
+	@override String get desktopResizePanes => 'Ridimensiona pannelli';
+	@override String get desktopDensity => 'Densità desktop';
+	@override String get desktopDensityComfortable => 'Comoda';
+	@override String get desktopDensityCompact => 'Compatta';
+	@override String get desktopKnowPeople => 'Conosci persone';
+	@override String get desktopNetworkInterface => 'Interfaccia di rete';
+	@override String get desktopInterfaceAvailable => 'Disponibile';
+	@override String get desktopRelayConnections => 'Connessioni ai relay';
+	@override String get desktopConnectionDetails => 'Dettagli connessione';
+	@override String get desktopConnectionExplanation => 'Un’interfaccia disponibile non garantisce l’accesso a Internet. Lo stato indica se la connessione a ogni relay è aperta.';
+	@override String get desktopSocketOpen => 'Connessione aperta';
+	@override String get desktopSocketClosed => 'Connessione non aperta';
+	@override String get desktopSmartWidgetUnavailable => 'La firma interattiva non è disponibile su questo dispositivo. Puoi aprire la pagina nel browser.';
+	@override String get desktopPlaybackUnavailable => 'La riproduzione non è disponibile nell’app su questo dispositivo.';
+	@override String get desktopGoogleSignInUnavailable => 'L’accesso con Google non è disponibile su Linux. Scegli un altro metodo.';
+	@override String get desktopCameraUnavailable => 'L’acquisizione dalla fotocamera non è disponibile su questo dispositivo. Scegli un file.';
 }
 
 /// The flat map containing all translations for locale <it>.
@@ -5242,6 +5273,37 @@ extension on TranslationsIt {
 			'rsNoMatch' => 'Nessun relais corrisponde alla ricerca',
 			'rsUnreachable' => 'Questo relais non è raggiungibile',
 			'rsConnectedCount' => ({required Object count, required Object total}) => '${count} di ${total} connessi',
+			'accountStorageUnavailable' => 'Impossibile aprire l’archivio degli account. Gli account non sono stati modificati.',
+			'accountStorageLinuxHelp' => 'Sblocca o avvia il portachiavi di sistema e riprova.',
+			'accountStorageSaveFailed' => 'Impossibile salvare le modifiche. Riavvia l’app prima di riprovare.',
+			'accountStorageRecoveryTitle' => 'I tuoi account richiedono attenzione',
+			'accountStorageRecoveryCorrupt' => 'Impossibile leggere i dati dell’account salvati. Non è stato eliminato nulla.',
+			'accountStorageRecoveryLegacy' => 'I dati dell’account sono stati modificati da un’altra versione o processo. Scegli quale copia conservare.',
+			'accountStorageRestoreBackup' => 'Ripristina gli account salvati precedenti',
+			'accountStorageKeepSaved' => 'Mantieni gli account salvati',
+			'accountStorageKeepLegacy' => 'Usa gli altri dati dell’account',
+			'accountStorageBackupMissing' => 'Nessun backup precedente valido disponibile.',
+			'accountStorageRecoveryFailed' => 'Impossibile completare il ripristino. I dati dell’account non sono stati modificati.',
+			'selectConversation' => 'Select a conversation',
+			'selectContentToView' => 'Select something to open it here',
+			'desktopPlay' => 'Riproduci',
+			'desktopPause' => 'Pausa',
+			'desktopResizePanes' => 'Ridimensiona pannelli',
+			'desktopDensity' => 'Densità desktop',
+			'desktopDensityComfortable' => 'Comoda',
+			'desktopDensityCompact' => 'Compatta',
+			'desktopKnowPeople' => 'Conosci persone',
+			'desktopNetworkInterface' => 'Interfaccia di rete',
+			'desktopInterfaceAvailable' => 'Disponibile',
+			'desktopRelayConnections' => 'Connessioni ai relay',
+			'desktopConnectionDetails' => 'Dettagli connessione',
+			'desktopConnectionExplanation' => 'Un’interfaccia disponibile non garantisce l’accesso a Internet. Lo stato indica se la connessione a ogni relay è aperta.',
+			'desktopSocketOpen' => 'Connessione aperta',
+			'desktopSocketClosed' => 'Connessione non aperta',
+			'desktopSmartWidgetUnavailable' => 'La firma interattiva non è disponibile su questo dispositivo. Puoi aprire la pagina nel browser.',
+			'desktopPlaybackUnavailable' => 'La riproduzione non è disponibile nell’app su questo dispositivo.',
+			'desktopGoogleSignInUnavailable' => 'L’accesso con Google non è disponibile su Linux. Scegli un altro metodo.',
+			'desktopCameraUnavailable' => 'L’acquisizione dalla fotocamera non è disponibile su questo dispositivo. Scegli un file.',
 			_ => null,
 		};
 	}

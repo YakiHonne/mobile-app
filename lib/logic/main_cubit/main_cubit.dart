@@ -4,12 +4,10 @@ import 'dart:async';
 import 'dart:convert';
 import 'dart:io';
 
-import 'package:app_links/app_links.dart';
 import 'package:convert/convert.dart';
 import 'package:equatable/equatable.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:logger/logger.dart';
 import 'package:nostr_core_enhanced/models/metadata.dart';
 import 'package:nostr_core_enhanced/nostr/nostr.dart';
 import 'package:nostr_core_enhanced/utils/utils.dart';
@@ -48,12 +46,12 @@ import '../../views/smart_widgets_view/widgets/smart_widget_checker.dart';
 import '../../views/uncensored_notes_view/widgets/un_flashnews_details.dart';
 // import '../../views/version_news/app_news_popup.dart';
 import '../../views/version_news/new_features_intro.dart';
-import '../../views/widgets/fluid_sheet.dart';
 import '../../views/widgets/media_components/horizontal_video_view.dart';
 import '../../views/widgets/media_components/picture_view.dart';
 import '../../views/widgets/media_components/vertical_video_view.dart';
 import '../../views/widgets/received_share_intent.dart';
 import '../../views/workshop_view/workshop_registration_view.dart';
+import 'deep_link_listener.dart';
 
 part 'main_state.dart';
 
@@ -100,13 +98,17 @@ class MainCubit extends Cubit<MainState> {
           ),
         ) {
     initView();
-    initUniLinks();
+    _walletInitialization = walletManagerCubit.init();
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (!isClosed && context.mounted) {
+        deepLinkInbox.attach(_linkHandler);
+      }
+    });
     initShareIntent();
     checkCurrentVersionNews();
     _loadUserPreferences();
     _setupSubscriptions();
     _activateMainView(state.mainView, restoreCachedContent: true);
-    walletManagerCubit.init();
   }
   // Dependencies
   final BuildContext context;
@@ -116,7 +118,8 @@ class MainCubit extends Cubit<MainState> {
   late StreamSubscription currentSignerStream;
   late StreamSubscription homeViewSubcription;
   late StreamSubscription connectivityStream;
-  StreamSubscription? _deepLinksSub;
+  late final Future<bool> Function(Uri) _linkHandler = _handleUriLink;
+  late final Future<void> _walletInitialization;
   StreamSubscription? _shareIntentSub;
 
   // Initialization methods
@@ -222,6 +225,11 @@ class MainCubit extends Cubit<MainState> {
 
   // Share intent
   Future<void> initShareIntent() async {
+    // Receive-share is a mobile concept — share_handler is Android/iOS only.
+    if (!isMobilePlatform) {
+      return;
+    }
+
     final handler = ShareHandlerPlatform.instance;
     final media = await handler.getInitialSharedMedia();
 
@@ -277,8 +285,8 @@ class MainCubit extends Cubit<MainState> {
       }
     }
 
-    showAppModalSheet(
-      context: context,
+    showAdaptiveModal(
+      context,
       builder: (_) {
         return ReceivedShareIntent(media: media);
       },
@@ -287,70 +295,38 @@ class MainCubit extends Cubit<MainState> {
   }
 
   // Deep linking
-  Future<void> initUniLinks() async {
-    final appLinks = AppLinks();
-    final initial = await appLinks.getLatestLinkString();
-
-    if (_deepLinksSub == null && initial != null) {
-      if (_handleExternalHighlightLink(Uri.parse(initial))) {
-        // The Safari extension link opens a draft, not a Nostr entity.
-      } else if (!initial.startsWith('nostr+walletconnect') &&
-          !initial.contains('yakihonne.com/lightning-wallet/alby')) {
-        final entity = _extractNostrEntity(initial);
-
-        if (entity.isNotEmpty) {
-          handleNostrEntity(
-            nostrUri: entity,
-            uriString: '',
-          );
-        } else {
-          forwardView(
-            uriString: initial,
-            isNostrScheme: initial.startsWith('nostr:'),
-            skipDelay: false,
-          );
-        }
-      }
-    }
-
-    _deepLinksSub = appLinks.uriLinkStream.listen(
-      (Uri uri) => _handleUriLink(uri),
-      onError: (err) => Logger().i(err),
-    );
-  }
-
-  void _handleUriLink(Uri uri) {
+  Future<bool> _handleUriLink(Uri uri) async {
     if (_handleExternalHighlightLink(uri)) {
-      return;
+      return true;
     }
     final uriString = uri.toString();
-
-    if (uriString.isNotEmpty) {
-      if (uriString.startsWith('nostr+walletconnect')) {
-        if (context.mounted) {
-          walletManagerCubit.addNwc(uriString);
-        }
-      } else if (uriString.contains('yakihonne.com/lightning-wallet/alby')) {
-        if (context.mounted) {
-          walletManagerCubit.addAlby(uriString);
-        }
-      } else {
-        final entity = _extractNostrEntity(uriString);
-
-        if (entity.isNotEmpty) {
-          handleNostrEntity(
-            nostrUri: entity,
-            uriString: '',
-          );
+    final kind = classifyDeepLink(uri);
+    if (kind == DeepLinkKind.walletConnect || kind == DeepLinkKind.alby) {
+      final signer = currentSigner;
+      if (signer == null) {
+        return true;
+      }
+      await _walletInitialization;
+      if (context.mounted && !isClosed && identical(currentSigner, signer)) {
+        if (kind == DeepLinkKind.walletConnect) {
+          await walletManagerCubit.addNwc(uriString);
         } else {
-          forwardView(
-            uriString: uriString,
-            isNostrScheme: uriString.startsWith('nostr:'),
-            skipDelay: false,
-          );
+          await walletManagerCubit.addAlby(uriString);
         }
       }
+    } else if (uriString.isNotEmpty) {
+      final entity = _extractNostrEntity(uriString);
+      if (entity.isNotEmpty) {
+        await handleNostrEntity(nostrUri: entity, uriString: '');
+      } else {
+        await forwardView(
+          uriString: uriString,
+          isNostrScheme: uriString.startsWith('nostr:'),
+          skipDelay: false,
+        );
+      }
     }
+    return true;
   }
 
   bool _handleExternalHighlightLink(Uri uri) {
@@ -462,8 +438,8 @@ class MainCubit extends Cubit<MainState> {
       if (wid != null && wid.isNotEmpty && context.mounted) {
         doIfCanSign(
           context: context,
-          func: () => showAppModalSheet(
-            context: context,
+          func: () => showAdaptiveModal(
+            context,
             backgroundColor: Colors.transparent,
             builder: (_) => WorkshopRegistrationView(workshopId: wid),
           ),
@@ -577,7 +553,7 @@ class MainCubit extends Cubit<MainState> {
       BotToastUtils.showError(context.t.articleNotFound.capitalizeFirst());
     } else if (!isUserMuted(event.pubkey) && context.mounted) {
       final Article article = Article.fromEvent(event);
-      Navigator.pushNamed(context, ArticleView.routeName, arguments: article);
+      YNavigator.pushNamed(context, ArticleView.routeName, arguments: article);
     }
   }
 
@@ -616,7 +592,8 @@ class MainCubit extends Cubit<MainState> {
       BotToastUtils.showError(context.t.curationNotFound.capitalizeFirst());
     } else if (!isUserMuted(event.pubkey) && context.mounted) {
       final curation = Curation.fromEvent(event, '');
-      Navigator.pushNamed(context, CurationView.routeName, arguments: curation);
+      YNavigator.pushNamed(context, CurationView.routeName,
+          arguments: curation);
     }
   }
 
@@ -653,7 +630,7 @@ class MainCubit extends Cubit<MainState> {
     } else if (!isUserMuted(event.pubkey) && context.mounted) {
       final smartWidgetModel = SmartWidget.fromEvent(event);
 
-      Navigator.pushNamed(
+      YNavigator.pushNamed(
         context,
         SmartWidgetChecker.routeName,
         arguments: [
@@ -707,7 +684,7 @@ class MainCubit extends Cubit<MainState> {
     } else if (!isUserMuted(event.pubkey) && context.mounted) {
       final VideoModel video = VideoModel.fromEvent(event);
 
-      Navigator.pushNamed(
+      YNavigator.pushNamed(
         context,
         video.kind == EventKind.VIDEO_HORIZONTAL
             ? HorizontalVideoView.routeName
@@ -804,7 +781,7 @@ class MainCubit extends Cubit<MainState> {
     final user = await metadataCubit.getCachedMetadata(pubkey);
 
     if (user != null && context.mounted) {
-      Navigator.pushNamed(
+      YNavigator.pushNamed(
         context,
         ProfileView.routeName,
         arguments: [user.pubkey],
@@ -823,7 +800,7 @@ class MainCubit extends Cubit<MainState> {
 
         if (newUser != null && context.mounted) {
           metadataCubit.saveMetadata(newUser);
-          Navigator.pushNamed(
+          YNavigator.pushNamed(
             context,
             ProfileView.routeName,
             arguments: [newUser.pubkey],
@@ -842,7 +819,7 @@ class MainCubit extends Cubit<MainState> {
       BotToastUtils.showError(context.t.noteNotFound.capitalizeFirst());
     } else if (!isUserMuted(event.pubkey) && context.mounted) {
       final note = DetailedNoteModel.fromEvent(event);
-      Navigator.pushNamed(context, NoteView.routeName, arguments: [note]);
+      YNavigator.pushNamed(context, NoteView.routeName, arguments: [note]);
     }
   }
 
@@ -867,7 +844,7 @@ class MainCubit extends Cubit<MainState> {
         final unFlashNews =
             await HttpFunctionsRepository.getUnFlashNews(event.id);
         if (unFlashNews != null) {
-          Navigator.pushNamed(
+          YNavigator.pushNamed(
             context,
             UnFlashNewsDetails.routeName,
             arguments: unFlashNews,
@@ -880,7 +857,7 @@ class MainCubit extends Cubit<MainState> {
       } else if (event.kind == EventKind.TEXT_NOTE ||
           event.kind == EventKind.COMMENT) {
         final note = DetailedNoteModel.fromEvent(event);
-        Navigator.pushNamed(context, NoteView.routeName, arguments: [note]);
+        YNavigator.pushNamed(context, NoteView.routeName, arguments: [note]);
       } else if (event.kind == EventKind.PICTURE) {
         lg.i('event.kind == EventKind.PICTURE');
         final picture = PictureModel.fromEvent(event);
@@ -892,12 +869,13 @@ class MainCubit extends Cubit<MainState> {
         );
       } else if (event.kind == EventKind.LONG_FORM) {
         final article = Article.fromEvent(event);
-        Navigator.pushNamed(context, ArticleView.routeName, arguments: article);
+        YNavigator.pushNamed(context, ArticleView.routeName,
+            arguments: article);
       } else if (event.kind == EventKind.CURATION_ARTICLES ||
           event.kind == EventKind.CURATION_VIDEOS) {
         final curation = Curation.fromEvent(event, '');
 
-        Navigator.pushNamed(
+        YNavigator.pushNamed(
           context,
           CurationView.routeName,
           arguments: curation,
@@ -905,7 +883,7 @@ class MainCubit extends Cubit<MainState> {
       } else if (event.kind == EventKind.VIDEO_HORIZONTAL ||
           event.kind == EventKind.VIDEO_VERTICAL) {
         final video = VideoModel.fromEvent(event);
-        Navigator.pushNamed(
+        YNavigator.pushNamed(
           context,
           video.kind == EventKind.VIDEO_HORIZONTAL
               ? HorizontalVideoView.routeName
@@ -974,7 +952,7 @@ class MainCubit extends Cubit<MainState> {
     if (event.kind == EventKind.VIDEO_HORIZONTAL ||
         event.kind == EventKind.VIDEO_VERTICAL) {
       final VideoModel video = VideoModel.fromEvent(event);
-      Navigator.pushNamed(
+      YNavigator.pushNamed(
         context,
         video.kind == EventKind.VIDEO_HORIZONTAL
             ? HorizontalVideoView.routeName
@@ -983,14 +961,15 @@ class MainCubit extends Cubit<MainState> {
       );
     } else if (event.kind == EventKind.LONG_FORM) {
       final Article article = Article.fromEvent(event);
-      Navigator.pushNamed(context, ArticleView.routeName, arguments: article);
+      YNavigator.pushNamed(context, ArticleView.routeName, arguments: article);
     } else if (event.kind == EventKind.CURATION_ARTICLES ||
         event.kind == EventKind.CURATION_VIDEOS) {
       final Curation curation = Curation.fromEvent(event, '');
-      Navigator.pushNamed(context, CurationView.routeName, arguments: curation);
+      YNavigator.pushNamed(context, CurationView.routeName,
+          arguments: curation);
     } else if (event.kind == EventKind.SMART_WIDGET_ENH) {
       final smartWidgetModel = SmartWidget.fromEvent(event);
-      Navigator.pushNamed(
+      YNavigator.pushNamed(
         context,
         SmartWidgetChecker.routeName,
         arguments: <Object>[smartWidgetModel.getScheme(), smartWidgetModel],
@@ -1212,7 +1191,7 @@ class MainCubit extends Cubit<MainState> {
     await currentSignerStream.cancel();
     await homeViewSubcription.cancel();
     await connectivityStream.cancel();
-    await _deepLinksSub?.cancel();
+    deepLinkInbox.detach(_linkHandler);
     await _shareIntentSub?.cancel();
     return super.close();
   }

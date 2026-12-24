@@ -28,7 +28,6 @@ import '../widgets/custom_emoji_picker.dart';
 import '../widgets/custom_icon_buttons.dart';
 import '../widgets/data_providers.dart';
 import '../widgets/dotted_container.dart';
-import '../widgets/fluid_sheet.dart';
 import '../widgets/fluid_switch.dart';
 import '../widgets/modal_sheet_container.dart';
 import '../widgets/note_container.dart';
@@ -104,7 +103,7 @@ class AddReply extends HookWidget {
       child: ModalSheetContainer(
         padding:
             EdgeInsets.only(bottom: MediaQuery.of(context).viewInsets.bottom),
-        child: DraggableScrollableSheet(
+        child: AdaptiveDraggableSheet(
           initialChildSize: 0.95,
           minChildSize: 0.60,
           maxChildSize: 0.95,
@@ -185,8 +184,9 @@ class AddReply extends HookWidget {
                     useSourceRelay: false,
                     isPaid: false,
                     onPaymentProcess: () {
-                      showAppModalSheet(
-                        context: context,
+                      showAdaptiveModal(
+                        context,
+                        dialogHeight: 620,
                         builder: (_) {
                           return BlocProvider.value(
                             value: context.read<WriteNoteCubit>(),

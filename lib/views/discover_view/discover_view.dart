@@ -16,6 +16,7 @@ import '../../models/packs_model.dart';
 import '../../models/relays_feed.dart';
 import '../../utils/utils.dart';
 import '../leading_view/leading_view.dart';
+import '../widgets/adaptive_smart_refresher.dart';
 import '../widgets/app_icon.dart';
 import '../widgets/classic_footer.dart';
 import '../widgets/common_thumbnail.dart';
@@ -26,7 +27,6 @@ import '../widgets/content_placeholder.dart';
 import '../widgets/custom_icon_buttons.dart';
 import '../widgets/data_providers.dart';
 import '../widgets/fluid_blur_container.dart';
-import '../widgets/fluid_sheet.dart';
 import '../widgets/fluid_source_filter_row.dart';
 import '../widgets/profile_picture.dart';
 import 'widgets/discover_feed.dart';
@@ -95,11 +95,14 @@ class _DiscoverViewState extends State<DiscoverView> {
         },
         buildWhen: (previous, current) =>
             previous.onLoading != current.onLoading ||
+            (isDesktopPlatform && previous.content != current.content) ||
             previous.showFollowingListMessage !=
                 current.showFollowingListMessage,
         builder: (context, state) {
-          final refresher = SmartRefresher(
+          final refresher = AdaptiveSmartRefresher(
             controller: refreshController,
+            desktopHasResults: !state.onLoading && state.content.isNotEmpty,
+            showDesktopRefresh: !isFluid(),
             enablePullUp: true,
             header: const RefresherClassicHeader(
               additionalOffset: kDefaultPadding * 3,
@@ -113,9 +116,7 @@ class _DiscoverViewState extends State<DiscoverView> {
                 if (isFluid())
                   SliverToBoxAdapter(
                     child: SizedBox(
-                      height: MediaQuery.of(context).padding.top +
-                          kToolbarHeight +
-                          50,
+                      height: fluidFeedTopInset(context, extra: 50),
                     ),
                   ),
                 // _appbar(context),
@@ -149,9 +150,7 @@ class _DiscoverViewState extends State<DiscoverView> {
               Positioned(
                 left: kDefaultPadding / 2,
                 right: kDefaultPadding / 2,
-                top: MediaQuery.of(context).padding.top +
-                    kToolbarHeight +
-                    kDefaultPadding / 2,
+                top: fluidFilterRowTop(context),
                 child: Align(
                   child: ValueListenableBuilder<bool>(
                     valueListenable: widget.barsVisible ?? ValueNotifier(true),
@@ -171,6 +170,7 @@ class _DiscoverViewState extends State<DiscoverView> {
                     ),
                     child: FluidSourceFilterRow(
                       viewType: ViewDataTypes.articles,
+                      refreshController: refreshController,
                       onSourceChanged: () => discoverCubit.buildDiscoverFeed(
                         exploreType: discoverCubit.exploreType,
                         isAdding: false,
@@ -293,9 +293,12 @@ class SourceButton extends HookWidget {
       builder: (context, state) {
         return GestureDetector(
           onTap: () {
-            showAppModalSheet(
-              context: context,
-              builder: (_) => AppSourcesList(viewType: viewType),
+            showAdaptiveModal(
+              context,
+              dialogHeight: 620,
+              builder: (_) {
+                return AppSourcesList(viewType: viewType);
+              },
               backgroundColor: Theme.of(context).scaffoldBackgroundColor,
             );
           },
@@ -333,6 +336,8 @@ class SourceButton extends HookWidget {
 
         return Text(
           title,
+          maxLines: isDesktopPlatform ? 1 : null,
+          overflow: isDesktopPlatform ? TextOverflow.ellipsis : null,
           style: Theme.of(context).textTheme.bodyMedium!.copyWith(
                 fontWeight: FontWeight.w500,
               ),
@@ -342,7 +347,7 @@ class SourceButton extends HookWidget {
     );
 
     return Container(
-      height: 40,
+      height: kFluidSourceControlHeight,
       padding: const EdgeInsets.symmetric(
         horizontal: kDefaultPadding / 2,
         vertical: kDefaultPadding / 3,
@@ -569,8 +574,9 @@ class FilterButton extends StatelessWidget {
               }
             }
 
-            showAppModalSheet(
-              context: context,
+            showAdaptiveModal(
+              context,
+              dialogHeight: 620,
               builder: (_) {
                 return view;
               },

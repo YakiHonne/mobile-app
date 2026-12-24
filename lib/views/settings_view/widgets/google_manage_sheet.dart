@@ -17,13 +17,12 @@ import '../../../utils/bot_toast_util.dart';
 import '../../../utils/utils.dart';
 import '../../widgets/app_icon.dart';
 import '../../widgets/fluid_blur_container.dart';
-import '../../widgets/fluid_sheet.dart';
 import '../../widgets/modal_sheet_container.dart';
 
 /// Rebuilds the private key from the shards held by the account's operators.
 void showGoogleRecoverSheet(BuildContext context) {
-  showAppModalSheet(
-    context: context,
+  showAdaptiveModal(
+    context,
     backgroundColor: kTransparent,
     builder: (_) => const _GoogleManageSheet(initialPhase: _Phase.recover),
   );
@@ -36,8 +35,8 @@ void showGoogleUnlinkSheet(
   BuildContext context, {
   required VoidCallback onDisconnect,
 }) {
-  showAppModalSheet(
-    context: context,
+  showAdaptiveModal(
+    context,
     backgroundColor: kTransparent,
     builder: (_) => _GoogleManageSheet(
       initialPhase: _Phase.unlink,

@@ -24,7 +24,6 @@ import '../../wallet_cashu_view/widgets/cashu_history.dart';
 import '../../wallet_view/send_zaps_view/send_zaps_view.dart';
 import '../../widgets/app_icon.dart';
 import '../../widgets/data_providers.dart';
-import '../../widgets/fluid_sheet.dart';
 import '../../widgets/media_components/horizontal_video_view.dart';
 import '../../widgets/media_components/picture_view.dart';
 import '../../widgets/media_components/vertical_video_view.dart';
@@ -177,8 +176,8 @@ class _NotificationGlobalContainerState
         onClick: () {
           final note = DetailedNoteModel.fromEvent(widget.mainEvent);
 
-          showAppModalSheet(
-            context: context,
+          showAdaptiveModal(
+            context,
             builder: (_) {
               final isComment = shouldReplyAsComment(note);
 
@@ -200,6 +199,7 @@ class _NotificationGlobalContainerState
                 },
               );
             },
+            dialogHeight: 640,
             backgroundColor: Theme.of(context).scaffoldBackgroundColor,
           );
         },
@@ -220,8 +220,8 @@ class _NotificationGlobalContainerState
               await metadataCubit.getAvailableMetadata(widget.mainEvent.pubkey);
 
           if (context.mounted) {
-            showAppModalSheet(
-              context: context,
+            showAdaptiveModal(
+              context,
               builder: (_) {
                 return SendZapsView(
                   metadata: m,
@@ -246,9 +246,13 @@ class _NotificationGlobalContainerState
   void onClick(BuildContext context) {
     // Open Cashu history modal for NutZaps
     if (widget.mainEvent.kind == EventKind.CASHU_NUTZAP) {
-      showAppModalSheet(
-        context: context,
+      showAdaptiveModal(
+        context,
+        dialogHeight: 620,
         backgroundColor: Colors.transparent,
+        // This site never opted into either; kept so mobile is unchanged.
+        useRootNavigator: false,
+        useSafeArea: false,
         builder: (context) => const CashuHistory(initialIndex: 2),
       );
       return;
@@ -363,7 +367,7 @@ class SlidableButton extends StatelessWidget {
             borderRadius: BorderRadius.circular(borderRadius),
           ),
           side: BorderSide.none,
-        ),
+        ).copyWith(overlayColor: desktopNoHoverOverlay(effectiveForegroundColor)),
         child: Column(
           mainAxisSize: MainAxisSize.min,
           spacing: kDefaultPadding / 4,

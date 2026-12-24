@@ -9,7 +9,6 @@ import '../../../search_view/search_view.dart';
 import '../../custom_icon_buttons.dart';
 import '../../data_providers.dart';
 import '../../fluid_scaffold.dart';
-import '../../fluid_sheet.dart';
 import '../../single_image_selector.dart';
 import '../add_discover_filter.dart';
 import 'search_pack_users.dart';
@@ -92,8 +91,8 @@ class SetPackView extends HookWidget {
               child: Builder(
                 builder: (context) {
                   void addImage() {
-                    showAppModalSheet(
-                      context: context,
+                    showAdaptiveModal(
+                      context,
                       builder: (_) {
                         return SingleImageSelector(
                           onUrlProvided: (url, {imeta}) {

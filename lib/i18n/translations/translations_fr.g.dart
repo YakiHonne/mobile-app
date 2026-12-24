@@ -2616,6 +2616,37 @@ class TranslationsFr extends Translations {
 	@override String get rsNoMatch => 'Aucun relais ne correspond à votre recherche';
 	@override String get rsUnreachable => 'Ce relais est injoignable';
 	@override String rsConnectedCount({required Object count, required Object total}) => '${count} sur ${total} connectés';
+	@override String get accountStorageUnavailable => 'Impossible d’ouvrir le stockage des comptes. Vos comptes n’ont pas été modifiés.';
+	@override String get accountStorageLinuxHelp => 'Déverrouillez ou démarrez le trousseau système, puis réessayez.';
+	@override String get accountStorageSaveFailed => 'Impossible d’enregistrer les modifications. Redémarrez l’application avant de réessayer.';
+	@override String get accountStorageRecoveryTitle => 'Vos comptes nécessitent une vérification';
+	@override String get accountStorageRecoveryCorrupt => 'Les données de compte enregistrées n’ont pas pu être lues. Rien n’a été supprimé.';
+	@override String get accountStorageRecoveryLegacy => 'Les données de compte ont été modifiées par une autre version ou un autre processus. Choisissez la copie à conserver.';
+	@override String get accountStorageRestoreBackup => 'Restaurer les comptes enregistrés précédents';
+	@override String get accountStorageKeepSaved => 'Conserver les comptes enregistrés';
+	@override String get accountStorageKeepLegacy => 'Utiliser les autres données de compte';
+	@override String get accountStorageBackupMissing => 'Aucune sauvegarde précédente valide n’est disponible.';
+	@override String get accountStorageRecoveryFailed => 'La récupération n’a pas pu aboutir. Vos données de compte n’ont pas été modifiées.';
+	@override String get selectConversation => 'Select a conversation';
+	@override String get selectContentToView => 'Select something to open it here';
+	@override String get desktopPlay => 'Lire';
+	@override String get desktopPause => 'Pause';
+	@override String get desktopResizePanes => 'Redimensionner les volets';
+	@override String get desktopDensity => 'Densité du bureau';
+	@override String get desktopDensityComfortable => 'Confortable';
+	@override String get desktopDensityCompact => 'Compacte';
+	@override String get desktopKnowPeople => 'Découvrir des personnes';
+	@override String get desktopNetworkInterface => 'Interface réseau';
+	@override String get desktopInterfaceAvailable => 'Disponible';
+	@override String get desktopRelayConnections => 'Connexions aux relais';
+	@override String get desktopConnectionDetails => 'Détails de connexion';
+	@override String get desktopConnectionExplanation => 'Une interface disponible ne garantit pas l’accès à Internet. L’état indique si la connexion à chaque relais est ouverte.';
+	@override String get desktopSocketOpen => 'Connexion ouverte';
+	@override String get desktopSocketClosed => 'Connexion non ouverte';
+	@override String get desktopSmartWidgetUnavailable => 'La signature interactive est indisponible sur cet appareil. Vous pouvez ouvrir la page dans votre navigateur.';
+	@override String get desktopPlaybackUnavailable => 'La lecture est indisponible dans l’application sur cet appareil.';
+	@override String get desktopGoogleSignInUnavailable => 'La connexion Google est indisponible sous Linux. Choisissez une autre méthode.';
+	@override String get desktopCameraUnavailable => 'La capture par caméra est indisponible sur cet appareil. Choisissez plutôt un fichier.';
 }
 
 /// The flat map containing all translations for locale <fr>.
@@ -5242,6 +5273,37 @@ extension on TranslationsFr {
 			'rsNoMatch' => 'Aucun relais ne correspond à votre recherche',
 			'rsUnreachable' => 'Ce relais est injoignable',
 			'rsConnectedCount' => ({required Object count, required Object total}) => '${count} sur ${total} connectés',
+			'accountStorageUnavailable' => 'Impossible d’ouvrir le stockage des comptes. Vos comptes n’ont pas été modifiés.',
+			'accountStorageLinuxHelp' => 'Déverrouillez ou démarrez le trousseau système, puis réessayez.',
+			'accountStorageSaveFailed' => 'Impossible d’enregistrer les modifications. Redémarrez l’application avant de réessayer.',
+			'accountStorageRecoveryTitle' => 'Vos comptes nécessitent une vérification',
+			'accountStorageRecoveryCorrupt' => 'Les données de compte enregistrées n’ont pas pu être lues. Rien n’a été supprimé.',
+			'accountStorageRecoveryLegacy' => 'Les données de compte ont été modifiées par une autre version ou un autre processus. Choisissez la copie à conserver.',
+			'accountStorageRestoreBackup' => 'Restaurer les comptes enregistrés précédents',
+			'accountStorageKeepSaved' => 'Conserver les comptes enregistrés',
+			'accountStorageKeepLegacy' => 'Utiliser les autres données de compte',
+			'accountStorageBackupMissing' => 'Aucune sauvegarde précédente valide n’est disponible.',
+			'accountStorageRecoveryFailed' => 'La récupération n’a pas pu aboutir. Vos données de compte n’ont pas été modifiées.',
+			'selectConversation' => 'Select a conversation',
+			'selectContentToView' => 'Select something to open it here',
+			'desktopPlay' => 'Lire',
+			'desktopPause' => 'Pause',
+			'desktopResizePanes' => 'Redimensionner les volets',
+			'desktopDensity' => 'Densité du bureau',
+			'desktopDensityComfortable' => 'Confortable',
+			'desktopDensityCompact' => 'Compacte',
+			'desktopKnowPeople' => 'Découvrir des personnes',
+			'desktopNetworkInterface' => 'Interface réseau',
+			'desktopInterfaceAvailable' => 'Disponible',
+			'desktopRelayConnections' => 'Connexions aux relais',
+			'desktopConnectionDetails' => 'Détails de connexion',
+			'desktopConnectionExplanation' => 'Une interface disponible ne garantit pas l’accès à Internet. L’état indique si la connexion à chaque relais est ouverte.',
+			'desktopSocketOpen' => 'Connexion ouverte',
+			'desktopSocketClosed' => 'Connexion non ouverte',
+			'desktopSmartWidgetUnavailable' => 'La signature interactive est indisponible sur cet appareil. Vous pouvez ouvrir la page dans votre navigateur.',
+			'desktopPlaybackUnavailable' => 'La lecture est indisponible dans l’application sur cet appareil.',
+			'desktopGoogleSignInUnavailable' => 'La connexion Google est indisponible sous Linux. Choisissez une autre méthode.',
+			'desktopCameraUnavailable' => 'La capture par caméra est indisponible sur cet appareil. Choisissez plutôt un fichier.',
 			_ => null,
 		};
 	}

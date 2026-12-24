@@ -13,7 +13,6 @@ import '../app_icon.dart';
 import '../custom_icon_buttons.dart';
 import '../dotted_container.dart';
 import '../fluid_pull_down_button.dart';
-import '../fluid_sheet.dart';
 import '../modal_sheet_container.dart';
 import 'add_discover_filter.dart';
 
@@ -28,7 +27,7 @@ class AppFilterList extends StatelessWidget {
       padding: EdgeInsets.only(
         bottom: MediaQuery.of(context).viewInsets.bottom,
       ),
-      child: DraggableScrollableSheet(
+      child: AdaptiveDraggableSheet(
         initialChildSize: 0.95,
         minChildSize: 0.60,
         maxChildSize: 0.95,
@@ -74,8 +73,9 @@ class AppFilterList extends StatelessWidget {
               isLoading: false,
               onClicked: () {
                 YNavigator.pop(context);
-                showAppModalSheet(
-                  context: context,
+                showAdaptiveModal(
+                  context,
+                  dialogHeight: 620,
                   builder: (_) {
                     if (viewType == ViewDataTypes.articles) {
                       return AddDiscoverFilter(
@@ -127,8 +127,9 @@ class AppFilterList extends StatelessWidget {
         onEdit: () {
           YNavigator.pop(context);
 
-          showAppModalSheet(
-            context: context,
+          showAdaptiveModal(
+            context,
+            dialogHeight: 620,
             builder: (_) {
               return AddNotesFilter(
                 notesFilter: f.value,
@@ -223,8 +224,10 @@ class AppFilterList extends StatelessWidget {
         onEdit: () {
           YNavigator.pop(context);
 
-          showAppModalSheet(
-            context: context,
+          showAdaptiveModal(
+            context,
+            dialogHeight: 620,
+            backgroundColor: Theme.of(context).scaffoldBackgroundColor,
             builder: (_) {
               return AddDiscoverFilter(
                 discoverFilter: f.value,
@@ -291,14 +294,15 @@ class AppFilterList extends StatelessWidget {
         onEdit: () {
           YNavigator.pop(context);
 
-          showAppModalSheet(
-            context: context,
+          showAdaptiveModal(
+            context,
+            dialogHeight: 620,
+            backgroundColor: Theme.of(context).scaffoldBackgroundColor,
             builder: (_) {
               return AddMediaFilter(
                 mediaFilter: f.value,
               );
             },
-            backgroundColor: Theme.of(context).scaffoldBackgroundColor,
           );
         },
       ),

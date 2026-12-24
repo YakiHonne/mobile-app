@@ -1,13 +1,17 @@
+import 'dart:io';
+
 import 'package:dio/dio.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:flutter_file_saver/flutter_file_saver.dart';
 import 'package:flutter_hooks/flutter_hooks.dart';
 import 'package:flutter_spinkit/flutter_spinkit.dart';
 import 'package:image_gallery_saver_plus/image_gallery_saver_plus.dart';
 import 'package:intl/intl.dart';
 import 'package:lucide_icons_flutter/lucide_icons.dart';
 
+import '../../common/media_handler/desktop_file_save.dart';
 import '../../logic/blossom_cubit/blossom_cubit.dart';
 import '../../logic/blossom_cubit/blossom_state.dart';
 import '../../logic/media_servers_cubit/media_servers_cubit.dart';
@@ -25,7 +29,6 @@ import '../widgets/common_thumbnail.dart';
 import '../widgets/custom_icon_buttons.dart';
 import '../widgets/empty_list.dart';
 import '../widgets/fluid_scaffold.dart';
-import '../widgets/fluid_sheet.dart';
 import '../widgets/link_previewer.dart';
 import '../widgets/pull_down_global_button.dart';
 import 'widgets/blossom_media_uploader.dart';
@@ -75,8 +78,9 @@ class BlossomManagementContent extends StatelessWidget {
       actions: [
         AppIconButton(
           onClicked: () {
-            showAppModalSheet(
-              context: context,
+            showAdaptiveModal(
+              context,
+              dialogHeight: 560,
               backgroundColor: Colors.transparent,
               builder: (_) => BlocProvider.value(
                 value: context.read<BlossomCubit>(),
@@ -642,7 +646,7 @@ class BlossomMediaDetails extends StatelessWidget {
                     shape: RoundedRectangleBorder(
                       borderRadius: BorderRadius.circular(kDefaultPadding / 2),
                     ),
-                  ),
+                  ).copyWith(overlayColor: desktopNoHoverOverlay(kWhite)),
                   child: Row(
                     mainAxisAlignment: MainAxisAlignment.center,
                     children: [
@@ -788,6 +792,31 @@ Future<void> _downloadFile(BuildContext context, BlossomMedia media) async {
     );
 
     if (response.data == null) {
+      if (isDesktopPlatform) {
+        cancel();
+      }
+      return;
+    }
+
+    if (isDesktopPlatform) {
+      cancel();
+      final uri = Uri.tryParse(media.url);
+      final name = uri?.pathSegments.lastOrNull ?? '';
+      if (!Platform.isMacOS) {
+        final saved = await saveDesktopFileBytes(
+          suggestedName: name.isEmpty ? media.sha256 : name,
+          bytes: Uint8List.fromList(response.data!),
+        );
+        if (saved) {
+          BotToastUtils.showSuccess(t.downloadSuccessful);
+        }
+        return;
+      }
+      await FlutterFileSaver().writeFileAsBytes(
+        fileName: name.isEmpty ? media.sha256 : name,
+        bytes: Uint8List.fromList(response.data!),
+      );
+      BotToastUtils.showSuccess(t.downloadSuccessful);
       return;
     }
 
@@ -800,6 +829,11 @@ Future<void> _downloadFile(BuildContext context, BlossomMedia media) async {
     if (result['isSuccess'] == true) {
       BotToastUtils.showSuccess(t.downloadSuccessful);
     } else {
+      BotToastUtils.showError(t.downloadFailed);
+    }
+  } on FileSaverCancelledException {
+    cancel();
+    if (!isDesktopPlatform) {
       BotToastUtils.showError(t.downloadFailed);
     }
   } catch (e) {

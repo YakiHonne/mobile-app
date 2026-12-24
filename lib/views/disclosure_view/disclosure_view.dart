@@ -5,7 +5,6 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import '../../logic/crashlytics_cubit/crashlytics_cubit.dart';
 import '../../logic/routing_cubit/routing_cubit.dart';
 import '../../utils/utils.dart';
-import '../widgets/fluid_sheet.dart';
 import 'widgets/set_anaytics_status.dart';
 
 class DisclosureView extends StatelessWidget {
@@ -38,8 +37,8 @@ class DisclosureView extends StatelessWidget {
                     ),
                     recognizer: TapGestureRecognizer()
                       ..onTap = () {
-                        showAppModalSheet(
-                          context: context,
+                        showAdaptiveModal(
+                          context,
                           builder: (_) {
                             return BlocProvider.value(
                               value: context.read<CrashlyticsCubit>(),
@@ -66,7 +65,7 @@ class DisclosureView extends StatelessWidget {
               mainAxisAlignment: MainAxisAlignment.center,
               children: [
                 SvgPicture.asset(
-                  LogosIcons.logoMarkPurple,
+                  LogosIcons.logoMark,
                   width: 50,
                   height: 50,
                   colorFilter: ColorFilter.mode(

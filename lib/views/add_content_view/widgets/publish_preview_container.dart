@@ -5,7 +5,6 @@ import '../../../utils/utils.dart';
 import '../../widgets/app_icon.dart';
 import '../../widgets/common_thumbnail.dart';
 import '../../widgets/fluid_blur_container.dart';
-import '../../widgets/fluid_sheet.dart';
 import '../../widgets/single_image_selector.dart';
 
 class PublishPreviewContainer extends HookWidget {
@@ -80,8 +79,8 @@ class PublishPreviewContainer extends HookWidget {
       flex: 2,
       child: Builder(builder: (context) {
         void addImage() {
-          showAppModalSheet(
-            context: context,
+          showAdaptiveModal(
+            context,
             builder: (_) {
               return SingleImageSelector(
                 onUrlProvided: onImageLinkChanged,

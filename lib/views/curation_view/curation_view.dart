@@ -13,6 +13,7 @@ import '../../logic/settings_cubit/settings_cubit.dart';
 import '../../models/app_models/diverse_functions.dart';
 import '../../models/curation_model.dart';
 import '../../repositories/nostr_data_repository.dart';
+import '../../routes/navigator.dart';
 import '../../utils/utils.dart';
 import '../article_view/article_view.dart';
 import '../wallet_view/send_zaps_view/send_zaps_view.dart';
@@ -25,7 +26,6 @@ import '../widgets/content_stats.dart';
 import '../widgets/data_providers.dart';
 import '../widgets/empty_list.dart';
 import '../widgets/fluid_scaffold.dart';
-import '../widgets/fluid_sheet.dart';
 import '../widgets/media_components/horizontal_video_view.dart';
 import '../widgets/media_components/vertical_video_view.dart';
 import '../widgets/no_content_widgets.dart';
@@ -201,6 +201,15 @@ class CurationContentView extends StatelessWidget {
                 icon: FeatureIcons.curations,
               );
             } else {
+              if (isDesktopPlatform) {
+                return DesktopPaneGridBuilder(
+                  builder: (context, columns) {
+                    return curation.isArticleCuration()
+                        ? _articlesItemsGrid(state, columns: columns)
+                        : _videosItemsGrid(state, columns: columns);
+                  },
+                );
+              }
               if (curation.isArticleCuration()) {
                 if (isTablet) {
                   return _articlesItemsGrid(state);
@@ -241,7 +250,7 @@ class CurationContentView extends StatelessWidget {
           isMuted: isUserMuted(video.pubkey),
           isFollowing: contactListCubit.contacts.contains(video.pubkey),
           onTap: () {
-            Navigator.pushNamed(
+            YNavigator.pushNamed(
               context,
               video.isHorizontal
                   ? HorizontalVideoView.routeName
@@ -254,9 +263,9 @@ class CurationContentView extends StatelessWidget {
     );
   }
 
-  MasonryGridView _videosItemsGrid(CurationState state) {
+  MasonryGridView _videosItemsGrid(CurationState state, {int columns = 2}) {
     return MasonryGridView.count(
-      crossAxisCount: 2,
+      crossAxisCount: columns,
       itemCount: state.videos.length,
       crossAxisSpacing: kDefaultPadding / 2,
       mainAxisSpacing: kDefaultPadding / 2,
@@ -273,7 +282,7 @@ class CurationContentView extends StatelessWidget {
           isMuted: isUserMuted(video.pubkey),
           isFollowing: contactListCubit.contacts.contains(video.pubkey),
           onTap: () {
-            Navigator.pushNamed(
+            YNavigator.pushNamed(
               context,
               video.isHorizontal
                   ? HorizontalVideoView.routeName
@@ -306,7 +315,7 @@ class CurationContentView extends StatelessWidget {
           isMuted: state.mutes.contains(article.pubkey),
           isBookmarked: false,
           onClicked: () {
-            Navigator.pushNamed(
+            YNavigator.pushNamed(
               context,
               ArticleView.routeName,
               arguments: article,
@@ -318,9 +327,9 @@ class CurationContentView extends StatelessWidget {
     );
   }
 
-  MasonryGridView _articlesItemsGrid(CurationState state) {
+  MasonryGridView _articlesItemsGrid(CurationState state, {int columns = 2}) {
     return MasonryGridView.count(
-      crossAxisCount: 2,
+      crossAxisCount: columns,
       itemCount: state.articles.length,
       crossAxisSpacing: kDefaultPadding / 2,
       mainAxisSpacing: kDefaultPadding / 2,
@@ -337,7 +346,7 @@ class CurationContentView extends StatelessWidget {
           isMuted: state.mutes.contains(article.pubkey),
           isBookmarked: false,
           onClicked: () {
-            Navigator.pushNamed(
+            YNavigator.pushNamed(
               context,
               ArticleView.routeName,
               arguments: article,
@@ -551,9 +560,8 @@ class CurationHeader extends HookWidget {
       BuildContext context, Metadata metadata, CurationState state) {
     return CustomizedIconButton(
       onClicked: () {
-        showAppModalSheet(
-     
-          context: context,
+        showAdaptiveModal(
+          context,
           builder: (_) {
             return SendZapsView(
               metadata: metadata,
@@ -563,7 +571,6 @@ class CurationHeader extends HookWidget {
                   '${curation.kind}:${curation.pubkey}:${curation.identifier}',
             );
           },
-      
           backgroundColor: Theme.of(context).scaffoldBackgroundColor,
         );
       },

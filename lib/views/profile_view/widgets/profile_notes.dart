@@ -12,6 +12,7 @@ import 'package:responsive_framework/responsive_framework.dart';
 import '../../../logic/profile_cubit/profile_cubit.dart';
 import '../../../models/article_model.dart';
 import '../../../models/detailed_note_model.dart';
+import '../../../routes/navigator.dart';
 import '../../../utils/utils.dart';
 import '../../article_view/article_view.dart';
 import '../../widgets/article_container.dart';
@@ -99,6 +100,12 @@ class ProfileNotes extends HookWidget {
                     ),
                   );
                 } else {
+                  if (isDesktopPlatform && !useSingleColumn) {
+                    return DesktopPaneSliverGridBuilder(
+                      builder: (context, columns) =>
+                          _itemsGrid(state, content, columns: columns),
+                    );
+                  }
                   if (isTablet && !useSingleColumn) {
                     return _itemsGrid(state, content);
                   } else {
@@ -151,9 +158,10 @@ class ProfileNotes extends HookWidget {
     );
   }
 
-  SliverMasonryGrid _itemsGrid(ProfileState state, List<Event> content) {
+  SliverMasonryGrid _itemsGrid(ProfileState state, List<Event> content,
+      {int columns = 2}) {
     return SliverMasonryGrid.count(
-      crossAxisCount: 2,
+      crossAxisCount: columns,
       crossAxisSpacing: kDefaultPadding / 2,
       mainAxisSpacing: kDefaultPadding / 2,
       childCount: content.length,
@@ -182,7 +190,7 @@ class ProfileNotes extends HookWidget {
         article: article,
         highlightedTag: '',
         isBookmarked: state.bookmarks.contains(article.identifier),
-        onClicked: () => Navigator.pushNamed(
+        onClicked: () => YNavigator.pushNamed(
           context,
           ArticleView.routeName,
           arguments: article,
@@ -190,6 +198,7 @@ class ProfileNotes extends HookWidget {
       );
 
       return FluidContentCard(
+        desktopContainer: true,
         child: container,
       );
     }
@@ -250,7 +259,7 @@ class ProfileNotesFilter extends StatelessWidget {
         onTap: showMenu,
         behavior: HitTestBehavior.translucent,
         child: SizedBox(
-          width: 50.w,
+          width: isDesktopPlatform ? double.infinity : 50.w,
           child: Center(
             child: Row(
               mainAxisSize: MainAxisSize.min,

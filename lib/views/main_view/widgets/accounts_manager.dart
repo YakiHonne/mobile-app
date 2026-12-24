@@ -54,7 +54,7 @@ class AccountManager extends HookWidget {
   @override
   Widget build(BuildContext context) {
     return ModalSheetContainer(
-      child: DraggableScrollableSheet(
+      child: AdaptiveDraggableSheet(
         initialChildSize: _AccountManagerConstants.initialChildSize,
         minChildSize: _AccountManagerConstants.minChildSize,
         maxChildSize: _AccountManagerConstants.maxChildSize,
@@ -224,6 +224,7 @@ class AccountManager extends HookWidget {
   /// Builds the action buttons at the bottom
   Widget _buildActionButtons(BuildContext context) {
     return Column(
+      spacing: kDefaultPadding / 4,
       children: [
         AccountManagerButton(
           icon: FeatureIcons.addRaw,
@@ -291,7 +292,9 @@ class AccountManager extends HookWidget {
   /// Handles logging out all accounts
   void _handleLogoutAll(BuildContext context) {
     Future<void> disconnectAll() async {
-      await settingsCubit.onAllLogout();
+      if (!await settingsCubit.onAllLogout()) {
+        return;
+      }
 
       if (context.mounted) {
         context.read<MainCubit>().setDefault();

@@ -28,7 +28,6 @@ import '../../widgets/buttons_containers_widgets.dart';
 import '../../widgets/custom_icon_buttons.dart';
 import '../../widgets/data_providers.dart';
 import '../../widgets/fluid_blur_container.dart';
-import '../../widgets/fluid_sheet.dart';
 import '../../widgets/profile_picture.dart';
 import '../../widgets/unsent_events_view.dart';
 import 'app_bar_widgets.dart';
@@ -43,8 +42,12 @@ mixin _AppBarHelpers on StatelessWidget {
   GestureDetector _eventsCountRow(BuildContext context) {
     return GestureDetector(
       onTap: () {
-        showAppModalSheet(
-          context: context,
+        showAdaptiveModal(
+          context,
+          dialogHeight: 620,
+          // Kept explicit: this site was opaque even in fluid mode before the
+          // migration, and mobile must not change.
+          backgroundColor: Theme.of(context).scaffoldBackgroundColor,
           builder: (_) => const UnsentEventsView(),
         );
       },
@@ -235,8 +238,10 @@ mixin _AppBarHelpers on StatelessWidget {
             if (state.activeMint.isNotEmpty) {
               return CustomIconButton(
                 onClicked: () {
-                  showAppModalSheet(
-                    context: context,
+                  showAdaptiveModal(
+                    context,
+                    dialogHeight: 560,
+                    backgroundColor: Theme.of(context).scaffoldBackgroundColor,
                     builder: (_) => CashuRestoreProofs(
                       mintUrl: state.activeMint,
                     ),
@@ -269,13 +274,19 @@ mixin _AppBarHelpers on StatelessWidget {
               doIfCanSign(
                 func: () {
                   if (state.isCashuWallet) {
-                    showAppModalSheet(
-                      context: context,
+                    showAdaptiveModal(
+                      context,
+                      dialogHeight: 620,
+                      backgroundColor:
+                          Theme.of(context).scaffoldBackgroundColor,
                       builder: (context) => const CashuHistory(),
                     );
                   } else {
-                    showAppModalSheet(
-                      context: context,
+                    showAdaptiveModal(
+                      context,
+                      dialogHeight: 620,
+                      backgroundColor:
+                          Theme.of(context).scaffoldBackgroundColor,
                       builder: (_) => const TransactionsList(),
                     );
                   }

@@ -57,7 +57,6 @@ import 'custom_icon_buttons.dart';
 import 'data_providers.dart';
 import 'dotted_container.dart';
 import 'fluid_blur_container.dart';
-import 'fluid_sheet.dart';
 import 'loading_indicators.dart';
 import 'metadata_emoji_text.dart';
 import 'modal_sheet_container.dart';
@@ -92,7 +91,9 @@ List<PullDownMenuEntry>? _spamModerationMenuItems({
             : spamFilter.markAuthorNotSpam(model.pubkey),
       ),
       iconWidget: Icon(
-        isSafelisted ? Icons.flag_outlined : Icons.check_circle_outline,
+        isDesktopPlatform
+            ? (isSafelisted ? LucideIcons.flag : LucideIcons.circleCheck)
+            : (isSafelisted ? Icons.flag_outlined : Icons.check_circle_outline),
       ),
     ),
   ];
@@ -218,8 +219,8 @@ class NoteStats extends HookWidget {
                         zapData: zapsData,
                         zappers: zappers,
                         onFluidTap: () {
-                          showAppModalSheet(
-                            context: context,
+                          showAdaptiveModal(
+                            context,
                             builder: (_) => _NoteStatsModal(
                               id: model.id,
                               zappers: zappers,
@@ -497,21 +498,23 @@ class NoteStats extends HookWidget {
       backgroundColor: kTransparent,
       icon: FeatureIcons.quote,
       onLongPress: () {
-        showAppModalSheet(
-          context: context,
+        showAdaptiveModal(
+          context,
           builder: (_) {
             return NetStatsView(
               id: model.id,
               type: NoteRelatedEventsType.quotes,
             );
           },
+          dialogHeight: 620,
+          backgroundColor: Theme.of(context).scaffoldBackgroundColor,
         );
       },
       onClicked: () {
         doIfCanSign(
           func: () {
-            showAppModalSheet(
-              context: context,
+            showAdaptiveModal(
+              context,
               builder: (_) {
                 final m = model;
                 bool isComment = false;
@@ -532,6 +535,8 @@ class NoteStats extends HookWidget {
                   },
                 );
               },
+              dialogHeight: 640,
+              backgroundColor: Theme.of(context).scaffoldBackgroundColor,
             );
           },
           context: context,
@@ -553,17 +558,23 @@ class NoteStats extends HookWidget {
     return CustomIconButton(
       backgroundColor: kTransparent,
       icon: FeatureIcons.repost,
-      onLongPress: isFluid()
+      // Glass mode drops these long-presses, but desktop is *always* glass and
+      // right-click is not a long-press — it costs the glass design nothing. So
+      // the guard is relaxed on desktop only; on mobile this reads exactly as
+      // `isFluid()` did.
+      onLongPress: isFluid() && !isDesktopPlatform
           ? null
           : () {
-              showAppModalSheet(
-                context: context,
+              showAdaptiveModal(
+                context,
                 builder: (_) {
                   return NetStatsView(
                     id: model.id,
                     type: NoteRelatedEventsType.reposts,
                   );
                 },
+                dialogHeight: 620,
+                backgroundColor: Theme.of(context).scaffoldBackgroundColor,
               );
             },
       onClicked: () {
@@ -603,8 +614,8 @@ class NoteStats extends HookWidget {
       onClicked: () {
         doIfCanSign(
           func: () {
-            showAppModalSheet(
-              context: context,
+            showAdaptiveModal(
+              context,
               builder: (_) {
                 if (model is DetailedNoteModel) {
                   final m = model as DetailedNoteModel;
@@ -653,6 +664,9 @@ class NoteStats extends HookWidget {
                   );
                 }
               },
+              // No backgroundColor: the isFluid()/kTransparent ternary this
+              // replaced is exactly showAdaptiveModal's own default.
+              dialogHeight: 640,
             );
           },
           context: context,
@@ -678,7 +692,7 @@ class NoteStats extends HookWidget {
       pubkey: model.pubkey,
       reactions: reactions,
       size: 16,
-      enableLongPress: !isFluid(),
+      enableLongPress: !isFluid() || isDesktopPlatform,
     );
   }
 
@@ -714,8 +728,8 @@ class NoteStats extends HookWidget {
           title: context.t.quote.capitalizeFirst(),
           onTap: () => doIfCanSign(
             func: () {
-              showAppModalSheet(
-                context: context,
+              showAdaptiveModal(
+                context,
                 builder: (_) {
                   final m = model;
                   bool isComment = false;
@@ -735,6 +749,8 @@ class NoteStats extends HookWidget {
                     },
                   );
                 },
+                dialogHeight: 640,
+                backgroundColor: Theme.of(context).scaffoldBackgroundColor,
               );
             },
             context: context,
@@ -775,8 +791,9 @@ class NoteStats extends HookWidget {
       size: 18,
       iconColor: Theme.of(context).highlightColor,
       onClicked: () {
-        showAppModalSheet(
-          context: context,
+        showAdaptiveModal(
+          context,
+          dialogHeight: 620,
           builder: (_) => _NoteStatsModal(
             id: model.id,
             zappers: zappers,
@@ -808,13 +825,15 @@ class ZappersRow extends StatelessWidget {
         return;
       }
 
-      showAppModalSheet(
-        context: context,
+      showAdaptiveModal(
+        context,
         builder: (_) {
           return ZappersView(
             zappers: zappers,
           );
         },
+        dialogHeight: 620,
+        backgroundColor: Theme.of(context).scaffoldBackgroundColor,
       );
     }
 
@@ -1037,8 +1056,8 @@ class ZappersRow extends StatelessWidget {
       onTap: () {
         doIfCanSign(
           func: () {
-            showAppModalSheet(
-              context: context,
+            showAdaptiveModal(
+              context,
               builder: (_) {
                 return SendZapsView(
                   metadata: metadata,
@@ -1046,6 +1065,7 @@ class ZappersRow extends StatelessWidget {
                   zapSplits: const [],
                 );
               },
+              backgroundColor: Theme.of(context).scaffoldBackgroundColor,
             );
           },
           context: context,
@@ -1069,7 +1089,7 @@ class ZappersRow extends StatelessWidget {
       onTap: () {
         doIfCanSign(
           func: () {
-            Navigator.pushNamed(
+            YNavigator.pushNamed(
               context,
               DmDetails.routeName,
               arguments: [
@@ -1189,8 +1209,8 @@ class ZapButton extends HookWidget {
             final m = await metadataCubit.getAvailableMetadata(eventPubkey);
 
             if (context.mounted) {
-              showAppModalSheet(
-                context: context,
+              showAdaptiveModal(
+                context,
                 builder: (_) {
                   return SendZapsView(
                     metadata: m,
@@ -1208,6 +1228,7 @@ class ZapButton extends HookWidget {
                     },
                   );
                 },
+                backgroundColor: Theme.of(context).scaffoldBackgroundColor,
               );
             }
           },
@@ -1239,17 +1260,19 @@ class ZapButton extends HookWidget {
         key: ValueKey(selfZaps),
         backgroundColor: kTransparent,
         icon: selfZaps ? FeatureIcons.zapAmount : FeatureIcons.zap,
-        onLongPress: isFluid()
+        onLongPress: isFluid() && !isDesktopPlatform
             ? null
             : () {
                 if (zappers.isNotEmpty) {
-                  showAppModalSheet(
-                    context: context,
+                  showAdaptiveModal(
+                    context,
                     builder: (_) {
                       return ZappersView(
                         zappers: zappers,
                       );
                     },
+                    dialogHeight: 620,
+                    backgroundColor: Theme.of(context).scaffoldBackgroundColor,
                   );
                 }
               },
@@ -1534,14 +1557,16 @@ class CustomReactionButton extends HookWidget {
           : CustomEmojiImage(customEmoji, size: size),
       onLongPress: enableLongPress
           ? () {
-              showAppModalSheet(
-                context: context,
+              showAdaptiveModal(
+                context,
                 builder: (_) {
                   return NetStatsView(
                     id: id,
                     type: NoteRelatedEventsType.reactions,
                   );
                 },
+                dialogHeight: 620,
+                backgroundColor: Theme.of(context).scaffoldBackgroundColor,
               );
             }
           : null,
@@ -1623,14 +1648,16 @@ class RepostNoteContainer extends HookWidget {
     );
 
     void onClicked() {
-      showAppModalSheet(
-        context: context,
+      showAdaptiveModal(
+        context,
         builder: (_) {
           return NetStatsView(
             id: repostedEventId.value,
             type: NoteRelatedEventsType.reposts,
           );
         },
+        dialogHeight: 620,
+        backgroundColor: Theme.of(context).scaffoldBackgroundColor,
       );
     }
 
@@ -2731,8 +2758,8 @@ class DetailedNoteContainer extends HookWidget {
                         if (note.isPaid)
                           GestureDetector(
                             behavior: HitTestBehavior.opaque,
-                            onTap: () => showAppModalSheet(
-                              context: context,
+                            onTap: () => showAdaptiveModal(
+                              context,
                               builder: (_) => const PaidNoteInfoSheet(),
                             ),
                             child: const PaidContainer(),
@@ -3647,86 +3674,96 @@ class _NoteStatsModal extends HookWidget {
       initialIndex: initialIndex,
     );
 
-    return Padding(
-      padding:
-          EdgeInsets.only(bottom: MediaQuery.of(context).viewInsets.bottom),
-      child: FluidBlurContainer(
-        customBorderRadius: const BorderRadius.only(
-          topLeft: Radius.circular(20),
-          topRight: Radius.circular(20),
-        ),
-        customBorder: Border(
-          top: BorderSide(color: Theme.of(context).dividerColor, width: 0.5),
-          left: BorderSide(color: Theme.of(context).dividerColor, width: 0.5),
-          right: BorderSide(color: Theme.of(context).dividerColor, width: 0.5),
-        ),
-        backgroundAlpha: isFluid() ? 0.55 : 1,
-        child: DraggableScrollableSheet(
-          initialChildSize: 0.9,
-          minChildSize: 0.60,
-          maxChildSize: 0.9,
-          expand: false,
-          builder: (_, sheetController) => Column(
-            children: [
-              const ModalBottomSheetHandle(),
-              _fluidTabBar(context, tabController),
-              const SizedBox(height: kDefaultPadding / 2),
-              Expanded(
-                child: Stack(
+    final content = AdaptiveDraggableSheet(
+      initialChildSize: 0.9,
+      minChildSize: 0.60,
+      maxChildSize: 0.9,
+      expand: false,
+      builder: (_, sheetController) => Column(
+        children: [
+          const ModalBottomSheetHandle(),
+          _fluidTabBar(context, tabController),
+          const SizedBox(height: kDefaultPadding / 2),
+          Expanded(
+            child: Stack(
+              children: [
+                TabBarView(
+                  controller: tabController,
                   children: [
-                    TabBarView(
-                      controller: tabController,
-                      children: [
-                        NetStatsView(
-                          id: id,
-                          type: NoteRelatedEventsType.replies,
-                          embedded: true,
-                          controller: sheetController,
-                        ),
-                        NetStatsView(
-                          id: id,
-                          type: NoteRelatedEventsType.reactions,
-                          embedded: true,
-                          controller: sheetController,
-                        ),
-                        NetStatsView(
-                          id: id,
-                          type: NoteRelatedEventsType.reposts,
-                          embedded: true,
-                          controller: sheetController,
-                        ),
-                        NetStatsView(
-                          id: id,
-                          type: NoteRelatedEventsType.quotes,
-                          embedded: true,
-                          controller: sheetController,
-                        ),
-                        _EmbeddedZappersList(
-                          zappers: zappers,
-                          controller: sheetController,
-                        ),
-                      ],
+                    NetStatsView(
+                      id: id,
+                      type: NoteRelatedEventsType.replies,
+                      embedded: true,
+                      controller: sheetController,
                     ),
-                    Positioned(
-                      left: kDefaultPadding,
-                      right: kDefaultPadding,
-                      bottom: kDefaultPadding,
-                      child: Column(
-                        mainAxisSize: MainAxisSize.min,
-                        children: [
-                          NoteStatsChart(id: id),
-                          const SizedBox(height: kDefaultPadding / 2),
-                          _SeenOnBar(id: id),
-                        ],
-                      ),
+                    NetStatsView(
+                      id: id,
+                      type: NoteRelatedEventsType.reactions,
+                      embedded: true,
+                      controller: sheetController,
+                    ),
+                    NetStatsView(
+                      id: id,
+                      type: NoteRelatedEventsType.reposts,
+                      embedded: true,
+                      controller: sheetController,
+                    ),
+                    NetStatsView(
+                      id: id,
+                      type: NoteRelatedEventsType.quotes,
+                      embedded: true,
+                      controller: sheetController,
+                    ),
+                    _EmbeddedZappersList(
+                      zappers: zappers,
+                      controller: sheetController,
                     ),
                   ],
                 ),
-              ),
-            ],
+                Positioned(
+                  left: kDefaultPadding,
+                  right: kDefaultPadding,
+                  bottom: kDefaultPadding,
+                  child: Column(
+                    mainAxisSize: MainAxisSize.min,
+                    children: [
+                      NoteStatsChart(id: id),
+                      const SizedBox(height: kDefaultPadding / 2),
+                      _SeenOnBar(id: id),
+                    ],
+                  ),
+                ),
+              ],
+            ),
           ),
-        ),
+        ],
       ),
+    );
+    final inDesktopModal = isDesktopPlatform &&
+        context.dependOnInheritedWidgetOfExactType<
+                DesktopModalSurfaceScope>() !=
+            null;
+    return Padding(
+      padding:
+          EdgeInsets.only(bottom: MediaQuery.of(context).viewInsets.bottom),
+      child: inDesktopModal
+          ? content
+          : FluidBlurContainer(
+              customBorderRadius: const BorderRadius.only(
+                topLeft: Radius.circular(20),
+                topRight: Radius.circular(20),
+              ),
+              customBorder: Border(
+                top: BorderSide(
+                    color: Theme.of(context).dividerColor, width: 0.5),
+                left: BorderSide(
+                    color: Theme.of(context).dividerColor, width: 0.5),
+                right: BorderSide(
+                    color: Theme.of(context).dividerColor, width: 0.5),
+              ),
+              backgroundAlpha: isFluid() ? 0.55 : 1,
+              child: content,
+            ),
     );
   }
 

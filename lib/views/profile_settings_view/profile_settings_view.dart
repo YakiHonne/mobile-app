@@ -13,7 +13,6 @@ import '../settings_view/widgets/relays_update.dart';
 import '../widgets/app_icon.dart';
 import '../widgets/dotted_container.dart';
 import '../widgets/fluid_scaffold.dart';
-import '../widgets/fluid_sheet.dart';
 import '../widgets/identity_field.dart';
 import '../widgets/modal_sheet_container.dart';
 import 'widgets/profile_settings_identity.dart';
@@ -146,8 +145,8 @@ class ProfileSettingsView extends HookWidget {
   }
 
   void _showRelayListRequiredSheet(BuildContext context) {
-    showAppModalSheet(
-      context: context,
+    showAdaptiveModal(
+      context,
       builder: (_) => const _RelayListRequiredSheet(),
       backgroundColor: kTransparent,
     );

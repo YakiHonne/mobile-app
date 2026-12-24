@@ -2,13 +2,13 @@ import 'package:flutter/material.dart';
 import 'package:lucide_icons_flutter/lucide_icons.dart';
 import 'package:nostr_core_enhanced/models/metadata.dart';
 
+import '../../../routes/navigator.dart';
 import '../../../utils/utils.dart';
 import '../../logify_view/widgets/eula_view.dart';
 import '../../version_news/version_news.dart';
 import '../../wallet_view/send_zaps_view/send_zaps_view.dart';
 import '../../widgets/buttons_containers_widgets.dart';
 import '../../widgets/custom_icon_buttons.dart';
-import '../../widgets/fluid_sheet.dart';
 
 class PropertyVersion extends StatelessWidget {
   const PropertyVersion({super.key});
@@ -17,7 +17,7 @@ class PropertyVersion extends StatelessWidget {
   Widget build(BuildContext context) {
     return GestureDetector(
       onTap: () {
-        Navigator.push(
+        YNavigator.push(
           context,
           createViewFromBottom(
             VersionNews(
@@ -100,7 +100,13 @@ class PropertyVersion extends StatelessWidget {
             color: kPurple,
             borderRadius: BorderRadius.circular(kDefaultPadding / 2),
           ),
-          child: SvgPicture.asset(LogosIcons.logoMarkWhite),
+          child: SvgPicture.asset(
+            LogosIcons.logoMark,
+            colorFilter: ColorFilter.mode(
+              Theme.of(context).primaryColorDark,
+              BlendMode.srcIn,
+            ),
+          ),
         ),
         const SizedBox(
           width: kDefaultPadding / 2,
@@ -145,8 +151,8 @@ class PropertyVersion extends StatelessWidget {
                 await metadataCubit.getFutureMetadata(yakihonneHex);
 
             if (context.mounted) {
-              showAppModalSheet(
-                context: context,
+              showAdaptiveModal(
+                context,
                 builder: (_) {
                   return SendZapsView(
                     metadata: metadata ??

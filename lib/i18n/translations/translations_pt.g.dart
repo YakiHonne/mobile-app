@@ -2616,6 +2616,37 @@ class TranslationsPt extends Translations {
 	@override String get rsNoMatch => 'Nenhum relay corresponde à sua busca';
 	@override String get rsUnreachable => 'Não foi possível acessar este relay';
 	@override String rsConnectedCount({required Object count, required Object total}) => '${count} de ${total} conectados';
+	@override String get accountStorageUnavailable => 'Não foi possível abrir o armazenamento de contas. As suas contas não foram alteradas.';
+	@override String get accountStorageLinuxHelp => 'Desbloqueie ou inicie o chaveiro do sistema e tente novamente.';
+	@override String get accountStorageSaveFailed => 'Não foi possível guardar as alterações. Reinicie a aplicação antes de tentar novamente.';
+	@override String get accountStorageRecoveryTitle => 'As suas contas precisam de atenção';
+	@override String get accountStorageRecoveryCorrupt => 'Não foi possível ler os dados de conta guardados. Nada foi eliminado.';
+	@override String get accountStorageRecoveryLegacy => 'Os dados de conta foram alterados por outra versão ou processo. Escolha que cópia manter.';
+	@override String get accountStorageRestoreBackup => 'Restaurar contas guardadas anteriores';
+	@override String get accountStorageKeepSaved => 'Manter contas guardadas';
+	@override String get accountStorageKeepLegacy => 'Utilizar os outros dados de conta';
+	@override String get accountStorageBackupMissing => 'Não existe nenhuma cópia de segurança anterior válida.';
+	@override String get accountStorageRecoveryFailed => 'Não foi possível concluir a recuperação. Os dados da sua conta não foram alterados.';
+	@override String get selectConversation => 'Select a conversation';
+	@override String get selectContentToView => 'Select something to open it here';
+	@override String get desktopPlay => 'Reproduzir';
+	@override String get desktopPause => 'Pausar';
+	@override String get desktopResizePanes => 'Redimensionar painéis';
+	@override String get desktopDensity => 'Densidade da área de trabalho';
+	@override String get desktopDensityComfortable => 'Confortável';
+	@override String get desktopDensityCompact => 'Compacta';
+	@override String get desktopKnowPeople => 'Conhecer pessoas';
+	@override String get desktopNetworkInterface => 'Interface de rede';
+	@override String get desktopInterfaceAvailable => 'Disponível';
+	@override String get desktopRelayConnections => 'Conexões de relay';
+	@override String get desktopConnectionDetails => 'Detalhes da conexão';
+	@override String get desktopConnectionExplanation => 'Uma interface disponível não garante acesso à internet. O estado mostra se a conexão de cada relay está aberta.';
+	@override String get desktopSocketOpen => 'Conexão aberta';
+	@override String get desktopSocketClosed => 'Conexão não aberta';
+	@override String get desktopSmartWidgetUnavailable => 'A assinatura interativa não está disponível neste dispositivo. Você pode abrir a página no navegador.';
+	@override String get desktopPlaybackUnavailable => 'A reprodução não está disponível no aplicativo neste dispositivo.';
+	@override String get desktopGoogleSignInUnavailable => 'O login com Google não está disponível no Linux. Escolha outro método.';
+	@override String get desktopCameraUnavailable => 'A captura pela câmera não está disponível neste dispositivo. Escolha um arquivo.';
 }
 
 /// The flat map containing all translations for locale <pt>.
@@ -5242,6 +5273,37 @@ extension on TranslationsPt {
 			'rsNoMatch' => 'Nenhum relay corresponde à sua busca',
 			'rsUnreachable' => 'Não foi possível acessar este relay',
 			'rsConnectedCount' => ({required Object count, required Object total}) => '${count} de ${total} conectados',
+			'accountStorageUnavailable' => 'Não foi possível abrir o armazenamento de contas. As suas contas não foram alteradas.',
+			'accountStorageLinuxHelp' => 'Desbloqueie ou inicie o chaveiro do sistema e tente novamente.',
+			'accountStorageSaveFailed' => 'Não foi possível guardar as alterações. Reinicie a aplicação antes de tentar novamente.',
+			'accountStorageRecoveryTitle' => 'As suas contas precisam de atenção',
+			'accountStorageRecoveryCorrupt' => 'Não foi possível ler os dados de conta guardados. Nada foi eliminado.',
+			'accountStorageRecoveryLegacy' => 'Os dados de conta foram alterados por outra versão ou processo. Escolha que cópia manter.',
+			'accountStorageRestoreBackup' => 'Restaurar contas guardadas anteriores',
+			'accountStorageKeepSaved' => 'Manter contas guardadas',
+			'accountStorageKeepLegacy' => 'Utilizar os outros dados de conta',
+			'accountStorageBackupMissing' => 'Não existe nenhuma cópia de segurança anterior válida.',
+			'accountStorageRecoveryFailed' => 'Não foi possível concluir a recuperação. Os dados da sua conta não foram alterados.',
+			'selectConversation' => 'Select a conversation',
+			'selectContentToView' => 'Select something to open it here',
+			'desktopPlay' => 'Reproduzir',
+			'desktopPause' => 'Pausar',
+			'desktopResizePanes' => 'Redimensionar painéis',
+			'desktopDensity' => 'Densidade da área de trabalho',
+			'desktopDensityComfortable' => 'Confortável',
+			'desktopDensityCompact' => 'Compacta',
+			'desktopKnowPeople' => 'Conhecer pessoas',
+			'desktopNetworkInterface' => 'Interface de rede',
+			'desktopInterfaceAvailable' => 'Disponível',
+			'desktopRelayConnections' => 'Conexões de relay',
+			'desktopConnectionDetails' => 'Detalhes da conexão',
+			'desktopConnectionExplanation' => 'Uma interface disponível não garante acesso à internet. O estado mostra se a conexão de cada relay está aberta.',
+			'desktopSocketOpen' => 'Conexão aberta',
+			'desktopSocketClosed' => 'Conexão não aberta',
+			'desktopSmartWidgetUnavailable' => 'A assinatura interativa não está disponível neste dispositivo. Você pode abrir a página no navegador.',
+			'desktopPlaybackUnavailable' => 'A reprodução não está disponível no aplicativo neste dispositivo.',
+			'desktopGoogleSignInUnavailable' => 'O login com Google não está disponível no Linux. Escolha outro método.',
+			'desktopCameraUnavailable' => 'A captura pela câmera não está disponível neste dispositivo. Escolha um arquivo.',
 			_ => null,
 		};
 	}

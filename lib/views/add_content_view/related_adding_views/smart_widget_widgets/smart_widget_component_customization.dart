@@ -19,7 +19,6 @@ import '../../../widgets/custom_drop_down.dart';
 import '../../../widgets/custom_icon_buttons.dart';
 import '../../../widgets/data_providers.dart';
 import '../../../widgets/dotted_container.dart';
-import '../../../widgets/fluid_sheet.dart';
 import '../../../widgets/fluid_switch.dart';
 import '../../../widgets/modal_sheet_container.dart';
 import '../../../widgets/profile_picture.dart';
@@ -43,7 +42,7 @@ class FrameComponentCustomization extends HookWidget {
       padding: EdgeInsets.only(
         bottom: MediaQuery.of(context).viewInsets.bottom,
       ),
-      child: DraggableScrollableSheet(
+      child: AdaptiveDraggableSheet(
         initialChildSize: 0.70,
         minChildSize: 0.40,
         maxChildSize: 0.70,
@@ -347,8 +346,8 @@ class SmartWidgetImageCustomization extends HookWidget {
             ),
             CustomIconButton(
               onClicked: () {
-                showAppModalSheet(
-                  context: context,
+                showAdaptiveModal(
+                  context,
                   builder: (_) {
                     return ImageSelector(
                       onTap: (link, {imeta}) {
@@ -659,8 +658,8 @@ class SwProfilePicker extends HookWidget {
   Widget build(BuildContext context) {
     final searchAuthorFunc = useCallback(
       () {
-        showAppModalSheet(
-          context: context,
+        showAdaptiveModal(
+          context,
           builder: (_) {
             return UserToZap(
               onUserSelected: (user) {
@@ -711,7 +710,7 @@ class SwProfilePicker extends HookWidget {
             pubkey: pubkeys[index],
             child: (metadata, nip05) {
               return Container(
-                width: 65.w,
+                width: isDesktopPlatform ? 280 : 65.w,
                 decoration: BoxDecoration(
                   borderRadius: BorderRadius.circular(kDefaultPadding / 1.2),
                   color: Theme.of(context).cardColor,
@@ -994,8 +993,8 @@ class ButtonZapCustomization extends HookWidget {
 
     final searchAuthorFunc = useCallback(
       () {
-        showAppModalSheet(
-          context: context,
+        showAdaptiveModal(
+          context,
           builder: (_) {
             return UserToZap(
               onUserSelected: (user) {

@@ -22,7 +22,6 @@ import '../custom_drop_down.dart';
 import '../custom_icon_buttons.dart';
 import '../data_providers.dart';
 import '../dotted_container.dart';
-import '../fluid_sheet.dart';
 import '../fluid_switch.dart';
 import '../modal_sheet_container.dart';
 import '../profile_picture.dart';
@@ -105,7 +104,7 @@ class AddDiscoverFilter extends HookWidget {
       padding: EdgeInsets.only(
         bottom: MediaQuery.of(context).viewInsets.bottom,
       ),
-      child: DraggableScrollableSheet(
+      child: AdaptiveDraggableSheet(
         initialChildSize: 0.95,
         minChildSize: 0.60,
         maxChildSize: 0.95,
@@ -463,8 +462,10 @@ class AddDiscoverFilter extends HookWidget {
       BuildContext context, ValueNotifier<Set<String>> postedBy) {
     return GestureDetector(
       onTap: () {
-        showAppModalSheet(
-          context: context,
+        // The isFluid()/transparent-vs-scaffold background these call sites
+        // spelled out is exactly showAdaptiveModal's own default.
+        showAdaptiveModal(
+          context,
           builder: (_) {
             return UserToZap(
               onUserSelected: (user) {
@@ -473,7 +474,6 @@ class AddDiscoverFilter extends HookWidget {
               },
             );
           },
-          backgroundColor: Theme.of(context).scaffoldBackgroundColor,
         );
       },
       child: TextFormField(
@@ -668,14 +668,14 @@ class AddDiscoverFilter extends HookWidget {
           onClicked: () {
             YNavigator.pop(context);
             if (listAvailable) {
-              showAppModalSheet(
-                context: context,
+              showAdaptiveModal(
+                context,
+                dialogHeight: 620,
                 builder: (_) {
                   return const AppFilterList(
                     viewType: ViewDataTypes.articles,
                   );
                 },
-                backgroundColor: Theme.of(context).scaffoldBackgroundColor,
               );
             }
           },
@@ -830,7 +830,7 @@ class AddNotesFilter extends HookWidget {
       padding: EdgeInsets.only(
         bottom: MediaQuery.of(context).viewInsets.bottom,
       ),
-      child: DraggableScrollableSheet(
+      child: AdaptiveDraggableSheet(
         initialChildSize: 0.95,
         minChildSize: 0.60,
         maxChildSize: 0.95,
@@ -1022,8 +1022,10 @@ class AddNotesFilter extends HookWidget {
       BuildContext context, ValueNotifier<Set<String>> postedBy) {
     return GestureDetector(
       onTap: () {
-        showAppModalSheet(
-          context: context,
+        // The isFluid()/transparent-vs-scaffold background these call sites
+        // spelled out is exactly showAdaptiveModal's own default.
+        showAdaptiveModal(
+          context,
           builder: (_) {
             return UserToZap(
               onUserSelected: (user) {
@@ -1032,7 +1034,6 @@ class AddNotesFilter extends HookWidget {
               },
             );
           },
-          backgroundColor: Theme.of(context).scaffoldBackgroundColor,
         );
       },
       child: TextFormField(
@@ -1225,14 +1226,14 @@ class AddNotesFilter extends HookWidget {
           onClicked: () {
             YNavigator.pop(context);
             if (listAvailable) {
-              showAppModalSheet(
-                context: context,
+              showAdaptiveModal(
+                context,
+                dialogHeight: 620,
                 builder: (_) {
                   return const AppFilterList(
                     viewType: ViewDataTypes.notes,
                   );
                 },
-                backgroundColor: Theme.of(context).scaffoldBackgroundColor,
               );
             }
           },
@@ -1297,7 +1298,7 @@ class AddMediaFilter extends HookWidget {
       padding: EdgeInsets.only(
         bottom: MediaQuery.of(context).viewInsets.bottom,
       ),
-      child: DraggableScrollableSheet(
+      child: AdaptiveDraggableSheet(
         initialChildSize: 0.95,
         minChildSize: 0.60,
         maxChildSize: 0.95,
@@ -1490,8 +1491,10 @@ class AddMediaFilter extends HookWidget {
       BuildContext context, ValueNotifier<Set<String>> postedBy) {
     return GestureDetector(
       onTap: () {
-        showAppModalSheet(
-          context: context,
+        // The isFluid()/transparent-vs-scaffold background these call sites
+        // spelled out is exactly showAdaptiveModal's own default.
+        showAdaptiveModal(
+          context,
           builder: (_) {
             return UserToZap(
               onUserSelected: (user) {
@@ -1500,7 +1503,6 @@ class AddMediaFilter extends HookWidget {
               },
             );
           },
-          backgroundColor: Theme.of(context).scaffoldBackgroundColor,
         );
       },
       child: TextFormField(
@@ -1693,14 +1695,14 @@ class AddMediaFilter extends HookWidget {
           onClicked: () {
             YNavigator.pop(context);
             if (listAvailable) {
-              showAppModalSheet(
-                context: context,
+              showAdaptiveModal(
+                context,
+                dialogHeight: 620,
                 builder: (_) {
                   return const AppFilterList(
                     viewType: ViewDataTypes.media,
                   );
                 },
-                backgroundColor: Theme.of(context).scaffoldBackgroundColor,
               );
             }
           },

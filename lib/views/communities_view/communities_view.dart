@@ -6,6 +6,7 @@ import 'package:responsive_framework/responsive_framework.dart';
 import '../../logic/discover_communities_cubit/discover_communities_cubit.dart';
 import '../../repositories/subscriber_communities_repository.dart';
 import '../../utils/utils.dart';
+import '../widgets/adaptive_smart_refresher.dart';
 import '../widgets/classic_footer.dart';
 import '../widgets/fluid_scaffold.dart';
 import 'widgets/community_common.dart';
@@ -99,7 +100,7 @@ class CommunitiesView extends HookWidget {
 
     final list = Material(
       type: MaterialType.transparency,
-      child: SmartRefresher(
+      child: AdaptiveSmartRefresher(
         controller: refreshController,
         header: const RefresherClassicHeader(),
         onRefresh: refresh,

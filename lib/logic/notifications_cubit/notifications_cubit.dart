@@ -39,7 +39,7 @@ class NotificationsCubit extends Cubit<NotificationsState> {
   int? since;
   String? notificationsSubscriptionId;
   bool isNotificationView = false;
-  bool canShowNotification = true;
+  bool canShowNotification = isMobilePlatform;
   bool initialized = false;
   bool _notificationsLoaded = false;
   String? _handledAccountPubkey;
@@ -60,6 +60,9 @@ class NotificationsCubit extends Cubit<NotificationsState> {
   String? _livePubkey;
   String? _historyLoadedPubkey;
   String? _historySnapshotPubkey;
+
+  /// Whether the current history snapshot belongs to the given account.
+  bool hasHistoryForAccount(String pubkey) => _historySnapshotPubkey == pubkey;
   final Map<String, Future<void>> _historySnapshotRestores = {};
   Future<void> _historySnapshotPersistence = Future<void>.value();
   bool _liveInitialized = false;
@@ -323,6 +326,10 @@ class NotificationsCubit extends Cubit<NotificationsState> {
   }
 
   Future<void> checkNotificationAllowed() async {
+    if (!isMobilePlatform) {
+      canShowNotification = false;
+      return;
+    }
     canShowNotification = await AwesomeNotifications().isNotificationAllowed();
   }
 

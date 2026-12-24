@@ -45,7 +45,7 @@ class _ScheduledDashboardState extends State<ScheduledDashboard> {
             );
           }
 
-          return DraggableScrollableSheet(
+          return AdaptiveDraggableSheet(
             initialChildSize: 0.7,
             maxChildSize: 0.9,
             snap: true,

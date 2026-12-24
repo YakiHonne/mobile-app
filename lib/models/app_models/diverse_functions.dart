@@ -1,16 +1,19 @@
 import 'dart:async';
 import 'dart:convert';
+import 'dart:io';
 import 'dart:typed_data';
 
 import 'package:convert/convert.dart';
 import 'package:extended_image/extended_image.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_file_saver/flutter_file_saver.dart';
 import 'package:image_gallery_saver_plus/image_gallery_saver_plus.dart';
 import 'package:nostr_core_enhanced/models/models.dart';
 import 'package:nostr_core_enhanced/nostr/nostr.dart';
 import 'package:nostr_core_enhanced/utils/utils.dart';
 
 import '../../common/common_regex.dart';
+import '../../common/media_handler/desktop_file_save.dart';
 import '../../common/nostr_features/custom_emojis.dart';
 import '../../repositories/nostr_functions_repository.dart';
 import '../../routes/navigator.dart';
@@ -814,6 +817,32 @@ bool? isLightningAddress(String val) {
 }
 
 Future<void> saveByteDataImage(ByteData image) async {
+  if (isDesktopPlatform) {
+    try {
+      if (!Platform.isMacOS) {
+        final saved = await saveDesktopFileBytes(
+          suggestedName: 'image.png',
+          bytes: image.buffer
+              .asUint8List(image.offsetInBytes, image.lengthInBytes),
+        );
+        if (saved) {
+          BotToastUtils.showSuccess(t.downloadSuccessful);
+        }
+        return;
+      }
+      await FlutterFileSaver().writeFileAsBytes(
+        fileName: 'image.png',
+        bytes:
+            image.buffer.asUint8List(image.offsetInBytes, image.lengthInBytes),
+      );
+      BotToastUtils.showSuccess(t.downloadSuccessful);
+    } on FileSaverCancelledException {
+      return;
+    } catch (_) {
+      BotToastUtils.showError(t.errorSavingImage.capitalizeFirst());
+    }
+    return;
+  }
   final res = await ImageGallerySaverPlus.saveImage(image.buffer.asUint8List());
 
   if (res != null && res is Map && res['isSuccess']) {

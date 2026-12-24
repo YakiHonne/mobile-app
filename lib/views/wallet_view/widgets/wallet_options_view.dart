@@ -34,7 +34,7 @@ class WalletOptions extends HookWidget {
         Navigator.pop(context);
       },
       child: Container(
-        width: isTablet ? 50.w : double.infinity,
+        width: isDesktopPlatform ? 520 : (isTablet ? 50.w : double.infinity),
         margin: const EdgeInsets.all(kDefaultPadding),
         decoration: BoxDecoration(
           color: Theme.of(context).scaffoldBackgroundColor,
@@ -79,7 +79,7 @@ class WalletOptions extends HookWidget {
                 height: kDefaultPadding / 2,
               ),
               WalletOption(
-                icon: LogosIcons.logoMarkWhite,
+                icon: LogosIcons.logoMark,
                 title: context.t.yakiNwc.capitalizeFirst(),
                 description: context.t.yakiNwcDesc.capitalizeFirst(),
                 color: Theme.of(context).primaryColorDark,

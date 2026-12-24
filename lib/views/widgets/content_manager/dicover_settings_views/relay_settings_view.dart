@@ -25,7 +25,6 @@ import '../../data_providers.dart';
 import '../../dotted_container.dart';
 import '../../empty_list.dart';
 import '../../fluid_pull_down_button.dart';
-import '../../fluid_sheet.dart';
 import '../../modal_sheet_container.dart';
 import '../../toggle_container.dart';
 import '../add_discover_filter.dart';
@@ -163,8 +162,9 @@ class RelaySettingsView extends HookWidget {
                   ),
                   CustomIconButton(
                     onClicked: () {
-                      showAppModalSheet(
-                        context: context,
+                      showAdaptiveModal(
+                        context,
+                        dialogHeight: 620,
                         builder: (_) {
                           return const BrowseRelaySets();
                         },
@@ -244,7 +244,7 @@ class RelaySettingsView extends HookWidget {
                     }
 
                     return SizedBox(
-                      height: 20.h,
+                      height: isDesktopPlatform ? 180 : 20.h,
                       child: ListView.separated(
                         separatorBuilder: (context, index) {
                           return const SizedBox(
@@ -437,7 +437,8 @@ class RelaySettingsView extends HookWidget {
         );
       },
       itemCount: favoriteRelays.value.length,
-      onReorderItem: (oldIndex, newIndex) => setFavoriteOrder(oldIndex, newIndex),
+      onReorderItem: (oldIndex, newIndex) =>
+          setFavoriteOrder(oldIndex, newIndex),
     );
   }
 
@@ -466,7 +467,8 @@ class RelaySettingsView extends HookWidget {
         );
       },
       itemCount: favoriteRelaySets.value.length,
-      onReorderItem: (oldIndex, newIndex) => setFavoriteOrder(oldIndex, newIndex),
+      onReorderItem: (oldIndex, newIndex) =>
+          setFavoriteOrder(oldIndex, newIndex),
     );
   }
 
@@ -498,8 +500,9 @@ class RelaySettingsView extends HookWidget {
         ),
         SquareIconButton(
           onClicked: () {
-            showAppModalSheet(
-              context: context,
+            // See the note in set_relay_set.dart — no backgroundColor needed.
+            showAdaptiveModal(
+              context,
               builder: (_) {
                 return AvailableRelaysList(
                   onlineRelays: favoriteRelays.value,
@@ -1001,7 +1004,7 @@ class ShareRelayFeed extends StatelessWidget {
           width: 0.5,
         ),
       ),
-      child: DraggableScrollableSheet(
+      child: AdaptiveDraggableSheet(
         initialChildSize: 0.60,
         minChildSize: 0.60,
         maxChildSize: 0.60,
@@ -1153,7 +1156,7 @@ class SharePackFeed extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return ModalSheetContainer(
-      child: DraggableScrollableSheet(
+      child: AdaptiveDraggableSheet(
         initialChildSize: 0.60,
         minChildSize: 0.60,
         maxChildSize: 0.60,

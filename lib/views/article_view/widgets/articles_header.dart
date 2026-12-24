@@ -14,7 +14,6 @@ import '../../wallet_view/send_zaps_view/send_zaps_view.dart';
 import '../../widgets/app_icon.dart';
 import '../../widgets/buttons_containers_widgets.dart';
 import '../../widgets/data_providers.dart';
-import '../../widgets/fluid_sheet.dart';
 import '../../widgets/profile_picture.dart';
 
 class ArticleHeader extends StatelessWidget {
@@ -108,8 +107,8 @@ class ArticleHeader extends StatelessWidget {
           ),
           AppIconButton(
             onClicked: () {
-              showAppModalSheet(
-                context: context,
+              showAdaptiveModal(
+                context,
                 builder: (_) {
                   return SendZapsView(
                     metadata: state.metadata,

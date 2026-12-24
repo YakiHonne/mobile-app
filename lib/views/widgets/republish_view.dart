@@ -56,7 +56,7 @@ class RepublishView extends HookWidget {
     );
 
     return ModalSheetContainer(
-      child: DraggableScrollableSheet(
+      child: AdaptiveDraggableSheet(
         initialChildSize: 0.95,
         minChildSize: 0.60,
         maxChildSize: 0.95,
@@ -97,7 +97,7 @@ class RepublishView extends HookWidget {
         children: [
           AppIcon(
             FeatureIcons.protected,
-            size: 20.w,
+            size: isDesktopPlatform ? 80 : 20.w,
             color: Theme.of(context).primaryColorDark,
           ),
           Text(

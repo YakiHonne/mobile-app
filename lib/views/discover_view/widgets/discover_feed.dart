@@ -7,9 +7,11 @@ import '../../../models/article_model.dart';
 import '../../../models/curation_model.dart';
 import '../../../models/flash_news_model.dart';
 import '../../../models/video_model.dart';
+import '../../../routes/navigator.dart';
 import '../../../utils/utils.dart';
 import '../../article_view/article_view.dart';
 import '../../curation_view/curation_view.dart';
+import '../../main_view/desktop/desktop_density.dart';
 import '../../widgets/article_container.dart';
 import '../../widgets/curation_container.dart';
 import '../../widgets/fluid_content_card.dart';
@@ -31,21 +33,15 @@ class ExploreFeed extends StatelessWidget {
 
     return BlocBuilder<DiscoverCubit, DiscoverState>(
       builder: (context, state) {
-        if (isTablet && !useSingleColumn) {
-          return SliverPadding(
-            padding: const EdgeInsets.all(kDefaultPadding / 2),
-            sliver: SliverMasonryGrid.count(
-              crossAxisCount: 2,
-              itemBuilder: (context, index) {
-                final item = state.content[index];
-
-                return getItem(item, false);
-              },
-              childCount: state.content.length,
-              crossAxisSpacing: kDefaultPadding,
-              mainAxisSpacing: kDefaultPadding,
-            ),
+        if (isDesktopPlatform && !useSingleColumn) {
+          return DesktopPaneSliverGridBuilder(
+            maxColumns: 3,
+            builder: (context, columns) =>
+                _gridItems(context, state, columns: columns),
           );
+        }
+        if (isTablet && !useSingleColumn) {
+          return _gridItems(context, state);
         } else {
           return SliverPadding(
             padding: const EdgeInsets.all(kDefaultPadding / 2),
@@ -60,11 +56,17 @@ class ExploreFeed extends StatelessWidget {
                     isLeading: false,
                   );
                 } else if (useFluidCards()) {
-                  return const SizedBox(height: kDefaultPadding / 2);
+                  return SizedBox(
+                    height: isDesktopPlatform
+                        ? DesktopDensityScope.of(context).gap / 2
+                        : kDefaultPadding / 2,
+                  );
                 } else {
-                  return const Divider(
+                  return Divider(
                     thickness: 0.3,
-                    height: kDefaultPadding * 1.5,
+                    height: isDesktopPlatform
+                        ? kDefaultPadding
+                        : kDefaultPadding * 1.5,
                   );
                 }
               },
@@ -80,8 +82,31 @@ class ExploreFeed extends StatelessWidget {
     );
   }
 
+  SliverPadding _gridItems(BuildContext context, DiscoverState state,
+      {int? columns}) {
+    return SliverPadding(
+      padding: const EdgeInsets.all(kDefaultPadding / 2),
+      sliver: SliverMasonryGrid.count(
+        crossAxisCount: columns ?? feedGridColumns(context),
+        itemBuilder: (context, index) {
+          final item = state.content[index];
+
+          return getItem(item, false);
+        },
+        childCount: state.content.length,
+        crossAxisSpacing: isDesktopPlatform
+            ? DesktopDensityScope.of(context).gap
+            : kDefaultPadding,
+        mainAxisSpacing: isDesktopPlatform
+            ? DesktopDensityScope.of(context).gap
+            : kDefaultPadding,
+      ),
+    );
+  }
+
   Widget getItem(BaseEventModel item, bool reduceImageSize) {
     return FluidContentCard(
+      desktopContainer: item is Article,
       child: BlocBuilder<DiscoverCubit, DiscoverState>(
         builder: (context, state) =>
             _content(context, item, reduceImageSize, state),
@@ -102,7 +127,7 @@ class ExploreFeed extends StatelessWidget {
         isMuted: state.mutes.contains(item.pubkey),
         isBookmarked: state.bookmarks.contains(item.identifier),
         onClicked: () {
-          Navigator.pushNamed(
+          YNavigator.pushNamed(
             context,
             ArticleView.routeName,
             arguments: item,
@@ -120,7 +145,7 @@ class ExploreFeed extends StatelessWidget {
         isMuted: state.mutes.contains(item.pubkey),
         isFollowing: state.followings.contains(item.pubkey),
         onTap: () {
-          Navigator.pushNamed(
+          YNavigator.pushNamed(
             context,
             video.isHorizontal
                 ? HorizontalVideoView.routeName
@@ -139,7 +164,7 @@ class ExploreFeed extends StatelessWidget {
         isBookmarked: state.bookmarks.contains(curation.identifier),
         isProfileAccessible: false,
         onClicked: () {
-          Navigator.pushNamed(
+          YNavigator.pushNamed(
             context,
             CurationView.routeName,
             arguments: curation,

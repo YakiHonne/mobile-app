@@ -11,7 +11,6 @@ import '../../app_icon.dart';
 import '../../common_thumbnail.dart';
 import '../../custom_icon_buttons.dart';
 import '../../fluid_scaffold.dart';
-import '../../fluid_sheet.dart';
 import '../../single_image_selector.dart';
 import '../add_discover_filter.dart';
 import 'relay_settings_view.dart';
@@ -91,8 +90,8 @@ class SetRelaySet extends HookWidget {
           Builder(
             builder: (context) {
               void addImage() {
-                showAppModalSheet(
-                  context: context,
+                showAdaptiveModal(
+                  context,
                   builder: (_) {
                     return SingleImageSelector(
                       onUrlProvided: (url, {imeta}) {
@@ -229,8 +228,12 @@ class SetRelaySet extends HookWidget {
         ),
         SquareIconButton(
           onClicked: () {
-            showAppModalSheet(
-              context: context,
+            // ponytail: no backgroundColor, so this takes showAdaptiveModal's
+            // default. It differs from the Material default this site used to
+            // get in normal mode, but AvailableRelaysList's ModalSheetContainer
+            // root paints an opaque fill over the whole box, so nothing shows.
+            showAdaptiveModal(
+              context,
               builder: (_) {
                 return AvailableRelaysList(
                   onlineRelays: relaysList.value,

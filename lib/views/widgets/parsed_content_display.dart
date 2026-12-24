@@ -22,34 +22,41 @@ class ParsedContentDisplay extends StatelessWidget {
     return ModalSheetContainer(
       padding:
           EdgeInsets.only(bottom: MediaQuery.of(context).viewInsets.bottom),
-      child: Column(
-        children: [
-          const ModalBottomSheetHandle(),
-          Text(
-            context.t.preview,
-            style: Theme.of(context).textTheme.titleLarge!.copyWith(
-                  fontWeight: FontWeight.w700,
-                ),
-          ),
-          const SizedBox(
-            height: kDefaultPadding,
-          ),
-          Expanded(
-            child: SingleChildScrollView(
-              padding: const EdgeInsets.all(kDefaultPadding / 2),
-              child: SizedBox(
-                width: double.infinity,
-                child: ParsedText(
-                  text: _getParsedContent(),
-                  emojis: emojis,
+      child: AdaptiveDraggableSheet(
+        initialChildSize: 0.95,
+        minChildSize: 0.60,
+        maxChildSize: 0.95,
+        expand: false,
+        builder: (context, scrollController) => Column(
+          children: [
+            const ModalBottomSheetHandle(),
+            Text(
+              context.t.preview,
+              style: Theme.of(context).textTheme.titleLarge!.copyWith(
+                    fontWeight: FontWeight.w700,
+                  ),
+            ),
+            const SizedBox(
+              height: kDefaultPadding,
+            ),
+            Expanded(
+              child: SingleChildScrollView(
+                controller: scrollController,
+                padding: const EdgeInsets.all(kDefaultPadding / 2),
+                child: SizedBox(
+                  width: double.infinity,
+                  child: ParsedText(
+                    text: _getParsedContent(),
+                    emojis: emojis,
+                  ),
                 ),
               ),
             ),
-          ),
-          const SizedBox(
-            height: kBottomNavigationBarHeight,
-          ),
-        ],
+            const SizedBox(
+              height: kBottomNavigationBarHeight,
+            ),
+          ],
+        ),
       ),
     );
   }

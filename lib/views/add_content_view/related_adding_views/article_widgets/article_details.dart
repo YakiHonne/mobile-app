@@ -12,7 +12,6 @@ import '../../../widgets/common_thumbnail.dart';
 import '../../../widgets/custom_icon_buttons.dart';
 import '../../../widgets/dotted_container.dart';
 import '../../../widgets/fluid_blur_container.dart';
-import '../../../widgets/fluid_sheet.dart';
 import '../../../widgets/single_image_selector.dart';
 import 'article_publish_sections.dart';
 
@@ -87,7 +86,13 @@ class ArticleDetails extends HookWidget {
     );
 
     return ListView(
-      padding: EdgeInsets.all(isTablet ? 10.w : kDefaultPadding / 2),
+      padding: EdgeInsets.all(
+        isDesktopPlatform
+            ? kDefaultPadding
+            : isTablet
+                ? 10.w
+                : kDefaultPadding / 2,
+      ),
       controller: scrollController,
       children: components,
     );
@@ -244,8 +249,8 @@ class ArticleDetails extends HookWidget {
       buildWhen: (previous, current) => previous.imageLink != current.imageLink,
       builder: (context, state) {
         void addImage() {
-          showAppModalSheet(
-            context: context,
+          showAdaptiveModal(
+            context,
             builder: (_) {
               return SingleImageSelector(
                 onUrlProvided: (url, {imeta}) {

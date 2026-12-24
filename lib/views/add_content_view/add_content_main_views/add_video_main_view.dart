@@ -5,7 +5,7 @@ import '../../../logic/add_content_cubit/add_content_cubit.dart';
 import '../../../logic/write_video_cubit/write_video_cubit.dart';
 import '../../../models/video_model.dart';
 import '../../../utils/utils.dart';
-import '../../widgets/fluid_sheet.dart';
+import '../../main_view/widgets/detail_pane_scope.dart';
 import '../add_content_specification_views/add_video_specification_view.dart';
 import '../related_adding_views/video_widgets/video_content.dart';
 import '../widgets/add_content_appbar.dart';
@@ -30,8 +30,10 @@ class AddVideoMainView extends StatelessWidget {
               actionButtonText: context.t.next,
               isActionButtonEnabled: enabled,
               onActionClicked: () {
-                showAppModalSheet(
-                  context: context,
+                showAdaptiveModal(
+                  context,
+                  useRootNavigator: !DetailPaneScope.contains(context),
+                  dialogHeight: 640,
                   builder: (_) {
                     return BlocProvider<WriteVideoCubit>.value(
                       value: context.read<WriteVideoCubit>(),

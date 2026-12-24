@@ -2616,6 +2616,37 @@ class TranslationsEs extends Translations {
 	@override String get rsNoMatch => 'Ningún relay coincide con tu búsqueda';
 	@override String get rsUnreachable => 'No se puede acceder a este relay';
 	@override String rsConnectedCount({required Object count, required Object total}) => '${count} de ${total} conectados';
+	@override String get accountStorageUnavailable => 'No se pudo abrir el almacenamiento de cuentas. Tus cuentas no se han modificado.';
+	@override String get accountStorageLinuxHelp => 'Desbloquea o inicia el depósito de claves del sistema y vuelve a intentarlo.';
+	@override String get accountStorageSaveFailed => 'No se pudieron guardar los cambios. Reinicia la aplicación antes de volver a intentarlo.';
+	@override String get accountStorageRecoveryTitle => 'Tus cuentas necesitan atención';
+	@override String get accountStorageRecoveryCorrupt => 'No se pudieron leer los datos de cuenta guardados. No se eliminó nada.';
+	@override String get accountStorageRecoveryLegacy => 'Otra versión u otro proceso modificó los datos de cuenta. Elige qué copia conservar.';
+	@override String get accountStorageRestoreBackup => 'Restaurar cuentas guardadas anteriores';
+	@override String get accountStorageKeepSaved => 'Conservar las cuentas guardadas';
+	@override String get accountStorageKeepLegacy => 'Usar los otros datos de cuenta';
+	@override String get accountStorageBackupMissing => 'No hay ninguna copia anterior válida disponible.';
+	@override String get accountStorageRecoveryFailed => 'No se pudo completar la recuperación. Tus datos de cuenta no se modificaron.';
+	@override String get selectConversation => 'Select a conversation';
+	@override String get selectContentToView => 'Select something to open it here';
+	@override String get desktopPlay => 'Reproducir';
+	@override String get desktopPause => 'Pausar';
+	@override String get desktopResizePanes => 'Cambiar tamaño de paneles';
+	@override String get desktopDensity => 'Densidad de escritorio';
+	@override String get desktopDensityComfortable => 'Cómoda';
+	@override String get desktopDensityCompact => 'Compacta';
+	@override String get desktopKnowPeople => 'Conocer personas';
+	@override String get desktopNetworkInterface => 'Interfaz de red';
+	@override String get desktopInterfaceAvailable => 'Disponible';
+	@override String get desktopRelayConnections => 'Conexiones a relays';
+	@override String get desktopConnectionDetails => 'Detalles de conexión';
+	@override String get desktopConnectionExplanation => 'Una interfaz disponible no garantiza acceso a Internet. El estado indica si la conexión de cada relé está abierta.';
+	@override String get desktopSocketOpen => 'Conexión abierta';
+	@override String get desktopSocketClosed => 'Conexión no abierta';
+	@override String get desktopSmartWidgetUnavailable => 'La firma interactiva no está disponible en este dispositivo. Puedes abrir la página en el navegador.';
+	@override String get desktopPlaybackUnavailable => 'La reproducción no está disponible en la aplicación en este dispositivo.';
+	@override String get desktopGoogleSignInUnavailable => 'El inicio de sesión con Google no está disponible en Linux. Elige otro método.';
+	@override String get desktopCameraUnavailable => 'La captura con cámara no está disponible en este dispositivo. Elige un archivo en su lugar.';
 }
 
 /// The flat map containing all translations for locale <es>.
@@ -5242,6 +5273,37 @@ extension on TranslationsEs {
 			'rsNoMatch' => 'Ningún relay coincide con tu búsqueda',
 			'rsUnreachable' => 'No se puede acceder a este relay',
 			'rsConnectedCount' => ({required Object count, required Object total}) => '${count} de ${total} conectados',
+			'accountStorageUnavailable' => 'No se pudo abrir el almacenamiento de cuentas. Tus cuentas no se han modificado.',
+			'accountStorageLinuxHelp' => 'Desbloquea o inicia el depósito de claves del sistema y vuelve a intentarlo.',
+			'accountStorageSaveFailed' => 'No se pudieron guardar los cambios. Reinicia la aplicación antes de volver a intentarlo.',
+			'accountStorageRecoveryTitle' => 'Tus cuentas necesitan atención',
+			'accountStorageRecoveryCorrupt' => 'No se pudieron leer los datos de cuenta guardados. No se eliminó nada.',
+			'accountStorageRecoveryLegacy' => 'Otra versión u otro proceso modificó los datos de cuenta. Elige qué copia conservar.',
+			'accountStorageRestoreBackup' => 'Restaurar cuentas guardadas anteriores',
+			'accountStorageKeepSaved' => 'Conservar las cuentas guardadas',
+			'accountStorageKeepLegacy' => 'Usar los otros datos de cuenta',
+			'accountStorageBackupMissing' => 'No hay ninguna copia anterior válida disponible.',
+			'accountStorageRecoveryFailed' => 'No se pudo completar la recuperación. Tus datos de cuenta no se modificaron.',
+			'selectConversation' => 'Select a conversation',
+			'selectContentToView' => 'Select something to open it here',
+			'desktopPlay' => 'Reproducir',
+			'desktopPause' => 'Pausar',
+			'desktopResizePanes' => 'Cambiar tamaño de paneles',
+			'desktopDensity' => 'Densidad de escritorio',
+			'desktopDensityComfortable' => 'Cómoda',
+			'desktopDensityCompact' => 'Compacta',
+			'desktopKnowPeople' => 'Conocer personas',
+			'desktopNetworkInterface' => 'Interfaz de red',
+			'desktopInterfaceAvailable' => 'Disponible',
+			'desktopRelayConnections' => 'Conexiones a relays',
+			'desktopConnectionDetails' => 'Detalles de conexión',
+			'desktopConnectionExplanation' => 'Una interfaz disponible no garantiza acceso a Internet. El estado indica si la conexión de cada relé está abierta.',
+			'desktopSocketOpen' => 'Conexión abierta',
+			'desktopSocketClosed' => 'Conexión no abierta',
+			'desktopSmartWidgetUnavailable' => 'La firma interactiva no está disponible en este dispositivo. Puedes abrir la página en el navegador.',
+			'desktopPlaybackUnavailable' => 'La reproducción no está disponible en la aplicación en este dispositivo.',
+			'desktopGoogleSignInUnavailable' => 'El inicio de sesión con Google no está disponible en Linux. Elige otro método.',
+			'desktopCameraUnavailable' => 'La captura con cámara no está disponible en este dispositivo. Elige un archivo en su lugar.',
 			_ => null,
 		};
 	}

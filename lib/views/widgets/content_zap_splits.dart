@@ -10,7 +10,6 @@ import '../../utils/utils.dart';
 import '../add_content_view/related_adding_views/article_widgets/article_details.dart';
 import 'app_icon.dart';
 import 'data_providers.dart';
-import 'fluid_sheet.dart';
 import 'profile_picture.dart';
 import 'zap_split_user.dart';
 
@@ -39,7 +38,9 @@ class ContentZapSplits extends StatelessWidget {
     final isTablet = ResponsiveBreakpoints.of(context).largerThan(MOBILE);
 
     return Padding(
-      padding: EdgeInsets.all(isTablet ? 10.w : 0),
+      padding: EdgeInsets.all(
+        isDesktopPlatform ? kDefaultPadding : (isTablet ? 10.w : 0),
+      ),
       child: CustomScrollView(
         shrinkWrap: true,
         primary: false,
@@ -123,8 +124,9 @@ class ContentZapSplits extends StatelessWidget {
   TextButton _addUserButton(BuildContext context) {
     return TextButton.icon(
       onPressed: () {
-        showAppModalSheet(
-          context: context,
+        showAdaptiveModal(
+          context,
+          dialogHeight: 620,
           builder: (_) {
             return ZapSplitUsers(
               currentPubkeys: zaps.map((e) => e.pubkey).toList(),

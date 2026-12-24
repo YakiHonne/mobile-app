@@ -13,7 +13,6 @@ import '../../../utils/utils.dart';
 import '../../main_view/widgets/wallet_switcher_fab.dart';
 import '../../widgets/app_icon.dart';
 import '../../widgets/currency_selector_button.dart';
-import '../../widgets/fluid_sheet.dart' show showAppModalSheet;
 import '../../widgets/qr_scanner_modal.dart';
 import 'cashu_history.dart';
 import 'cashu_pay_view.dart';
@@ -214,7 +213,7 @@ class CashuWallatBalanceContainer extends StatelessWidget {
             children: [
               _buildWalletBalance(context, state),
               SizedBox(
-                width: 30.w,
+                width: isDesktopPlatform ? 160 : 30.w,
                 child: Divider(
                   height: 0,
                   color: Theme.of(context).primaryColorDark,
@@ -346,7 +345,7 @@ class CashuWallatBalanceContainer extends StatelessWidget {
           ),
           color: Theme.of(context).cardColor,
         ),
-        width: 50.w,
+        width: isDesktopPlatform ? 320 : 50.w,
         padding: const EdgeInsets.symmetric(
           horizontal: kDefaultPadding / 2,
           vertical: kDefaultPadding / 3,
@@ -390,12 +389,13 @@ class CashuWallatBalanceContainer extends StatelessWidget {
               context: context,
               title: context.t.restoreWallet.capitalizeFirst(),
               icon: FeatureIcons.restore,
-              onTap: () => showAppModalSheet(
-                context: context,
+              onTap: () => showAdaptiveModal(
+                context,
+                dialogHeight: 560,
+                backgroundColor: Theme.of(context).scaffoldBackgroundColor,
                 builder: (_) => CashuRestoreProofs(
                   mintUrl: state.activeMint,
                 ),
-                backgroundColor: Theme.of(context).scaffoldBackgroundColor,
               ),
             ),
           ),
@@ -405,10 +405,11 @@ class CashuWallatBalanceContainer extends StatelessWidget {
             title: context.t.history.capitalizeFirst(),
             icon: FeatureIcons.transactions,
             onTap: () => doIfCanSign(
-              func: () => showAppModalSheet(
-                context: context,
-                builder: (_) => const CashuHistory(),
+              func: () => showAdaptiveModal(
+                context,
+                dialogHeight: 620,
                 backgroundColor: Theme.of(context).scaffoldBackgroundColor,
+                builder: (_) => const CashuHistory(),
               ),
               context: context,
             ),

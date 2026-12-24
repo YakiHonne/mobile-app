@@ -22,7 +22,6 @@ import '../../widgets/content_manager/add_discover_filter.dart';
 import '../../widgets/content_manager/discover_filter_list.dart';
 import '../../widgets/custom_icon_buttons.dart';
 import '../../widgets/fluid_pull_down_button.dart';
-import '../../widgets/fluid_sheet.dart';
 
 class SelectedWalletContainer extends StatelessWidget {
   const SelectedWalletContainer({super.key});
@@ -48,8 +47,12 @@ class SelectedWalletContainer extends StatelessWidget {
 
               return GestureDetector(
                 onTap: () {
-                  showAppModalSheet(
-                    context: context,
+                  showAdaptiveModal(
+                    context,
+                    dialogHeight: 620,
+                    // Kept explicit: this site was opaque even in fluid mode
+                    // before the migration, and mobile must not change.
+                    backgroundColor: Theme.of(context).scaffoldBackgroundColor,
                     builder: (_) {
                       return const MintsList();
                     },
@@ -77,8 +80,10 @@ class SelectedWalletContainer extends StatelessWidget {
 
               return GestureDetector(
                 onTap: () {
-                  showAppModalSheet(
-                    context: context,
+                  showAdaptiveModal(
+                    context,
+                    dialogHeight: 560,
+                    backgroundColor: Theme.of(context).scaffoldBackgroundColor,
                     builder: (_) {
                       return const InternalWalletsListView();
                     },
@@ -96,7 +101,7 @@ class SelectedWalletContainer extends StatelessWidget {
 
   SizedBox _nwcWalletSelector(WalletsManagerState state) {
     return SizedBox(
-      width: 50.w,
+      width: isDesktopPlatform ? 280 : 50.w,
       child: Builder(
         builder: (context) {
           final wallet = state.wallets[state.selectedWalletId];
@@ -155,7 +160,7 @@ class SelectedWalletContainer extends StatelessWidget {
     final image = activeMint?.info?.iconUrl ?? '';
 
     return SizedBox(
-      width: 50.w,
+      width: isDesktopPlatform ? 280 : 50.w,
       child: Builder(
         builder: (context) {
           return Row(
@@ -348,7 +353,7 @@ class InboxTypes extends HookWidget {
     return GestureDetector(
       onTap: showMenu,
       child: SizedBox(
-        width: 50.w,
+        width: isDesktopPlatform ? 280 : 50.w,
         child: Center(
           child: Row(
             mainAxisSize: MainAxisSize.min,
@@ -467,7 +472,7 @@ class NotificationTypes extends HookWidget {
       onTap: showMenu,
       behavior: HitTestBehavior.translucent,
       child: SizedBox(
-        width: 50.w,
+        width: isDesktopPlatform ? 280 : 50.w,
         child: Center(
           child: Row(
             mainAxisSize: MainAxisSize.min,
@@ -608,8 +613,9 @@ class FilterGlobalButton extends StatelessWidget {
               }
             }
 
-            showAppModalSheet(
-              context: context,
+            showAdaptiveModal(
+              context,
+              dialogHeight: 620,
               builder: (_) {
                 return view;
               },

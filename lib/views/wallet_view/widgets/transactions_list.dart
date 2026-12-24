@@ -7,6 +7,7 @@ import 'package:responsive_framework/responsive_framework.dart';
 import '../../../logic/wallets_manager_cubit/wallets_manager_cubit.dart';
 import '../../../models/article_model.dart';
 import '../../../utils/utils.dart';
+import '../../widgets/adaptive_smart_refresher.dart';
 import '../../widgets/classic_footer.dart';
 import '../../widgets/dotted_container.dart';
 import '../../widgets/empty_list.dart';
@@ -46,7 +47,7 @@ class _TransactionsListState extends State<TransactionsList> {
     final isTablet = ResponsiveBreakpoints.of(context).largerThan(MOBILE);
 
     return ModalSheetContainer(
-      child: DraggableScrollableSheet(
+      child: AdaptiveDraggableSheet(
         initialChildSize: 0.9,
         minChildSize: 0.40,
         maxChildSize: 0.9,
@@ -64,7 +65,9 @@ class _TransactionsListState extends State<TransactionsList> {
               }
             },
             builder: (context, state) {
-              return SmartRefresher(
+              return AdaptiveSmartRefresher(
+                desktopHasResults: !state.isLoadingTransactions &&
+                    state.transactions.isNotEmpty,
                 controller: refreshController,
                 scrollController: scrollController,
                 enablePullDown: false,
@@ -73,6 +76,18 @@ class _TransactionsListState extends State<TransactionsList> {
                   color: Theme.of(context).primaryColor,
                 ),
                 footer: const RefresherClassicFooter(),
+                onRefresh: isDesktopPlatform
+                    ? () async {
+                        refreshController.resetNoData();
+                        try {
+                          await walletManagerCubit.getTransactions();
+                        } finally {
+                          if (mounted) {
+                            refreshController.refreshCompleted();
+                          }
+                        }
+                      }
+                    : null,
                 onLoading: () =>
                     walletManagerCubit.getTransactions(isAdding: true),
                 child: CustomScrollView(
@@ -121,6 +136,9 @@ class _TransactionsListState extends State<TransactionsList> {
               ),
             );
           } else {
+            if (isDesktopPlatform) {
+              return _itemsList(state, ids);
+            }
             if (isTablet) {
               return _itemsGrid(state);
             } else {

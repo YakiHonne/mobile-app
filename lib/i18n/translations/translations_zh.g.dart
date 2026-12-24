@@ -2616,6 +2616,37 @@ class TranslationsZh extends Translations {
 	@override String get rsNoMatch => '没有匹配的中继';
 	@override String get rsUnreachable => '无法连接此中继';
 	@override String rsConnectedCount({required Object count, required Object total}) => '已连接 ${count}/${total}';
+	@override String get accountStorageUnavailable => '无法打开账户存储。您的账户未被更改。';
+	@override String get accountStorageLinuxHelp => '请解锁或启动系统密钥环，然后重试。';
+	@override String get accountStorageSaveFailed => '无法保存账户更改。请重启应用后重试。';
+	@override String get accountStorageRecoveryTitle => '您的账户需要处理';
+	@override String get accountStorageRecoveryCorrupt => '无法读取已保存的账户数据。未删除任何内容。';
+	@override String get accountStorageRecoveryLegacy => '账户数据已被其他版本或进程更改。请选择要保留的副本。';
+	@override String get accountStorageRestoreBackup => '恢复之前保存的账户';
+	@override String get accountStorageKeepSaved => '保留已保存的账户';
+	@override String get accountStorageKeepLegacy => '使用另一份账户数据';
+	@override String get accountStorageBackupMissing => '没有可用的有效先前备份。';
+	@override String get accountStorageRecoveryFailed => '无法完成恢复。您的账户数据未被更改。';
+	@override String get selectConversation => 'Select a conversation';
+	@override String get selectContentToView => 'Select something to open it here';
+	@override String get desktopPlay => '播放';
+	@override String get desktopPause => '暂停';
+	@override String get desktopResizePanes => '调整窗格大小';
+	@override String get desktopDensity => '桌面显示密度';
+	@override String get desktopDensityComfortable => '舒适';
+	@override String get desktopDensityCompact => '紧凑';
+	@override String get desktopKnowPeople => '认识新朋友';
+	@override String get desktopNetworkInterface => '网络接口';
+	@override String get desktopInterfaceAvailable => '可用';
+	@override String get desktopRelayConnections => '中继连接';
+	@override String get desktopConnectionDetails => '连接详情';
+	@override String get desktopConnectionExplanation => '网络接口可用并不保证能够访问互联网。状态显示每个中继的套接字是否打开。';
+	@override String get desktopSocketOpen => '套接字已打开';
+	@override String get desktopSocketClosed => '套接字未打开';
+	@override String get desktopSmartWidgetUnavailable => '此设备不支持交互式签名。您可以在浏览器中打开该页面。';
+	@override String get desktopPlaybackUnavailable => '此设备不支持在应用内播放。';
+	@override String get desktopGoogleSignInUnavailable => 'Linux 不支持使用 Google 登录，请选择其他登录方式。';
+	@override String get desktopCameraUnavailable => '此设备不支持相机拍摄。请改为选择文件。';
 }
 
 /// The flat map containing all translations for locale <zh>.
@@ -5242,6 +5273,37 @@ extension on TranslationsZh {
 			'rsNoMatch' => '没有匹配的中继',
 			'rsUnreachable' => '无法连接此中继',
 			'rsConnectedCount' => ({required Object count, required Object total}) => '已连接 ${count}/${total}',
+			'accountStorageUnavailable' => '无法打开账户存储。您的账户未被更改。',
+			'accountStorageLinuxHelp' => '请解锁或启动系统密钥环，然后重试。',
+			'accountStorageSaveFailed' => '无法保存账户更改。请重启应用后重试。',
+			'accountStorageRecoveryTitle' => '您的账户需要处理',
+			'accountStorageRecoveryCorrupt' => '无法读取已保存的账户数据。未删除任何内容。',
+			'accountStorageRecoveryLegacy' => '账户数据已被其他版本或进程更改。请选择要保留的副本。',
+			'accountStorageRestoreBackup' => '恢复之前保存的账户',
+			'accountStorageKeepSaved' => '保留已保存的账户',
+			'accountStorageKeepLegacy' => '使用另一份账户数据',
+			'accountStorageBackupMissing' => '没有可用的有效先前备份。',
+			'accountStorageRecoveryFailed' => '无法完成恢复。您的账户数据未被更改。',
+			'selectConversation' => 'Select a conversation',
+			'selectContentToView' => 'Select something to open it here',
+			'desktopPlay' => '播放',
+			'desktopPause' => '暂停',
+			'desktopResizePanes' => '调整窗格大小',
+			'desktopDensity' => '桌面显示密度',
+			'desktopDensityComfortable' => '舒适',
+			'desktopDensityCompact' => '紧凑',
+			'desktopKnowPeople' => '认识新朋友',
+			'desktopNetworkInterface' => '网络接口',
+			'desktopInterfaceAvailable' => '可用',
+			'desktopRelayConnections' => '中继连接',
+			'desktopConnectionDetails' => '连接详情',
+			'desktopConnectionExplanation' => '网络接口可用并不保证能够访问互联网。状态显示每个中继的套接字是否打开。',
+			'desktopSocketOpen' => '套接字已打开',
+			'desktopSocketClosed' => '套接字未打开',
+			'desktopSmartWidgetUnavailable' => '此设备不支持交互式签名。您可以在浏览器中打开该页面。',
+			'desktopPlaybackUnavailable' => '此设备不支持在应用内播放。',
+			'desktopGoogleSignInUnavailable' => 'Linux 不支持使用 Google 登录，请选择其他登录方式。',
+			'desktopCameraUnavailable' => '此设备不支持相机拍摄。请改为选择文件。',
 			_ => null,
 		};
 	}

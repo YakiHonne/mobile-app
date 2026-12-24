@@ -15,11 +15,11 @@ import '../../../logic/write_article_cubit/write_article_cubit.dart';
 import '../../../models/article_model.dart';
 import '../../../repositories/localdatabase_repository.dart';
 import '../../../utils/utils.dart';
+import '../../main_view/widgets/detail_pane_scope.dart';
 import '../../subscription_view/pricing/subscription_gate.dart';
 import '../../widgets/custom_icon_buttons.dart';
 import '../../widgets/data_providers.dart';
 import '../../widgets/fluid_pull_down_button.dart';
-import '../../widgets/fluid_sheet.dart';
 import '../../widgets/profile_picture.dart';
 import '../add_content_specification_views/add_article_specification_view.dart';
 import '../related_adding_views/article_widgets/article_content.dart';
@@ -177,8 +177,10 @@ class AddArticleMainView extends HookWidget {
             onActionClicked: () {
               context.read<WriteArticleCubit>().setContentKeywords();
 
-              showAppModalSheet(
-                context: context,
+              showAdaptiveModal(
+                context,
+                useRootNavigator: !DetailPaneScope.contains(context),
+                dialogHeight: 640,
                 builder: (_) {
                   return BlocProvider<WriteArticleCubit>.value(
                     value: context.read<WriteArticleCubit>(),
@@ -318,7 +320,9 @@ class ContentAccountsSwitcher extends HookWidget {
                       top: kDefaultPadding / 2,
                     ),
                     child: ConstrainedBox(
-                      constraints: BoxConstraints(maxHeight: 35.h),
+                      constraints: BoxConstraints(
+                        maxHeight: isDesktopPlatform ? 300 : 35.h,
+                      ),
                       child: Column(
                         mainAxisSize: MainAxisSize.min,
                         children: [

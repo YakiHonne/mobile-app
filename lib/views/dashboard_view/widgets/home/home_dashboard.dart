@@ -347,7 +347,7 @@ class _Points extends StatelessWidget {
                 ? context.t.levelNumber(number: '${state.currentLevel}')
                 : null,
             onTap: () => hasPoints
-                ? Navigator.pushNamed(context, PointsStatisticsView.routeName)
+                ? YNavigator.pushNamed(context, PointsStatisticsView.routeName)
                 : showBlurredModal(
                     context: context,
                     view: const PointsLoginPopup(),

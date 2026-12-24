@@ -38,7 +38,7 @@ class SubscriptionView extends HookWidget {
                 ),
                 child: Align(
                   child: SizedBox(
-                    width: 70.w,
+                    width: isDesktopPlatform ? 340 : 70.w,
                     child: _tabBar(context, tabController, floating: false),
                   ),
                 ),
@@ -136,7 +136,7 @@ class SubscriptionView extends HookWidget {
                           kDefaultPadding / 2,
                       child: Align(
                         child: SizedBox(
-                          width: 70.w,
+                          width: isDesktopPlatform ? 340 : 70.w,
                           child: _tabBar(
                             context,
                             tabController,

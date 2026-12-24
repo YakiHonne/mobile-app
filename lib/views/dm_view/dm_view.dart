@@ -21,6 +21,7 @@ import '../../models/dm_models.dart';
 import '../../routes/navigator.dart';
 import '../../routes/pages_router.dart';
 import '../../utils/utils.dart';
+import '../main_view/desktop/desktop_dm_workspace.dart';
 import '../main_view/widgets/app_bar_widgets.dart' show DmOptionsButton;
 import '../settings_view/widgets/relays_update.dart';
 import '../widgets/animated_components/animated_line.dart';
@@ -92,25 +93,24 @@ class DmsView extends HookWidget {
       return const _DisconnectedView();
     }
 
-    if (isFluid()) {
-      return _DmsTabView(
-        textController: textController,
-        tabController: tabController,
-        scrollController: scrollController,
-      );
-    } else {
-      return Stack(
-        children: [
-          _DmsTabView(
-            textController: textController,
-            tabController: tabController,
-            scrollController: scrollController,
-          ),
-          if (canSign() && currentSigner is! RemoteEventSigner)
-            _FloatingNewDmButton(),
-        ],
-      );
-    }
+    final tabView = _DmsTabView(
+      textController: textController,
+      tabController: tabController,
+      scrollController: scrollController,
+    );
+
+    // Fluid mode has no floating button; normal mode stacks one on top.
+    final list = isFluid()
+        ? tabView
+        : Stack(
+            children: [
+              tabView,
+              if (canSign() && currentSigner is! RemoteEventSigner)
+                _FloatingNewDmButton(),
+            ],
+          );
+
+    return list;
   }
 }
 
@@ -129,7 +129,9 @@ class _FloatingNewDmButton extends StatelessWidget {
         child: FloatingActionButton(
             onPressed: () {
               HapticFeedback.mediumImpact();
-              YNavigator.pushPage(context, (context) => DmUserSearch());
+              final select = DesktopDmScope.maybeSelect(context);
+              YNavigator.pushPage(
+                  context, (context) => DmUserSearch(onSelected: select));
             },
             heroTag: 'dms',
             backgroundColor: Theme.of(context).primaryColor,
@@ -218,7 +220,11 @@ class _DmsTabView extends StatelessWidget {
                             ),
                             RepaintBoundary(
                               child: SizedBox(
-                                width: 50.w,
+                                // sizer reads the window, not this subtree, so
+                                // 50.w overflows the 360pt list pane.
+                                width: isDesktopPlatform
+                                    ? MediaQuery.of(context).size.width / 2
+                                    : 50.w,
                                 child: const AnimatedPulseLine(),
                               ),
                             ),
@@ -249,7 +255,11 @@ class _DmsTabView extends StatelessWidget {
             Positioned(
               left: kDefaultPadding / 2,
               right: kDefaultPadding / 2,
-              bottom: fluidBottomBarInset(context),
+              // No bottom nav on desktop — the rail is vertical — so the
+              // tab bar sits just above the panel edge instead.
+              bottom: isDesktopPlatform
+                  ? kDefaultPadding
+                  : fluidBottomBarInset(context),
               child: Align(
                 child: _FluidFloatingTabBar(
                   tabController: tabController,
@@ -275,7 +285,8 @@ class _FluidFloatingTabBar extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return SizedBox(
-      width: 80.w,
+      // Same sizer caveat as the history spinner above.
+      width: isDesktopPlatform ? MediaQuery.of(context).size.width * 0.9 : 80.w,
       child: FluidGlassTabBar(
         floating: true,
         controller: tabController,
@@ -324,17 +335,20 @@ class _DmsAppBar extends StatelessWidget {
 
     return SliverToBoxAdapter(
       child: Padding(
-        padding: const EdgeInsets.symmetric(
-          horizontal: kDefaultPadding / 2,
-          vertical: kDefaultPadding / 4,
+        padding: EdgeInsets.fromLTRB(
+          kDefaultPadding / 2,
+          isDesktopPlatform ? kDefaultPadding : kDefaultPadding / 4,
+          kDefaultPadding / 2,
+          kDefaultPadding / 4,
         ),
         child: Column(
           mainAxisSize: MainAxisSize.min,
           spacing: kDefaultPadding / 2,
           children: [
-            SizedBox(
-              height: MediaQuery.of(context).padding.top + kToolbarHeight,
-            ),
+            if (!isDesktopPlatform)
+              SizedBox(
+                height: MediaQuery.of(context).padding.top + kToolbarHeight,
+              ),
             _SearchAndFilterRow(textController: textController),
           ],
         ),
@@ -363,10 +377,13 @@ class _SearchAndFilterRow extends StatelessWidget {
               ),
               CustomIconButton(
                 onClicked: () => doIfCanSign(
-                  func: () => YNavigator.pushPage(
-                    context,
-                    (_) => DmUserSearch(),
-                  ),
+                  func: () {
+                    final select = DesktopDmScope.maybeSelect(context);
+                    YNavigator.pushPage(
+                      context,
+                      (_) => DmUserSearch(onSelected: select),
+                    );
+                  },
                   context: context,
                 ),
                 icon: FeatureIcons.startDms,
@@ -606,14 +623,21 @@ class _DmsListView extends StatelessWidget {
             const SizedBox(height: kDefaultPadding / 1.5),
         padding: EdgeInsets.only(
           top: kDefaultPadding / 2,
-          left: isMobile ? kDefaultPadding / 1.5 : 20.w,
-          right: isMobile ? kDefaultPadding / 1.5 : 20.w,
-          bottom: themeCubit.state.isFluid
-              ? kBottomNavigationBarHeight +
-                  kDefaultPadding * 2 +
-                  MediaQuery.of(context).padding.bottom / 2 +
-                  40 // floating tab bar height clearance
-              : kDefaultPadding / 2,
+          left: isDesktopPlatform
+              ? kDefaultPadding
+              : (isMobile ? kDefaultPadding / 1.5 : 20.w),
+          right: isDesktopPlatform
+              ? kDefaultPadding
+              : (isMobile ? kDefaultPadding / 1.5 : 20.w),
+          bottom: !themeCubit.state.isFluid
+              ? kDefaultPadding / 2
+              : isDesktopPlatform
+                  // Floating tab bar only — no bottom nav to clear.
+                  ? kDefaultPadding * 2 + 40
+                  : kBottomNavigationBarHeight +
+                      kDefaultPadding * 2 +
+                      MediaQuery.of(context).padding.bottom / 2 +
+                      40, // floating tab bar height clearance
         ),
         itemBuilder: (context, index) => DmContainer(
           dmSessionDetail: dmsSessions[index],
@@ -625,11 +649,19 @@ class _DmsListView extends StatelessWidget {
   }
 
   void _onDmTapped(BuildContext context, DMSessionDetail dmSessionDetail) {
-    context.read<DmsCubit>().updateReadedTime(dmSessionDetail.dmSession.pubkey);
-    Navigator.pushNamed(
+    final pubkey = dmSessionDetail.dmSession.pubkey;
+    context.read<DmsCubit>().updateReadedTime(pubkey);
+
+    final select = DesktopDmScope.maybeSelect(context);
+    if (select != null) {
+      select(pubkey);
+      return;
+    }
+
+    YNavigator.pushNamed(
       context,
       DmDetails.routeName,
-      arguments: [dmSessionDetail.dmSession.pubkey],
+      arguments: [pubkey],
     );
   }
 }

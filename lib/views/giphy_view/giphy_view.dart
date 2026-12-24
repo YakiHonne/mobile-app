@@ -32,7 +32,7 @@ class GiphyView extends HookWidget {
     return BlocProvider(
       create: (context) => GiphyCubit(),
       child: ModalSheetContainer(
-        child: DraggableScrollableSheet(
+        child: AdaptiveDraggableSheet(
           initialChildSize: 0.9,
           expand: false,
           builder: (context, scrollController) => Column(

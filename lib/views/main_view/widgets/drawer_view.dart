@@ -31,7 +31,6 @@ import '../../subscription_view/pricing/pricing_screen.dart';
 import '../../subscription_view/subscription_view.dart';
 import '../../widgets/app_icon.dart';
 import '../../widgets/data_providers.dart';
-import '../../widgets/fluid_sheet.dart';
 import '../../widgets/modal_with_blur.dart';
 import '../../widgets/nip05_component.dart';
 import '../../widgets/profile_picture.dart';
@@ -230,9 +229,9 @@ class MainViewDrawer extends HookWidget {
             context,
             icon: FeatureIcons.repost,
             tooltip: context.t.manageAccounts.capitalizeFirst(),
-            onPressed: () => showAppModalSheet(
-              context: context,
-              backgroundColor: Theme.of(context).scaffoldBackgroundColor,
+            onPressed: () => showAdaptiveModal(
+              context,
+              dialogHeight: 560,
               builder: (_) => BlocProvider.value(
                 value: context.read<MainCubit>(),
                 child: AccountManager(scaffoldContext: context),
@@ -405,7 +404,7 @@ class MainViewDrawer extends HookWidget {
     return Builder(
       builder: (context) {
         void onClick() {
-          Navigator.push(
+          YNavigator.push(
             context,
             createViewFromBottom(
               BlocProvider.value(
@@ -504,7 +503,7 @@ class MainViewDrawer extends HookWidget {
           onClicked: () {
             closeMainDrawer(context);
             if (isLoggedIn) {
-              Navigator.pushNamed(
+              YNavigator.pushNamed(
                 context,
                 PointsStatisticsView.routeName,
               );

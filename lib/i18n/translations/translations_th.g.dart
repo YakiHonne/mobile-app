@@ -2616,6 +2616,37 @@ class TranslationsTh extends Translations {
 	@override String get rsNoMatch => 'ไม่มีรีเลย์ที่ตรงกับการค้นหา';
 	@override String get rsUnreachable => 'ไม่สามารถเข้าถึงรีเลย์นี้ได้';
 	@override String rsConnectedCount({required Object count, required Object total}) => 'เชื่อมต่อแล้ว ${count} จาก ${total}';
+	@override String get accountStorageUnavailable => 'ไม่สามารถเปิดที่เก็บบัญชีได้ บัญชีของคุณยังไม่ถูกเปลี่ยนแปลง';
+	@override String get accountStorageLinuxHelp => 'ปลดล็อกหรือเริ่มพวงกุญแจของระบบ แล้วลองอีกครั้ง';
+	@override String get accountStorageSaveFailed => 'ไม่สามารถบันทึกการเปลี่ยนแปลงบัญชีได้ โปรดรีสตาร์ตแอปก่อนลองอีกครั้ง';
+	@override String get accountStorageRecoveryTitle => 'บัญชีของคุณต้องได้รับการตรวจสอบ';
+	@override String get accountStorageRecoveryCorrupt => 'ไม่สามารถอ่านข้อมูลบัญชีที่บันทึกไว้ได้ ไม่มีข้อมูลใดถูกลบ';
+	@override String get accountStorageRecoveryLegacy => 'ข้อมูลบัญชีถูกเปลี่ยนโดยเวอร์ชันหรือโปรเซสอื่น โปรดเลือกสำเนาที่ต้องการเก็บ';
+	@override String get accountStorageRestoreBackup => 'กู้คืนบัญชีที่บันทึกไว้ก่อนหน้า';
+	@override String get accountStorageKeepSaved => 'เก็บบัญชีที่บันทึกไว้';
+	@override String get accountStorageKeepLegacy => 'ใช้ข้อมูลบัญชีอีกชุด';
+	@override String get accountStorageBackupMissing => 'ไม่มีข้อมูลสำรองก่อนหน้าที่ถูกต้อง';
+	@override String get accountStorageRecoveryFailed => 'กู้คืนไม่สำเร็จ ข้อมูลบัญชีของคุณไม่ถูกเปลี่ยนแปลง';
+	@override String get selectConversation => 'Select a conversation';
+	@override String get selectContentToView => 'Select something to open it here';
+	@override String get desktopPlay => 'เล่น';
+	@override String get desktopPause => 'หยุดชั่วคราว';
+	@override String get desktopResizePanes => 'ปรับขนาดแผง';
+	@override String get desktopDensity => 'ความหนาแน่นเดสก์ท็อป';
+	@override String get desktopDensityComfortable => 'สบายตา';
+	@override String get desktopDensityCompact => 'กะทัดรัด';
+	@override String get desktopKnowPeople => 'รู้จักผู้คน';
+	@override String get desktopNetworkInterface => 'อินเทอร์เฟซเครือข่าย';
+	@override String get desktopInterfaceAvailable => 'พร้อมใช้งาน';
+	@override String get desktopRelayConnections => 'การเชื่อมต่อรีเลย์';
+	@override String get desktopConnectionDetails => 'รายละเอียดการเชื่อมต่อ';
+	@override String get desktopConnectionExplanation => 'การมีอินเทอร์เฟซเครือข่ายไม่ได้รับประกันการเข้าถึงอินเทอร์เน็ต สถานะแสดงว่าซ็อกเก็ตของแต่ละรีเลย์เปิดอยู่หรือไม่';
+	@override String get desktopSocketOpen => 'ซ็อกเก็ตเปิดอยู่';
+	@override String get desktopSocketClosed => 'ซ็อกเก็ตไม่ได้เปิด';
+	@override String get desktopSmartWidgetUnavailable => 'อุปกรณ์นี้ไม่รองรับการลงนามแบบโต้ตอบ คุณสามารถเปิดหน้าในเบราว์เซอร์ได้';
+	@override String get desktopPlaybackUnavailable => 'อุปกรณ์นี้ไม่รองรับการเล่นในแอป';
+	@override String get desktopGoogleSignInUnavailable => 'ไม่รองรับการเข้าสู่ระบบด้วย Google บน Linux โปรดเลือกวิธีอื่น';
+	@override String get desktopCameraUnavailable => 'อุปกรณ์นี้ไม่รองรับการถ่ายด้วยกล้อง โปรดเลือกไฟล์แทน';
 }
 
 /// The flat map containing all translations for locale <th>.
@@ -5242,6 +5273,37 @@ extension on TranslationsTh {
 			'rsNoMatch' => 'ไม่มีรีเลย์ที่ตรงกับการค้นหา',
 			'rsUnreachable' => 'ไม่สามารถเข้าถึงรีเลย์นี้ได้',
 			'rsConnectedCount' => ({required Object count, required Object total}) => 'เชื่อมต่อแล้ว ${count} จาก ${total}',
+			'accountStorageUnavailable' => 'ไม่สามารถเปิดที่เก็บบัญชีได้ บัญชีของคุณยังไม่ถูกเปลี่ยนแปลง',
+			'accountStorageLinuxHelp' => 'ปลดล็อกหรือเริ่มพวงกุญแจของระบบ แล้วลองอีกครั้ง',
+			'accountStorageSaveFailed' => 'ไม่สามารถบันทึกการเปลี่ยนแปลงบัญชีได้ โปรดรีสตาร์ตแอปก่อนลองอีกครั้ง',
+			'accountStorageRecoveryTitle' => 'บัญชีของคุณต้องได้รับการตรวจสอบ',
+			'accountStorageRecoveryCorrupt' => 'ไม่สามารถอ่านข้อมูลบัญชีที่บันทึกไว้ได้ ไม่มีข้อมูลใดถูกลบ',
+			'accountStorageRecoveryLegacy' => 'ข้อมูลบัญชีถูกเปลี่ยนโดยเวอร์ชันหรือโปรเซสอื่น โปรดเลือกสำเนาที่ต้องการเก็บ',
+			'accountStorageRestoreBackup' => 'กู้คืนบัญชีที่บันทึกไว้ก่อนหน้า',
+			'accountStorageKeepSaved' => 'เก็บบัญชีที่บันทึกไว้',
+			'accountStorageKeepLegacy' => 'ใช้ข้อมูลบัญชีอีกชุด',
+			'accountStorageBackupMissing' => 'ไม่มีข้อมูลสำรองก่อนหน้าที่ถูกต้อง',
+			'accountStorageRecoveryFailed' => 'กู้คืนไม่สำเร็จ ข้อมูลบัญชีของคุณไม่ถูกเปลี่ยนแปลง',
+			'selectConversation' => 'Select a conversation',
+			'selectContentToView' => 'Select something to open it here',
+			'desktopPlay' => 'เล่น',
+			'desktopPause' => 'หยุดชั่วคราว',
+			'desktopResizePanes' => 'ปรับขนาดแผง',
+			'desktopDensity' => 'ความหนาแน่นเดสก์ท็อป',
+			'desktopDensityComfortable' => 'สบายตา',
+			'desktopDensityCompact' => 'กะทัดรัด',
+			'desktopKnowPeople' => 'รู้จักผู้คน',
+			'desktopNetworkInterface' => 'อินเทอร์เฟซเครือข่าย',
+			'desktopInterfaceAvailable' => 'พร้อมใช้งาน',
+			'desktopRelayConnections' => 'การเชื่อมต่อรีเลย์',
+			'desktopConnectionDetails' => 'รายละเอียดการเชื่อมต่อ',
+			'desktopConnectionExplanation' => 'การมีอินเทอร์เฟซเครือข่ายไม่ได้รับประกันการเข้าถึงอินเทอร์เน็ต สถานะแสดงว่าซ็อกเก็ตของแต่ละรีเลย์เปิดอยู่หรือไม่',
+			'desktopSocketOpen' => 'ซ็อกเก็ตเปิดอยู่',
+			'desktopSocketClosed' => 'ซ็อกเก็ตไม่ได้เปิด',
+			'desktopSmartWidgetUnavailable' => 'อุปกรณ์นี้ไม่รองรับการลงนามแบบโต้ตอบ คุณสามารถเปิดหน้าในเบราว์เซอร์ได้',
+			'desktopPlaybackUnavailable' => 'อุปกรณ์นี้ไม่รองรับการเล่นในแอป',
+			'desktopGoogleSignInUnavailable' => 'ไม่รองรับการเข้าสู่ระบบด้วย Google บน Linux โปรดเลือกวิธีอื่น',
+			'desktopCameraUnavailable' => 'อุปกรณ์นี้ไม่รองรับการถ่ายด้วยกล้อง โปรดเลือกไฟล์แทน',
 			_ => null,
 		};
 	}

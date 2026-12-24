@@ -2616,6 +2616,37 @@ class TranslationsHi extends Translations {
 	@override String get rsNoMatch => 'आपकी खोज से कोई रिले मेल नहीं खाता';
 	@override String get rsUnreachable => 'इस रिले तक पहुँचा नहीं जा सका';
 	@override String rsConnectedCount({required Object total, required Object count}) => '${total} में से ${count} कनेक्टेड';
+	@override String get accountStorageUnavailable => 'खाता संग्रहण नहीं खुल सका। आपके खातों में कोई बदलाव नहीं हुआ है।';
+	@override String get accountStorageLinuxHelp => 'सिस्टम कीरिंग खोलें या शुरू करें, फिर पुनः प्रयास करें।';
+	@override String get accountStorageSaveFailed => 'खाते में बदलाव सहेजे नहीं जा सके। पुनः प्रयास करने से पहले ऐप फिर शुरू करें।';
+	@override String get accountStorageRecoveryTitle => 'आपके खातों पर ध्यान देने की आवश्यकता है';
+	@override String get accountStorageRecoveryCorrupt => 'सहेजा गया खाता डेटा पढ़ा नहीं जा सका। कुछ भी नहीं हटाया गया।';
+	@override String get accountStorageRecoveryLegacy => 'खाता डेटा किसी अन्य संस्करण या प्रक्रिया द्वारा बदला गया था। चुनें कि कौन सी प्रति रखनी है।';
+	@override String get accountStorageRestoreBackup => 'पिछले सहेजे गए खाते पुनर्स्थापित करें';
+	@override String get accountStorageKeepSaved => 'सहेजे गए खाते रखें';
+	@override String get accountStorageKeepLegacy => 'दूसरा खाता डेटा उपयोग करें';
+	@override String get accountStorageBackupMissing => 'कोई मान्य पिछला बैकअप उपलब्ध नहीं है।';
+	@override String get accountStorageRecoveryFailed => 'पुनर्प्राप्ति पूरी नहीं हो सकी। आपका खाता डेटा नहीं बदला गया।';
+	@override String get selectConversation => 'Select a conversation';
+	@override String get selectContentToView => 'Select something to open it here';
+	@override String get desktopPlay => 'चलाएं';
+	@override String get desktopPause => 'रोकें';
+	@override String get desktopResizePanes => 'पैनल का आकार बदलें';
+	@override String get desktopDensity => 'डेस्कटॉप घनत्व';
+	@override String get desktopDensityComfortable => 'आरामदायक';
+	@override String get desktopDensityCompact => 'सघन';
+	@override String get desktopKnowPeople => 'लोगों को जानें';
+	@override String get desktopNetworkInterface => 'नेटवर्क इंटरफ़ेस';
+	@override String get desktopInterfaceAvailable => 'उपलब्ध';
+	@override String get desktopRelayConnections => 'रिले कनेक्शन';
+	@override String get desktopConnectionDetails => 'कनेक्शन विवरण';
+	@override String get desktopConnectionExplanation => 'नेटवर्क इंटरफ़ेस उपलब्ध होने से इंटरनेट की गारंटी नहीं है। स्थिति दिखाती है कि हर रिले का सॉकेट खुला है या नहीं।';
+	@override String get desktopSocketOpen => 'सॉकेट खुला है';
+	@override String get desktopSocketClosed => 'सॉकेट खुला नहीं है';
+	@override String get desktopSmartWidgetUnavailable => 'इस डिवाइस पर इंटरैक्टिव हस्ताक्षर उपलब्ध नहीं हैं। आप पेज ब्राउज़र में खोल सकते हैं।';
+	@override String get desktopPlaybackUnavailable => 'इस डिवाइस पर ऐप में प्लेबैक उपलब्ध नहीं है।';
+	@override String get desktopGoogleSignInUnavailable => 'Linux पर Google साइन इन उपलब्ध नहीं है। दूसरा तरीका चुनें।';
+	@override String get desktopCameraUnavailable => 'इस डिवाइस पर कैमरा कैप्चर उपलब्ध नहीं है। इसके बजाय फ़ाइल चुनें।';
 }
 
 /// The flat map containing all translations for locale <hi>.
@@ -5242,6 +5273,37 @@ extension on TranslationsHi {
 			'rsNoMatch' => 'आपकी खोज से कोई रिले मेल नहीं खाता',
 			'rsUnreachable' => 'इस रिले तक पहुँचा नहीं जा सका',
 			'rsConnectedCount' => ({required Object total, required Object count}) => '${total} में से ${count} कनेक्टेड',
+			'accountStorageUnavailable' => 'खाता संग्रहण नहीं खुल सका। आपके खातों में कोई बदलाव नहीं हुआ है।',
+			'accountStorageLinuxHelp' => 'सिस्टम कीरिंग खोलें या शुरू करें, फिर पुनः प्रयास करें।',
+			'accountStorageSaveFailed' => 'खाते में बदलाव सहेजे नहीं जा सके। पुनः प्रयास करने से पहले ऐप फिर शुरू करें।',
+			'accountStorageRecoveryTitle' => 'आपके खातों पर ध्यान देने की आवश्यकता है',
+			'accountStorageRecoveryCorrupt' => 'सहेजा गया खाता डेटा पढ़ा नहीं जा सका। कुछ भी नहीं हटाया गया।',
+			'accountStorageRecoveryLegacy' => 'खाता डेटा किसी अन्य संस्करण या प्रक्रिया द्वारा बदला गया था। चुनें कि कौन सी प्रति रखनी है।',
+			'accountStorageRestoreBackup' => 'पिछले सहेजे गए खाते पुनर्स्थापित करें',
+			'accountStorageKeepSaved' => 'सहेजे गए खाते रखें',
+			'accountStorageKeepLegacy' => 'दूसरा खाता डेटा उपयोग करें',
+			'accountStorageBackupMissing' => 'कोई मान्य पिछला बैकअप उपलब्ध नहीं है।',
+			'accountStorageRecoveryFailed' => 'पुनर्प्राप्ति पूरी नहीं हो सकी। आपका खाता डेटा नहीं बदला गया।',
+			'selectConversation' => 'Select a conversation',
+			'selectContentToView' => 'Select something to open it here',
+			'desktopPlay' => 'चलाएं',
+			'desktopPause' => 'रोकें',
+			'desktopResizePanes' => 'पैनल का आकार बदलें',
+			'desktopDensity' => 'डेस्कटॉप घनत्व',
+			'desktopDensityComfortable' => 'आरामदायक',
+			'desktopDensityCompact' => 'सघन',
+			'desktopKnowPeople' => 'लोगों को जानें',
+			'desktopNetworkInterface' => 'नेटवर्क इंटरफ़ेस',
+			'desktopInterfaceAvailable' => 'उपलब्ध',
+			'desktopRelayConnections' => 'रिले कनेक्शन',
+			'desktopConnectionDetails' => 'कनेक्शन विवरण',
+			'desktopConnectionExplanation' => 'नेटवर्क इंटरफ़ेस उपलब्ध होने से इंटरनेट की गारंटी नहीं है। स्थिति दिखाती है कि हर रिले का सॉकेट खुला है या नहीं।',
+			'desktopSocketOpen' => 'सॉकेट खुला है',
+			'desktopSocketClosed' => 'सॉकेट खुला नहीं है',
+			'desktopSmartWidgetUnavailable' => 'इस डिवाइस पर इंटरैक्टिव हस्ताक्षर उपलब्ध नहीं हैं। आप पेज ब्राउज़र में खोल सकते हैं।',
+			'desktopPlaybackUnavailable' => 'इस डिवाइस पर ऐप में प्लेबैक उपलब्ध नहीं है।',
+			'desktopGoogleSignInUnavailable' => 'Linux पर Google साइन इन उपलब्ध नहीं है। दूसरा तरीका चुनें।',
+			'desktopCameraUnavailable' => 'इस डिवाइस पर कैमरा कैप्चर उपलब्ध नहीं है। इसके बजाय फ़ाइल चुनें।',
 			_ => null,
 		};
 	}

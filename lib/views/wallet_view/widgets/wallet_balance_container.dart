@@ -16,7 +16,6 @@ import '../../main_view/widgets/wallet_switcher_fab.dart';
 import '../../widgets/animated_components/glass_button.dart';
 import '../../widgets/app_icon.dart';
 import '../../widgets/fluid_pull_down_button.dart';
-import '../../widgets/fluid_sheet.dart' show showAppModalSheet;
 import '../../widgets/modal_with_blur.dart';
 import '../receive_view/receive_generate_invoice.dart';
 import '../redeem_code_view/redeem_code_view.dart';
@@ -327,8 +326,9 @@ class WallatBalanceContainer extends StatelessWidget {
   Widget _transactionsButton(BuildContext context) {
     return GestureDetector(
       onTap: () => doIfCanSign(
-        func: () => showAppModalSheet(
-          context: context,
+        func: () => showAdaptiveModal(
+          context,
+          dialogHeight: 620,
           builder: (_) => const TransactionsList(),
           backgroundColor: Theme.of(context).scaffoldBackgroundColor,
         ),
@@ -429,8 +429,9 @@ class WallatBalanceContainer extends StatelessWidget {
             HapticFeedback.mediumImpact();
 
             if (state.wallets.isNotEmpty) {
-              showAppModalSheet(
-                context: context,
+              showAdaptiveModal(
+                context,
+                dialogHeight: 620,
                 builder: (_) {
                   return const RedeemCodeView();
                 },

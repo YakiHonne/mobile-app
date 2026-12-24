@@ -13,6 +13,7 @@ import '../../logic/polls_cubit/polls_cubit.dart';
 import '../../models/poll_model.dart';
 import '../../utils/utils.dart';
 import '../smart_widgets_view/widgets/smart_widget_container.dart';
+import '../widgets/adaptive_smart_refresher.dart';
 import '../widgets/classic_footer.dart';
 import '../widgets/custom_icon_buttons.dart';
 import '../widgets/dotted_container.dart';
@@ -74,7 +75,7 @@ class _ZapPollSelectionState extends State<ZapPollSelection>
             }
           },
           builder: (context, state) {
-            return DraggableScrollableSheet(
+            return AdaptiveDraggableSheet(
               initialChildSize: 0.80,
               minChildSize: 0.40,
               maxChildSize: 0.80,
@@ -119,26 +120,35 @@ class _ZapPollSelectionState extends State<ZapPollSelection>
     );
   }
 
-  SmartRefresher _items(BuildContext context, bool isTablet,
+  Widget _items(BuildContext context, bool isTablet,
       ScrollController scrollController, PollsState state) {
-    return SmartRefresher(
-      controller: refreshController,
-      enablePullDown: false,
-      enablePullUp: true,
-      header: const MaterialClassicHeader(
-        color: kPurple,
-      ),
-      footer: const RefresherClassicFooter(),
-      onLoading: () =>
-          context.read<PollsCubit>().getPolls(isAdd: true, isSelf: false),
-      onRefresh: () => onRefresh(
-        onInit: () =>
-            context.read<PollsCubit>().getPolls(isAdd: false, isSelf: false),
-      ),
-      child: isTablet
-          ? _itemsGrid(scrollController, state)
-          : _itemsList(state, scrollController),
-    );
+    Widget refresher(Widget content) => AdaptiveSmartRefresher(
+          desktopHasResults: state.polls.isNotEmpty,
+          controller: refreshController,
+          enablePullDown: false,
+          enablePullUp: true,
+          header: const MaterialClassicHeader(
+            color: kPurple,
+          ),
+          footer: const RefresherClassicFooter(),
+          onLoading: () =>
+              context.read<PollsCubit>().getPolls(isAdd: true, isSelf: false),
+          onRefresh: () => onRefresh(
+            onInit: () => context
+                .read<PollsCubit>()
+                .getPolls(isAdd: false, isSelf: false),
+          ),
+          child: content,
+        );
+    if (isDesktopPlatform) {
+      return DesktopPaneGridBuilder(
+        builder: (context, columns) =>
+            refresher(_itemsGrid(scrollController, state, columns: columns)),
+      );
+    }
+    return refresher(isTablet
+        ? _itemsGrid(scrollController, state)
+        : _itemsList(state, scrollController));
   }
 
   ListView _itemsList(PollsState state, ScrollController scrollController) {
@@ -169,9 +179,10 @@ class _ZapPollSelectionState extends State<ZapPollSelection>
   }
 
   MasonryGridView _itemsGrid(
-      ScrollController scrollController, PollsState state) {
+      ScrollController scrollController, PollsState state,
+      {int columns = 2}) {
     return MasonryGridView.count(
-      crossAxisCount: 2,
+      crossAxisCount: columns,
       controller: scrollController,
       physics: const AlwaysScrollableScrollPhysics(),
       itemCount: state.polls.length,

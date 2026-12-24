@@ -9,7 +9,6 @@ import '../../../../utils/utils.dart';
 import '../../../widgets/app_icon.dart';
 import '../../../widgets/buttons_containers_widgets.dart';
 import '../../../widgets/fluid_scaffold.dart';
-import '../../../widgets/fluid_sheet.dart';
 import 'lightning_invoice_sheet.dart';
 import 'subscription_success_view.dart';
 
@@ -71,8 +70,8 @@ class _CheckoutBody extends StatelessWidget {
     String invoice,
   ) async {
     cubit.invoiceShown();
-    await showAppModalSheet<void>(
-      context: context,
+    await showAdaptiveModal<void>(
+      context,
       backgroundColor: Colors.transparent,
       builder: (sheetContext) => LightningInvoiceSheet(
         invoice: invoice,

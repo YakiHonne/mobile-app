@@ -40,16 +40,34 @@ class CashuHistory extends HookWidget {
 
     final refresh = useCallback(() async {
       isLoading.value = true;
-      final results = await Future.wait([
-        cashuWalletManagerCubit.getHistory(),
-        cashuWalletManagerCubit.getReceivedNutzaps(),
-      ]);
+      if (!isDesktopPlatform) {
+        final results = await Future.wait([
+          cashuWalletManagerCubit.getHistory(),
+          cashuWalletManagerCubit.getReceivedNutzaps(),
+        ]);
+        if (context.mounted) {
+          history.value = results[0] as List<CashuSpendingData>;
+          nutzaps.value = results[1] as List<NutZap>;
+          tokens.value = cashuWalletManagerCubit.getCreatedTokens();
+          isLoading.value = false;
+        }
+        return;
+      }
+      try {
+        final results = await Future.wait([
+          cashuWalletManagerCubit.getHistory(),
+          cashuWalletManagerCubit.getReceivedNutzaps(),
+        ]);
 
-      if (context.mounted) {
-        history.value = results[0] as List<CashuSpendingData>;
-        nutzaps.value = results[1] as List<NutZap>;
-        tokens.value = cashuWalletManagerCubit.getCreatedTokens();
-        isLoading.value = false;
+        if (context.mounted) {
+          history.value = results[0] as List<CashuSpendingData>;
+          nutzaps.value = results[1] as List<NutZap>;
+          tokens.value = cashuWalletManagerCubit.getCreatedTokens();
+        }
+      } finally {
+        if (context.mounted) {
+          isLoading.value = false;
+        }
       }
     }, []);
 
@@ -58,8 +76,23 @@ class CashuHistory extends HookWidget {
       return null;
     }, []);
 
+    Widget buildTabBar(BuildContext context) => TabBar(
+          controller: tabController,
+          dividerHeight: 0,
+          indicatorSize: TabBarIndicatorSize.tab,
+          indicatorColor: Theme.of(context).primaryColor,
+          labelStyle: Theme.of(context).textTheme.bodyMedium!.copyWith(
+                fontWeight: FontWeight.w600,
+              ),
+          tabs: [
+            Tab(text: context.t.history),
+            Tab(text: context.t.eCash),
+            Tab(text: context.t.nutzaps),
+          ],
+        );
+
     return ModalSheetContainer(
-      child: DraggableScrollableSheet(
+      child: AdaptiveDraggableSheet(
         expand: false,
         maxChildSize: 0.9,
         minChildSize: 0.5,
@@ -68,26 +101,17 @@ class CashuHistory extends HookWidget {
           children: [
             const ModalBottomSheetHandle(),
             const SizedBox(height: kDefaultPadding / 2),
-            TabBar(
-              controller: tabController,
-              dividerHeight: 0,
-              indicatorSize: TabBarIndicatorSize.tab,
-              indicatorColor: Theme.of(context).primaryColor,
-              labelStyle: Theme.of(context).textTheme.bodyMedium!.copyWith(
-                    fontWeight: FontWeight.w600,
-                  ),
-              tabs: [
-                Tab(
-                  text: context.t.history,
+            if (isDesktopPlatform)
+              Row(children: [
+                Expanded(child: buildTabBar(context)),
+                IconButton(
+                  tooltip: context.t.refresh,
+                  icon: const Icon(LucideIcons.refreshCw),
+                  onPressed: isLoading.value ? null : refresh,
                 ),
-                Tab(
-                  text: context.t.eCash,
-                ),
-                Tab(
-                  text: context.t.nutzaps,
-                ),
-              ],
-            ),
+              ])
+            else
+              buildTabBar(context),
             const SizedBox(height: kDefaultPadding / 2),
             Expanded(
               child: isLoading.value
@@ -144,9 +168,11 @@ class _HistoryList extends HookWidget {
               icon: FeatureIcons.transactions,
             ),
           )
-        : isTablet
-            ? _itemsGrid(history)
-            : _itemsList(history);
+        : isDesktopPlatform
+            ? _itemsList(history)
+            : isTablet
+                ? _itemsGrid(history)
+                : _itemsList(history);
   }
 
   Widget _itemsGrid(List<CashuSpendingData> history) {

@@ -2616,6 +2616,37 @@ class TranslationsRu extends Translations {
 	@override String get rsNoMatch => 'Нет релеев по вашему запросу';
 	@override String get rsUnreachable => 'Этот релей недоступен';
 	@override String rsConnectedCount({required Object count, required Object total}) => 'Подключено: ${count} из ${total}';
+	@override String get accountStorageUnavailable => 'Не удалось открыть хранилище аккаунтов. Ваши аккаунты не изменены.';
+	@override String get accountStorageLinuxHelp => 'Разблокируйте или запустите системную связку ключей и повторите попытку.';
+	@override String get accountStorageSaveFailed => 'Не удалось сохранить изменения. Перезапустите приложение перед повторной попыткой.';
+	@override String get accountStorageRecoveryTitle => 'Вашим аккаунтам требуется внимание';
+	@override String get accountStorageRecoveryCorrupt => 'Не удалось прочитать сохранённые данные аккаунта. Ничего не удалено.';
+	@override String get accountStorageRecoveryLegacy => 'Данные аккаунта изменены другой версией или процессом. Выберите, какую копию сохранить.';
+	@override String get accountStorageRestoreBackup => 'Восстановить предыдущие сохранённые аккаунты';
+	@override String get accountStorageKeepSaved => 'Сохранить сохранённые аккаунты';
+	@override String get accountStorageKeepLegacy => 'Использовать другие данные аккаунта';
+	@override String get accountStorageBackupMissing => 'Нет допустимой предыдущей резервной копии.';
+	@override String get accountStorageRecoveryFailed => 'Не удалось завершить восстановление. Данные аккаунта не изменены.';
+	@override String get selectConversation => 'Select a conversation';
+	@override String get selectContentToView => 'Select something to open it here';
+	@override String get desktopPlay => 'Воспроизвести';
+	@override String get desktopPause => 'Пауза';
+	@override String get desktopResizePanes => 'Изменить размер панелей';
+	@override String get desktopDensity => 'Плотность интерфейса';
+	@override String get desktopDensityComfortable => 'Комфортная';
+	@override String get desktopDensityCompact => 'Компактная';
+	@override String get desktopKnowPeople => 'Найти людей';
+	@override String get desktopNetworkInterface => 'Сетевой интерфейс';
+	@override String get desktopInterfaceAvailable => 'Доступен';
+	@override String get desktopRelayConnections => 'Соединения с реле';
+	@override String get desktopConnectionDetails => 'Сведения о подключении';
+	@override String get desktopConnectionExplanation => 'Доступность сетевого интерфейса не гарантирует доступ в интернет. Статус показывает, открыт ли сокет каждого реле.';
+	@override String get desktopSocketOpen => 'Сокет открыт';
+	@override String get desktopSocketClosed => 'Сокет не открыт';
+	@override String get desktopSmartWidgetUnavailable => 'Интерактивная подпись недоступна на этом устройстве. Вы можете открыть страницу в браузере.';
+	@override String get desktopPlaybackUnavailable => 'Воспроизведение в приложении на этом устройстве недоступно.';
+	@override String get desktopGoogleSignInUnavailable => 'Вход через Google недоступен в Linux. Выберите другой способ.';
+	@override String get desktopCameraUnavailable => 'Съёмка на камеру недоступна на этом устройстве. Выберите файл.';
 }
 
 /// The flat map containing all translations for locale <ru>.
@@ -5242,6 +5273,37 @@ extension on TranslationsRu {
 			'rsNoMatch' => 'Нет релеев по вашему запросу',
 			'rsUnreachable' => 'Этот релей недоступен',
 			'rsConnectedCount' => ({required Object count, required Object total}) => 'Подключено: ${count} из ${total}',
+			'accountStorageUnavailable' => 'Не удалось открыть хранилище аккаунтов. Ваши аккаунты не изменены.',
+			'accountStorageLinuxHelp' => 'Разблокируйте или запустите системную связку ключей и повторите попытку.',
+			'accountStorageSaveFailed' => 'Не удалось сохранить изменения. Перезапустите приложение перед повторной попыткой.',
+			'accountStorageRecoveryTitle' => 'Вашим аккаунтам требуется внимание',
+			'accountStorageRecoveryCorrupt' => 'Не удалось прочитать сохранённые данные аккаунта. Ничего не удалено.',
+			'accountStorageRecoveryLegacy' => 'Данные аккаунта изменены другой версией или процессом. Выберите, какую копию сохранить.',
+			'accountStorageRestoreBackup' => 'Восстановить предыдущие сохранённые аккаунты',
+			'accountStorageKeepSaved' => 'Сохранить сохранённые аккаунты',
+			'accountStorageKeepLegacy' => 'Использовать другие данные аккаунта',
+			'accountStorageBackupMissing' => 'Нет допустимой предыдущей резервной копии.',
+			'accountStorageRecoveryFailed' => 'Не удалось завершить восстановление. Данные аккаунта не изменены.',
+			'selectConversation' => 'Select a conversation',
+			'selectContentToView' => 'Select something to open it here',
+			'desktopPlay' => 'Воспроизвести',
+			'desktopPause' => 'Пауза',
+			'desktopResizePanes' => 'Изменить размер панелей',
+			'desktopDensity' => 'Плотность интерфейса',
+			'desktopDensityComfortable' => 'Комфортная',
+			'desktopDensityCompact' => 'Компактная',
+			'desktopKnowPeople' => 'Найти людей',
+			'desktopNetworkInterface' => 'Сетевой интерфейс',
+			'desktopInterfaceAvailable' => 'Доступен',
+			'desktopRelayConnections' => 'Соединения с реле',
+			'desktopConnectionDetails' => 'Сведения о подключении',
+			'desktopConnectionExplanation' => 'Доступность сетевого интерфейса не гарантирует доступ в интернет. Статус показывает, открыт ли сокет каждого реле.',
+			'desktopSocketOpen' => 'Сокет открыт',
+			'desktopSocketClosed' => 'Сокет не открыт',
+			'desktopSmartWidgetUnavailable' => 'Интерактивная подпись недоступна на этом устройстве. Вы можете открыть страницу в браузере.',
+			'desktopPlaybackUnavailable' => 'Воспроизведение в приложении на этом устройстве недоступно.',
+			'desktopGoogleSignInUnavailable' => 'Вход через Google недоступен в Linux. Выберите другой способ.',
+			'desktopCameraUnavailable' => 'Съёмка на камеру недоступна на этом устройстве. Выберите файл.',
 			_ => null,
 		};
 	}

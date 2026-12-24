@@ -1,3 +1,4 @@
+import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_hooks/flutter_hooks.dart';
 import 'package:lucide_icons_flutter/lucide_icons.dart';
@@ -26,6 +27,7 @@ import 'app_icon.dart';
 import 'buttons_containers_widgets.dart';
 import 'common_thumbnail.dart';
 import 'data_providers.dart';
+import 'desktop_media_fallback.dart';
 import 'media_components/horizontal_video_view.dart';
 import 'media_components/picture_view.dart';
 import 'media_components/vertical_video_view.dart';
@@ -585,6 +587,12 @@ class YoutubeVideoPlayer extends HookWidget {
 
   @override
   Widget build(BuildContext context) {
+    if (!supportsEmbeddedDesktopMedia(defaultTargetPlatform)) {
+      return AspectRatio(
+        aspectRatio: 16 / 9,
+        child: DesktopMediaFallback(url: url),
+      );
+    }
     final controller = useMemoized(() {
       final id = getYoutubeVideoId(url);
       return YoutubePlayerController(
@@ -592,9 +600,31 @@ class YoutubeVideoPlayer extends HookWidget {
       );
     }, [url]);
 
-    // Dispose when widget unmounts
     useEffect(() {
-      return controller.dispose;
+      if (!isDesktopPlatform) {
+        return controller.dispose;
+      }
+      final manager = videoControllerManagerCubit;
+      final token = manager.registerDesktopExternalPlayer(() {
+        if (controller.value.isReady) {
+          controller.pause();
+        }
+      });
+      var wasPlaying = controller.value.isPlaying;
+      void listener() {
+        final playing = controller.value.isPlaying;
+        if (playing && !wasPlaying) {
+          manager.desktopExternalPlayerStarted(token);
+        }
+        wasPlaying = playing;
+      }
+
+      controller.addListener(listener);
+      return () {
+        controller.removeListener(listener);
+        manager.unregisterDesktopExternalPlayer(token);
+        controller.dispose();
+      };
     }, [controller]);
 
     return ClipRRect(
@@ -644,7 +674,9 @@ class MediaFeedContainer extends HookWidget {
         }
       },
       child: SizedBox(
-        width: 60.w,
+        width: isDesktopPlatform
+            ? (MediaQuery.sizeOf(context).width * 0.6).clamp(0.0, 360.0)
+            : 60.w,
         child: AspectRatio(
           aspectRatio: 9 / 11,
           child: Container(

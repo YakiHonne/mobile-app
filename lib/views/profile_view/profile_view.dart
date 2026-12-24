@@ -19,8 +19,10 @@ import '../../routes/navigator.dart';
 import '../../utils/utils.dart';
 import '../dm_view/widgets/dm_details.dart';
 import '../gallery_view/gallery_view.dart';
+import '../main_view/widgets/detail_pane_scope.dart';
 import '../profile_settings_view/profile_settings_view.dart';
 import '../wallet_view/send_zaps_view/send_zaps_view.dart';
+import '../widgets/adaptive_smart_refresher.dart';
 import '../widgets/buttons_containers_widgets.dart';
 import '../widgets/classic_footer.dart';
 import '../widgets/common_thumbnail.dart';
@@ -28,7 +30,6 @@ import '../widgets/custom_app_bar.dart';
 import '../widgets/fluid_blur_container.dart';
 import '../widgets/fluid_glass_tab_bar.dart';
 import '../widgets/fluid_pull_down_button.dart';
-import '../widgets/fluid_sheet.dart';
 import '../widgets/no_content_widgets.dart';
 import '../widgets/profile_picture.dart';
 import '../widgets/profile_status_view.dart';
@@ -171,6 +172,7 @@ class _ProfileNestedScrollViewState extends State<ProfileNestedScrollView> {
       },
       buildWhen: (previous, current) =>
           previous.isLoading != current.isLoading ||
+          (isDesktopPlatform && previous.content != current.content) ||
           previous.loadingState != current.loadingState ||
           previous.mutes != current.mutes ||
           previous.user != current.user,
@@ -184,11 +186,20 @@ class _ProfileNestedScrollViewState extends State<ProfileNestedScrollView> {
 
         return Stack(
           children: [
-            SmartRefresher(
+            AdaptiveSmartRefresher(
+              desktopHasResults: !state.isLoading && state.content.isNotEmpty,
               controller: refreshController,
               enablePullUp: true,
               enablePullDown: false,
+              showDesktopRefresh: false,
               footer: const RefresherClassicFooter(),
+              onRefresh: isDesktopPlatform
+                  ? () => onRefresh(
+                        onInit: () => context.read<ProfileCubit>().getUserInfos(
+                              profileData: widget.profileDataState.value,
+                            ),
+                      )
+                  : null,
               onLoading: () => context.read<ProfileCubit>().getUserInfos(
                     profileData: widget.profileDataState.value,
                     isAdding: true,
@@ -197,6 +208,11 @@ class _ProfileNestedScrollViewState extends State<ProfileNestedScrollView> {
                 slivers: [
                   ProfileAppBar(
                     profileData: widget.profileDataState.value,
+                    onRefresh: () => onRefresh(
+                      onInit: () => context.read<ProfileCubit>().getUserInfos(
+                            profileData: widget.profileDataState.value,
+                          ),
+                    ),
                   ),
                   const SliverToBoxAdapter(
                     child: ProfileHeader(),
@@ -228,7 +244,9 @@ class _ProfileNestedScrollViewState extends State<ProfileNestedScrollView> {
                 bottom: kDefaultPadding + MediaQuery.of(context).padding.bottom,
                 child: Align(
                   child: SizedBox(
-                    width: 50.w,
+                    width: isDesktopPlatform
+                        ? MediaQuery.sizeOf(context).width / 2
+                        : 50.w,
                     child: FluidBlurContainer(
                       borderRadius: kDefaultPadding * 2,
                       backgroundLighten: 0.12,
@@ -520,9 +538,11 @@ class OptionsHeader extends HookWidget {
 class ProfileAppBar extends StatelessWidget {
   const ProfileAppBar({
     super.key,
+    required this.onRefresh,
     required this.profileData,
   });
 
+  final VoidCallback onRefresh;
   final ProfileData profileData;
 
   @override
@@ -530,6 +550,8 @@ class ProfileAppBar extends StatelessWidget {
     return BlocBuilder<ProfileCubit, ProfileState>(
       builder: (context, state) => HookBuilder(
         builder: (context) {
+          final topInset =
+              DetailPaneScope.contains(context) ? kDefaultPadding / 2 : 0.0;
           final status = useVisibleProfileStatus(state.user.pubkey);
           final isOwnProfile =
               canSign() && currentSigner?.getPublicKey() == state.user.pubkey;
@@ -537,18 +559,25 @@ class ProfileAppBar extends StatelessWidget {
 
           return SliverAppBar(
             expandedHeight: kToolbarHeight + _avatarSize,
+            toolbarHeight: kToolbarHeight + topInset,
             pinned: true,
             elevation: 0,
             scrolledUnderElevation: 0,
             stretch: true,
-            leading: Center(
-              child: AppIconButton(
-                icon: FeatureIcons.arrowLeft,
-                onClicked: () => YNavigator.pop(context),
+            leading: Padding(
+              padding: EdgeInsets.only(top: topInset),
+              child: Center(
+                child: AppIconButton(
+                  icon: FeatureIcons.arrowLeft,
+                  onClicked: () => YNavigator.pop(context),
+                ),
               ),
             ),
             actions: [
-              _pulldownButton(context, state),
+              Padding(
+                padding: EdgeInsets.only(top: topInset),
+                child: _pulldownButton(context, state),
+              ),
               const SizedBox(width: kDefaultPadding / 2),
             ],
             flexibleSpace: FlexibleSpaceBar(
@@ -712,8 +741,8 @@ class ProfileAppBar extends StatelessWidget {
                   onClicked: () {
                     context.read<WalletsManagerCubit>().resetInvoice();
 
-                    showAppModalSheet(
-                      context: context,
+                    showAdaptiveModal(
+                      context,
                       builder: (_) {
                         return SendZapsView(
                           metadata: state.user,
@@ -742,7 +771,7 @@ class ProfileAppBar extends StatelessWidget {
                 context.read<DmsCubit>().updateReadedTime(
                       state.user.pubkey,
                     );
-                Navigator.pushNamed(
+                YNavigator.pushNamed(
                   context,
                   DmDetails.routeName,
                   arguments: [
@@ -832,8 +861,9 @@ class ProfileAppBar extends StatelessWidget {
       onShowUserRelays: () {
         context.read<ProfileCubit>().setRelays();
 
-        showAppModalSheet(
-          context: context,
+        showAdaptiveModal(
+          context,
+          dialogHeight: 620,
           builder: (_) {
             return BlocProvider.value(
               value: context.read<ProfileCubit>(),
@@ -843,11 +873,11 @@ class ProfileAppBar extends StatelessWidget {
           backgroundColor: Theme.of(context).scaffoldBackgroundColor,
         );
       },
-      onRefresh: () {
-        context.read<ProfileCubit>().getUserInfos(
-              profileData: profileData,
-            );
-      },
+      onRefresh: isDesktopPlatform
+          ? onRefresh
+          : () => context
+              .read<ProfileCubit>()
+              .getUserInfos(profileData: profileData),
       useFluidMode: true,
     );
   }

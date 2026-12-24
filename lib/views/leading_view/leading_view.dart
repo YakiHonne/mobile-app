@@ -12,6 +12,7 @@ import '../../routes/navigator.dart';
 import '../../utils/utils.dart';
 import '../discover_view/discover_view.dart';
 import '../settings_view/widgets/property_analytics_cache.dart';
+import '../widgets/adaptive_smart_refresher.dart';
 import '../widgets/app_icon.dart';
 import '../widgets/buttons_containers_widgets.dart';
 import '../widgets/classic_footer.dart';
@@ -79,8 +80,11 @@ class _LeadingViewState extends State<LeadingView> {
               }
             },
             builder: (context, state) {
-              return SmartRefresher(
+              return AdaptiveSmartRefresher(
                 controller: refreshController,
+                desktopHasResults:
+                    !state.onContentLoading && state.content.isNotEmpty,
+                showDesktopRefresh: !isFluid(),
                 enablePullUp: true,
                 header: const RefresherClassicHeader(
                   additionalOffset: kDefaultPadding * 3,
@@ -100,18 +104,18 @@ class _LeadingViewState extends State<LeadingView> {
                     if (isFluid())
                       SliverToBoxAdapter(
                         child: SizedBox(
-                          height: MediaQuery.of(context).padding.top +
-                              kToolbarHeight +
-                              40,
+                          height: fluidFeedTopInset(context, extra: 40),
                         ),
                       ),
-                    const SliverToBoxAdapter(
+                    SliverToBoxAdapter(
                       child: Padding(
-                        padding: EdgeInsets.only(top: kDefaultPadding),
-                        child: UpgradeBanner(dismissible: true),
+                        padding: EdgeInsets.only(
+                            top: isDesktopPlatform ? 0 : kDefaultPadding),
+                        child: const UpgradeBanner(dismissible: true),
                       ),
                     ),
-                    if (state.showSuggestions &&
+                    if (!isDesktopPlatform &&
+                        state.showSuggestions &&
                         (state.onMediaLoading ||
                             (!state.onMediaLoading &&
                                 state.media.isNotEmpty))) ...[
@@ -130,11 +134,10 @@ class _LeadingViewState extends State<LeadingView> {
                         ),
                       ),
                     ],
-                    const SliverToBoxAdapter(
-                      child: SizedBox(
-                        height: kDefaultPadding / 2,
+                    if (!isDesktopPlatform)
+                      const SliverToBoxAdapter(
+                        child: SizedBox(height: kDefaultPadding / 2),
                       ),
-                    ),
                     if (state.showFollowingListMessage) ...[
                       const SliverToBoxAdapter(
                         child: ShowFollowingListMessageBox(),
@@ -190,9 +193,7 @@ class _LeadingViewState extends State<LeadingView> {
         Positioned(
           left: kDefaultPadding / 2,
           right: kDefaultPadding / 2,
-          top: MediaQuery.of(context).padding.top +
-              kToolbarHeight +
-              kDefaultPadding / 2,
+          top: fluidFilterRowTop(context),
           child: Align(
             child: ValueListenableBuilder<bool>(
               valueListenable: widget.barsVisible ?? ValueNotifier(true),
@@ -212,6 +213,7 @@ class _LeadingViewState extends State<LeadingView> {
               ),
               child: FluidSourceFilterRow(
                 viewType: ViewDataTypes.notes,
+                refreshController: refreshController,
                 onSourceChanged: () =>
                     leadingCubit.buildLeadingFeed(isAdding: false),
               ),

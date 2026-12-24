@@ -24,7 +24,6 @@ import 'buttons_containers_widgets.dart';
 import 'common_thumbnail.dart';
 import 'custom_emoji_text.dart';
 import 'data_providers.dart';
-import 'fluid_sheet.dart';
 import 'media_components/horizontal_video_view.dart';
 import 'media_components/picture_view.dart';
 import 'media_components/vertical_video_view.dart';
@@ -37,8 +36,8 @@ void showContentPublishedModalSheet(
   required AppContentType contentType,
   bool isPaid = false,
 }) {
-  showAppModalSheet(
-    context: context,
+  showAdaptiveModal(
+    context,
     builder: (_) => ContentPublishedModalSheet(
       event: event,
       contentType: contentType,

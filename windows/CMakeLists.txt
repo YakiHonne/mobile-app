@@ -2,9 +2,14 @@
 cmake_minimum_required(VERSION 3.14)
 project(yakihonne LANGUAGES CXX)
 
+# flutter_inappwebview_windows still uses /await-era experimental coroutine
+# headers, which recent MSVC hard-errors on. Silence it for every target,
+# including plugin subprojects added via add_subdirectory.
+add_compile_definitions(_SILENCE_EXPERIMENTAL_COROUTINE_DEPRECATION_WARNINGS)
+
 # The name of the executable created for the application. Change this to change
 # the on-disk name of your application.
-set(BINARY_NAME "yakihonne")
+set(BINARY_NAME "YakiHonne")
 
 # Explicitly opt in to modern CMake behaviors to avoid warnings with recent
 # versions of CMake.
@@ -86,6 +91,13 @@ if(PLUGIN_BUNDLED_LIBRARIES)
     DESTINATION "${INSTALL_BUNDLE_LIB_DIR}"
     COMPONENT Runtime)
 endif()
+
+# Copy the native assets provided by the build.dart from all packages
+# (e.g. sqlite3.dll built by package:sqlite3's build hook).
+set(NATIVE_ASSETS_DIR "${PROJECT_BUILD_DIR}native_assets/windows/")
+install(DIRECTORY "${NATIVE_ASSETS_DIR}"
+   DESTINATION "${INSTALL_BUNDLE_LIB_DIR}"
+   COMPONENT Runtime)
 
 # Fully re-copy the assets directory on each build to avoid having stale files
 # from a previous install.

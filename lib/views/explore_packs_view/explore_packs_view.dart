@@ -14,6 +14,7 @@ import '../../routes/navigator.dart';
 import '../../utils/utils.dart';
 import '../explore_relays_view/explore_relays_view.dart';
 import '../profile_view/widgets/profile_fast_access.dart';
+import '../widgets/adaptive_smart_refresher.dart';
 import '../widgets/app_icon.dart';
 import '../widgets/classic_footer.dart';
 import '../widgets/common_thumbnail.dart';
@@ -23,7 +24,6 @@ import '../widgets/empty_list.dart';
 import '../widgets/fluid_blur_container.dart';
 import '../widgets/fluid_pull_down_button.dart';
 import '../widgets/fluid_scaffold.dart';
-import '../widgets/fluid_sheet.dart';
 import '../widgets/tag_container.dart';
 import 'widget/pack_feed_view.dart';
 import 'widget/pack_info_view.dart';
@@ -81,10 +81,12 @@ class _ExplorePacksViewState extends State<ExplorePacksView> {
             return ExploreRelaysView(header: tabs);
           }
 
+          final state = context.watch<ExplorePacksCubit>().state;
           return Padding(
             padding:
                 const EdgeInsets.symmetric(horizontal: kDefaultPadding / 2),
-            child: SmartRefresher(
+            child: AdaptiveSmartRefresher(
+              desktopHasResults: !state.isLoading && state.packs.isNotEmpty,
               controller: refreshController,
               enablePullUp: true,
               scrollController: scrollController,
@@ -124,6 +126,11 @@ class _ExplorePacksViewState extends State<ExplorePacksView> {
                             icon: FeatureIcons.search,
                           ),
                         )
+                      else if (isDesktopPlatform)
+                        DesktopPaneSliverGridBuilder(
+                          builder: (context, columns) =>
+                              buildMasonryGrid(state.packs, columns: columns),
+                        )
                       else if (isTablet)
                         buildMasonryGrid(state.packs)
                       else
@@ -139,9 +146,10 @@ class _ExplorePacksViewState extends State<ExplorePacksView> {
     );
   }
 
-  SliverMasonryGrid buildMasonryGrid(List<PacksModel> packs) {
+  SliverMasonryGrid buildMasonryGrid(List<PacksModel> packs,
+      {int columns = 2}) {
     return SliverMasonryGrid.count(
-      crossAxisCount: 2,
+      crossAxisCount: columns,
       mainAxisSpacing: kDefaultPadding / 2,
       crossAxisSpacing: kDefaultPadding / 2,
       itemBuilder: (context, index) {
@@ -204,8 +212,9 @@ class PackCard extends HookWidget {
       onTap: hasActions
           ? null
           : () {
-              showAppModalSheet(
-                context: context,
+              showAdaptiveModal(
+                context,
+                dialogHeight: 620,
                 builder: (_) {
                   return PackInfoView(
                     pack: pack,
@@ -472,8 +481,9 @@ class CompactPackCard extends StatelessWidget {
             ),
             CustomIconButton(
               onClicked: () {
-                showAppModalSheet(
-                  context: context,
+                showAdaptiveModal(
+                  context,
+                  dialogHeight: 620,
                   builder: (_) {
                     return SharePackFeed(pack: pack);
                   },

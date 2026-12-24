@@ -3,7 +3,6 @@ import 'package:flutter/material.dart';
 import '../../../common/widgets/ai_upsell_sheet.dart';
 import '../../../routes/navigator.dart';
 import '../../../utils/utils.dart';
-import '../../widgets/fluid_sheet.dart' show showAppModalSheet;
 import 'pricing_screen.dart';
 
 /// True when the account carries a plan. [excludeTrial] narrows that to a
@@ -37,8 +36,8 @@ bool requireSubscription(
   }
 
   if (upsellTitle != null && upsellFeatures != null) {
-    showAppModalSheet<void>(
-      context: context,
+    showAdaptiveModal<void>(
+      context,
       backgroundColor: Colors.transparent,
       builder: (_) => AiUpsellSheet(
         parentContext: context,

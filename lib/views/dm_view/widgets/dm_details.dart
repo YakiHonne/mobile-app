@@ -19,6 +19,7 @@ import '../../../logic/dms_cubit/dms_cubit.dart';
 import '../../../logic/metadata_cubit/metadata_cubit.dart';
 import '../../../models/dm_models.dart';
 import '../../../models/flash_news_model.dart';
+import '../../../routes/navigator.dart';
 import '../../../utils/bot_toast_util.dart';
 import '../../../utils/utils.dart';
 import '../../giphy_view/giphy_view.dart';
@@ -32,7 +33,6 @@ import '../../widgets/empty_list.dart';
 import '../../widgets/fluid_blur_container.dart';
 import '../../widgets/fluid_pull_down_button.dart';
 import '../../widgets/fluid_scaffold.dart';
-import '../../widgets/fluid_sheet.dart';
 import '../../widgets/profile_picture.dart';
 import '../../widgets/pull_down_global_button.dart';
 import '../../widgets/response_snackbar.dart';
@@ -58,15 +58,19 @@ class DmDetails extends HookWidget {
     nostrRepository.usersMessageNotifications.add(data[0]);
 
     return CupertinoPageRoute(
+      settings: isDesktopPlatform ? settings : null,
       builder: (_) => DmDetails(pubkey: data[0]),
     );
   }
 
-  DmDetails({super.key, required this.pubkey}) {
+  DmDetails({super.key, required this.pubkey, this.onClose}) {
     umamiAnalytics.trackEvent(screenName: 'Private message details view');
   }
 
   final String pubkey;
+
+  /// Optional close handler for an embedded conversation.
+  final VoidCallback? onClose;
 
   @override
   Widget build(BuildContext context) {
@@ -88,11 +92,19 @@ class DmDetails extends HookWidget {
     final selectedEvents = useState(<String>{});
 
     useEffect(() {
+      // Routes get the add in [route] before the widget exists; the pane has no
+      // route, so it adds here — keeping add and remove on one lifecycle. The
+      // ValueKey on the pane's DmDetails is what makes that fire per switch.
+      if (onClose != null) {
+        nostrRepository.usersMessageNotifications.add(pubkey);
+      }
+
       return () => nostrRepository.usersMessageNotifications.remove(pubkey);
     }, []);
 
     final appBar = DmAppBar(
       pubkey: pubkey,
+      onClose: onClose,
       isSelectionMode: isSelectionMode,
       selectedEvents: selectedEvents,
       onDelete: () {
@@ -117,6 +129,10 @@ class DmDetails extends HookWidget {
     );
 
     return FluidScaffold(
+      // In the pane this sits inside MainView's glass panel — an opaque
+      // background would punch a solid rectangle through the blur. Routes keep
+      // their own background.
+      backgroundColor: onClose != null ? kTransparent : null,
       leading: appBar.leading(context),
       titleWidget: appBar.title(context),
       actions: appBar.actions(context),
@@ -733,8 +749,9 @@ class DmTextfieldBox extends StatelessWidget {
   // MARK: - Actions
 
   void _showGiphyView(BuildContext context) {
-    showAppModalSheet(
-      context: context,
+    showAdaptiveModal(
+      context,
+      dialogHeight: 620,
       builder: (_) => GiphyView(
         onGifSelected: (link) => context.read<DmsCubit>().sendEvent(
               pubkey,
@@ -748,8 +765,8 @@ class DmTextfieldBox extends StatelessWidget {
   }
 
   void _showCameraOptions(BuildContext context) {
-    showAppModalSheet(
-      context: context,
+    showAdaptiveModal(
+      context,
       builder: (_) => CameraOptions(
         pubkey: pubkey,
         replyId: replyId.value,
@@ -767,8 +784,9 @@ class DmTextfieldBox extends StatelessWidget {
   }
 
   void _showGiftView(BuildContext context) {
-    showAppModalSheet(
-      context: context,
+    showAdaptiveModal(
+      context,
+      dialogHeight: 620,
       builder: (_) => SendGiftView(receiverPubkey: pubkey),
       backgroundColor: Theme.of(context).scaffoldBackgroundColor,
     );
@@ -835,7 +853,7 @@ class DmTextfieldBox extends StatelessWidget {
 
     if (scrollController.hasClients &&
         (dmsCubit.state.dmSessionDetails[pubkey]?.dmSession.length() ?? 0) >
-        0) {
+            0) {
       scrollController.animateTo(
         0.0,
         duration: _scrollDuration,
@@ -1003,6 +1021,7 @@ class DmAppBar {
     required this.isSelectionMode,
     required this.selectedEvents,
     this.onDelete,
+    this.onClose,
   });
 
   final String pubkey;
@@ -1010,19 +1029,27 @@ class DmAppBar {
   final ValueNotifier<Set<String>> selectedEvents;
   final VoidCallback? onDelete;
 
+  /// See [DmDetails.onClose] — non-null means "pane, not route".
+  final VoidCallback? onClose;
+
   /// Null on the normal path, so FluidScaffold supplies its own back chevron.
+  /// Embedded conversations do not have a close button in the app bar.
   Widget? leading(BuildContext context) {
-    if (!isSelectionMode.value) {
-      return null;
+    if (isSelectionMode.value) {
+      return IconButton(
+        onPressed: () {
+          isSelectionMode.value = false;
+          selectedEvents.value = {};
+        },
+        icon: const Icon(LucideIcons.x),
+      );
     }
 
-    return IconButton(
-      onPressed: () {
-        isSelectionMode.value = false;
-        selectedEvents.value = {};
-      },
-      icon: const Icon(LucideIcons.x),
-    );
+    if (onClose != null) {
+      return const SizedBox.shrink();
+    }
+
+    return null;
   }
 
   Widget title(BuildContext context) {
@@ -1089,7 +1116,7 @@ class DmAppBar {
       child: (metadata, isNip05Valid) {
         return GestureDetector(
           behavior: HitTestBehavior.translucent,
-          onTap: () => Navigator.pushNamed(
+          onTap: () => YNavigator.pushNamed(
             context,
             ProfileView.routeName,
             arguments: [pubkey],
@@ -1333,7 +1360,7 @@ class DmChatContainer extends HookWidget {
       duration: const Duration(milliseconds: 300),
       padding: const EdgeInsets.all(kDefaultPadding / 2),
       constraints: BoxConstraints(
-        maxWidth: isTablet ? 50.w : double.infinity,
+        maxWidth: isDesktopPlatform ? 600 : (isTablet ? 50.w : double.infinity),
       ),
       decoration: BoxDecoration(
         color: isCurrentUser ? Theme.of(context).cardColor : null,

@@ -8,7 +8,6 @@ import '../../../routes/navigator.dart';
 import '../../../utils/utils.dart';
 import '../../widgets/app_icon.dart';
 import '../../widgets/fluid_blur_container.dart';
-import '../../widgets/fluid_sheet.dart';
 import 'eula_view.dart';
 
 class OnboardingOptionsView extends StatelessWidget {
@@ -33,7 +32,7 @@ class OnboardingOptionsView extends StatelessWidget {
           height: kDefaultPadding / 2,
         ),
         SvgPicture.asset(
-          LogosIcons.logoMarkWhite,
+          LogosIcons.logoMark,
           colorFilter: ColorFilter.mode(
             Theme.of(context).primaryColorDark,
             BlendMode.srcIn,
@@ -167,8 +166,9 @@ class OnboardingOptionsView extends StatelessWidget {
                 ),
                 recognizer: TapGestureRecognizer()
                   ..onTap = () {
-                    showAppModalSheet(
-                      context: context,
+                    showAdaptiveModal(
+                      context,
+                      dialogHeight: 620,
                       builder: (_) {
                         return const EulaView();
                       },

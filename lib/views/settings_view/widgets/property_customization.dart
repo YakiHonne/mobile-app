@@ -13,7 +13,6 @@ import '../../widgets/app_icon.dart';
 import '../../widgets/emoji_packs_sheet.dart';
 import '../../widgets/fluid_pull_down_button.dart';
 import '../../widgets/fluid_scaffold.dart';
-import '../../widgets/fluid_sheet.dart';
 import '../../widgets/fluid_switch.dart';
 import 'settings_text.dart';
 
@@ -506,8 +505,8 @@ class PropertyCustomization extends HookWidget {
         ),
         TextButton(
           onPressed: () {
-            showAppModalSheet(
-              context: context,
+            showAdaptiveModal(
+              context,
               builder: (_) {
                 return const LeadingCustomization();
               },

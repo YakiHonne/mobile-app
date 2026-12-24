@@ -131,7 +131,7 @@ class RelayActionsSheet extends StatelessWidget {
                         trailing: [chevron],
                         onTap: () => _leave(
                           context,
-                          (page) => Navigator.pushNamed(
+                          (page) => YNavigator.pushNamed(
                             page,
                             RelayInfoView.routeName,
                             arguments: info,

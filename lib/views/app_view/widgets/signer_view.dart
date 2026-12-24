@@ -25,7 +25,7 @@ class SignerView extends HookWidget {
         useState(localDatabaseRepository.getAutomaticSigning());
 
     return ModalSheetContainer(
-      child: DraggableScrollableSheet(
+      child: AdaptiveDraggableSheet(
         expand: false,
         maxChildSize: 0.85,
         minChildSize: 0.5,
@@ -39,7 +39,7 @@ class SignerView extends HookWidget {
                 padding: const EdgeInsets.all(kDefaultPadding / 2),
                 children: [
                   SvgPicture.asset(
-                    LogosIcons.logoMarkWhite,
+                    LogosIcons.logoMark,
                     width: 50,
                     height: 50,
                     colorFilter: ColorFilter.mode(

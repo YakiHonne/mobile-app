@@ -9,6 +9,7 @@ import 'package:responsive_framework/responsive_framework.dart';
 import '../../../logic/profile_cubit/profile_cubit.dart';
 import '../../../models/curation_model.dart';
 import '../../../models/smart_widgets_components.dart';
+import '../../../routes/navigator.dart';
 import '../../../utils/utils.dart';
 import '../../curation_view/curation_view.dart';
 import '../../smart_widgets_view/widgets/global_smart_widget_container.dart';
@@ -117,6 +118,13 @@ class ProfileOthers extends StatelessWidget {
                     ),
                   );
                 } else {
+                  if (isDesktopPlatform && !useSingleColumn) {
+                    return DesktopPaneSliverGridBuilder(
+                      builder: (context, columns) => isCuration
+                          ? _curationsItemsGrid(state, columns: columns)
+                          : _smItemsGrid(state, columns: columns),
+                    );
+                  }
                   if (isTablet && !useSingleColumn) {
                     if (isCuration) {
                       return _curationsItemsGrid(state);
@@ -158,7 +166,7 @@ class ProfileOthers extends StatelessWidget {
             isBookmarked: state.bookmarks.contains(curation.identifier),
             isProfileAccessible: false,
             onClicked: () {
-              Navigator.pushNamed(
+              YNavigator.pushNamed(
                 context,
                 CurationView.routeName,
                 arguments: curation,
@@ -172,9 +180,9 @@ class ProfileOthers extends StatelessWidget {
     );
   }
 
-  SliverMasonryGrid _curationsItemsGrid(ProfileState state) {
+  SliverMasonryGrid _curationsItemsGrid(ProfileState state, {int columns = 2}) {
     return SliverMasonryGrid.count(
-      crossAxisCount: 2,
+      crossAxisCount: columns,
       crossAxisSpacing: kDefaultPadding / 2,
       mainAxisSpacing: kDefaultPadding / 2,
       itemBuilder: (context, index) {
@@ -188,7 +196,7 @@ class ProfileOthers extends StatelessWidget {
             isProfileAccessible: false,
             isBookmarked: state.bookmarks.contains(curation.identifier),
             onClicked: () {
-              Navigator.pushNamed(
+              YNavigator.pushNamed(
                 context,
                 CurationView.routeName,
                 arguments: curation,
@@ -220,9 +228,9 @@ class ProfileOthers extends StatelessWidget {
     );
   }
 
-  SliverMasonryGrid _smItemsGrid(ProfileState state) {
+  SliverMasonryGrid _smItemsGrid(ProfileState state, {int columns = 2}) {
     return SliverMasonryGrid.count(
-      crossAxisCount: 2,
+      crossAxisCount: columns,
       crossAxisSpacing: kDefaultPadding / 2,
       mainAxisSpacing: kDefaultPadding / 2,
       itemBuilder: (context, index) {
@@ -274,7 +282,7 @@ class ProfileOthersFilter extends StatelessWidget {
         onTap: showMenu,
         behavior: HitTestBehavior.translucent,
         child: SizedBox(
-          width: 50.w,
+          width: isDesktopPlatform ? double.infinity : 50.w,
           child: Center(
             child: Row(
               mainAxisSize: MainAxisSize.min,

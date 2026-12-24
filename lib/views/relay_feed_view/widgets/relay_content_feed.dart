@@ -26,6 +26,7 @@ import '../../explore_relays_view/explore_relays_view.dart';
 import '../../media_view/media_view.dart';
 import '../../settings_view/widgets/keys_view.dart';
 import '../../wallet_view/send_view/send_main_view.dart';
+import '../../widgets/adaptive_smart_refresher.dart';
 import '../../widgets/app_icon.dart';
 import '../../widgets/article_container.dart';
 import '../../widgets/classic_footer.dart';
@@ -37,7 +38,6 @@ import '../../widgets/empty_list.dart';
 import '../../widgets/fluid_blur_container.dart';
 import '../../widgets/fluid_content_card.dart';
 import '../../widgets/fluid_glass_tab_bar.dart';
-import '../../widgets/fluid_sheet.dart';
 import '../../widgets/media_components/horizontal_video_view.dart';
 import '../../widgets/media_components/vertical_video_view.dart';
 import '../../widgets/modal_sheet_container.dart';
@@ -122,11 +122,13 @@ class _RelayContentFeedState extends State<RelayContentFeed>
             }
           },
           buildWhen: (previous, current) =>
-              previous.onLoading != current.onLoading,
+              previous.onLoading != current.onLoading ||
+              previous.content != current.content,
           builder: (context, state) {
             final relay = context.read<RelayFeedCubit>().relay;
 
-            final scrollBody = SmartRefresher(
+            final scrollBody = AdaptiveSmartRefresher(
+              desktopHasResults: !state.onLoading && state.content.isNotEmpty,
               controller: refreshController,
               scrollController: scrollController,
               enablePullUp: true,
@@ -338,8 +340,8 @@ class _RelayContentFeedState extends State<RelayContentFeed>
                       if (state.isMember) {
                         cubit.leaveRelay();
                       } else {
-                        showAppModalSheet(
-                          context: context,
+                        showAdaptiveModal(
+                          context,
                           builder: (_) {
                             return BlocProvider.value(
                               value: cubit,
@@ -454,8 +456,8 @@ class _RelayContentFeedState extends State<RelayContentFeed>
   }
 
   void _showInviteCodeModal(BuildContext context, String code) {
-    showAppModalSheet(
-      context: context,
+    showAdaptiveModal(
+      context,
       builder: (context) {
         return ModalSheetContainer(
           padding: const EdgeInsets.symmetric(
@@ -607,8 +609,9 @@ class _RelayContentFeedState extends State<RelayContentFeed>
         return SliverToBoxAdapter(
           child: GestureDetector(
             onTap: () {
-              showAppModalSheet(
-                context: context,
+              showAdaptiveModal(
+                context,
+                dialogHeight: 620,
                 backgroundColor: Colors.transparent,
                 builder: (_) => BlocProvider.value(
                   value: context.read<RelayFeedCubit>(),
@@ -797,6 +800,12 @@ class ContentList extends StatelessWidget {
           );
         }
 
+        if (isDesktopPlatform && !useSingleColumn) {
+          return DesktopPaneSliverGridBuilder(
+            builder: (context, columns) =>
+                _itemsGrid(content, columns: columns),
+          );
+        }
         if (isTablet && !useSingleColumn) {
           return _itemsGrid(content);
         } else {
@@ -826,11 +835,11 @@ class ContentList extends StatelessWidget {
     );
   }
 
-  SliverPadding _itemsGrid(List<BaseEventModel> content) {
+  SliverPadding _itemsGrid(List<BaseEventModel> content, {int columns = 2}) {
     return SliverPadding(
       padding: const EdgeInsets.symmetric(horizontal: kDefaultPadding / 2),
       sliver: SliverMasonryGrid.count(
-        crossAxisCount: 2,
+        crossAxisCount: columns,
         childCount: content.length,
         crossAxisSpacing: kDefaultPadding / 2,
         mainAxisSpacing: kDefaultPadding / 2,
@@ -857,7 +866,7 @@ class ContentList extends StatelessWidget {
           isMuted: isMuted,
           isBookmarked: false,
           onClicked: () {
-            Navigator.pushNamed(
+            YNavigator.pushNamed(
               context,
               ArticleView.routeName,
               arguments: item,
@@ -877,7 +886,7 @@ class ContentList extends StatelessWidget {
           isFollowing: contactListCubit.contacts.contains(video.pubkey),
           video: video,
           onTap: () {
-            Navigator.pushNamed(
+            YNavigator.pushNamed(
               context,
               video.isHorizontal
                   ? HorizontalVideoView.routeName

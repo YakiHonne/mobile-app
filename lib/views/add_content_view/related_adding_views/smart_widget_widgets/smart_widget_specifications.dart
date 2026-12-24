@@ -15,7 +15,6 @@ import '../../../widgets/app_icon.dart';
 import '../../../widgets/common_thumbnail.dart';
 import '../../../widgets/custom_drop_down.dart';
 import '../../../widgets/dotted_container.dart';
-import '../../../widgets/fluid_sheet.dart';
 import 'smart_widget_app_specification.dart';
 import 'smart_widget_component_customization.dart';
 import 'smart_widget_drafts.dart';
@@ -35,8 +34,9 @@ class FrameSpecifications extends HookWidget {
     final isTablet = ResponsiveBreakpoints.of(context).largerThan(MOBILE);
 
     void browseTemplates() {
-      showAppModalSheet(
-        context: context,
+      showAdaptiveModal(
+        context,
+        dialogHeight: 620,
         builder: (_) {
           return BlocProvider.value(
             value: context.read<WriteSmartWidgetCubit>(),
@@ -49,13 +49,15 @@ class FrameSpecifications extends HookWidget {
               },
             ),
           );
-        },        backgroundColor: Theme.of(context).scaffoldBackgroundColor,
+        },
+        backgroundColor: Theme.of(context).scaffoldBackgroundColor,
       );
     }
 
     void drafts() {
-      showAppModalSheet(
-        context: context,
+      showAdaptiveModal(
+        context,
+        dialogHeight: 620,
         builder: (_) {
           return BlocProvider.value(
             value: context.read<WriteSmartWidgetCubit>(),
@@ -76,7 +78,8 @@ class FrameSpecifications extends HookWidget {
               },
             ),
           );
-        },        backgroundColor: Theme.of(context).scaffoldBackgroundColor,
+        },
+        backgroundColor: Theme.of(context).scaffoldBackgroundColor,
       );
     }
 
@@ -86,13 +89,17 @@ class FrameSpecifications extends HookWidget {
           return Padding(
             padding: EdgeInsets.symmetric(
               vertical: kDefaultPadding / 2,
-              horizontal: isTablet ? 10.w : kDefaultPadding / 2,
+              horizontal: isDesktopPlatform
+                  ? kDefaultPadding
+                  : isTablet
+                      ? 10.w
+                      : kDefaultPadding / 2,
             ),
             child: ListView(
               children: [
                 Lottie.asset(
                   LottieAnimations.widgets,
-                  height: 25.h,
+                  height: isDesktopPlatform ? 180 : 25.h,
                   fit: BoxFit.contain,
                 ),
                 const SizedBox(
@@ -261,47 +268,55 @@ class SWappSmartWidget extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final width = MediaQuery.of(context).size.width;
-
-    return BlocBuilder<WriteSmartWidgetCubit, WriteSmartWidgetState>(
-      builder: (context, state) {
-        return GestureDetector(
-          onTap: () {
-            if (!toggleView) {
-              showAppModalSheet(
-                context: context,
-                builder: (_) {
-                  return BlocProvider.value(
-                    value: context.read<WriteSmartWidgetCubit>(),
-                    child: const SmartWidgetAppSpecification(),
+    return LayoutBuilder(
+      builder: (context, constraints) {
+        final width = isDesktopPlatform
+            ? constraints.maxWidth
+            : MediaQuery.of(context).size.width;
+        return BlocBuilder<WriteSmartWidgetCubit, WriteSmartWidgetState>(
+          builder: (context, state) {
+            return GestureDetector(
+              onTap: () {
+                if (!toggleView) {
+                  showAdaptiveModal(
+                    context,
+                    dialogHeight: 620,
+                    builder: (_) {
+                      return BlocProvider.value(
+                        value: context.read<WriteSmartWidgetCubit>(),
+                        child: const SmartWidgetAppSpecification(),
+                      );
+                    },
+                    backgroundColor: Theme.of(context).scaffoldBackgroundColor,
                   );
-                },                backgroundColor: Theme.of(context).scaffoldBackgroundColor,
-              );
-            } else if (state.appSmartWidget.isValid()) {}
+                } else if (state.appSmartWidget.isValid()) {}
+              },
+              child: Container(
+                decoration: BoxDecoration(
+                  borderRadius: BorderRadius.circular(kDefaultPadding / 2),
+                  color: Theme.of(context).cardColor,
+                  border: Border.all(color: Theme.of(context).dividerColor),
+                ),
+                child: Column(
+                  children: [
+                    _appSmartWidget(state, width, context),
+                    if (state.appSmartWidget.isValid()) ...[
+                      Padding(
+                        padding: const EdgeInsets.all(kDefaultPadding / 1.5),
+                        child: Text(
+                          state.appSmartWidget.buttonTitle,
+                          style:
+                              Theme.of(context).textTheme.bodyMedium!.copyWith(
+                                    fontWeight: FontWeight.w600,
+                                  ),
+                        ),
+                      ),
+                    ],
+                  ],
+                ),
+              ),
+            );
           },
-          child: Container(
-            decoration: BoxDecoration(
-              borderRadius: BorderRadius.circular(kDefaultPadding / 2),
-              color: Theme.of(context).cardColor,
-              border: Border.all(color: Theme.of(context).dividerColor),
-            ),
-            child: Column(
-              children: [
-                _appSmartWidget(state, width, context),
-                if (state.appSmartWidget.isValid()) ...[
-                  Padding(
-                    padding: const EdgeInsets.all(kDefaultPadding / 1.5),
-                    child: Text(
-                      state.appSmartWidget.buttonTitle,
-                      style: Theme.of(context).textTheme.bodyMedium!.copyWith(
-                            fontWeight: FontWeight.w600,
-                          ),
-                    ),
-                  ),
-                ],
-              ],
-            ),
-          ),
         );
       },
     );
@@ -422,16 +437,20 @@ class ImageEditableContainer extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Builder(
-      builder: (context) {
+    return LayoutBuilder(
+      builder: (context, constraints) {
         final url = smartWidgetBox.image.url;
-        final width = MediaQuery.of(context).size.width;
+        final width = isDesktopPlatform
+            ? (constraints.maxWidth - (toggleView ? 0 : kDefaultPadding))
+                .clamp(0.0, double.infinity)
+            : MediaQuery.of(context).size.width;
 
         final child = GestureDetector(
           onTap: () {
             if (!toggleView) {
-              showAppModalSheet(
-                context: context,
+              showAdaptiveModal(
+                context,
+                dialogHeight: 620,
                 builder: (_) {
                   return BlocProvider.value(
                     value: context.read<WriteSmartWidgetCubit>(),
@@ -439,7 +458,8 @@ class ImageEditableContainer extends StatelessWidget {
                       boxComponent: smartWidgetBox.image,
                     ),
                   );
-                },                backgroundColor: Theme.of(context).scaffoldBackgroundColor,
+                },
+                backgroundColor: Theme.of(context).scaffoldBackgroundColor,
               );
             }
           },
@@ -590,8 +610,9 @@ class InputFieldEditableContainer extends StatelessWidget {
             icon: FeatureIcons.editArticle,
             backGroundColor: Theme.of(context).cardColor,
             onTap: () {
-              showAppModalSheet(
-                context: context,
+              showAdaptiveModal(
+                context,
+                dialogHeight: 620,
                 builder: (_) {
                   return BlocProvider.value(
                     value: context.read<WriteSmartWidgetCubit>(),
@@ -599,7 +620,8 @@ class InputFieldEditableContainer extends StatelessWidget {
                       boxComponent: smartWidgetBox.inputField!,
                     ),
                   );
-                },                backgroundColor: Theme.of(context).scaffoldBackgroundColor,
+                },
+                backgroundColor: Theme.of(context).scaffoldBackgroundColor,
               );
             },
             isSmall: true,
@@ -650,8 +672,9 @@ class InputFieldEditableContainer extends StatelessWidget {
         child: GestureDetector(
           key: const ValueKey('inputField'),
           onTap: () {
-            showAppModalSheet(
-              context: context,
+            showAdaptiveModal(
+              context,
+              dialogHeight: 620,
               builder: (_) {
                 return BlocProvider.value(
                   value: context.read<WriteSmartWidgetCubit>(),
@@ -659,7 +682,8 @@ class InputFieldEditableContainer extends StatelessWidget {
                     boxComponent: smartWidgetBox.inputField!,
                   ),
                 );
-              },              backgroundColor: Theme.of(context).scaffoldBackgroundColor,
+              },
+              backgroundColor: Theme.of(context).scaffoldBackgroundColor,
             );
           },
           child: AbsorbPointer(

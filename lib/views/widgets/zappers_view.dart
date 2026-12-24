@@ -32,7 +32,7 @@ class ZappersView extends StatelessWidget {
           bottom: MediaQuery.of(context).viewInsets.bottom,
         ),
         child: ModalSheetContainer(
-          child: DraggableScrollableSheet(
+          child: AdaptiveDraggableSheet(
             initialChildSize: 0.9,
             minChildSize: 0.60,
             maxChildSize: 0.9,
@@ -141,7 +141,11 @@ class ZappersList extends StatelessWidget {
           separatorBuilder: (context, index) => const SizedBox(
             height: kDefaultPadding / 2,
           ),
-          padding: const EdgeInsets.all(kDefaultPadding / 2),
+          padding: EdgeInsets.symmetric(
+            horizontal:
+                isDesktopPlatform ? kDefaultPadding : kDefaultPadding / 2,
+            vertical: kDefaultPadding / 2,
+          ),
           controller: controller,
           itemBuilder: (context, index) {
             final pubkey = z[index];

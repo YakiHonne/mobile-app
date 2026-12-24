@@ -22,7 +22,6 @@ import '../../../logic/logify_cubit/logify_cubit.dart';
 import '../../../utils/bot_toast_util.dart';
 import '../../../utils/utils.dart';
 import '../../widgets/app_icon.dart';
-import '../../widgets/fluid_sheet.dart';
 import '../../widgets/modal_sheet_container.dart';
 import '../../widgets/profile_picture.dart';
 import 'pom_key_choice.dart';
@@ -46,8 +45,8 @@ void showGoogleLoginSheet(
   final cubit = context.read<LogifyCubit>();
   final registering = ValueNotifier(false);
 
-  showAppModalSheet(
-    context: context,
+  showAdaptiveModal(
+    context,
     backgroundColor: kTransparent,
     builder: (_) => BlocProvider.value(
       value: cubit,

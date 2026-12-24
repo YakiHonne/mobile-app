@@ -294,20 +294,23 @@ class SearchView extends HookWidget {
           bottom: tabPillBottom,
           left: 0,
           right: 0,
-          child: Center(
-            child: SizedBox(
-              width: 90.w,
-              child: FluidGlassTabBar(
-                floating: true,
-                barHeight: tabPillHeight,
-                controller: tabController,
-                onTap: (i) {
-                  selectedIndex.value = i;
-                  HapticFeedback.lightImpact();
-                },
-                tabs: [
-                  for (final option in contentOptions) GlassTab(label: option),
-                ],
+          child: LayoutBuilder(
+            builder: (context, constraints) => Center(
+              child: SizedBox(
+                width: isDesktopPlatform ? constraints.maxWidth * 0.9 : 90.w,
+                child: FluidGlassTabBar(
+                  floating: true,
+                  barHeight: tabPillHeight,
+                  controller: tabController,
+                  onTap: (i) {
+                    selectedIndex.value = i;
+                    HapticFeedback.lightImpact();
+                  },
+                  tabs: [
+                    for (final option in contentOptions)
+                      GlassTab(label: option),
+                  ],
+                ),
               ),
             ),
           ),
@@ -631,6 +634,7 @@ class SearchView extends HookWidget {
         child: GlassTextField.search(
           controller: searchTextEdittingController,
           focusNode: focusNode,
+          showFocusRing: !isDesktopPlatform,
           placeholder: context.t.search.capitalizeFirst(),
           height: 40,
           useOwnLayer: true,
@@ -1010,6 +1014,12 @@ class ContentList extends StatelessWidget {
             loadVideos: true,
           );
         }
+        if (isDesktopPlatform) {
+          return DesktopPaneSliverGridBuilder(
+            builder: (context, columns) =>
+                _itemsGrid(content, columns: columns),
+          );
+        }
         if (ResponsiveBreakpoints.of(context).largerThan(MOBILE)) {
           return _itemsGrid(content);
         } else {
@@ -1039,13 +1049,13 @@ class ContentList extends StatelessWidget {
     );
   }
 
-  SliverPadding _itemsGrid(List<dynamic> content) {
+  SliverPadding _itemsGrid(List<dynamic> content, {int columns = 2}) {
     return SliverPadding(
       padding: const EdgeInsets.symmetric(
         horizontal: kDefaultPadding / 2,
       ),
       sliver: SliverMasonryGrid.count(
-        crossAxisCount: 2,
+        crossAxisCount: columns,
         childCount: content.length,
         crossAxisSpacing: kDefaultPadding / 2,
         mainAxisSpacing: kDefaultPadding / 2,
@@ -1069,7 +1079,7 @@ class ContentList extends StatelessWidget {
               isMuted: state.mutes.contains(item.pubkey),
               isBookmarked: state.bookmarks.contains(item.identifier),
               onClicked: () {
-                Navigator.pushNamed(
+                YNavigator.pushNamed(
                   context,
                   ArticleView.routeName,
                   arguments: item,
@@ -1086,7 +1096,7 @@ class ContentList extends StatelessWidget {
               isFollowing: contactListCubit.contacts.contains(video.pubkey),
               video: video,
               onTap: () {
-                Navigator.pushNamed(
+                YNavigator.pushNamed(
                   context,
                   video.isHorizontal
                       ? HorizontalVideoView.routeName

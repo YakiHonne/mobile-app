@@ -9,7 +9,6 @@ import '../../leading_view/widgets/leading_customization.dart';
 import '../app_icon.dart';
 import '../custom_icon_buttons.dart';
 import '../dotted_container.dart';
-import '../fluid_sheet.dart' show showAppModalSheet;
 import '../modal_sheet_container.dart';
 
 class HiddenMediaContainer extends HookWidget {
@@ -68,8 +67,8 @@ class HiddenMediaContainer extends HookWidget {
             top: 0,
             child: CustomIconButton(
               onClicked: () {
-                showAppModalSheet(
-                  context: context,
+                showAdaptiveModal(
+                  context,
                   builder: (_) {
                     return const HiddenMediaSettings();
                   },
@@ -233,8 +232,8 @@ class HiddenMediaSettings extends StatelessWidget {
               onPressed: () {
                 YNavigator.pop(context);
 
-                showAppModalSheet(
-                  context: context,
+                showAdaptiveModal(
+                  context,
                   builder: (_) {
                     return const LeadingCustomization();
                   },

@@ -8,6 +8,7 @@ import 'package:flutter/services.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_hooks/flutter_hooks.dart';
 import 'package:liquid_glass_widgets/liquid_glass_widgets.dart';
+import 'package:responsive_framework/responsive_framework.dart';
 
 import '../../logic/communities_cubit/communities_cubit.dart';
 import '../../logic/discover_cubit/discover_cubit.dart';
@@ -17,7 +18,9 @@ import '../../logic/main_cubit/main_cubit.dart';
 import '../../logic/media_cubit/media_cubit.dart';
 import '../../logic/notifications_cubit/notifications_cubit.dart';
 import '../../logic/theme_cubit/theme_cubit.dart';
+import '../../main.dart' show AppConstants;
 import '../../models/app_models/diverse_functions.dart';
+import '../../repositories/localdatabase_repository.dart' show prefs;
 import '../../routes/navigator.dart';
 import '../../utils/app_cycle.dart';
 import '../../utils/utils.dart';
@@ -35,8 +38,17 @@ import '../smart_widgets_view/smart_widgets_search.dart';
 import '../wallet_cashu_view/cashu_view.dart';
 import '../wallet_view/wallet_view.dart';
 import '../widgets/app_icon.dart';
+import '../widgets/fluid_blur_container.dart';
 import '../widgets/fluid_scaffold.dart';
+import 'desktop/desktop_compact_content.dart';
+import 'desktop/desktop_density.dart';
+import 'desktop/desktop_dm_routing.dart' as dm_routing;
+import 'desktop/desktop_dm_workspace.dart';
+import 'desktop/desktop_now_playing.dart';
+import 'desktop/desktop_pane_split.dart';
 import 'widgets/bottom_navigation_bar.dart';
+import 'widgets/desktop_sidebar.dart';
+import 'widgets/detail_pane.dart';
 import 'widgets/drawer_view.dart';
 import 'widgets/feature_tour.dart';
 import 'widgets/flip_to_share_wrapper.dart';
@@ -122,7 +134,39 @@ class MainViewContent extends HookWidget {
   @override
   Widget build(BuildContext context) {
     final mainState = context.watch<MainCubit>().state;
+    final density = useMemoized(
+      () => isDesktopPlatform ? DesktopDensityController(prefs) : null,
+    );
+    useEffect(() => density?.dispose, [density]);
     final resumeOwner = mainState.pubKey;
+    final selectedConversation = useMemoized(
+      () => ValueNotifier<String?>(null),
+      [resumeOwner],
+    );
+    useEffect(() {
+      if (!isDesktopPlatform) {
+        return selectedConversation.dispose;
+      }
+      void openConversation(String pubkey) {
+        selectedConversation.value = pubkey;
+        context.read<MainCubit>().updateIndex(MainViews.dms);
+      }
+
+      dm_routing.openDesktopConversation = openConversation;
+      return () {
+        if (identical(dm_routing.openDesktopConversation, openConversation)) {
+          dm_routing.openDesktopConversation = null;
+        }
+        selectedConversation.dispose();
+      };
+    }, [selectedConversation]);
+    useEffect(() {
+      if (isDesktopPlatform) {
+        videoControllerManagerCubit
+            .clearDesktopVideoForAccount(currentSigner?.getPublicKey());
+      }
+      return null;
+    }, [resumeOwner]);
     final mainScrollControllers = useMemoized(
       () => [
         for (final key in mainScrollStorageKeys)
@@ -298,7 +342,9 @@ class MainViewContent extends HookWidget {
 
     // Scroll listener — valid here since we're inside a HookWidget.build
     useEffect(() {
-      if (!isGlass) {
+      // Desktop's chrome is docked, so there is nothing to hide on scroll —
+      // and a mouse wheel would make it twitch.
+      if (!isGlass || isDesktopPlatform) {
         return null;
       }
       final safeIndex = currentIndex.clamp(0, mainScrollControllers.length - 1);
@@ -403,7 +449,9 @@ class MainViewContent extends HookWidget {
                 if (effectiveVisitedTabs.contains(2))
                   _fadeInTab(
                     BlocBuilder<MainCubit, MainState>(
-                      builder: (context, state) => _walletWidget(state),
+                      builder: (context, state) => isDesktopPlatform
+                          ? DesktopCompactContent(child: _walletWidget(state))
+                          : _walletWidget(state),
                     ),
                   )
                 else
@@ -419,13 +467,18 @@ class MainViewContent extends HookWidget {
                             !dmsState.isLoadingHistory &&
                             (dmsState.dmSessionDetails.isNotEmpty ||
                                 savedScrollOffsets[3] <= 0),
-                        child: DmsView(
-                          key: const PageStorageKey('dms'),
-                          // Index must match indexMap[MainViews.dms]; anything
-                          // else hands the bars a controller nothing is
-                          // scrolling.
-                          scrollController: mainScrollControllers[3],
-                        ),
+                        child: isDesktopPlatform
+                            ? DesktopDmWorkspace(
+                                selected: selectedConversation,
+                                list: DmsView(
+                                  key: const PageStorageKey('dms'),
+                                  scrollController: mainScrollControllers[3],
+                                ),
+                              )
+                            : DmsView(
+                                key: const PageStorageKey('dms'),
+                                scrollController: mainScrollControllers[3],
+                              ),
                       ),
                     ),
                   )
@@ -446,11 +499,19 @@ class MainViewContent extends HookWidget {
                             : !notificationState.isLoading &&
                                 (notificationState.events.isNotEmpty ||
                                     savedScrollOffsets[4] <= 0),
-                        child: NotificationsView(
-                          key: const PageStorageKey('notifications'),
-                          barsVisible: barsVisible,
-                          scrollController: mainScrollControllers[4],
-                        ),
+                        child: isDesktopPlatform
+                            ? DesktopCompactContent(
+                                child: NotificationsView(
+                                  key: const PageStorageKey('notifications'),
+                                  barsVisible: barsVisible,
+                                  scrollController: mainScrollControllers[4],
+                                ),
+                              )
+                            : NotificationsView(
+                                key: const PageStorageKey('notifications'),
+                                barsVisible: barsVisible,
+                                scrollController: mainScrollControllers[4],
+                              ),
                       ),
                     ),
                   )
@@ -523,6 +584,88 @@ class MainViewContent extends HookWidget {
             ),
           ),
         );
+
+        // Desktop shell: a floating glass rail replaces the bottom nav and the
+        // hamburger drawer at once, and the content column is capped so the
+        // feed keeps a readable measure on a wide monitor. The 7 IndexedStack
+        // views are untouched.
+        if (isDesktopPlatform) {
+          return DesktopDensityScope(
+            controller: density!,
+            child: Scaffold(
+              // The rail and the content panel both begin below the titlebar
+              // strip, which the glass background shows through. removePadding
+              // stops the SafeAreas inside from reserving it a second time.
+              body: Padding(
+                padding: EdgeInsets.only(top: kMacTitlebarInset),
+                child: MediaQuery.removePadding(
+                  context: context,
+                  removeTop: true,
+                  child: Row(
+                    children: [
+                      DesktopSidebar(
+                        onScrollTop: onScrollTop,
+                        compact: MediaQuery.of(context).size.width <
+                            kSidebarCollapseWidth,
+                      ),
+                      Expanded(
+                        child: Padding(
+                          padding: const EdgeInsets.only(
+                            top: kDefaultPadding / 1.5,
+                            bottom: kDefaultPadding / 1.5,
+                            right: kDefaultPadding / 1.5,
+                          ),
+                          // Same floating glass surface as the rail, filling the
+                          // space the rail leaves.
+                          child: DesktopContentArea(
+                            player: const DesktopNowPlayingBar(),
+                            content: FluidBlurContainer(
+                              sigma: 20,
+                              borderRadius: kDesktopWorkspaceRadius,
+                              child: DesktopPaneSplit(
+                                preferences: prefs,
+                                label: context.t.desktopResizePanes,
+                                mainBuilder: (feedWidth) => _PanelScope(
+                                  width: feedWidth,
+                                  child: Stack(
+                                    children: [
+                                      body,
+                                      Positioned(
+                                        left: 0,
+                                        right: 0,
+                                        bottom: kDefaultPadding,
+                                        child: _FluidNewContentOverlay(
+                                          key: ValueKey(state.mainView),
+                                          mainView: state.mainView,
+                                          scrollController:
+                                              mainScrollControllers[
+                                                  currentIndex.clamp(
+                                                      0,
+                                                      mainScrollControllers
+                                                              .length -
+                                                          1)],
+                                          barsVisible: barsVisible,
+                                        ),
+                                      ),
+                                    ],
+                                  ),
+                                ),
+                                sideBuilder: (paneWidth) => _PanelScope(
+                                  width: paneWidth,
+                                  child: const DetailPane(),
+                                ),
+                              ),
+                            ),
+                          ),
+                        ),
+                      ),
+                    ],
+                  ),
+                ),
+              ),
+            ),
+          );
+        }
 
         final glassScrollController = mainScrollControllers[
             settledGlassIndex.value.clamp(0, mainScrollControllers.length - 1)];
@@ -810,6 +953,29 @@ class _BackToHome extends StatelessWidget {
         }
       },
       child: child,
+    );
+  }
+}
+
+class _PanelScope extends StatelessWidget {
+  const _PanelScope({
+    required this.width,
+    required this.child,
+  });
+
+  final double width;
+  final Widget child;
+
+  @override
+  Widget build(BuildContext context) {
+    final mq = MediaQuery.of(context);
+
+    return MediaQuery(
+      data: mq.copyWith(size: Size(width, mq.size.height)),
+      child: ResponsiveBreakpoints.builder(
+        breakpoints: AppConstants.responsiveBreakpoints,
+        child: child,
+      ),
     );
   }
 }

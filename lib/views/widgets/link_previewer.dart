@@ -13,12 +13,13 @@ import 'package:video_player/video_player.dart';
 import 'package:visibility_detector/visibility_detector.dart';
 
 import '../../common/media_handler/media_handler.dart';
+import '../../models/video_model.dart';
 import '../../utils/utils.dart';
 import '../gallery_view/gallery_view.dart';
 import '../profile_view/widgets/profile_media.dart';
 import 'content_renderer/url_type_checker.dart';
+import 'desktop_media_fallback.dart';
 import 'fluid_blur_container.dart';
-import 'fluid_sheet.dart';
 import 'media_components/video_download.dart';
 import 'seek_bar.dart';
 
@@ -137,9 +138,22 @@ class LinkPreviewer extends HookWidget {
   }
 }
 
-class AudioDisplayer extends StatefulWidget {
-  const AudioDisplayer({
-    super.key,
+class AudioDisplayer extends StatelessWidget {
+  const AudioDisplayer({super.key, this.inverseNoteColor, required this.url});
+
+  final bool? inverseNoteColor;
+  final String url;
+
+  @override
+  Widget build(BuildContext context) =>
+      supportsEmbeddedDesktopMedia(defaultTargetPlatform)
+          ? _EmbeddedAudioDisplayer(
+              url: url, inverseNoteColor: inverseNoteColor)
+          : DesktopMediaFallback(url: url);
+}
+
+class _EmbeddedAudioDisplayer extends StatefulWidget {
+  const _EmbeddedAudioDisplayer({
     this.inverseNoteColor,
     required this.url,
   });
@@ -148,10 +162,10 @@ class AudioDisplayer extends StatefulWidget {
   final String url;
 
   @override
-  State<AudioDisplayer> createState() => _AudioDisplayerState();
+  State<_EmbeddedAudioDisplayer> createState() => _AudioDisplayerState();
 }
 
-class _AudioDisplayerState extends State<AudioDisplayer>
+class _AudioDisplayerState extends State<_EmbeddedAudioDisplayer>
     with WidgetsBindingObserver {
   final _player = ja.AudioPlayer();
   final combinedController = StreamController<PositionData>();
@@ -436,22 +450,26 @@ class ImageDisplayer extends StatelessWidget {
         borderRadius: BorderRadius.circular(kDefaultPadding / 2),
         child: AspectRatio(
           aspectRatio: 16 / 9,
-          child: GalleryImageView(
-            media: {link: UrlType.image},
-            invertColor: false,
-            isHidden: false,
-            seperatorColor: Theme.of(context).primaryColorLight,
-            width: MediaQuery.of(context).size.width,
-            imageDecoration: const BoxDecoration(
-              gradient: LinearGradient(
-                colors: [
-                  Color(0xff8E2DE2),
-                  Color(0xff4B1248),
-                ],
+          child: LayoutBuilder(
+            builder: (context, constraints) => GalleryImageView(
+              media: {link: UrlType.image},
+              invertColor: false,
+              isHidden: false,
+              seperatorColor: Theme.of(context).primaryColorLight,
+              width: isDesktopPlatform
+                  ? constraints.maxWidth
+                  : MediaQuery.of(context).size.width,
+              imageDecoration: const BoxDecoration(
+                gradient: LinearGradient(
+                  colors: [
+                    Color(0xff8E2DE2),
+                    Color(0xff4B1248),
+                  ],
+                ),
               ),
+              onDownload: MediaUtils.shareImage,
+              height: 180,
             ),
-            onDownload: MediaUtils.shareImage,
-            height: 180,
           ),
         ),
       ),
@@ -470,6 +488,7 @@ class CustomVideoPlayer extends StatefulWidget {
     this.autoPlay = true,
     this.fallbackUrls,
     this.enableSound = true,
+    this.desktopVideo,
   });
 
   final String link;
@@ -481,6 +500,7 @@ class CustomVideoPlayer extends StatefulWidget {
   final bool autoPlay;
   final List<String>? fallbackUrls;
   final bool enableSound;
+  final VideoModel? desktopVideo;
 
   @override
   State<CustomVideoPlayer> createState() => _CustomVideoPlayerState();
@@ -488,12 +508,20 @@ class CustomVideoPlayer extends StatefulWidget {
 
 class _CustomVideoPlayerState extends State<CustomVideoPlayer> {
   late bool autoplay;
+  bool _desktopStartOnReady = false;
 
   @override
   void initState() {
     super.initState();
-    if (videoControllerManagerCubit.getVideoController(widget.link) != null) {
+    if (!supportsEmbeddedDesktopMedia(defaultTargetPlatform)) {
+      autoplay = false;
+      return;
+    }
+    if ((isDesktopPlatform && widget.link.isEmpty) ||
+        videoControllerManagerCubit.getVideoController(widget.link) != null) {
       autoplay = true;
+    } else if (isDesktopPlatform && widget.desktopVideo == null) {
+      autoplay = false;
     } else {
       autoplay = widget.autoPlay;
     }
@@ -506,12 +534,21 @@ class _CustomVideoPlayerState extends State<CustomVideoPlayer> {
 
   @override
   Widget build(BuildContext context) {
+    if (!supportsEmbeddedDesktopMedia(defaultTargetPlatform)) {
+      return AspectRatio(
+        aspectRatio: 16 / 9,
+        child: DesktopMediaFallback(url: widget.link),
+      );
+    }
+    final ratio = widget.ratio;
     return Padding(
       padding: widget.removePadding != null
           ? EdgeInsets.zero
           : const EdgeInsets.symmetric(vertical: kDefaultPadding / 2),
       child: AspectRatio(
-        aspectRatio: widget.ratio ?? (16 / 9),
+        aspectRatio: isDesktopPlatform
+            ? (ratio != null && ratio.isFinite && ratio > 0 ? ratio : 16 / 9)
+            : widget.ratio ?? (16 / 9),
         child: Center(
           child: autoplay
               ? _container(context, autoplay)
@@ -519,6 +556,7 @@ class _CustomVideoPlayerState extends State<CustomVideoPlayer> {
                   url: widget.link,
                   onTap: () {
                     setState(() {
+                      _desktopStartOnReady = isDesktopPlatform;
                       autoplay = true;
                     });
                   },
@@ -570,6 +608,8 @@ class _CustomVideoPlayerState extends State<CustomVideoPlayer> {
           autoPlay: autoplay,
           fallbackUrls: fallbackUrls,
           enableSound: widget.enableSound,
+          desktopVideo: widget.desktopVideo,
+          desktopStartOnReady: _desktopStartOnReady,
         ),
       );
     } catch (_) {
@@ -595,6 +635,8 @@ class RegularVideoPlayer extends StatefulWidget {
     this.loop,
     this.fallbackUrls,
     this.enableSound = true,
+    this.desktopVideo,
+    this.desktopStartOnReady = false,
   });
 
   final String link;
@@ -604,6 +646,8 @@ class RegularVideoPlayer extends StatefulWidget {
   final bool? loop;
   final List<String>? fallbackUrls;
   final bool enableSound;
+  final VideoModel? desktopVideo;
+  final bool desktopStartOnReady;
 
   @override
   State<RegularVideoPlayer> createState() => _RegularVideoPlayerState();
@@ -612,6 +656,7 @@ class RegularVideoPlayer extends StatefulWidget {
 class _RegularVideoPlayerState extends State<RegularVideoPlayer> {
   late String _ownerId;
   late String _usedUrl;
+  int? _desktopPlayGeneration;
 
   @override
   void initState() {
@@ -619,7 +664,14 @@ class _RegularVideoPlayerState extends State<RegularVideoPlayer> {
     _ownerId = '${widget.link}_${DateTime.now().microsecondsSinceEpoch}';
 
     _usedUrl = widget.link;
+    if (!supportsEmbeddedDesktopMedia(defaultTargetPlatform)) {
+      return;
+    }
 
+    final playGeneration = widget.desktopStartOnReady && isDesktopPlatform
+        ? videoControllerManagerCubit.reserveDesktopPlay()
+        : null;
+    _desktopPlayGeneration = playGeneration;
     videoControllerManagerCubit.acquireVideo(
       _usedUrl,
       _ownerId,
@@ -629,6 +681,7 @@ class _RegularVideoPlayerState extends State<RegularVideoPlayer> {
       isNetwork: widget.isNetwork,
       fallbackUrls: widget.fallbackUrls,
       enableSound: widget.enableSound,
+      desktopVideo: widget.desktopVideo,
       onFallbackUrlCalled: (url) {
         _usedUrl = url;
       },
@@ -637,8 +690,8 @@ class _RegularVideoPlayerState extends State<RegularVideoPlayer> {
           return;
         }
 
-        showAppModalSheet(
-          context: context,
+        showAdaptiveModal(
+          context,
           builder: (_) {
             return VideoDownload(
               url: _usedUrl,
@@ -647,17 +700,35 @@ class _RegularVideoPlayerState extends State<RegularVideoPlayer> {
           backgroundColor: Theme.of(context).scaffoldBackgroundColor,
         );
       },
-    );
+    ).then((_) {
+      if (mounted && playGeneration != null) {
+        videoControllerManagerCubit.playDesktopVideoIfCurrent(
+          _usedUrl,
+          playGeneration,
+        );
+      }
+    });
   }
 
   @override
   void dispose() {
+    if (!supportsEmbeddedDesktopMedia(defaultTargetPlatform)) {
+      super.dispose();
+      return;
+    }
+    final generation = _desktopPlayGeneration;
+    if (generation != null) {
+      videoControllerManagerCubit.cancelDesktopPlay(generation);
+    }
     videoControllerManagerCubit.releaseVideo(url: _usedUrl, id: _ownerId);
     super.dispose();
   }
 
   @override
   Widget build(BuildContext context) {
+    if (!supportsEmbeddedDesktopMedia(defaultTargetPlatform)) {
+      return DesktopMediaFallback(url: widget.link);
+    }
     return StreamBuilder<void>(
       stream: videoControllerManagerCubit.watchUrl(_usedUrl),
       builder: (context, _) {
@@ -668,7 +739,8 @@ class _RegularVideoPlayerState extends State<RegularVideoPlayer> {
           // Use _ownerId so two widgets playing the same URL get distinct keys
           key: ValueKey(_ownerId),
           onVisibilityChanged: (info) {
-            if (info.visibleFraction <= 0.5) {
+            if (info.visibleFraction <= 0.5 &&
+                !videoControllerManagerCubit.isDesktopVideo(widget.link)) {
               videoControllerManagerCubit.pauseVideo(widget.link);
             }
           },
@@ -703,6 +775,15 @@ class _TapPlayPauseControlsState extends State<TapPlayPauseControls> {
   bool _showIcon = false;
   bool _isPlaying = false;
 
+  @override
+  void initState() {
+    super.initState();
+    if (isDesktopPlatform) {
+      _isPlaying = widget.controller.value.isPlaying;
+    }
+    _showIcon = isDesktopPlatform && !_isPlaying;
+  }
+
   void _togglePlayPause() {
     setState(() {
       if (widget.controller.value.isPlaying) {
@@ -718,7 +799,8 @@ class _TapPlayPauseControlsState extends State<TapPlayPauseControls> {
 
     // hide the icon after 800ms
     Future.delayed(const Duration(milliseconds: 800), () {
-      if (mounted) {
+      if (mounted &&
+          (!isDesktopPlatform || widget.controller.value.isPlaying)) {
         setState(() => _showIcon = false);
       }
     });

@@ -13,7 +13,6 @@ import '../../add_content_view/tools_view/tools_view.dart';
 import '../../giphy_view/giphy_view.dart';
 import '../../widgets/app_icon.dart';
 import '../../widgets/custom_icon_buttons.dart';
-import '../../widgets/fluid_sheet.dart' show showAppModalSheet;
 import '../../widgets/fluid_switch.dart';
 import '../../widgets/media_selector.dart';
 import '../../widgets/nip05_component.dart';
@@ -144,8 +143,9 @@ class PublishingMediaContainer extends HookWidget {
   IconButton _smartWidgets(BuildContext context) {
     return IconButton(
       onPressed: () {
-        showAppModalSheet(
-          context: context,
+        showAdaptiveModal(
+          context,
+          dialogHeight: 620,
           builder: (_) {
             return ToolsView(
               onContentAdded: (content) => appendTextToPosition(
@@ -189,8 +189,9 @@ class PublishingMediaContainer extends HookWidget {
   IconButton _gif(BuildContext context) {
     return IconButton(
       onPressed: () {
-        showAppModalSheet(
-          context: context,
+        showAdaptiveModal(
+          context,
+          dialogHeight: 620,
           builder: (_) {
             return GiphyView(
               onGifSelected: (url) => onImageAdd.call([
@@ -215,8 +216,8 @@ class PublishingMediaContainer extends HookWidget {
   IconButton _image(BuildContext context) {
     return IconButton(
       onPressed: () {
-        showAppModalSheet(
-          context: context,
+        showAdaptiveModal(
+          context,
           builder: (_) {
             return MediaSelector(
               onSuccess: (urls) {
@@ -338,7 +339,7 @@ class MentionBox extends HookWidget {
 
     return (mention.value?.length ?? 0) > 1
         ? SizedBox(
-            height: 25.h,
+            height: isDesktopPlatform ? 200 : 25.h,
             child: ScrollShadow(
               color: Theme.of(context).scaffoldBackgroundColor,
               child: mention.value![0] == '@'

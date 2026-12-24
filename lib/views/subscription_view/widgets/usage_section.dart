@@ -20,7 +20,6 @@ import '../../../utils/utils.dart';
 import '../../widgets/buttons_containers_widgets.dart';
 import '../../widgets/dotted_container.dart';
 import '../../widgets/fluid_blur_container.dart';
-import '../../widgets/fluid_sheet.dart';
 import '../../widgets/modal_sheet_container.dart';
 import '../pricing/pricing_screen.dart';
 
@@ -177,8 +176,8 @@ class _UsageSectionState extends State<UsageSection> {
   }
 
   Future<void> _redeemCode(PointsRedeemCode code) async {
-    final lightningAddress = await showAppModalSheet<String>(
-      context: context,
+    final lightningAddress = await showAdaptiveModal<String>(
+      context,
       builder: (_) => _RedeemCodeSheet(code: code),
     );
     if (lightningAddress == null || lightningAddress.isEmpty) {
@@ -784,6 +783,10 @@ class _RedeemCodesSection extends StatelessWidget {
                   width: 1.5,
                 ),
                 shape: const StadiumBorder(),
+              ).copyWith(
+                overlayColor: desktopNoHoverOverlay(
+                  disabled ? theme.dividerColor : theme.primaryColor,
+                ),
               ),
               icon: requesting
                   ? SpinKitCircle(color: theme.primaryColor, size: 14)

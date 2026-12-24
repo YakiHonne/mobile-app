@@ -16,7 +16,6 @@ import '../../widgets/custom_icon_buttons.dart';
 import '../../widgets/data_providers.dart';
 import '../../widgets/flash_tags_row.dart';
 import '../../widgets/fluid_pull_down_button.dart';
-import '../../widgets/fluid_sheet.dart';
 import '../../widgets/profile_picture.dart';
 import '../../widgets/response_snackbar.dart';
 import 'un_flashnews_add_rating.dart';
@@ -135,8 +134,8 @@ class UnFlashNewsContainer extends StatelessWidget {
           sealedNote: unNewFlashNews.sealedNote,
           flashNewsPubkey: unNewFlashNews.flashNews.pubkey,
           onLike: () {
-            showAppModalSheet(
-              context: context,
+            showAdaptiveModal(
+              context,
               builder: (_) {
                 return UnFlashNewsAddRating(
                   isUpvote: true,
@@ -147,11 +146,12 @@ class UnFlashNewsContainer extends StatelessWidget {
                   },
                 );
               },
+              backgroundColor: Theme.of(context).scaffoldBackgroundColor,
             );
           },
           onDislike: () {
-            showAppModalSheet(
-              context: context,
+            showAdaptiveModal(
+              context,
               builder: (_) {
                 return UnFlashNewsAddRating(
                   isUpvote: false,
@@ -162,6 +162,7 @@ class UnFlashNewsContainer extends StatelessWidget {
                   },
                 );
               },
+              backgroundColor: Theme.of(context).scaffoldBackgroundColor,
             );
           },
           onDelete: (ratingNoteId) {
@@ -287,8 +288,8 @@ class UnFlashNewsContainer extends StatelessWidget {
             PullDownMenuItem(
               title: context.t.bookmark.capitalizeFirst(),
               onTap: () {
-                showAppModalSheet(
-                  context: context,
+                showAdaptiveModal(
+                  context,
                   builder: (_) {
                     return AddBookmarkView(
                       kind: EventKind.TEXT_NOTE,
@@ -297,6 +298,7 @@ class UnFlashNewsContainer extends StatelessWidget {
                       model: unNewFlashNews.flashNews,
                     );
                   },
+                  dialogHeight: 560,
                 );
               },
               itemTheme: PullDownMenuItemTheme(

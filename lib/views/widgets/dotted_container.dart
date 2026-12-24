@@ -247,10 +247,10 @@ class ModalBottomSheetHandle extends StatelessWidget {
   Widget build(BuildContext context) {
     final vertical = padding ?? kDefaultPadding / 2;
 
-    // GlassModalSheet draws its own drag indicator — don't stack two. The room
-    // it needs is reserved once per sheet at the root, in ModalSheetContainer,
-    // so that sheets which open on something other than a handle get it too.
-    if (ScrollControllerProvider.of(context) != null) {
+    // A drag handle on a centered desktop dialog is vestigial — there is nothing
+    // to drag. And GlassModalSheet draws its own drag indicator (room reserved
+    // once per sheet at the root in ModalSheetContainer) — don't stack two.
+    if (isDesktopPlatform || ScrollControllerProvider.of(context) != null) {
       return const SizedBox.shrink();
     }
 

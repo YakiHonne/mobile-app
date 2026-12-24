@@ -14,13 +14,13 @@ class RedeemCodeView extends HookWidget {
   @override
   Widget build(BuildContext context) {
     final type = useState(RedeemCodeStatus.options);
-    final isQrCode = useState(true);
+    final isQrCode = useState(isMobilePlatform);
     final resultData = useState<Map<String, dynamic>>({});
     final redeemCode = useTextEditingController();
     final code = useState('');
 
     return ModalSheetContainer(
-      height: 90.h,
+      height: isDesktopPlatform ? double.infinity : 90.h,
       padding: MediaQuery.of(context).viewInsets.copyWith(
             left: kDefaultPadding / 2,
             right: kDefaultPadding / 2,
@@ -138,5 +138,4 @@ class RedeemCodeView extends HookWidget {
   }) {
     return RedeemCodeResults(onSwitchToOptions: onSwitchToOptions, data: data);
   }
-
 }

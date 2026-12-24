@@ -9,7 +9,9 @@ import 'package:responsive_framework/responsive_framework.dart';
 
 import '../../logic/smart_widgets_cubit/smart_widgets_cubit.dart';
 import '../../models/app_models/diverse_functions.dart';
+import '../../routes/navigator.dart';
 import '../../utils/utils.dart';
+import '../widgets/adaptive_smart_refresher.dart';
 import '../widgets/classic_footer.dart';
 import '../widgets/custom_icon_buttons.dart';
 import '../widgets/empty_list.dart';
@@ -110,26 +112,33 @@ class _SmartWidgetsViewState extends State<SmartWidgetsView>
     );
   }
 
-  SmartRefresher _items(
-      BuildContext context, bool isTablet, SmartWidgetsState state) {
-    return SmartRefresher(
-      controller: refreshController,
-      enablePullDown: false,
-      enablePullUp: true,
-      header: const MaterialClassicHeader(
-        color: kPurple,
-      ),
-      footer: const RefresherClassicFooter(),
-      onLoading: () => context
-          .read<SmartWidgetsCubit>()
-          .getSmartWidgets(isAdd: true, isSelf: false),
-      onRefresh: () => onRefresh(
-        onInit: () => context
-            .read<SmartWidgetsCubit>()
-            .getSmartWidgets(isAdd: false, isSelf: false),
-      ),
-      child: isTablet ? _itemsGrid(state) : _itemsList(state),
-    );
+  Widget _items(BuildContext context, bool isTablet, SmartWidgetsState state) {
+    Widget refresher(Widget content) => AdaptiveSmartRefresher(
+          desktopHasResults: state.widgets.isNotEmpty,
+          controller: refreshController,
+          enablePullDown: false,
+          enablePullUp: true,
+          header: const MaterialClassicHeader(
+            color: kPurple,
+          ),
+          footer: const RefresherClassicFooter(),
+          onLoading: () => context
+              .read<SmartWidgetsCubit>()
+              .getSmartWidgets(isAdd: true, isSelf: false),
+          onRefresh: () => onRefresh(
+            onInit: () => context
+                .read<SmartWidgetsCubit>()
+                .getSmartWidgets(isAdd: false, isSelf: false),
+          ),
+          child: content,
+        );
+    if (isDesktopPlatform) {
+      return DesktopPaneGridBuilder(
+        builder: (context, columns) =>
+            refresher(_itemsGrid(context, state, columns: columns)),
+      );
+    }
+    return refresher(isTablet ? _itemsGrid(context, state) : _itemsList(state));
   }
 
   ListView _itemsList(SmartWidgetsState state) {
@@ -151,9 +160,10 @@ class _SmartWidgetsViewState extends State<SmartWidgetsView>
     );
   }
 
-  MasonryGridView _itemsGrid(SmartWidgetsState state) {
+  MasonryGridView _itemsGrid(BuildContext context, SmartWidgetsState state,
+      {int? columns}) {
     return MasonryGridView.count(
-      crossAxisCount: 2,
+      crossAxisCount: columns ?? feedGridColumns(context),
       physics: const AlwaysScrollableScrollPhysics(),
       itemCount: state.widgets.length,
       crossAxisSpacing: kDefaultPadding / 2,
@@ -188,7 +198,7 @@ class _SmartWidgetsViewState extends State<SmartWidgetsView>
             CustomIconButton(
               backgroundColor: Theme.of(context).cardColor,
               onClicked: () {
-                Navigator.pushNamed(
+                YNavigator.pushNamed(
                   context,
                   SmartWidgetChecker.routeName,
                 );

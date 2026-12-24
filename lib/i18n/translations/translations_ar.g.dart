@@ -2616,6 +2616,37 @@ class TranslationsAr extends Translations {
 	@override String get rsNoMatch => 'لا يوجد مُرحِّل يطابق بحثك';
 	@override String get rsUnreachable => 'تعذر الوصول إلى هذا المُرحِّل';
 	@override String rsConnectedCount({required Object count, required Object total}) => '${count} من ${total} متصل';
+	@override String get accountStorageUnavailable => 'تعذر فتح مخزن الحسابات. لم يتم تغيير حساباتك.';
+	@override String get accountStorageLinuxHelp => 'افتح قفل سلسلة مفاتيح النظام أو شغّلها، ثم حاول مجددًا.';
+	@override String get accountStorageSaveFailed => 'تعذر حفظ تغييرات الحساب. أعد تشغيل التطبيق قبل المحاولة مجددًا.';
+	@override String get accountStorageRecoveryTitle => 'حساباتك تحتاج إلى مراجعة';
+	@override String get accountStorageRecoveryCorrupt => 'تعذرت قراءة بيانات الحساب المحفوظة. لم يتم حذف أي شيء.';
+	@override String get accountStorageRecoveryLegacy => 'تم تغيير بيانات الحساب بواسطة إصدار أو عملية أخرى. اختر النسخة التي تريد الاحتفاظ بها.';
+	@override String get accountStorageRestoreBackup => 'استعادة الحسابات المحفوظة السابقة';
+	@override String get accountStorageKeepSaved => 'الاحتفاظ بالحسابات المحفوظة';
+	@override String get accountStorageKeepLegacy => 'استخدام بيانات الحساب الأخرى';
+	@override String get accountStorageBackupMissing => 'لا توجد نسخة احتياطية صالحة سابقة.';
+	@override String get accountStorageRecoveryFailed => 'تعذر إكمال الاستعادة. لم يتم تغيير بيانات حسابك.';
+	@override String get selectConversation => 'Select a conversation';
+	@override String get selectContentToView => 'Select something to open it here';
+	@override String get desktopPlay => 'تشغيل';
+	@override String get desktopPause => 'إيقاف مؤقت';
+	@override String get desktopResizePanes => 'تغيير حجم الجزأين';
+	@override String get desktopDensity => 'كثافة سطح المكتب';
+	@override String get desktopDensityComfortable => 'مريح';
+	@override String get desktopDensityCompact => 'مضغوط';
+	@override String get desktopKnowPeople => 'تعرّف على أشخاص';
+	@override String get desktopNetworkInterface => 'واجهة الشبكة';
+	@override String get desktopInterfaceAvailable => 'متاحة';
+	@override String get desktopRelayConnections => 'اتصالات المرحلات';
+	@override String get desktopConnectionDetails => 'تفاصيل الاتصال';
+	@override String get desktopConnectionExplanation => 'توفر واجهة الشبكة لا يضمن الوصول إلى الإنترنت. توضح الحالة ما إذا كان اتصال كل مرحّل مفتوحًا.';
+	@override String get desktopSocketOpen => 'الاتصال مفتوح';
+	@override String get desktopSocketClosed => 'الاتصال غير مفتوح';
+	@override String get desktopSmartWidgetUnavailable => 'التوقيع التفاعلي غير متاح على هذا الجهاز. يمكنك فتح الصفحة في المتصفح.';
+	@override String get desktopPlaybackUnavailable => 'التشغيل غير متاح في التطبيق على هذا الجهاز.';
+	@override String get desktopGoogleSignInUnavailable => 'تسجيل الدخول باستخدام Google غير متاح على Linux. اختر طريقة أخرى.';
+	@override String get desktopCameraUnavailable => 'التقاط الصور بالكاميرا غير متاح على هذا الجهاز. اختر ملفًا بدلاً من ذلك.';
 }
 
 /// The flat map containing all translations for locale <ar>.
@@ -5242,6 +5273,37 @@ extension on TranslationsAr {
 			'rsNoMatch' => 'لا يوجد مُرحِّل يطابق بحثك',
 			'rsUnreachable' => 'تعذر الوصول إلى هذا المُرحِّل',
 			'rsConnectedCount' => ({required Object count, required Object total}) => '${count} من ${total} متصل',
+			'accountStorageUnavailable' => 'تعذر فتح مخزن الحسابات. لم يتم تغيير حساباتك.',
+			'accountStorageLinuxHelp' => 'افتح قفل سلسلة مفاتيح النظام أو شغّلها، ثم حاول مجددًا.',
+			'accountStorageSaveFailed' => 'تعذر حفظ تغييرات الحساب. أعد تشغيل التطبيق قبل المحاولة مجددًا.',
+			'accountStorageRecoveryTitle' => 'حساباتك تحتاج إلى مراجعة',
+			'accountStorageRecoveryCorrupt' => 'تعذرت قراءة بيانات الحساب المحفوظة. لم يتم حذف أي شيء.',
+			'accountStorageRecoveryLegacy' => 'تم تغيير بيانات الحساب بواسطة إصدار أو عملية أخرى. اختر النسخة التي تريد الاحتفاظ بها.',
+			'accountStorageRestoreBackup' => 'استعادة الحسابات المحفوظة السابقة',
+			'accountStorageKeepSaved' => 'الاحتفاظ بالحسابات المحفوظة',
+			'accountStorageKeepLegacy' => 'استخدام بيانات الحساب الأخرى',
+			'accountStorageBackupMissing' => 'لا توجد نسخة احتياطية صالحة سابقة.',
+			'accountStorageRecoveryFailed' => 'تعذر إكمال الاستعادة. لم يتم تغيير بيانات حسابك.',
+			'selectConversation' => 'Select a conversation',
+			'selectContentToView' => 'Select something to open it here',
+			'desktopPlay' => 'تشغيل',
+			'desktopPause' => 'إيقاف مؤقت',
+			'desktopResizePanes' => 'تغيير حجم الجزأين',
+			'desktopDensity' => 'كثافة سطح المكتب',
+			'desktopDensityComfortable' => 'مريح',
+			'desktopDensityCompact' => 'مضغوط',
+			'desktopKnowPeople' => 'تعرّف على أشخاص',
+			'desktopNetworkInterface' => 'واجهة الشبكة',
+			'desktopInterfaceAvailable' => 'متاحة',
+			'desktopRelayConnections' => 'اتصالات المرحلات',
+			'desktopConnectionDetails' => 'تفاصيل الاتصال',
+			'desktopConnectionExplanation' => 'توفر واجهة الشبكة لا يضمن الوصول إلى الإنترنت. توضح الحالة ما إذا كان اتصال كل مرحّل مفتوحًا.',
+			'desktopSocketOpen' => 'الاتصال مفتوح',
+			'desktopSocketClosed' => 'الاتصال غير مفتوح',
+			'desktopSmartWidgetUnavailable' => 'التوقيع التفاعلي غير متاح على هذا الجهاز. يمكنك فتح الصفحة في المتصفح.',
+			'desktopPlaybackUnavailable' => 'التشغيل غير متاح في التطبيق على هذا الجهاز.',
+			'desktopGoogleSignInUnavailable' => 'تسجيل الدخول باستخدام Google غير متاح على Linux. اختر طريقة أخرى.',
+			'desktopCameraUnavailable' => 'التقاط الصور بالكاميرا غير متاح على هذا الجهاز. اختر ملفًا بدلاً من ذلك.',
 			_ => null,
 		};
 	}

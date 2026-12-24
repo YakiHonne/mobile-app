@@ -25,7 +25,6 @@ import '../wallet_view/send_zaps_view/send_zaps_view.dart';
 import '../widgets/fluid_blur_container.dart';
 import '../widgets/fluid_glass_tab_bar.dart';
 import '../widgets/fluid_scaffold.dart';
-import '../widgets/fluid_sheet.dart';
 import '../widgets/modal_sheet_container.dart';
 import '../widgets/profile_picture.dart';
 import 'creator_included_communities.dart';
@@ -49,8 +48,8 @@ class CreatorProvidersSheet extends HookWidget {
     required List<CreatorProvider> providers,
     required Metadata creatorMetadata,
   }) {
-    showAppModalSheet(
-      context: context,
+    showAdaptiveModal(
+      context,
       backgroundColor: Theme.of(context).scaffoldBackgroundColor,
       builder: (_) => CreatorProvidersSheet(
         providers: providers,
@@ -210,7 +209,7 @@ class _ProviderCard extends HookWidget {
   void _onSubscribe(BuildContext context) {
     if (_isOurGateway) {
       YNavigator.pop(context);
-      Navigator.push(
+      YNavigator.push(
         context,
         CupertinoPageRoute(
           builder: (_) => CreatorSubscribePlansView(
@@ -675,8 +674,8 @@ class _PlanCard extends HookWidget {
     final amountSats = num.tryParse(plan.amount)?.round() ?? 0;
     final payment = this.payment;
     payment?.onStarted();
-    showAppModalSheet(
-      context: context,
+    showAdaptiveModal(
+      context,
       builder: (sheetContext) => SendZapsView(
         metadata: creatorMetadata,
         isZapSplit: false,
@@ -705,7 +704,7 @@ class _PlanCard extends HookWidget {
           // replacing the sheet instead of the plans view underneath it.
           Navigator.pop(sheetContext);
           Navigator.pop(context);
-          Navigator.push(
+          YNavigator.push(
             context,
             CupertinoPageRoute(
               builder: (_) => const CreatorsSubscriptionsView(),

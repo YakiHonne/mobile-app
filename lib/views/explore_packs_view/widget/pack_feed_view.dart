@@ -17,6 +17,7 @@ import '../../../utils/utils.dart';
 import '../../article_view/article_view.dart';
 import '../../curation_view/curation_view.dart';
 import '../../media_view/media_view.dart';
+import '../../widgets/adaptive_smart_refresher.dart';
 import '../../widgets/article_container.dart';
 import '../../widgets/classic_footer.dart';
 import '../../widgets/content_placeholder.dart';
@@ -115,9 +116,11 @@ class _PackContentFeedState extends State<PackContentFeed> {
             }
           },
           buildWhen: (previous, current) =>
-              previous.onLoading != current.onLoading,
+              previous.onLoading != current.onLoading ||
+              (isDesktopPlatform && previous.content != current.content),
           builder: (context, state) {
-            return SmartRefresher(
+            return AdaptiveSmartRefresher(
+              desktopHasResults: !state.onLoading && state.content.isNotEmpty,
               controller: refreshController,
               scrollController: scrollController,
               enablePullUp: true,
@@ -271,6 +274,12 @@ class ContentList extends StatelessWidget {
           );
         }
 
+        if (isDesktopPlatform && !useSingleColumn) {
+          return DesktopPaneSliverGridBuilder(
+            builder: (context, columns) =>
+                _itemsGrid(content, columns: columns),
+          );
+        }
         if (isTablet && !useSingleColumn) {
           return _itemsGrid(content);
         } else {
@@ -298,11 +307,11 @@ class ContentList extends StatelessWidget {
     );
   }
 
-  SliverPadding _itemsGrid(List<BaseEventModel> content) {
+  SliverPadding _itemsGrid(List<BaseEventModel> content, {int columns = 2}) {
     return SliverPadding(
       padding: const EdgeInsets.symmetric(horizontal: kDefaultPadding / 2),
       sliver: SliverMasonryGrid.count(
-        crossAxisCount: 2,
+        crossAxisCount: columns,
         childCount: content.length,
         crossAxisSpacing: kDefaultPadding / 2,
         mainAxisSpacing: kDefaultPadding / 2,
@@ -325,7 +334,7 @@ class ContentList extends StatelessWidget {
           isMuted: isMuted,
           isBookmarked: false,
           onClicked: () {
-            Navigator.pushNamed(
+            YNavigator.pushNamed(
               context,
               ArticleView.routeName,
               arguments: item,
@@ -345,7 +354,7 @@ class ContentList extends StatelessWidget {
           isFollowing: contactListCubit.contacts.contains(video.pubkey),
           video: video,
           onTap: () {
-            Navigator.pushNamed(
+            YNavigator.pushNamed(
               context,
               video.isHorizontal
                   ? HorizontalVideoView.routeName

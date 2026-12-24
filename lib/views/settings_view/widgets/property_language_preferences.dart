@@ -16,7 +16,6 @@ import '../../widgets/custom_icon_buttons.dart';
 import '../../widgets/dotted_container.dart';
 import '../../widgets/fluid_pull_down_button.dart';
 import '../../widgets/fluid_scaffold.dart';
-import '../../widgets/fluid_sheet.dart';
 import '../../widgets/fluid_switch.dart';
 import '../../widgets/modal_sheet_container.dart';
 import 'settings_text.dart';
@@ -203,8 +202,9 @@ class _ContentLanguageSection extends StatelessWidget {
           ),
         ),
         GestureDetector(
-          onTap: () => showAppModalSheet(
-            context: context,
+          onTap: () => showAdaptiveModal(
+            context,
+            dialogHeight: 620,
             builder: (context) => const _ContentLanguagePicker(),
           ),
           behavior: HitTestBehavior.translucent,
@@ -251,7 +251,7 @@ class _ContentLanguagePicker extends HookWidget {
     }).toList();
 
     return ModalSheetContainer(
-      child: DraggableScrollableSheet(
+      child: AdaptiveDraggableSheet(
         initialChildSize: 0.85,
         minChildSize: 0.40,
         maxChildSize: 0.85,
@@ -541,8 +541,9 @@ class _TranslationServiceSelector extends StatelessWidget {
   }
 
   void _showCustomServiceModal(BuildContext context) {
-    showAppModalSheet(
-      context: context,
+    showAdaptiveModal(
+      context,
+      dialogHeight: 620,
       builder: (_) => const ManageCustomServices(),
       backgroundColor: Theme.of(context).scaffoldBackgroundColor,
     );
@@ -776,7 +777,7 @@ class ManageCustomServices extends HookWidget {
     return BlocBuilder<LocalizationCubit, LocalizationState>(
       builder: (context, state) {
         return ModalSheetContainer(
-          child: DraggableScrollableSheet(
+          child: AdaptiveDraggableSheet(
             initialChildSize: 0.85,
             minChildSize: 0.40,
             maxChildSize: 0.85,

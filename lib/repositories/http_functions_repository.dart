@@ -2130,7 +2130,7 @@ class HttpFunctionsRepository {
       }
 
       timer = Timer(const Duration(seconds: 35), () => finish(false));
-      lg.i(body);
+
       sub = body.stream.listen(
         (chunk) {
           final text = utf8.decode(chunk);

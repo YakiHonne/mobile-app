@@ -13,7 +13,6 @@ import '../../views/widgets/app_icon.dart';
 import '../../views/widgets/custom_icon_buttons.dart';
 import '../../views/widgets/fluid_blur_container.dart';
 import '../../views/widgets/fluid_pull_down_button.dart';
-import '../../views/widgets/fluid_sheet.dart';
 import '../../views/widgets/smart_widget_selection.dart';
 import '../common_regex.dart';
 import 'format_markdown.dart';
@@ -182,21 +181,16 @@ class MarkdownTextInputState extends State<MarkdownTextInput> {
                   : widget.toggleArticleContent.value ==
                           ArticleWritingState.edit
                       ? _editingScrollView(context)
-                      : Row(
-                          children: [
-                            Expanded(
-                              child: _editingScrollView(context),
-                            ),
-                            const VerticalDivider(
-                              indent: kDefaultPadding,
-                              endIndent: kDefaultPadding,
-                              thickness: 0.5,
-                            ),
-                            Expanded(
-                              child: widget.previewWidget,
-                            ),
-                          ],
-                        ),
+                      : isDesktopPlatform
+                          ? LayoutBuilder(
+                              builder: (context, constraints) => _editPreview(
+                                context,
+                                sideBySide: desktopPaneFeedColumns(
+                                        context, constraints.maxWidth) >
+                                    1,
+                              ),
+                            )
+                          : _editPreview(context, sideBySide: true),
             ),
             if (!isFluid())
               const SizedBox(
@@ -211,6 +205,28 @@ class MarkdownTextInputState extends State<MarkdownTextInput> {
           ],
         ),
       ),
+    );
+  }
+
+  Widget _editPreview(BuildContext context, {required bool sideBySide}) {
+    return Flex(
+      direction: sideBySide ? Axis.horizontal : Axis.vertical,
+      children: [
+        Expanded(child: _editingScrollView(context)),
+        if (sideBySide)
+          const VerticalDivider(
+            indent: kDefaultPadding,
+            endIndent: kDefaultPadding,
+            thickness: 0.5,
+          )
+        else
+          const Divider(
+            indent: kDefaultPadding,
+            endIndent: kDefaultPadding,
+            thickness: 0.5,
+          ),
+        Expanded(child: widget.previewWidget),
+      ],
     );
   }
 
@@ -689,8 +705,8 @@ class MarkdownTextInputState extends State<MarkdownTextInput> {
   }
 
   Future<void> selectImage(MarkdownType type, BuildContext context) async {
-    showAppModalSheet(
-      context: context,
+    showAdaptiveModal(
+      context,
       builder: (_) {
         return ImageSelector(
           onTap: (link, {imeta}) {
@@ -710,8 +726,9 @@ class MarkdownTextInputState extends State<MarkdownTextInput> {
 
   Future<void> selectSmartWidget(
       MarkdownType type, BuildContext context) async {
-    showAppModalSheet(
-      context: context,
+    showAdaptiveModal(
+      context,
+      dialogHeight: 620,
       builder: (_) {
         return SmartWidgetSelection(
           onWidgetAdded: (sw) {

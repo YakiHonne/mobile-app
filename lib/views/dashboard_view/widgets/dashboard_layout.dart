@@ -6,6 +6,7 @@ import 'package:lucide_icons_flutter/lucide_icons.dart';
 import 'package:pull_to_refresh/pull_to_refresh.dart';
 
 import '../../../utils/utils.dart';
+import '../../widgets/adaptive_smart_refresher.dart';
 import '../../widgets/app_icon.dart';
 import '../../widgets/buttons_containers_widgets.dart';
 import '../../widgets/classic_footer.dart';
@@ -92,7 +93,7 @@ class DashboardPage extends StatelessWidget {
                   );
           }
 
-          return SmartRefresher(
+          return AdaptiveSmartRefresher(
             controller: controller,
             enablePullUp: onLoading != null,
             header: const RefresherClassicHeader(),

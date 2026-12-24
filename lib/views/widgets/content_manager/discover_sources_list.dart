@@ -20,7 +20,6 @@ import '../../../utils/utils.dart';
 import '../../explore_packs_view/explore_packs_view.dart';
 import '../app_icon.dart';
 import '../dotted_container.dart';
-import '../fluid_sheet.dart';
 import '../modal_sheet_container.dart';
 import 'dicover_settings_views/relay_settings_view.dart';
 import 'dicover_settings_views/set_pack_view.dart';
@@ -104,8 +103,8 @@ class AppSourcesList extends HookWidget {
     );
   }
 
-  DraggableScrollableSheet _content(List<Widget> widgets) {
-    return DraggableScrollableSheet(
+  Widget _content(List<Widget> widgets) {
+    return AdaptiveDraggableSheet(
       initialChildSize: 0.95,
       minChildSize: 0.60,
       maxChildSize: 0.95,
@@ -140,13 +139,14 @@ class AppSourcesList extends HookWidget {
       onSecondClick: () {
         doIfCanSign(
           func: () {
-            showAppModalSheet(
-              context: context,
+            showAdaptiveModal(
+              context,
               builder: (_) {
                 return DiscoverSourcesSettings(
                   viewType: viewType,
                 );
               },
+              backgroundColor: Theme.of(context).scaffoldBackgroundColor,
             );
           },
           context: context,
@@ -209,13 +209,15 @@ class NoRelaysAvailable extends StatelessWidget {
                 onPressed: () {
                   doIfCanSign(
                     func: () {
-                      showAppModalSheet(
-                        context: context,
+                      showAdaptiveModal(
+                        context,
                         builder: (_) {
                           return DiscoverSourcesSettings(
                             viewType: viewType,
                           );
                         },
+                        backgroundColor:
+                            Theme.of(context).scaffoldBackgroundColor,
                       );
                     },
                     context: context,
@@ -517,8 +519,9 @@ class RelaysDiscoverList extends StatelessWidget {
       isSelected: selectedKey == r,
       useIsFluid: true,
       onShareRelay: () {
-        showAppModalSheet(
-          context: context,
+        showAdaptiveModal(
+          context,
+          dialogHeight: 620,
           builder: (_) {
             return ShareRelayFeed(
               relay: r,

@@ -28,7 +28,7 @@ class BookmarksDashboard extends StatelessWidget {
               DashboardAction(
                 icon: LucideIcons.plus,
                 tooltip: context.t.addBookmarkList.capitalizeFirst(),
-                onTap: () => Navigator.pushNamed(
+                onTap: () => YNavigator.pushNamed(
                   context,
                   AddBookmarksListView.routeName,
                   arguments: [context.read<DashboardBookmarksCubit>()],
@@ -114,7 +114,7 @@ class _BookmarkRow extends StatelessWidget {
         enableShowRawEvent: true,
         enableEdit: true,
         enableDelete: true,
-        onEdit: () => Navigator.pushNamed(
+        onEdit: () => YNavigator.pushNamed(
           context,
           AddBookmarksListView.routeName,
           arguments: [cubit, list],

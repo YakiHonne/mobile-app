@@ -26,7 +26,6 @@ import '../widgets/custom_date_picker.dart';
 import '../widgets/custom_icon_buttons.dart';
 import '../widgets/data_providers.dart';
 import '../widgets/dotted_container.dart';
-import '../widgets/fluid_sheet.dart';
 import '../widgets/media_selector.dart';
 import '../widgets/modal_sheet_container.dart';
 import '../widgets/profile_picture.dart';
@@ -60,7 +59,7 @@ class WriteZapPollView extends HookWidget {
       child: ModalSheetContainer(
         padding:
             EdgeInsets.only(bottom: MediaQuery.of(context).viewInsets.bottom),
-        child: DraggableScrollableSheet(
+        child: AdaptiveDraggableSheet(
           initialChildSize: 0.95,
           minChildSize: 0.60,
           maxChildSize: 0.95,
@@ -680,7 +679,7 @@ class PublishingMediaContainer extends HookWidget {
           children: [
             if ((mention.value?.length ?? 0) > 1) ...[
               SizedBox(
-                height: 20.h,
+                height: isDesktopPlatform ? 180 : 20.h,
                 child: ScrollShadow(
                   color: Theme.of(context).scaffoldBackgroundColor,
                   child: mention.value![0] == '@'
@@ -702,8 +701,8 @@ class PublishingMediaContainer extends HookWidget {
               children: [
                 IconButton(
                   onPressed: () {
-                    showAppModalSheet(
-                      context: context,
+                    showAdaptiveModal(
+                      context,
                       builder: (_) {
                         return MediaSelector(
                           onSuccess: (urls) {
@@ -722,8 +721,9 @@ class PublishingMediaContainer extends HookWidget {
                 ),
                 IconButton(
                   onPressed: () {
-                    showAppModalSheet(
-                      context: context,
+                    showAdaptiveModal(
+                      context,
+                      dialogHeight: 620,
                       builder: (_) {
                         return GiphyView(
                           onGifSelected: (p0) {

@@ -7771,6 +7771,99 @@ class Translations implements BaseTranslations<AppLocale, Translations> {
 
 	/// en: '{{count}} of {{total}} connected'
 	String rsConnectedCount({required Object count, required Object total}) => '${count} of ${total} connected';
+
+	/// en: 'Account storage could not be opened. Your accounts have not been changed.'
+	String get accountStorageUnavailable => 'Account storage could not be opened. Your accounts have not been changed.';
+
+	/// en: 'Unlock or start your system keyring, then try again.'
+	String get accountStorageLinuxHelp => 'Unlock or start your system keyring, then try again.';
+
+	/// en: 'Account changes could not be saved. Restart the app before trying again.'
+	String get accountStorageSaveFailed => 'Account changes could not be saved. Restart the app before trying again.';
+
+	/// en: 'Your accounts need attention'
+	String get accountStorageRecoveryTitle => 'Your accounts need attention';
+
+	/// en: 'The saved account data could not be read. Nothing was deleted.'
+	String get accountStorageRecoveryCorrupt => 'The saved account data could not be read. Nothing was deleted.';
+
+	/// en: 'Account data was changed by another version or process. Choose which copy to keep.'
+	String get accountStorageRecoveryLegacy => 'Account data was changed by another version or process. Choose which copy to keep.';
+
+	/// en: 'Restore previous saved accounts'
+	String get accountStorageRestoreBackup => 'Restore previous saved accounts';
+
+	/// en: 'Keep saved accounts'
+	String get accountStorageKeepSaved => 'Keep saved accounts';
+
+	/// en: 'Use the other account data'
+	String get accountStorageKeepLegacy => 'Use the other account data';
+
+	/// en: 'No valid previous backup is available.'
+	String get accountStorageBackupMissing => 'No valid previous backup is available.';
+
+	/// en: 'Recovery could not be completed. Your account data was not changed.'
+	String get accountStorageRecoveryFailed => 'Recovery could not be completed. Your account data was not changed.';
+
+	/// en: 'Select a conversation'
+	String get selectConversation => 'Select a conversation';
+
+	/// en: 'Select something to open it here'
+	String get selectContentToView => 'Select something to open it here';
+
+	/// en: 'Play'
+	String get desktopPlay => 'Play';
+
+	/// en: 'Pause'
+	String get desktopPause => 'Pause';
+
+	/// en: 'Resize panes'
+	String get desktopResizePanes => 'Resize panes';
+
+	/// en: 'Desktop density'
+	String get desktopDensity => 'Desktop density';
+
+	/// en: 'Comfortable'
+	String get desktopDensityComfortable => 'Comfortable';
+
+	/// en: 'Compact'
+	String get desktopDensityCompact => 'Compact';
+
+	/// en: 'Know people'
+	String get desktopKnowPeople => 'Know people';
+
+	/// en: 'Network interface'
+	String get desktopNetworkInterface => 'Network interface';
+
+	/// en: 'Available'
+	String get desktopInterfaceAvailable => 'Available';
+
+	/// en: 'Relay connections'
+	String get desktopRelayConnections => 'Relay connections';
+
+	/// en: 'Connection details'
+	String get desktopConnectionDetails => 'Connection details';
+
+	/// en: 'Interface availability does not guarantee internet access. Relay status shows whether each socket is open.'
+	String get desktopConnectionExplanation => 'Interface availability does not guarantee internet access. Relay status shows whether each socket is open.';
+
+	/// en: 'Socket open'
+	String get desktopSocketOpen => 'Socket open';
+
+	/// en: 'Socket not open'
+	String get desktopSocketClosed => 'Socket not open';
+
+	/// en: 'Interactive signing is unavailable on this device. You can open the page in your browser.'
+	String get desktopSmartWidgetUnavailable => 'Interactive signing is unavailable on this device. You can open the page in your browser.';
+
+	/// en: 'Playback is unavailable in the app on this device.'
+	String get desktopPlaybackUnavailable => 'Playback is unavailable in the app on this device.';
+
+	/// en: 'Google sign-in is unavailable on Linux. Choose another sign-in method.'
+	String get desktopGoogleSignInUnavailable => 'Google sign-in is unavailable on Linux. Choose another sign-in method.';
+
+	/// en: 'Camera capture is unavailable on this device. Choose a file instead.'
+	String get desktopCameraUnavailable => 'Camera capture is unavailable on this device. Choose a file instead.';
 }
 
 /// The flat map containing all translations for locale <en>.
@@ -10397,6 +10490,37 @@ extension on Translations {
 			'rsNoMatch' => 'No relay matches your search',
 			'rsUnreachable' => 'This relay can\'t be reached',
 			'rsConnectedCount' => ({required Object count, required Object total}) => '${count} of ${total} connected',
+			'accountStorageUnavailable' => 'Account storage could not be opened. Your accounts have not been changed.',
+			'accountStorageLinuxHelp' => 'Unlock or start your system keyring, then try again.',
+			'accountStorageSaveFailed' => 'Account changes could not be saved. Restart the app before trying again.',
+			'accountStorageRecoveryTitle' => 'Your accounts need attention',
+			'accountStorageRecoveryCorrupt' => 'The saved account data could not be read. Nothing was deleted.',
+			'accountStorageRecoveryLegacy' => 'Account data was changed by another version or process. Choose which copy to keep.',
+			'accountStorageRestoreBackup' => 'Restore previous saved accounts',
+			'accountStorageKeepSaved' => 'Keep saved accounts',
+			'accountStorageKeepLegacy' => 'Use the other account data',
+			'accountStorageBackupMissing' => 'No valid previous backup is available.',
+			'accountStorageRecoveryFailed' => 'Recovery could not be completed. Your account data was not changed.',
+			'selectConversation' => 'Select a conversation',
+			'selectContentToView' => 'Select something to open it here',
+			'desktopPlay' => 'Play',
+			'desktopPause' => 'Pause',
+			'desktopResizePanes' => 'Resize panes',
+			'desktopDensity' => 'Desktop density',
+			'desktopDensityComfortable' => 'Comfortable',
+			'desktopDensityCompact' => 'Compact',
+			'desktopKnowPeople' => 'Know people',
+			'desktopNetworkInterface' => 'Network interface',
+			'desktopInterfaceAvailable' => 'Available',
+			'desktopRelayConnections' => 'Relay connections',
+			'desktopConnectionDetails' => 'Connection details',
+			'desktopConnectionExplanation' => 'Interface availability does not guarantee internet access. Relay status shows whether each socket is open.',
+			'desktopSocketOpen' => 'Socket open',
+			'desktopSocketClosed' => 'Socket not open',
+			'desktopSmartWidgetUnavailable' => 'Interactive signing is unavailable on this device. You can open the page in your browser.',
+			'desktopPlaybackUnavailable' => 'Playback is unavailable in the app on this device.',
+			'desktopGoogleSignInUnavailable' => 'Google sign-in is unavailable on Linux. Choose another sign-in method.',
+			'desktopCameraUnavailable' => 'Camera capture is unavailable on this device. Choose a file instead.',
 			_ => null,
 		};
 	}

@@ -30,7 +30,6 @@ import '../../../wallet_view/widgets/user_to_zap_view.dart';
 import '../../../widgets/buttons_containers_widgets.dart';
 import '../../../widgets/custom_icon_buttons.dart';
 import '../../../widgets/fluid_blur_container.dart';
-import '../../../widgets/fluid_sheet.dart';
 import '../../../widgets/modal_sheet_container.dart';
 import '../../../widgets/smart_widget_selection.dart';
 import '../../second_reader/second_reader_screen.dart';
@@ -213,7 +212,7 @@ class _HeadingPickerState extends State<_HeadingPicker> {
               ? IconButton.styleFrom(
                   backgroundColor: theme.primaryColor,
                   foregroundColor: Colors.white,
-                )
+                ).copyWith(overlayColor: desktopNoHoverOverlay(Colors.white))
               : null,
         );
 
@@ -496,8 +495,8 @@ class ArticlePremiumEditorState extends State<ArticlePremiumEditor> {
   }
 
   Future<void> _insertImage() async {
-    await showAppModalSheet<void>(
-      context: context,
+    await showAdaptiveModal<void>(
+      context,
       backgroundColor: Theme.of(context).scaffoldBackgroundColor,
       builder: (_) => ImageSelector(
         onTap: (link, {imeta}) {
@@ -519,8 +518,9 @@ class ArticlePremiumEditorState extends State<ArticlePremiumEditor> {
   }
 
   Future<void> _insertSmartWidget() async {
-    await showAppModalSheet<void>(
-      context: context,
+    await showAdaptiveModal<void>(
+      context,
+      dialogHeight: 620,
       backgroundColor: Theme.of(context).scaffoldBackgroundColor,
       builder: (sheetContext) => SmartWidgetSelection(
         onWidgetAdded: (sw) {
@@ -537,8 +537,9 @@ class ArticlePremiumEditorState extends State<ArticlePremiumEditor> {
   /// and name. It serialises back to the NIP-27 form the note composer writes
   /// and the reader resolves.
   Future<void> _insertMention() async {
-    await showAppModalSheet<void>(
-      context: context,
+    await showAdaptiveModal<void>(
+      context,
+      dialogHeight: 560,
       backgroundColor: Theme.of(context).scaffoldBackgroundColor,
       builder: (sheetContext) => UserToZap(
         onUserSelected: (user) {
@@ -986,8 +987,8 @@ Future<String?> showMathEquationSheet(
   BuildContext context, {
   String? initial,
 }) =>
-    showAppModalSheet<String>(
-      context: context,
+    showAdaptiveModal<String>(
+      context,
       backgroundColor: kTransparent,
       builder: (_) => _MathEquationSheet(initial: initial),
     );
@@ -1157,8 +1158,8 @@ Future<String?> showTableSheet(
   BuildContext context, {
   String? initial,
 }) =>
-    showAppModalSheet<String>(
-      context: context,
+    showAdaptiveModal<String>(
+      context,
       backgroundColor: kTransparent,
       builder: (_) => _TableSheet(initial: initial),
     );
@@ -1343,7 +1344,7 @@ class _TableSheetState extends State<_TableSheet> {
                                           right: kDefaultPadding / 2,
                                         ),
                                         child: SizedBox(
-                                          width: 30.w,
+                                          width: isDesktopPlatform ? 180 : 30.w,
                                           child: TextField(
                                             controller: _rows[r][c],
                                             style: theme.textTheme.bodyMedium

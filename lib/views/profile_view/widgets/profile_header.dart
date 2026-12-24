@@ -9,6 +9,7 @@ import 'package:numeral/numeral.dart';
 
 import '../../../logic/creator_subscriptions_cubit/creator_subscriptions_cubit.dart';
 import '../../../logic/profile_cubit/profile_cubit.dart';
+import '../../../routes/navigator.dart';
 import '../../../utils/bot_toast_util.dart';
 import '../../../utils/utils.dart';
 import '../../creator_subscribe_view/creator_subscribe_view.dart';
@@ -17,7 +18,6 @@ import '../../main_view/widgets/profile_share_view.dart';
 import '../../widgets/app_icon.dart';
 import '../../widgets/buttons_containers_widgets.dart';
 import '../../widgets/custom_icon_buttons.dart';
-import '../../widgets/fluid_sheet.dart';
 import '../../widgets/metadata_emoji_text.dart';
 import '../../widgets/subscription_badge_view.dart';
 import 'profile_connections_view.dart';
@@ -123,8 +123,9 @@ class ProfileHeader extends StatelessWidget {
       builder: (context, state) {
         return GestureDetector(
           onTap: () {
-            showAppModalSheet(
-              context: context,
+            showAdaptiveModal(
+              context,
+              dialogHeight: 620,
               builder: (_) {
                 return BlocProvider.value(
                   value: context.read<ProfileCubit>(),
@@ -250,7 +251,7 @@ class ProfileHeader extends StatelessWidget {
             const SizedBox(width: kDefaultPadding / 4),
             CustomIconButton(
               onClicked: () {
-                Navigator.push(
+                YNavigator.push(
                   context,
                   createViewFromBottom(
                     ProfileShareView(
@@ -303,7 +304,7 @@ class _CreatorSubscribeButton extends StatelessWidget {
 
               if (isSubscribed) {
                 return OutlinedButton.icon(
-                  onPressed: () => Navigator.push(
+                  onPressed: () => YNavigator.push(
                     context,
                     CupertinoPageRoute(
                       builder: (_) => const CreatorsSubscriptionsView(),

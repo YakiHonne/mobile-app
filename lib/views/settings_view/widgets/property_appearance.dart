@@ -7,6 +7,7 @@ import 'package:lucide_icons_flutter/lucide_icons.dart';
 import '../../../logic/theme_cubit/theme_cubit.dart';
 import '../../../utils/theme/glass_settings.dart';
 import '../../../utils/utils.dart';
+import '../../main_view/desktop/desktop_density.dart';
 import '../../widgets/app_icon.dart';
 import '../../widgets/fluid_scaffold.dart';
 import '../../widgets/fluid_switch.dart';
@@ -53,6 +54,11 @@ class PropertyAppearance extends HookWidget {
             height: kDefaultPadding,
           ),
           const AppPrimaryColorBox(),
+          if (isDesktopPlatform &&
+              DesktopDensityScope.maybeOf(context) != null) ...[
+            const SizedBox(height: kDefaultPadding),
+            const _DesktopDensitySetting(),
+          ],
           const SizedBox(
             height: kDefaultPadding,
           ),
@@ -165,6 +171,49 @@ class PropertyAppearance extends HookWidget {
   }
 }
 
+class _DesktopDensitySetting extends StatelessWidget {
+  const _DesktopDensitySetting();
+
+  @override
+  Widget build(BuildContext context) {
+    final controller = DesktopDensityScope.maybeOf(context)!;
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Text(context.t.desktopDensity,
+            style: Theme.of(context).textTheme.titleMedium),
+        const SizedBox(height: kDefaultPadding / 2),
+        LayoutBuilder(
+          builder: (context, constraints) {
+            final scale =
+                MediaQuery.textScalerOf(context).scale(1).clamp(1.0, 2.0);
+            final columns =
+                (constraints.maxWidth / (140 * scale)).floor().clamp(1, 2);
+            return GridView.count(
+              crossAxisCount: columns,
+              crossAxisSpacing: kDefaultPadding / 8,
+              mainAxisSpacing: kDefaultPadding / 8,
+              mainAxisExtent: 45 * scale,
+              shrinkWrap: true,
+              primary: false,
+              children: [
+                for (final density in DesktopDensity.values)
+                  _AppearanceChoiceCard(
+                    label: density == DesktopDensity.comfortable
+                        ? context.t.desktopDensityComfortable
+                        : context.t.desktopDensityCompact,
+                    selected: controller.value == density,
+                    onTap: () => controller.select(density),
+                  ),
+              ],
+            );
+          },
+        ),
+      ],
+    );
+  }
+}
+
 class GlassQualityBox extends StatelessWidget {
   const GlassQualityBox({super.key});
 
@@ -194,62 +243,41 @@ class GlassQualityBox extends StatelessWidget {
               context: context,
               removeBottom: true,
               removeTop: true,
-              child: GridView.builder(
-                gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
-                  crossAxisCount: 3,
-                  crossAxisSpacing: kDefaultPadding / 8,
-                  mainAxisSpacing: kDefaultPadding / 8,
-                  mainAxisExtent: 45,
-                ),
-                shrinkWrap: true,
-                primary: false,
-                itemBuilder: (context, index) {
-                  final quality = _qualities[index];
+              child: LayoutBuilder(
+                builder: (context, constraints) {
+                  final scale =
+                      MediaQuery.textScalerOf(context).scale(1).clamp(1.0, 2.0);
+                  final columns = isDesktopPlatform
+                      ? (constraints.maxWidth / (140 * scale))
+                          .floor()
+                          .clamp(1, 3)
+                      : 3;
+                  return GridView.builder(
+                    gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
+                      crossAxisCount: columns,
+                      crossAxisSpacing: kDefaultPadding / 8,
+                      mainAxisSpacing: kDefaultPadding / 8,
+                      mainAxisExtent: isDesktopPlatform ? 45 * scale : 45,
+                    ),
+                    shrinkWrap: true,
+                    primary: false,
+                    itemBuilder: (context, index) {
+                      final quality = _qualities[index];
 
-                  return _qualityItem(
-                    context,
-                    quality,
-                    state.glassQuality == quality,
+                      return _AppearanceChoiceCard(
+                        label: _label(context, quality),
+                        selected: state.glassQuality == quality,
+                        onTap: () => themeCubit.setGlassQuality(quality),
+                      );
+                    },
+                    itemCount: _qualities.length,
                   );
                 },
-                itemCount: _qualities.length,
               ),
             )
           ],
         );
       },
-    );
-  }
-
-  Widget _qualityItem(
-    BuildContext context,
-    GlassQuality quality,
-    bool isSelected,
-  ) {
-    return GestureDetector(
-      onTap: () => themeCubit.setGlassQuality(quality),
-      behavior: HitTestBehavior.translucent,
-      child: AnimatedContainer(
-        duration: const Duration(milliseconds: 200),
-        decoration: BoxDecoration(
-          borderRadius: BorderRadius.circular(kDefaultPadding / 2),
-          color: Theme.of(context).cardColor,
-          border: isSelected
-              ? Border.all(color: Theme.of(context).primaryColor)
-              : Border.all(
-                  color: Theme.of(context).dividerColor,
-                  width: 0.5,
-                ),
-        ),
-        alignment: Alignment.center,
-        child: Text(
-          _label(context, quality),
-          style: Theme.of(context).textTheme.labelLarge!.copyWith(
-                fontWeight: FontWeight.w700,
-                color: isSelected ? Theme.of(context).primaryColor : null,
-              ),
-        ),
-      ),
     );
   }
 
@@ -262,6 +290,50 @@ class GlassQualityBox extends StatelessWidget {
       case GlassQuality.minimal:
         return context.t.glassQualityMinimal;
     }
+  }
+}
+
+class _AppearanceChoiceCard extends StatelessWidget {
+  const _AppearanceChoiceCard({
+    required this.label,
+    required this.selected,
+    required this.onTap,
+  });
+
+  final String label;
+  final bool selected;
+  final VoidCallback onTap;
+
+  @override
+  Widget build(BuildContext context) {
+    return GestureDetector(
+      onTap: onTap,
+      behavior: HitTestBehavior.translucent,
+      child: AnimatedContainer(
+        duration: const Duration(milliseconds: 200),
+        decoration: BoxDecoration(
+          borderRadius: BorderRadius.circular(kDefaultPadding / 2),
+          color: Theme.of(context).cardColor,
+          border: selected
+              ? Border.all(color: Theme.of(context).primaryColor)
+              : Border.all(
+                  color: Theme.of(context).dividerColor,
+                  width: 0.5,
+                ),
+        ),
+        alignment: Alignment.center,
+        child: Text(
+          label,
+          textAlign: isDesktopPlatform ? TextAlign.center : null,
+          maxLines: isDesktopPlatform ? 2 : null,
+          overflow: isDesktopPlatform ? TextOverflow.ellipsis : null,
+          style: Theme.of(context).textTheme.labelLarge!.copyWith(
+                fontWeight: FontWeight.w700,
+                color: selected ? Theme.of(context).primaryColor : null,
+              ),
+        ),
+      ),
+    );
   }
 }
 
@@ -287,24 +359,35 @@ class AppThemeModeBox extends StatelessWidget {
               context: context,
               removeBottom: true,
               removeTop: true,
-              child: GridView.builder(
-                gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
-                  crossAxisCount: 2,
-                  crossAxisSpacing: kDefaultPadding / 8,
-                  mainAxisSpacing: kDefaultPadding / 8,
-                  mainAxisExtent: 55,
-                ),
-                shrinkWrap: true,
-                primary: false,
-                itemBuilder: (context, index) {
-                  final mode = modes[index];
-                  final isSelected = state.mode == mode;
-                  final isDark = themeCubit.checkThemeDarkness(mode);
+              child: LayoutBuilder(
+                builder: (context, constraints) {
+                  final scale =
+                      MediaQuery.textScalerOf(context).scale(1).clamp(1.0, 2.0);
+                  final columns = isDesktopPlatform
+                      ? (constraints.maxWidth / (140 * scale))
+                          .floor()
+                          .clamp(1, 2)
+                      : 2;
+                  return GridView.builder(
+                    gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
+                      crossAxisCount: columns,
+                      crossAxisSpacing: kDefaultPadding / 8,
+                      mainAxisSpacing: kDefaultPadding / 8,
+                      mainAxisExtent: isDesktopPlatform ? 55 * scale : 55,
+                    ),
+                    shrinkWrap: true,
+                    primary: false,
+                    itemBuilder: (context, index) {
+                      final mode = modes[index];
+                      final isSelected = state.mode == mode;
+                      final isDark = themeCubit.checkThemeDarkness(mode);
 
-                  return _modeItem(
-                      mode, state.primaryColor, isSelected, context, isDark);
+                      return _modeItem(mode, state.primaryColor, isSelected,
+                          context, isDark);
+                    },
+                    itemCount: modes.length,
+                  );
                 },
-                itemCount: modes.length,
               ),
             )
           ],
@@ -347,7 +430,7 @@ class AppThemeModeBox extends StatelessWidget {
               mainAxisAlignment: MainAxisAlignment.center,
               children: [
                 SvgPicture.asset(
-                  LogosIcons.logoMarkWhite,
+                  LogosIcons.logoMark,
                   width: 25,
                   height: 25,
                   colorFilter: ColorFilter.mode(

@@ -8,7 +8,6 @@ import '../../../models/relay_review.dart';
 import '../../../utils/utils.dart';
 import '../../widgets/dotted_container.dart';
 import '../../widgets/empty_list.dart';
-import '../../widgets/fluid_sheet.dart';
 import '../../widgets/modal_sheet_container.dart';
 import 'relay_review_bottom_sheet.dart';
 import 'relay_review_card.dart';
@@ -26,7 +25,7 @@ class RelayReviewListBottomSheet extends StatelessWidget {
       padding: EdgeInsets.only(
         bottom: MediaQuery.of(context).viewInsets.bottom,
       ),
-      child: DraggableScrollableSheet(
+      child: AdaptiveDraggableSheet(
         initialChildSize: 0.8,
         minChildSize: 0.5,
         maxChildSize: 0.9,
@@ -83,8 +82,9 @@ class RelayReviewListBottomSheet extends StatelessWidget {
                 width: double.infinity,
                 child: TextButton(
                   onPressed: () {
-                    showAppModalSheet(
-                      context: context,
+                    showAdaptiveModal(
+                      context,
+                      dialogHeight: 620,
                       builder: (_) => BlocProvider.value(
                         value: context.read<RelayFeedCubit>(),
                         child: const RelayReviewBottomSheet(),

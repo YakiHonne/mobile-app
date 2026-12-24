@@ -23,7 +23,6 @@ import '../../widgets/data_providers.dart';
 import '../../widgets/flash_tags_row.dart';
 import '../../widgets/fluid_pull_down_button.dart';
 import '../../widgets/fluid_scaffold.dart';
-import '../../widgets/fluid_sheet.dart' show showAppModalSheet;
 import '../../widgets/profile_picture.dart';
 import '../../widgets/response_snackbar.dart';
 import 'un_flashnews_add_note.dart';
@@ -167,6 +166,12 @@ class UnFlashNewsDetails extends HookWidget {
             );
           }
 
+          if (isDesktopPlatform) {
+            return DesktopPaneGridBuilder(
+              builder: (context, columns) =>
+                  _itemsGrid(filteredUncensoredNotes, state, columns: columns),
+            );
+          }
           if (isMobile) {
             return _itemsList(filteredUncensoredNotes, state);
           } else {
@@ -178,10 +183,11 @@ class UnFlashNewsDetails extends HookWidget {
   }
 
   MasonryGridView _itemsGrid(List<UncensoredNote> filteredUncensoredNotes,
-      UnFlashNewsDetailsState state) {
+      UnFlashNewsDetailsState state,
+      {int columns = 2}) {
     return MasonryGridView.builder(
-      gridDelegate: const SliverSimpleGridDelegateWithFixedCrossAxisCount(
-        crossAxisCount: 2,
+      gridDelegate: SliverSimpleGridDelegateWithFixedCrossAxisCount(
+        crossAxisCount: columns,
       ),
       mainAxisSpacing: kDefaultPadding / 2,
       crossAxisSpacing: kDefaultPadding / 2,
@@ -234,7 +240,8 @@ class UnFlashNewsDetails extends HookWidget {
           Theme.of(context).scaffoldBackgroundColor.withValues(alpha: 1),
       toolbarHeight: 45,
       titleSpacing: 0,
-      actions: const [SizedBox.shrink()],      title: SizedBox(
+      actions: const [SizedBox.shrink()],
+      title: SizedBox(
         width: double.infinity,
         child: ButtonsTabBar(
           splashColor: kTransparent,
@@ -424,8 +431,10 @@ class UnFlashNewsDetails extends HookWidget {
                   alignment: Alignment.centerRight,
                   child: TextButton.icon(
                     onPressed: () {
-                      showAppModalSheet(
-                        context: context,                        builder: (_) {
+                      showAdaptiveModal(
+                        context,
+                        dialogHeight: 620,
+                        builder: (_) {
                           return BlocProvider.value(
                             value: context.read<UnFlashNewsDetailsCubit>(),
                             child: UnFlashNewsAddNote(
@@ -441,7 +450,8 @@ class UnFlashNewsDetails extends HookWidget {
                               },
                             ),
                           );
-                        },                      );
+                        },
+                      );
                     },
                     icon: Icon(
                       LucideIcons.plus,
@@ -553,15 +563,18 @@ class UnFlashNewsDetails extends HookWidget {
             PullDownMenuItem(
               title: context.t.bookmark.capitalizeFirst(),
               onTap: () {
-                showAppModalSheet(
-                  context: context,                  builder: (_) {
+                showAdaptiveModal(
+                  context,
+                  builder: (_) {
                     return AddBookmarkView(
                       kind: EventKind.TEXT_NOTE,
                       identifier: unFlashNews.flashNews.id,
                       eventPubkey: unFlashNews.flashNews.pubkey,
                       model: unFlashNews.flashNews,
                     );
-                  },                );
+                  },
+                  dialogHeight: 560,
+                );
               },
               itemTheme: PullDownMenuItemTheme(
                 textStyle: textStyle,
@@ -622,8 +635,9 @@ class UnFlashNewsDetails extends HookWidget {
       isSealed: sealedNotHelpful.isNotEmpty,
       sealDisable: isSealed,
       onLike: () {
-        showAppModalSheet(
-          context: context,          builder: (_) {
+        showAdaptiveModal(
+          context,
+          builder: (_) {
             return UnFlashNewsAddRating(
               isUpvote: true,
               uncensoredNoteId: note.id,
@@ -632,11 +646,14 @@ class UnFlashNewsDetails extends HookWidget {
                 Navigator.pop(context);
               },
             );
-          },        );
+          },
+          backgroundColor: Theme.of(context).scaffoldBackgroundColor,
+        );
       },
       onDislike: () {
-        showAppModalSheet(
-          context: context,          builder: (_) {
+        showAdaptiveModal(
+          context,
+          builder: (_) {
             return UnFlashNewsAddRating(
               isUpvote: false,
               uncensoredNoteId: note.id,
@@ -645,7 +662,9 @@ class UnFlashNewsDetails extends HookWidget {
                 Navigator.pop(context);
               },
             );
-          },        );
+          },
+          backgroundColor: Theme.of(context).scaffoldBackgroundColor,
+        );
       },
       onDelete: (ratingNoteId) {
         showCupertinoDeletionDialogue(

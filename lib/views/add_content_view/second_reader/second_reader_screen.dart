@@ -4,7 +4,6 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import '../../../logic/second_reader_cubit/second_reader_cubit.dart';
 import '../../../utils/utils.dart';
 import '../../subscription_view/pricing/subscription_gate.dart';
-import '../../widgets/fluid_sheet.dart';
 import '../../widgets/modal_sheet_container.dart';
 import 'widgets/active_view.dart';
 import 'widgets/picker_view.dart';
@@ -28,8 +27,9 @@ Future<void> showSecondReader(
     return Future<void>.value();
   }
 
-  return showAppModalSheet<void>(
-    context: context,
+  return showAdaptiveModal<void>(
+    context,
+    dialogHeight: 620,
     backgroundColor: Colors.transparent,
     builder: (_) =>
         _SecondReaderSheet(content: content, onFixWithAi: onFixWithAi),

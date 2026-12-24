@@ -15,7 +15,6 @@ import '../../wallet_view/widgets/wallet_options_view.dart';
 import '../../widgets/app_icon.dart';
 import '../../widgets/custom_icon_buttons.dart';
 import '../../widgets/dotted_container.dart';
-import '../../widgets/fluid_sheet.dart';
 import '../../widgets/identity_field.dart';
 import '../../widgets/modal_sheet_container.dart';
 import '../../widgets/modal_with_blur.dart';
@@ -141,8 +140,8 @@ void showYakiNip05Sheet({
 
   final cubit = context.read<ProfileSettingsCubit>();
 
-  showAppModalSheet(
-    context: context,
+  showAdaptiveModal(
+    context,
     backgroundColor: kTransparent,
     builder: (_) => BlocProvider.value(
       value: cubit,
@@ -541,8 +540,8 @@ void showWalletAddressSheet({
 }) {
   final addresses = context.read<ProfileSettingsCubit>().walletAddresses;
 
-  showAppModalSheet(
-    context: context,
+  showAdaptiveModal(
+    context,
     backgroundColor: kTransparent,
     builder: (_) => _WalletAddressSheet(addresses: addresses, lud16: lud16),
   );

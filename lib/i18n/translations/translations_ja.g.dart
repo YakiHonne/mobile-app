@@ -2616,6 +2616,37 @@ class TranslationsJa extends Translations {
 	@override String get rsNoMatch => '検索に一致するリレーはありません';
 	@override String get rsUnreachable => 'このリレーに接続できません';
 	@override String rsConnectedCount({required Object total, required Object count}) => '${total}件中${count}件接続済み';
+	@override String get accountStorageUnavailable => 'アカウントの保存領域を開けませんでした。アカウントは変更されていません。';
+	@override String get accountStorageLinuxHelp => 'システムのキーリングを解除または起動してから再試行してください。';
+	@override String get accountStorageSaveFailed => 'アカウントの変更を保存できませんでした。アプリを再起動してから再試行してください。';
+	@override String get accountStorageRecoveryTitle => 'アカウントの確認が必要です';
+	@override String get accountStorageRecoveryCorrupt => '保存されたアカウントデータを読み取れませんでした。何も削除されていません。';
+	@override String get accountStorageRecoveryLegacy => '別のバージョンまたはプロセスがアカウントデータを変更しました。保持するコピーを選択してください。';
+	@override String get accountStorageRestoreBackup => '以前に保存したアカウントを復元';
+	@override String get accountStorageKeepSaved => '保存済みのアカウントを保持';
+	@override String get accountStorageKeepLegacy => 'もう一方のアカウントデータを使用';
+	@override String get accountStorageBackupMissing => '有効な以前のバックアップがありません。';
+	@override String get accountStorageRecoveryFailed => '復元を完了できませんでした。アカウントデータは変更されていません。';
+	@override String get selectConversation => 'Select a conversation';
+	@override String get selectContentToView => 'Select something to open it here';
+	@override String get desktopPlay => '再生';
+	@override String get desktopPause => '一時停止';
+	@override String get desktopResizePanes => 'ペインのサイズを変更';
+	@override String get desktopDensity => 'デスクトップの表示密度';
+	@override String get desktopDensityComfortable => '標準';
+	@override String get desktopDensityCompact => 'コンパクト';
+	@override String get desktopKnowPeople => 'ユーザーを見つける';
+	@override String get desktopNetworkInterface => 'ネットワークインターフェース';
+	@override String get desktopInterfaceAvailable => '利用可能';
+	@override String get desktopRelayConnections => 'リレー接続';
+	@override String get desktopConnectionDetails => '接続の詳細';
+	@override String get desktopConnectionExplanation => 'ネットワークインターフェースが利用可能でも、インターネットに接続できるとは限りません。各リレーのソケットの状態を表示します。';
+	@override String get desktopSocketOpen => 'ソケットは接続中';
+	@override String get desktopSocketClosed => 'ソケットは未接続';
+	@override String get desktopSmartWidgetUnavailable => 'このデバイスでは対話型署名を利用できません。ページはブラウザーで開けます。';
+	@override String get desktopPlaybackUnavailable => 'このデバイスではアプリ内再生を利用できません。';
+	@override String get desktopGoogleSignInUnavailable => 'Linux では Google ログインを利用できません。別の方法を選んでください。';
+	@override String get desktopCameraUnavailable => 'このデバイスではカメラ撮影を利用できません。代わりにファイルを選択してください。';
 }
 
 /// The flat map containing all translations for locale <ja>.
@@ -5242,6 +5273,37 @@ extension on TranslationsJa {
 			'rsNoMatch' => '検索に一致するリレーはありません',
 			'rsUnreachable' => 'このリレーに接続できません',
 			'rsConnectedCount' => ({required Object total, required Object count}) => '${total}件中${count}件接続済み',
+			'accountStorageUnavailable' => 'アカウントの保存領域を開けませんでした。アカウントは変更されていません。',
+			'accountStorageLinuxHelp' => 'システムのキーリングを解除または起動してから再試行してください。',
+			'accountStorageSaveFailed' => 'アカウントの変更を保存できませんでした。アプリを再起動してから再試行してください。',
+			'accountStorageRecoveryTitle' => 'アカウントの確認が必要です',
+			'accountStorageRecoveryCorrupt' => '保存されたアカウントデータを読み取れませんでした。何も削除されていません。',
+			'accountStorageRecoveryLegacy' => '別のバージョンまたはプロセスがアカウントデータを変更しました。保持するコピーを選択してください。',
+			'accountStorageRestoreBackup' => '以前に保存したアカウントを復元',
+			'accountStorageKeepSaved' => '保存済みのアカウントを保持',
+			'accountStorageKeepLegacy' => 'もう一方のアカウントデータを使用',
+			'accountStorageBackupMissing' => '有効な以前のバックアップがありません。',
+			'accountStorageRecoveryFailed' => '復元を完了できませんでした。アカウントデータは変更されていません。',
+			'selectConversation' => 'Select a conversation',
+			'selectContentToView' => 'Select something to open it here',
+			'desktopPlay' => '再生',
+			'desktopPause' => '一時停止',
+			'desktopResizePanes' => 'ペインのサイズを変更',
+			'desktopDensity' => 'デスクトップの表示密度',
+			'desktopDensityComfortable' => '標準',
+			'desktopDensityCompact' => 'コンパクト',
+			'desktopKnowPeople' => 'ユーザーを見つける',
+			'desktopNetworkInterface' => 'ネットワークインターフェース',
+			'desktopInterfaceAvailable' => '利用可能',
+			'desktopRelayConnections' => 'リレー接続',
+			'desktopConnectionDetails' => '接続の詳細',
+			'desktopConnectionExplanation' => 'ネットワークインターフェースが利用可能でも、インターネットに接続できるとは限りません。各リレーのソケットの状態を表示します。',
+			'desktopSocketOpen' => 'ソケットは接続中',
+			'desktopSocketClosed' => 'ソケットは未接続',
+			'desktopSmartWidgetUnavailable' => 'このデバイスでは対話型署名を利用できません。ページはブラウザーで開けます。',
+			'desktopPlaybackUnavailable' => 'このデバイスではアプリ内再生を利用できません。',
+			'desktopGoogleSignInUnavailable' => 'Linux では Google ログインを利用できません。別の方法を選んでください。',
+			'desktopCameraUnavailable' => 'このデバイスではカメラ撮影を利用できません。代わりにファイルを選択してください。',
 			_ => null,
 		};
 	}

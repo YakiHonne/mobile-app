@@ -12,6 +12,7 @@ import '../../../logic/horizontal_video_cubit/horizontal_video_cubit.dart';
 import '../../../logic/notes_events_cubit/notes_events_cubit.dart';
 import '../../../models/app_models/diverse_functions.dart';
 import '../../../models/video_model.dart';
+import '../../../routes/navigator.dart';
 import '../../../utils/utils.dart';
 import '../../wallet_view/send_zaps_view/send_zaps_view.dart';
 import '../app_icon.dart';
@@ -20,7 +21,6 @@ import '../content_stats.dart';
 import '../custom_app_bar.dart';
 import '../data_providers.dart';
 import '../fluid_blur_container.dart';
-import '../fluid_sheet.dart';
 import '../link_previewer.dart';
 import '../no_content_widgets.dart';
 import '../premium_mark.dart';
@@ -140,6 +140,7 @@ class HorizontalVideoView extends HookWidget {
                     removeBorders: true,
                     removePadding: true,
                     fallbackUrls: video.fallbackUrls,
+                    desktopVideo: video,
                   ),
                 ),
                 _videoData(context, state),
@@ -213,7 +214,7 @@ class HorizontalVideoView extends HookWidget {
           return HorizontalVideoContainer(
             video: video,
             onClicked: () {
-              Navigator.pushNamed(
+              YNavigator.pushNamed(
                 context,
                 HorizontalVideoView.routeName,
                 arguments: [
@@ -438,8 +439,8 @@ class HorizontalVideoView extends HookWidget {
       BuildContext context, HorizontalVideoState state) {
     return CustomizedIconButton(
       onClicked: () {
-        showAppModalSheet(
-          context: context,
+        showAdaptiveModal(
+          context,
           builder: (_) {
             return SendZapsView(
               metadata: state.author,

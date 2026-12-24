@@ -110,12 +110,19 @@ class PaidNoteProcess extends HookWidget {
       listener: (context, state) {
         if (state.verification == PaidNoteVerification.published) {
           final event = context.read<WriteNoteCubit>().toBeSubmittedEvent;
-          final rootCtx = YNavigator.navigatorKey.currentContext ??
-              nostrRepository.currentContext();
-
-          Navigator.pop(context);
-          if (!checkZap && Navigator.canPop(rootCtx)) {
-            Navigator.pop(rootCtx);
+          if (isDesktopPlatform) {
+            final navigator = Navigator.of(context);
+            navigator.pop();
+            if (!checkZap && navigator.canPop()) {
+              navigator.pop();
+            }
+          } else {
+            final rootCtx = YNavigator.navigatorKey.currentContext ??
+                nostrRepository.currentContext();
+            Navigator.pop(context);
+            if (!checkZap && Navigator.canPop(rootCtx)) {
+              Navigator.pop(rootCtx);
+            }
           }
 
           if (event != null) {
@@ -124,7 +131,7 @@ class PaidNoteProcess extends HookWidget {
         }
       },
       child: ModalSheetContainer(
-        child: DraggableScrollableSheet(
+        child: AdaptiveDraggableSheet(
           initialChildSize: 0.9,
           minChildSize: 0.40,
           maxChildSize: 0.9,
@@ -144,7 +151,11 @@ class PaidNoteProcess extends HookWidget {
                       Expanded(
                         child: Padding(
                           padding: EdgeInsets.symmetric(
-                            horizontal: isTablet ? 10.w : kDefaultPadding,
+                            horizontal: isDesktopPlatform
+                                ? kDefaultPadding
+                                : isTablet
+                                    ? 10.w
+                                    : kDefaultPadding,
                           ),
                           child: Center(
                             child: SingleChildScrollView(
@@ -274,7 +285,7 @@ class PaidNoteProcess extends HookWidget {
       children: [
         AppIcon(
           LucideIcons.circleAlert,
-          size: 18.w,
+          size: isDesktopPlatform ? kDefaultPadding : 18.w,
           color: kRed,
         ),
         const SizedBox(width: kDefaultPadding / 2),
@@ -298,38 +309,47 @@ class PaidNoteProcess extends HookWidget {
     WriteNoteState state,
   ) {
     final hasInvoice = wallets.isLnurlAvailable && wallets.lnurl.isNotEmpty;
-    final qrSide = 80.w;
+    final qrSide = isDesktopPlatform ? null : 80.w;
+    final qr = Container(
+      width: qrSide,
+      height: qrSide,
+      padding: const EdgeInsets.all(kDefaultPadding / 2),
+      decoration: BoxDecoration(
+        borderRadius: BorderRadius.circular(kDefaultPadding),
+        color: Colors.white,
+      ),
+      child: hasInvoice
+          ? QrImageView(
+              data: wallets.lnurl,
+              dataModuleStyle: const QrDataModuleStyle(
+                color: kBlack,
+                dataModuleShape: QrDataModuleShape.circle,
+              ),
+              eyeStyle: const QrEyeStyle(
+                eyeShape: QrEyeShape.circle,
+                color: kBlack,
+              ),
+            )
+          : Center(
+              child: SpinKitCircle(
+                color: Theme.of(context).primaryColorDark,
+                size: 42,
+              ),
+            ),
+    );
 
     return Column(
       mainAxisSize: MainAxisSize.min,
       children: [
-        Container(
-          width: qrSide,
-          height: qrSide,
-          padding: const EdgeInsets.all(kDefaultPadding / 2),
-          decoration: BoxDecoration(
-            borderRadius: BorderRadius.circular(kDefaultPadding),
-            color: Colors.white,
-          ),
-          child: hasInvoice
-              ? QrImageView(
-                  data: wallets.lnurl,
-                  dataModuleStyle: const QrDataModuleStyle(
-                    color: kBlack,
-                    dataModuleShape: QrDataModuleShape.circle,
-                  ),
-                  eyeStyle: const QrEyeStyle(
-                    eyeShape: QrEyeShape.circle,
-                    color: kBlack,
-                  ),
-                )
-              : Center(
-                  child: SpinKitCircle(
-                    color: Theme.of(context).primaryColorDark,
-                    size: 42,
-                  ),
-                ),
-        ),
+        if (isDesktopPlatform)
+          Center(
+            child: ConstrainedBox(
+              constraints: const BoxConstraints(maxWidth: 320),
+              child: AspectRatio(aspectRatio: 1, child: qr),
+            ),
+          )
+        else
+          qr,
         const SizedBox(height: kDefaultPadding),
         _statusRow(context, state),
       ],
@@ -540,7 +560,11 @@ class PaidNoteProcess extends HookWidget {
       child: Padding(
         padding: EdgeInsets.symmetric(
           vertical: kDefaultPadding / 2,
-          horizontal: isTablet ? 10.w : 0,
+          horizontal: isDesktopPlatform
+              ? kDefaultPadding / 2
+              : isTablet
+                  ? 10.w
+                  : 0,
         ),
         child: actions ?? const SizedBox.shrink(),
       ),
@@ -588,8 +612,6 @@ class PaidNoteProcess extends HookWidget {
         final hasInternalWallet = walletsCubit.state.hasSelectedWallet;
         final hasExternalWallet = _hasExternalWallet(walletsCubit.state);
 
-        // No in-app wallet and nothing to hand off to — stop the payment wait
-        // and fall back to the sheet's initial screen.
         if (!hasInternalWallet && !hasExternalWallet) {
           BotToastUtils.showError(
             context.t.paidNoteNoExternalWallet.capitalizeFirst(),
@@ -598,8 +620,6 @@ class PaidNoteProcess extends HookWidget {
           return;
         }
 
-        // Watch for settlement while the wallet pays — once it settles the
-        // note publishes itself.
         context.read<WriteNoteCubit>().verifyAndPublish();
 
         view.value = _SheetView.paying;
@@ -616,8 +636,6 @@ class PaidNoteProcess extends HookWidget {
           onFinished: (_) {},
           onSuccess: (_) {},
           onFailure: (message) {
-            // The payment couldn't be handed off (e.g. the external wallet is
-            // missing) — stop waiting and return to the initial screen.
             BotToastUtils.showError(message);
             if (context.mounted) {
               _goBack(context, view);

@@ -5,6 +5,7 @@ import 'package:responsive_framework/responsive_framework.dart';
 
 import '../../../logic/profile_cubit/profile_cubit.dart';
 import '../../../models/article_model.dart';
+import '../../../routes/navigator.dart';
 import '../../../utils/utils.dart';
 import '../../article_view/article_view.dart';
 import '../../widgets/article_container.dart';
@@ -44,6 +45,11 @@ class ProfileArticles extends StatelessWidget {
                 icon: FeatureIcons.selfArticles,
               ));
             } else {
+              if (isDesktopPlatform && !useSingleColumn) {
+                return DesktopPaneSliverGridBuilder(
+                    builder: (context, columns) =>
+                        _itemsGrid(state, columns: columns));
+              }
               if (isTablet && !useSingleColumn) {
                 return _itemsGrid(state);
               } else {
@@ -58,24 +64,26 @@ class ProfileArticles extends StatelessWidget {
 
   SliverList _itemsList(ProfileState state) {
     return SliverList.separated(
-      separatorBuilder: (context, index) => useFluidCards()
-          ? const SizedBox(height: kDefaultPadding / 2)
-          : const Divider(
-              height: kDefaultPadding * 1.5,
-              thickness: 0.5,
-            ),
+      separatorBuilder: (context, index) =>
+          (isDesktopPlatform || useFluidCards())
+              ? const SizedBox(height: kDefaultPadding / 2)
+              : const Divider(
+                  height: kDefaultPadding * 1.5,
+                  thickness: 0.5,
+                ),
       itemBuilder: (context, index) {
         final event = state.content[index];
         final article = Article.fromEvent(event);
 
         return FluidContentCard(
+          desktopContainer: true,
           child: ArticleContainer(
             isFollowing: false,
             article: article,
             highlightedTag: '',
             isBookmarked: state.bookmarks.contains(article.identifier),
             onClicked: () {
-              Navigator.pushNamed(
+              YNavigator.pushNamed(
                 context,
                 ArticleView.routeName,
                 arguments: article,
@@ -88,9 +96,9 @@ class ProfileArticles extends StatelessWidget {
     );
   }
 
-  SliverMasonryGrid _itemsGrid(ProfileState state) {
+  SliverMasonryGrid _itemsGrid(ProfileState state, {int columns = 2}) {
     return SliverMasonryGrid.count(
-      crossAxisCount: 2,
+      crossAxisCount: columns,
       crossAxisSpacing: kDefaultPadding / 2,
       mainAxisSpacing: kDefaultPadding / 2,
       itemBuilder: (context, index) {
@@ -98,13 +106,14 @@ class ProfileArticles extends StatelessWidget {
         final article = Article.fromEvent(event);
 
         return FluidContentCard(
+          desktopContainer: true,
           child: ArticleContainer(
             isFollowing: false,
             article: article,
             highlightedTag: '',
             isBookmarked: state.bookmarks.contains(article.identifier),
             onClicked: () {
-              Navigator.pushNamed(
+              YNavigator.pushNamed(
                 context,
                 ArticleView.routeName,
                 arguments: article,

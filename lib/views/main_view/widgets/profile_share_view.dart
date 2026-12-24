@@ -13,6 +13,7 @@ import 'package:responsive_framework/responsive_framework.dart';
 
 import '../../../common/common_regex.dart';
 import '../../../logic/main_cubit/main_cubit.dart';
+import '../../../routes/navigator.dart';
 import '../../../utils/bot_toast_util.dart';
 import '../../../utils/utils.dart';
 import '../../profile_view/profile_view.dart';
@@ -21,6 +22,21 @@ import '../../widgets/custom_icon_buttons.dart';
 import '../../widgets/data_providers.dart';
 import '../../widgets/fluid_scaffold.dart';
 import '../../widgets/profile_picture.dart';
+
+/// Keeps desktop profile QR codes square within the current pane.
+class DesktopProfileQrBounds extends StatelessWidget {
+  const DesktopProfileQrBounds({super.key, required this.child});
+
+  final Widget child;
+
+  @override
+  Widget build(BuildContext context) => Center(
+        child: ConstrainedBox(
+          constraints: const BoxConstraints(maxWidth: 320),
+          child: AspectRatio(aspectRatio: 1, child: child),
+        ),
+      );
+}
 
 class ProfileShareView extends HookWidget {
   final Metadata metadata;
@@ -36,8 +52,11 @@ class ProfileShareView extends HookWidget {
 
   @override
   Widget build(BuildContext context) {
-    final width =
-        ResponsiveBreakpoints.of(context).largerThan(MOBILE) ? 40.w : 60.w;
+    final width = isDesktopPlatform
+        ? 320.0
+        : ResponsiveBreakpoints.of(context).largerThan(MOBILE)
+            ? 40.w
+            : 60.w;
     final isPubkeyToggled = useState(true);
 
     return Container(
@@ -85,7 +104,12 @@ class ProfileShareView extends HookWidget {
             const SizedBox(
               height: kDefaultPadding * 1.5,
             ),
-            _qrCodeBox(width, context, isPubkeyToggled),
+            if (isDesktopPlatform)
+              DesktopProfileQrBounds(
+                child: _qrCodeBox(width, context, isPubkeyToggled),
+              )
+            else
+              _qrCodeBox(width, context, isPubkeyToggled),
             const SizedBox(
               height: kDefaultPadding,
             ),
@@ -395,8 +419,11 @@ class _ConnectedUserProfileShareViewState
 
   @override
   Widget build(BuildContext context) {
-    final width =
-        ResponsiveBreakpoints.of(context).largerThan(MOBILE) ? 50.w : 70.w;
+    final width = isDesktopPlatform
+        ? 320.0
+        : ResponsiveBreakpoints.of(context).largerThan(MOBILE)
+            ? 50.w
+            : 70.w;
 
     return Container(
       decoration: const BoxDecoration(
@@ -442,33 +469,34 @@ class _ConnectedUserProfileShareViewState
             const SizedBox(
               height: kDefaultPadding,
             ),
-            SizedBox(
-              width: double.infinity,
-              child: TextButton(
-                onPressed: () {
-                  if (isQRcodeShown) {
-                    controller?.resumeCamera();
-                  } else {
-                    controller?.pauseCamera();
-                  }
-                  setState(() {
-                    isQRcodeShown = !isQRcodeShown;
-                  });
-                },
-                style: TextButton.styleFrom(
-                  backgroundBuilder: (_, __, child) => child!,
-                  backgroundColor: kWhite,
-                ),
-                child: Text(
-                  isQRcodeShown
-                      ? context.t.scanQrCode.capitalizeFirst()
-                      : context.t.viewQrCode.capitalizeFirst(),
-                  style: Theme.of(context).textTheme.titleSmall!.copyWith(
-                        color: kBlack,
-                      ),
+            if (isMobilePlatform)
+              SizedBox(
+                width: double.infinity,
+                child: TextButton(
+                  onPressed: () {
+                    if (isQRcodeShown) {
+                      controller?.resumeCamera();
+                    } else {
+                      controller?.pauseCamera();
+                    }
+                    setState(() {
+                      isQRcodeShown = !isQRcodeShown;
+                    });
+                  },
+                  style: TextButton.styleFrom(
+                    backgroundBuilder: (_, __, child) => child!,
+                    backgroundColor: kWhite,
+                  ),
+                  child: Text(
+                    isQRcodeShown
+                        ? context.t.scanQrCode.capitalizeFirst()
+                        : context.t.viewQrCode.capitalizeFirst(),
+                    style: Theme.of(context).textTheme.titleSmall!.copyWith(
+                          color: kBlack,
+                        ),
+                  ),
                 ),
               ),
-            ),
           ],
         ),
       ),
@@ -500,19 +528,26 @@ class _ConnectedUserProfileShareViewState
                     borderRadius: BorderRadius.circular(
                       kDefaultPadding + 5,
                     ),
-                    child: QRView(
-                      key: qrKey,
-                      onQRViewCreated: (controller) => _onQRViewCreated(
-                        controller,
-                        context: context,
-                      ),
-                      overlay: QrScannerOverlayShape(
-                        borderRadius: kDefaultPadding,
-                        borderColor: kWhite,
-                        borderWidth: 5,
-                        cutOutSize: width,
-                      ),
-                    ),
+                    child: isMobilePlatform
+                        ? QRView(
+                            key: qrKey,
+                            onQRViewCreated: (controller) => _onQRViewCreated(
+                              controller,
+                              context: context,
+                            ),
+                            overlay: QrScannerOverlayShape(
+                              borderRadius: kDefaultPadding,
+                              borderColor: kWhite,
+                              borderWidth: 5,
+                              cutOutSize: width,
+                            ),
+                          )
+                        : const Center(
+                            child: Text(
+                              'QR scanning is unavailable on desktop. Enter or paste the code instead.',
+                              textAlign: TextAlign.center,
+                            ),
+                          ),
                   ),
                 ),
               ],
@@ -543,7 +578,7 @@ class _ConnectedUserProfileShareViewState
           if (context.mounted) {
             Navigator.pop(context);
 
-            Navigator.pushNamed(
+            YNavigator.pushNamed(
               context,
               ProfileView.routeName,
               arguments: [pubkey],
@@ -562,8 +597,11 @@ class CurrentUserQrCode extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final width =
-        ResponsiveBreakpoints.of(context).largerThan(MOBILE) ? 50.w : 70.w;
+    final width = isDesktopPlatform
+        ? 320.0
+        : ResponsiveBreakpoints.of(context).largerThan(MOBILE)
+            ? 50.w
+            : 70.w;
 
     return BlocBuilder<MainCubit, MainState>(
       builder: (context, state) {
@@ -623,7 +661,10 @@ class CurrentUserQrCode extends StatelessWidget {
             const SizedBox(
               height: kDefaultPadding,
             ),
-            _qrImage(width, npub, context),
+            if (isDesktopPlatform)
+              DesktopProfileQrBounds(child: _qrImage(width, npub, context))
+            else
+              _qrImage(width, npub, context),
             const SizedBox(
               height: kDefaultPadding,
             ),
@@ -653,7 +694,7 @@ class CurrentUserQrCode extends StatelessWidget {
         children: [
           TextButton.icon(
             onPressed: () {
-              Navigator.pushNamed(
+              YNavigator.pushNamed(
                 context,
                 ProfileView.routeName,
                 arguments: [state.pubKey],

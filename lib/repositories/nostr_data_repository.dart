@@ -33,6 +33,7 @@ import '../routes/navigator.dart';
 import '../utils/bot_toast_util.dart';
 import '../utils/topics.dart';
 import '../utils/utils.dart';
+import '../views/main_view/widgets/detail_pane.dart';
 import '../views/widgets/response_snackbar.dart';
 import 'http_functions_repository.dart';
 import 'nostr_functions_repository.dart';
@@ -483,6 +484,16 @@ class NostrDataRepository {
   // =============================================================================
 
   void setCurrentSignerState(EventSigner? signer) {
+    // Metadata refreshes notify the same signer too; only an account change
+    // should discard the persistent pane and any unfinished work in it.
+    final pane = detailPaneNavigatorKey.currentState;
+    final pubkey = signer?.getPublicKey();
+    if (pane != null && detailPaneObserver.accountPubkey != pubkey) {
+      pane.popUntil((route) => route.isFirst);
+      detailPaneObserver.accountPubkey = pubkey;
+    }
+    usersMessageNotifications.clear();
+
     currentSignerController.add(signer);
   }
 
@@ -577,8 +588,9 @@ class NostrDataRepository {
     }
   }
 
-  Future<void> loadRemoteSigners() async {
-    final signers = await localDatabaseRepository.getRemoteSigners();
+  Future<void> loadRemoteSigners({String? storedSigners}) async {
+    final signers =
+        storedSigners ?? await localDatabaseRepository.getRemoteSigners();
     if (signers != null) {
       final decoded = List<String>.from(jsonDecode(signers));
 

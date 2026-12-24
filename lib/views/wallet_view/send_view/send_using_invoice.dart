@@ -11,7 +11,6 @@ import '../../../utils/bot_toast_util.dart';
 import '../../../utils/utils.dart';
 import '../../widgets/app_icon.dart';
 import '../../widgets/fluid_scaffold.dart';
-import '../../widgets/fluid_sheet.dart' show showAppModalSheet;
 import '../widgets/external_wallets_list_view.dart';
 import '../widgets/internal_wallets_list_view.dart';
 import 'send_success_view.dart';
@@ -196,12 +195,13 @@ class InternalWalletSelector extends StatelessWidget {
 
         return GestureDetector(
           onTap: () {
-            showAppModalSheet(
-              context: context,
+            showAdaptiveModal(
+              context,
+              dialogHeight: 560,
+              backgroundColor: Theme.of(context).scaffoldBackgroundColor,
               builder: (_) {
                 return const InternalWalletsListView();
               },
-              backgroundColor: Theme.of(context).scaffoldBackgroundColor,
             );
           },
           behavior: HitTestBehavior.translucent,
@@ -283,8 +283,9 @@ class ExternalWalletSelector extends StatelessWidget {
 
         return GestureDetector(
           onTap: () {
-            showAppModalSheet(
-              context: context,
+            showAdaptiveModal(
+              context,
+              dialogHeight: 560,
               builder: (_) {
                 return const ExternalWalletsListView();
               },

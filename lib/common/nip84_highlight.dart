@@ -681,5 +681,5 @@ String? _cleanExternalUrl(String value) {
           key.toLowerCase().startsWith('utm_') ||
           trackerKeys.contains(key.toLowerCase()),
     );
-  return parsed.replace(fragment: '', queryParameters: query).toString();
+  return parsed.replace(queryParameters: query).toString().split('#').first;
 }

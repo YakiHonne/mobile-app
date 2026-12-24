@@ -163,6 +163,16 @@ class FluidBlurContainer extends StatelessWidget {
           )!
         : Theme.of(context).scaffoldBackgroundColor;
 
+    final effectiveBorder = showDecoration
+        ? (customBorder ??
+            (showBorder
+                ? Border.all(
+                    color: borderColor ?? Theme.of(context).dividerColor,
+                    width: borderWidth ?? 0.5,
+                  )
+                : null))
+        : null;
+
     final inner = showDecoration
         ? Container(
             height: height,
@@ -171,13 +181,6 @@ class FluidBlurContainer extends StatelessWidget {
             decoration: BoxDecoration(
               color: baseColor.withValues(alpha: effectiveAlpha),
               borderRadius: useClipRect ? null : effectiveBR,
-              border: customBorder ??
-                  (showBorder
-                      ? Border.all(
-                          color: borderColor ?? Theme.of(context).dividerColor,
-                          width: borderWidth ?? 0.5,
-                        )
-                      : null),
               boxShadow: boxShadow,
             ),
             child: child,
@@ -191,8 +194,19 @@ class FluidBlurContainer extends StatelessWidget {
           )
         : inner;
 
-    return useClipRect
+    final clipped = useClipRect
         ? ClipRect(child: blurred)
         : ClipRRect(borderRadius: effectiveBR, child: blurred);
+
+    return effectiveBorder == null
+        ? clipped
+        : DecoratedBox(
+            position: DecorationPosition.foreground,
+            decoration: BoxDecoration(
+              borderRadius: useClipRect ? null : effectiveBR,
+              border: effectiveBorder,
+            ),
+            child: clipped,
+          );
   }
 }

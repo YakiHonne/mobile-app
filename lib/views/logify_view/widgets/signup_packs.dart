@@ -15,7 +15,6 @@ import '../../widgets/app_icon.dart';
 import '../../widgets/common_thumbnail.dart';
 import '../../widgets/data_providers.dart';
 import '../../widgets/dotted_container.dart';
-import '../../widgets/fluid_sheet.dart';
 import '../../widgets/modal_sheet_container.dart';
 import '../../widgets/profile_picture.dart';
 import '../../widgets/user_profile_container.dart';
@@ -110,8 +109,9 @@ class PackOnboardingCard extends StatelessWidget {
   Widget build(BuildContext context) {
     return GestureDetector(
       onTap: () {
-        showAppModalSheet(
-          context: context,
+        showAdaptiveModal(
+          context,
+          dialogHeight: 620,
           builder: (_) {
             return BlocProvider.value(
               value: context.read<LogifyCubit>(),
@@ -230,7 +230,7 @@ class OnboardingPackInfo extends HookWidget {
     return BlocBuilder<LogifyCubit, LogifyState>(
       builder: (context, state) {
         return ModalSheetContainer(
-          child: DraggableScrollableSheet(
+          child: AdaptiveDraggableSheet(
             maxChildSize: 0.95,
             minChildSize: 0.2,
             initialChildSize: 0.95,

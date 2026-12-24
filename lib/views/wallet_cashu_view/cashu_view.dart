@@ -38,9 +38,11 @@ class CashuWalletView extends HookWidget {
           padding: EdgeInsets.only(
             left: kDefaultPadding / 2,
             right: kDefaultPadding / 2,
-            top: isFluid()
-                ? MediaQuery.of(context).padding.top + kToolbarHeight
-                : kDefaultPadding,
+            top: isDesktopPlatform
+                ? kDefaultPadding
+                : isFluid()
+                    ? MediaQuery.of(context).padding.top + kToolbarHeight
+                    : kDefaultPadding,
           ),
           child: BlocBuilder<CashuWalletManagerCubit, CashuWalletManagerState>(
             builder: (context, state) {
@@ -118,8 +120,8 @@ class _LoadingView extends StatelessWidget {
       children: [
         ExtendedImage.asset(
           Images.cashu,
-          width: 30.w,
-          height: 30.w,
+          width: isDesktopPlatform ? 160 : 30.w,
+          height: isDesktopPlatform ? 160 : 30.w,
           fit: BoxFit.contain,
         ),
         const SizedBox(

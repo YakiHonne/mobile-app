@@ -16,7 +16,6 @@ import '../../views/article_view/widgets/article_curations_add.dart';
 import '../../views/smart_widgets_view/widgets/smart_widget_checker.dart';
 import '../../views/wallet_view/send_zaps_view/send_zaps_view.dart';
 import '../../views/widgets/data_providers.dart';
-import '../../views/widgets/fluid_sheet.dart';
 import '../../views/widgets/republish_view.dart';
 import '../../views/widgets/response_snackbar.dart';
 import '../../views/widgets/share_content_image.dart';
@@ -141,8 +140,8 @@ class PdmCommonActions {
       throw ArgumentError('Unsupported item type: ${item.runtimeType}');
     }
 
-    showAppModalSheet(
-      context: context,
+    showAdaptiveModal(
+      context,
       builder: (_) {
         return AddBookmarkView(
           kind: kind,
@@ -151,8 +150,9 @@ class PdmCommonActions {
           model: item,
         );
       },
-      backgroundColor:
-          isFluid() ? kTransparent : Theme.of(context).scaffoldBackgroundColor,
+      // No backgroundColor: the isFluid()/kTransparent ternary this replaced is
+      // showAdaptiveModal's own default.
+      dialogHeight: 560,
     );
   }
 
@@ -160,8 +160,8 @@ class PdmCommonActions {
     BuildContext context,
     BaseEventModel model,
   ) async {
-    showAppModalSheet(
-      context: context,
+    showAdaptiveModal(
+      context,
       builder: (_) {
         return ShareContentImage(model: model);
       },
@@ -232,8 +232,8 @@ class PdmCommonActions {
       shareContent(text: nostrScheme);
     };
 
-    showAppModalSheet(
-      context: context,
+    showAdaptiveModal(
+      context,
       builder: (_) {
         return ShareView(
           nostrScheme: nostrScheme,
@@ -242,6 +242,7 @@ class PdmCommonActions {
           onShareNostrScheme: onShareNostrScheme,
         );
       },
+      dialogHeight: 480,
       backgroundColor: Theme.of(context).scaffoldBackgroundColor,
     );
   }
@@ -324,11 +325,12 @@ class PdmCommonActions {
     final e = await nc.db.loadEventById(id, isReplaceable);
 
     if (e != null) {
-      showAppModalSheet(
-        context: context,
+      showAdaptiveModal(
+        context,
         builder: (_) {
           return RepublishView(event: e);
         },
+        dialogHeight: 560,
         backgroundColor: Theme.of(context).scaffoldBackgroundColor,
       );
     } else {
@@ -388,16 +390,18 @@ class PdmCommonActions {
   }
 
   static void onZap(BuildContext context, BaseEventModel model) {
-    showAppModalSheet(
-      context: context,
-      builder: (_) => MetadataProvider(
-        pubkey: model.pubkey,
-        child: (m, n05) => SendZapsView(
-          isZapSplit: false,
-          zapSplits: const [],
-          metadata: m,
-        ),
-      ),
+    showAdaptiveModal(
+      context,
+      builder: (_) {
+        return MetadataProvider(
+          pubkey: model.pubkey,
+          child: (m, n05) => SendZapsView(
+            isZapSplit: false,
+            zapSplits: const [],
+            metadata: m,
+          ),
+        );
+      },
       backgroundColor: Theme.of(context).scaffoldBackgroundColor,
     );
   }
@@ -448,13 +452,14 @@ class PdmCommonActions {
       attachedEvent = model.stringifiedEvent;
     }
 
-    showAppModalSheet(
-      context: context,
+    showAdaptiveModal(
+      context,
       builder: (_) {
         return ShowRawEventView(
           attachedEvent: attachedEvent,
         );
       },
+      dialogHeight: 640,
       backgroundColor: Theme.of(context).scaffoldBackgroundColor,
     );
   }
@@ -463,7 +468,7 @@ class PdmCommonActions {
     BuildContext context,
     SmartWidget smartWidgetModel,
   ) {
-    Navigator.pushNamed(
+    YNavigator.pushNamed(
       context,
       SmartWidgetChecker.routeName,
       arguments: [
@@ -525,8 +530,8 @@ class PdmCommonActions {
     final pubkey = data['pubkey'];
     final kind = data['kind'];
 
-    showAppModalSheet(
-      context: context,
+    showAdaptiveModal(
+      context,
       builder: (_) {
         return AddItemToCurationView(
           articleId: identifier,
@@ -534,6 +539,7 @@ class PdmCommonActions {
           kind: kind,
         );
       },
+      dialogHeight: 560,
       backgroundColor: Theme.of(context).scaffoldBackgroundColor,
     );
   }

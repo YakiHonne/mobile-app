@@ -217,28 +217,44 @@ class _WalletQrCodeViewState extends State<WalletQrCodeView>
     return Column(
       mainAxisAlignment: MainAxisAlignment.center,
       children: [
-        SizedBox(
-          width: 80.w,
-          height: 80.w,
-          child: ClipRRect(
-            borderRadius: BorderRadius.circular(
-              kDefaultPadding + 5,
+        if (isDesktopPlatform)
+          const Padding(
+            padding: EdgeInsets.all(kDefaultPadding),
+            child: Text(
+              'QR scanning is unavailable on desktop. Enter or paste the code instead.',
+              textAlign: TextAlign.center,
             ),
-            child: QRView(
-              key: qrKey,
-              onQRViewCreated: (controller) => _onQRViewCreated(
-                controller,
-                context,
+          )
+        else
+          SizedBox(
+            width: 80.w,
+            height: 80.w,
+            child: ClipRRect(
+              borderRadius: BorderRadius.circular(
+                kDefaultPadding + 5,
               ),
-              overlay: QrScannerOverlayShape(
-                borderRadius: kDefaultPadding,
-                borderColor: kWhite,
-                borderWidth: 5,
-                cutOutSize: 80.w,
-              ),
+              child: isMobilePlatform
+                  ? QRView(
+                      key: qrKey,
+                      onQRViewCreated: (controller) => _onQRViewCreated(
+                        controller,
+                        context,
+                      ),
+                      overlay: QrScannerOverlayShape(
+                        borderRadius: kDefaultPadding,
+                        borderColor: kWhite,
+                        borderWidth: 5,
+                        cutOutSize: 80.w,
+                      ),
+                    )
+                  : const Center(
+                      child: Text(
+                        'QR scanning is unavailable on desktop. Enter or paste the code instead.',
+                        textAlign: TextAlign.center,
+                      ),
+                    ),
             ),
           ),
-        ),
         const SizedBox(
           height: kDefaultPadding,
         ),

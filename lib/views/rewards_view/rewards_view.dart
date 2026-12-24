@@ -14,6 +14,7 @@ import '../../logic/rewards_cubit/rewards_cubit.dart';
 import '../../logic/uncensored_notes_cubit/uncensored_notes_cubit.dart';
 import '../../models/flash_news_model.dart';
 import '../../models/uncensored_notes_models.dart';
+import '../../routes/navigator.dart';
 import '../../utils/utils.dart';
 import '../search_view/search_view.dart';
 import '../uncensored_notes_view/uncensored_notes_view.dart';
@@ -145,18 +146,20 @@ class RewardsList extends StatelessWidget {
                   description: context.t.noRewards.capitalizeFirst(),
                   icon: FeatureIcons.reward,
                 )
-              : isMobile
-                  ? _itemsList(state)
-                  : _itemsGrid(state),
+              : isDesktopPlatform
+                  ? DesktopPaneGridBuilder(
+                      builder: (context, columns) =>
+                          _itemsGrid(state, columns: columns))
+                  : (isMobile ? _itemsList(state) : _itemsGrid(state)),
         );
       },
     );
   }
 
-  MasonryGridView _itemsGrid(RewardsState state) {
+  MasonryGridView _itemsGrid(RewardsState state, {int columns = 2}) {
     return MasonryGridView.builder(
-      gridDelegate: const SliverSimpleGridDelegateWithFixedCrossAxisCount(
-        crossAxisCount: 2,
+      gridDelegate: SliverSimpleGridDelegateWithFixedCrossAxisCount(
+        crossAxisCount: columns,
       ),
       mainAxisSpacing: kDefaultPadding / 2,
       crossAxisSpacing: kDefaultPadding / 2,
@@ -362,7 +365,7 @@ class UncensoredColumn extends StatelessWidget {
           mainFlashNews: MainFlashNews(flashNews: flash),
           flashNewsType: FlashNewsType.display,
           onClicked: () {
-            Navigator.pushNamed(
+            YNavigator.pushNamed(
               context,
               UnFlashNewsDetails.routeName,
               arguments: UnFlashNews(

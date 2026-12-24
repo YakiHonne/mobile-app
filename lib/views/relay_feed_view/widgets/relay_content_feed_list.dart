@@ -7,6 +7,7 @@ import '../../../models/article_model.dart';
 import '../../../models/curation_model.dart';
 import '../../../models/flash_news_model.dart';
 import '../../../models/video_model.dart';
+import '../../../routes/navigator.dart';
 import '../../../utils/utils.dart';
 import '../../article_view/article_view.dart';
 import '../../curation_view/curation_view.dart';
@@ -26,20 +27,24 @@ class RelayContentFeedList extends StatelessWidget {
 
     return BlocBuilder<RelayFeedCubit, RelayFeedState>(
       builder: (context, state) {
-        if (isTablet) {
+        if (isDesktopPlatform || isTablet) {
+          Widget grid(int columns) => SliverMasonryGrid.count(
+                crossAxisCount: columns,
+                itemBuilder: (context, index) {
+                  final item = state.content[index];
+
+                  return getItem(item);
+                },
+                childCount: state.content.length,
+                crossAxisSpacing: kDefaultPadding,
+                mainAxisSpacing: kDefaultPadding,
+              );
           return SliverPadding(
             padding: const EdgeInsets.all(kDefaultPadding / 2),
-            sliver: SliverMasonryGrid.count(
-              crossAxisCount: 2,
-              itemBuilder: (context, index) {
-                final item = state.content[index];
-
-                return getItem(item);
-              },
-              childCount: state.content.length,
-              crossAxisSpacing: kDefaultPadding,
-              mainAxisSpacing: kDefaultPadding,
-            ),
+            sliver: isDesktopPlatform
+                ? DesktopPaneSliverGridBuilder(
+                    builder: (context, columns) => grid(columns))
+                : grid(2),
           );
         } else {
           return SliverPadding(
@@ -77,7 +82,7 @@ class RelayContentFeedList extends StatelessWidget {
               isMuted: false,
               isBookmarked: false,
               onClicked: () {
-                Navigator.pushNamed(
+                YNavigator.pushNamed(
                   context,
                   ArticleView.routeName,
                   arguments: item,
@@ -94,7 +99,7 @@ class RelayContentFeedList extends StatelessWidget {
               isMuted: false,
               isFollowing: false,
               onTap: () {
-                Navigator.pushNamed(
+                YNavigator.pushNamed(
                   context,
                   video.isHorizontal
                       ? HorizontalVideoView.routeName
@@ -112,7 +117,7 @@ class RelayContentFeedList extends StatelessWidget {
               isBookmarked: false,
               isProfileAccessible: false,
               onClicked: () {
-                Navigator.pushNamed(
+                YNavigator.pushNamed(
                   context,
                   CurationView.routeName,
                   arguments: curation,
