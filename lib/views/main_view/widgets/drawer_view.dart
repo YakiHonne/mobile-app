@@ -650,6 +650,7 @@ class MainViewDrawer extends HookWidget {
       alignment: AlignmentDirectional.centerStart,
       child: SvgPicture.asset(
         LogosIcons.logoBlack,
+        height: 36,
         colorFilter: ColorFilter.mode(
           Theme.of(context).primaryColorDark,
           BlendMode.srcIn,

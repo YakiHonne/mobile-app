@@ -123,7 +123,7 @@ class _RelayContentFeedState extends State<RelayContentFeed>
           },
           buildWhen: (previous, current) =>
               previous.onLoading != current.onLoading ||
-              previous.content != current.content,
+              (isDesktopPlatform && previous.content != current.content),
           builder: (context, state) {
             final relay = context.read<RelayFeedCubit>().relay;
 

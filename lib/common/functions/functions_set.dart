@@ -318,7 +318,9 @@ Future<T?> showAdaptiveModal<T>(
   double? dialogHeight,
 }) {
   final background = backgroundColor ??
-      (isFluid() ? kTransparent : Theme.of(context).scaffoldBackgroundColor);
+      (isFluid() && isDesktopPlatform
+          ? kTransparent
+          : Theme.of(context).scaffoldBackgroundColor);
 
   if (!isDesktopPlatform) {
     return showModalBottomSheet<T>(

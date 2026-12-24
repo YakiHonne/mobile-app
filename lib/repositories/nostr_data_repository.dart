@@ -483,6 +483,8 @@ class NostrDataRepository {
   // CURRENT SIGNER AND METADATA
   // =============================================================================
 
+  String? _messagesAccount;
+
   void setCurrentSignerState(EventSigner? signer) {
     // Metadata refreshes notify the same signer too; only an account change
     // should discard the persistent pane and any unfinished work in it.
@@ -492,7 +494,10 @@ class NostrDataRepository {
       pane.popUntil((route) => route.isFirst);
       detailPaneObserver.accountPubkey = pubkey;
     }
-    usersMessageNotifications.clear();
+    if (_messagesAccount != pubkey) {
+      _messagesAccount = pubkey;
+      usersMessageNotifications.clear();
+    }
 
     currentSignerController.add(signer);
   }

@@ -43,6 +43,8 @@ class DeepLinkInbox {
     }
   }
 
+  static const Duration _handlerTimeout = Duration(seconds: 30);
+
   late final DeepLinkListener _listener;
   final List<Uri> _pending = [];
   Future<bool> Function(Uri)? _handler;
@@ -91,7 +93,7 @@ class DeepLinkInbox {
           }
           bool consumed;
           try {
-            consumed = await handler(uri);
+            consumed = await handler(uri).timeout(_handlerTimeout);
           } catch (_) {
             // Do not expose URI credentials in logs or let one malformed link
             // permanently block later links.

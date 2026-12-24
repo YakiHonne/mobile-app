@@ -250,9 +250,6 @@ class _NotificationGlobalContainerState
         context,
         dialogHeight: 620,
         backgroundColor: Colors.transparent,
-        // This site never opted into either; kept so mobile is unchanged.
-        useRootNavigator: false,
-        useSafeArea: false,
         builder: (context) => const CashuHistory(initialIndex: 2),
       );
       return;

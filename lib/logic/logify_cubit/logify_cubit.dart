@@ -456,6 +456,7 @@ class LogifyCubit extends Cubit<LogifyState> {
       if (!isClosed) {
         emit(state.copyWith(isSettingAccount: false));
       }
+      BotToastUtils.showError(t.somethingWentWrong);
       return;
     }
     nostrRepository.setCurrentAppCustomizationFromCache(broadcast: true);
@@ -677,6 +678,7 @@ class LogifyCubit extends Cubit<LogifyState> {
       if (!isClosed) {
         emit(state.copyWith(isSettingAccount: false));
       }
+      BotToastUtils.showError(t.somethingWentWrong);
       return;
     }
     nostrRepository.setCurrentAppCustomizationFromCache(broadcast: true);

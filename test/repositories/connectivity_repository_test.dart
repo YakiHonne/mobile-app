@@ -1,4 +1,5 @@
 import 'dart:async';
+import 'dart:io';
 
 import 'package:connectivity_plus/connectivity_plus.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -25,10 +26,66 @@ void main() {
 
     platform.initial.complete([ConnectivityResult.vpn]);
     await Future<void>.delayed(Duration.zero);
-    platform.changes.add([ConnectivityResult.other]);
+    platform.changes.add([ConnectivityResult.vpn]);
     await Future<void>.delayed(Duration.zero);
     expect(repository.hasConnection, isTrue);
     expect(changes, [true]);
+
+    await subscription.cancel();
+    await repository.dispose();
+    await platform.changes.close();
+  });
+
+  test('changing network while connected asks for a reconnect', () async {
+    final platform = FakeConnectivity();
+    final repository = ConnectivityRepository(connectivity: platform);
+    final changes = <bool>[];
+    final subscription =
+        repository.connectivityChangeStream.listen(changes.add);
+
+    platform.initial.complete([ConnectivityResult.wifi]);
+    await Future<void>.delayed(Duration.zero);
+    platform.changes.add([ConnectivityResult.mobile]);
+    await Future<void>.delayed(Duration.zero);
+    expect(changes, [true, true]);
+
+    platform.changes.add([ConnectivityResult.none]);
+    await Future<void>.delayed(Duration.zero);
+    platform.changes.add([ConnectivityResult.wifi]);
+    await Future<void>.delayed(Duration.zero);
+    expect(changes, [true, true, false, true]);
+
+    await subscription.cancel();
+    await repository.dispose();
+    await platform.changes.close();
+  });
+
+  test('phones notice a network without internet and its return', () async {
+    final platform = FakeConnectivity();
+    var hasInternet = true;
+    final repository = ConnectivityRepository(
+      connectivity: platform,
+      tracksInternet: true,
+      lookup: (_) async => hasInternet
+          ? [InternetAddress.loopbackIPv4]
+          : throw const SocketException('offline'),
+    );
+    final changes = <bool>[];
+    final subscription =
+        repository.connectivityChangeStream.listen(changes.add);
+    expect(repository.hasConnection, isTrue);
+    platform.initial.complete([ConnectivityResult.wifi]);
+    await Future<void>.delayed(Duration.zero);
+    expect(changes, isEmpty);
+
+    hasInternet = false;
+    expect(await repository.checkInternetConnection(), isFalse);
+    await Future<void>.delayed(Duration.zero);
+    expect(repository.hasConnection, isFalse);
+    hasInternet = true;
+    expect(await repository.checkInternetConnection(), isTrue);
+    await Future<void>.delayed(Duration.zero);
+    expect(changes, [false, true]);
 
     await subscription.cancel();
     await repository.dispose();

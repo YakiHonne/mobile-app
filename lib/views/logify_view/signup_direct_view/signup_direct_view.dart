@@ -169,7 +169,7 @@ class LoginDirectView extends HookWidget {
       titleWidget: Center(
         child: SvgPicture.asset(
           LogosIcons.logoBlack,
-          height: 45,
+          height: 32,
           colorFilter: ColorFilter.mode(
             Theme.of(context).primaryColorDark,
             BlendMode.srcIn,

@@ -102,10 +102,7 @@ class PropertyVersion extends StatelessWidget {
           ),
           child: SvgPicture.asset(
             LogosIcons.logoMark,
-            colorFilter: ColorFilter.mode(
-              Theme.of(context).primaryColorDark,
-              BlendMode.srcIn,
-            ),
+            colorFilter: const ColorFilter.mode(kWhite, BlendMode.srcIn),
           ),
         ),
         const SizedBox(

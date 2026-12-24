@@ -4,6 +4,9 @@ import 'dart:async';
 import 'dart:io';
 
 import 'package:connectivity_plus/connectivity_plus.dart';
+import 'package:flutter/foundation.dart';
+
+import '../utils/platform_utils.dart';
 
 /// Repository for managing network connectivity state and monitoring changes
 class ConnectivityRepository {
@@ -11,7 +14,10 @@ class ConnectivityRepository {
     String testHost = _defaultTestHost,
     Connectivity? connectivity,
     Future<List<InternetAddress>> Function(String host)? lookup,
+    bool? tracksInternet,
   })  : _lookup = lookup ?? InternetAddress.lookup,
+        tracksInternet = tracksInternet ?? isMobilePlatform,
+        _hasConnection = tracksInternet ?? isMobilePlatform,
         _testHost = testHost,
         _connectivity = connectivity ?? Connectivity() {
     _initializeConnectivityListener();
@@ -29,6 +35,7 @@ class ConnectivityRepository {
   // PRIVATE FIELDS
   // ==================================================
 
+  final bool tracksInternet;
   final Connectivity _connectivity;
   final Future<List<InternetAddress>> Function(String host) _lookup;
   final String _testHost;
@@ -37,7 +44,8 @@ class ConnectivityRepository {
   final StreamController<void> _statusChangeController =
       StreamController.broadcast();
 
-  bool _hasConnection = false;
+  bool _hasConnection;
+  Set<ConnectivityResult> _interfaces = {};
   bool _hasKnownConnection = false;
   int _changeGeneration = 0;
   StreamSubscription<List<ConnectivityResult>>? _connectivitySubscription;
@@ -79,9 +87,8 @@ class ConnectivityRepository {
     final generation = ++_changeGeneration;
     try {
       final connectivityResults = await _connectivity.checkConnectivity();
-      final isConnected = _isValidConnection(connectivityResults);
       if (generation == _changeGeneration) {
-        _setConnectionStatus(isConnected);
+        _applyInterfaces(connectivityResults);
       }
       return _hasConnection;
     } catch (e) {
@@ -95,12 +102,18 @@ class ConnectivityRepository {
 
   /// Performs actual internet connectivity test by reaching external host
   Future<bool> checkInternetConnection() async {
+    final generation = _changeGeneration;
+    var isConnected = false;
     try {
       final result = await _lookup(_testHost).timeout(_internetCheckTimeout);
-      return result.isNotEmpty && result[0].rawAddress.isNotEmpty;
+      isConnected = result.isNotEmpty && result[0].rawAddress.isNotEmpty;
     } catch (_) {
-      return false;
+      isConnected = false;
     }
+    if (tracksInternet && generation == _changeGeneration) {
+      _setConnectionStatus(isConnected);
+    }
+    return isConnected;
   }
 
   // ==================================================
@@ -109,9 +122,21 @@ class ConnectivityRepository {
 
   /// Handles connectivity changes from the stream
   void _onConnectivityChanged(List<ConnectivityResult> connectivityResults) {
-    final isConnected = _isValidConnection(connectivityResults);
     _changeGeneration++;
-    _setConnectionStatus(isConnected);
+    _applyInterfaces(connectivityResults);
+  }
+
+  void _applyInterfaces(List<ConnectivityResult> results) {
+    final interfaces = results.where((result) => result.isConnected).toSet();
+    final hasSwitched = _interfaces.isNotEmpty &&
+        interfaces.isNotEmpty &&
+        !setEquals(_interfaces, interfaces);
+    _interfaces = interfaces;
+    final wasConnected = _hasConnection;
+    _setConnectionStatus(interfaces.isNotEmpty);
+    if (hasSwitched && wasConnected && !_connectionChangeController.isClosed) {
+      _connectionChangeController.add(true);
+    }
   }
 
   /// Handles errors in connectivity stream
@@ -119,11 +144,6 @@ class ConnectivityRepository {
     // A stream error is not evidence that the device is offline.
     _changeGeneration++;
     _markUnknown();
-  }
-
-  /// Determines if connectivity results indicate a valid connection
-  bool _isValidConnection(List<ConnectivityResult> results) {
-    return results.any((result) => result.isConnected);
   }
 
   void _markUnknown() {
@@ -234,7 +254,9 @@ class ConnectivityService {
   void startPeriodicChecks({Duration interval = const Duration(minutes: 1)}) {
     _periodicCheckTimer?.cancel();
     _periodicCheckTimer = Timer.periodic(interval, (_) {
-      _repository.checkConnectionEnabled();
+      _repository.tracksInternet
+          ? _repository.checkInternetConnection()
+          : _repository.checkConnectionEnabled();
     });
   }
 
