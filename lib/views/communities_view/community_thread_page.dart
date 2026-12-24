@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_hooks/flutter_hooks.dart';
@@ -104,6 +106,15 @@ class _ThreadView extends HookWidget {
       title: context.t.cmThread,
       description: name,
       actions: [
+        if (isDesktopPlatform && !state.isDeleted)
+          AppIconButton(
+            icon: LucideIcons.refreshCw,
+            onClicked: () {
+              if (!state.isLoading) {
+                unawaited(context.read<CommunityThreadCubit>().load());
+              }
+            },
+          ),
         if (!state.isDeleted)
           AppIconButton(
             icon: LucideIcons.ellipsis,
@@ -170,9 +181,9 @@ class _ThreadView extends HookWidget {
         physics: const AlwaysScrollableScrollPhysics(),
         keyboardDismissBehavior: ScrollViewKeyboardDismissBehavior.onDrag,
         padding: EdgeInsets.fromLTRB(
-          kDefaultPadding / 1.5,
+          communitySideInset(context),
           kDefaultPadding / 1.5 + fluidScaffoldTopInset(context),
-          kDefaultPadding / 1.5,
+          communitySideInset(context),
           kDefaultPadding,
         ),
         itemCount: state.replies.length + 2,

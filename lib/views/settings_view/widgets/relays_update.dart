@@ -1,6 +1,7 @@
 // ignore_for_file: public_member_api_docs, sort_constructors_first
 
 import 'dart:async';
+import 'dart:math' as math;
 
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
@@ -99,6 +100,7 @@ class _FloatingTabsBody extends StatelessWidget {
 
   static const double _gap = kDefaultPadding / 2;
   static const double _glassTabsPadding = 20;
+  static const double _maxTabsWidth = 500;
 
   final TabController controller;
 
@@ -148,8 +150,11 @@ class _FloatingTabsBody extends StatelessWidget {
           right: 0,
           top: isGlass ? top - _glassTabsPadding : top,
           child: Align(
-            child: FractionallySizedBox(
-              widthFactor: 0.84,
+            child: SizedBox(
+              width: math.min(
+                MediaQuery.sizeOf(context).width * 0.84,
+                _maxTabsWidth,
+              ),
               child: DecoratedBox(
                 decoration: BoxDecoration(
                   borderRadius: BorderRadius.circular(300),
@@ -197,7 +202,11 @@ class _SaveBar extends HookWidget {
                 top: false,
                 child: Container(
                   width: double.infinity,
-                  padding: const EdgeInsets.all(kDefaultPadding / 2),
+                  padding: EdgeInsets.symmetric(
+                    horizontal:
+                        communitySideInset(context, min: kDefaultPadding / 2),
+                    vertical: kDefaultPadding / 2,
+                  ),
                   child: TextButton(
                     style: communityPrimaryButtonStyle(context),
                     onPressed: () => unawaited(

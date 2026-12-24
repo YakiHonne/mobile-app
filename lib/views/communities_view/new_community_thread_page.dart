@@ -61,9 +61,9 @@ class NewCommunityThreadPage extends HookWidget {
             Expanded(
               child: ListView(
                 padding: EdgeInsets.fromLTRB(
-                  kDefaultPadding,
+                  communitySideInset(context, min: kDefaultPadding),
                   kDefaultPadding + fluidScaffoldTopInset(context),
-                  kDefaultPadding,
+                  communitySideInset(context, min: kDefaultPadding),
                   kDefaultPadding,
                 ),
                 children: [
@@ -93,10 +93,10 @@ class NewCommunityThreadPage extends HookWidget {
               ),
             ),
             Padding(
-              padding: const EdgeInsets.fromLTRB(
-                kDefaultPadding,
+              padding: EdgeInsets.fromLTRB(
+                communitySideInset(context, min: kDefaultPadding),
                 kDefaultPadding / 2,
-                kDefaultPadding,
+                communitySideInset(context, min: kDefaultPadding),
                 kDefaultPadding / 2,
               ),
               child: SizedBox(

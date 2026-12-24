@@ -48,6 +48,7 @@ class _Threads extends StatelessWidget {
     final canPost = context.select<CommunityRoomCubit, bool>(
       (cubit) => cubit.state.canPost(EventKind.THREAD),
     );
+    final hasActions = CommunityFloatingActions.isShown(canPost: canPost);
     final bottom = MediaQuery.paddingOf(context).bottom + kDefaultPadding;
 
     return Stack(
@@ -61,28 +62,22 @@ class _Threads extends StatelessWidget {
               child: _content(
                 context,
                 state,
-                bottom: bottom + (canPost ? kDefaultPadding * 3.5 : 0),
+                bottom: bottom + (hasActions ? kDefaultPadding * 3.5 : 0),
               ),
             ),
           ),
         ),
-        if (canPost)
+        if (hasActions)
           PositionedDirectional(
-            end: kDefaultPadding,
+            end: communitySideInset(context, min: kDefaultPadding),
             bottom: bottom,
-            child: TextButton.icon(
-              onPressed: () => _create(context),
-              icon: const Icon(LucideIcons.plus, size: 20),
-              label: Text(context.t.cmNewThread),
-              style: communityPrimaryButtonStyle(context).copyWith(
-                shape: const WidgetStatePropertyAll(StadiumBorder()),
-                padding: const WidgetStatePropertyAll(
-                  EdgeInsets.symmetric(
-                    horizontal: kDefaultPadding,
-                    vertical: kDefaultPadding / 1.5,
-                  ),
-                ),
+            child: CommunityFloatingActions(
+              label: context.t.cmNewThread,
+              isLoading: context.select(
+                (CommunityThreadsCubit cubit) => cubit.state.isLoading,
               ),
+              onRefresh: context.read<CommunityThreadsCubit>().load,
+              onCreate: canPost ? () => _create(context) : null,
             ),
           ),
       ],
@@ -109,9 +104,9 @@ class _Threads extends StatelessWidget {
     return ListView.separated(
       physics: const AlwaysScrollableScrollPhysics(),
       padding: EdgeInsets.fromLTRB(
-        kDefaultPadding / 1.5,
+        communitySideInset(context),
         topInset,
-        kDefaultPadding / 1.5,
+        communitySideInset(context),
         bottom,
       ),
       itemCount: state.threads.length + (state.hasOlder ? 1 : 0),

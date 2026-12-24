@@ -668,21 +668,26 @@ class _HoldDetector extends StatelessWidget {
   final ValueChanged<Rect> onHold;
   final Widget child;
 
+  void _open(BuildContext context) {
+    final box = context.findRenderObject();
+    if (box is RenderBox && box.hasSize) {
+      HapticFeedback.mediumImpact();
+      onHold(box.localToGlobal(Offset.zero) & box.size);
+    }
+  }
+
   @override
-  Widget build(BuildContext context) => RawGestureDetector(
-        gestures: {
-          LongPressGestureRecognizer:
-              GestureRecognizerFactoryWithHandlers<LongPressGestureRecognizer>(
-            () => LongPressGestureRecognizer(duration: _holdDuration),
-            (recognizer) => recognizer.onLongPress = () {
-              final box = context.findRenderObject();
-              if (box is RenderBox && box.hasSize) {
-                HapticFeedback.mediumImpact();
-                onHold(box.localToGlobal(Offset.zero) & box.size);
-              }
-            },
-          ),
-        },
-        child: child,
+  Widget build(BuildContext context) => CommunityRightClick(
+        onRightClick: () => _open(context),
+        child: RawGestureDetector(
+          gestures: {
+            LongPressGestureRecognizer: GestureRecognizerFactoryWithHandlers<
+                LongPressGestureRecognizer>(
+              () => LongPressGestureRecognizer(duration: _holdDuration),
+              (recognizer) => recognizer.onLongPress = () => _open(context),
+            ),
+          },
+          child: child,
+        ),
       );
 }

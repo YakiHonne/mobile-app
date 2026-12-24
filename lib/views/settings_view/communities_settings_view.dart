@@ -9,6 +9,7 @@ import '../../logic/community_settings_cubit/community_settings_cubit.dart';
 import '../../models/community_settings.dart';
 import '../../utils/utils.dart';
 import '../communities_view/widgets/community_access_options.dart';
+import '../communities_view/widgets/community_common.dart';
 import '../widgets/fluid_scaffold.dart';
 import 'widgets/communities_settings_relays.dart';
 import 'widgets/settings_text.dart';
@@ -32,7 +33,9 @@ class CommunitiesSettingsContent extends StatelessWidget {
       title: context.t.cmTitle,
       body: Builder(
         builder: (context) => ListView(
-          padding: const EdgeInsets.all(kDefaultPadding / 2).copyWith(
+          padding: EdgeInsets.symmetric(
+            horizontal: communitySideInset(context, min: kDefaultPadding / 2),
+          ).copyWith(
             top: kDefaultPadding / 2 + fluidScaffoldTopInset(context),
             bottom: kBottomNavigationBarHeight +
                 MediaQuery.paddingOf(context).bottom,

@@ -21,6 +21,7 @@ import 'chat/community_message_menu.dart';
 import 'chat/community_message_tile.dart';
 import 'chat/community_pinned_bar.dart';
 import 'chat/community_preview_text.dart';
+import 'community_common.dart';
 import 'community_composer.dart';
 import 'posts/community_post_helpers.dart';
 import 'posts/community_post_sheets.dart';
@@ -273,8 +274,8 @@ class _CommunityChatTabState extends State<CommunityChatTab>
                 ),
                 Positioned(
                   top: widget.topInset,
-                  left: kDefaultPadding / 1.5,
-                  right: kDefaultPadding / 1.5,
+                  left: communitySideInset(context),
+                  right: communitySideInset(context),
                   child: CommunityPinnedBar(onOpen: _openPinned),
                 ),
               ],

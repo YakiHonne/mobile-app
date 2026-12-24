@@ -37,6 +37,7 @@ Future<CommunityMenuChoice?> showCommunityMessageMenu({
   required Future<CommunityMessage?> Function(String id) loadParent,
 }) {
   final room = context.read<CommunityRoomCubit>();
+  final contentWidth = MediaQuery.sizeOf(context).width;
   return showGeneralDialog<CommunityMenuChoice>(
     context: context,
     barrierDismissible: true,
@@ -50,6 +51,7 @@ Future<CommunityMenuChoice?> showCommunityMessageMenu({
       child: CommunityMessageMenu(
         message: message,
         anchor: anchor,
+        contentWidth: contentWidth,
         me: me,
         isMine: isMine,
         isPinned: isPinned,
@@ -66,6 +68,7 @@ class CommunityMessageMenu extends StatelessWidget {
     super.key,
     required this.message,
     required this.anchor,
+    required this.contentWidth,
     required this.me,
     required this.isMine,
     required this.isPinned,
@@ -83,6 +86,7 @@ class CommunityMessageMenu extends StatelessWidget {
 
   final CommunityMessage message;
   final Rect anchor;
+  final double contentWidth;
   final String? me;
   final bool isMine;
   final bool isPinned;
@@ -106,9 +110,10 @@ class CommunityMessageMenu extends StatelessWidget {
       _minBubbleHeight,
       math.min(available - reserved, media.size.height * 0.4),
     );
-    final indent = EdgeInsetsDirectional.only(
-      start: isMine ? 0 : communityAvatarIndent,
-    );
+    final double avatar = isMine ? 0 : communityAvatarIndent;
+    final indent = EdgeInsetsDirectional.only(start: avatar);
+    final left = safe.left + kDefaultPadding / 1.5;
+    final isEnd = isMine == (Directionality.of(context) == TextDirection.ltr);
 
     return Material(
       type: MaterialType.transparency,
@@ -127,7 +132,7 @@ class CommunityMessageMenu extends StatelessWidget {
             ),
           ),
           Positioned.fill(
-            left: safe.left + kDefaultPadding / 1.5,
+            left: left,
             right: safe.right + kDefaultPadding / 1.5,
             top: top,
             bottom: bottom,
@@ -137,8 +142,10 @@ class CommunityMessageMenu extends StatelessWidget {
                     top -
                     (canReact ? _emojiRowHeight + _gap : 0) -
                     (isMine ? 0 : kDefaultPadding),
-                isEnd:
-                    isMine == (Directionality.of(context) == TextDirection.ltr),
+                edge: isEnd
+                    ? anchor.right + avatar - left
+                    : anchor.left - avatar - left,
+                isEnd: isEnd,
               ),
               child: SingleChildScrollView(
                 child: GestureDetector(
@@ -158,17 +165,22 @@ class CommunityMessageMenu extends StatelessWidget {
                           child: _emojis(context, theme),
                         ),
                       IgnorePointer(
-                        child: CommunityMessageBody(
-                          message: message,
-                          me: me,
-                          isMine: isMine,
-                          isPinned: isPinned,
-                          maxBubbleHeight: bubbleHeight,
-                          actions: CommunityMessageActions(
-                            loadParent: loadParent,
-                            onOpenParent: (_) {},
-                            onHold: (_, __) {},
-                            onReaction: (_, __) {},
+                        child: MediaQuery(
+                          data: media.copyWith(
+                            size: Size(contentWidth, media.size.height),
+                          ),
+                          child: CommunityMessageBody(
+                            message: message,
+                            me: me,
+                            isMine: isMine,
+                            isPinned: isPinned,
+                            maxBubbleHeight: bubbleHeight,
+                            actions: CommunityMessageActions(
+                              loadParent: loadParent,
+                              onOpenParent: (_) {},
+                              onHold: (_, __) {},
+                              onReaction: (_, __) {},
+                            ),
                           ),
                         ),
                       ),
@@ -330,9 +342,14 @@ class _MenuItem extends StatelessWidget {
 }
 
 class _MenuLayout extends SingleChildLayoutDelegate {
-  const _MenuLayout({required this.top, required this.isEnd});
+  const _MenuLayout({
+    required this.top,
+    required this.edge,
+    required this.isEnd,
+  });
 
   final double top;
+  final double edge;
   final bool isEnd;
 
   @override
@@ -341,11 +358,14 @@ class _MenuLayout extends SingleChildLayoutDelegate {
 
   @override
   Offset getPositionForChild(Size size, Size childSize) => Offset(
-        isEnd ? size.width - childSize.width : 0,
+        (isEnd ? edge - childSize.width : edge)
+            .clamp(0, math.max(0, size.width - childSize.width)),
         top.clamp(0, math.max(0, size.height - childSize.height)),
       );
 
   @override
   bool shouldRelayout(_MenuLayout oldDelegate) =>
-      top != oldDelegate.top || isEnd != oldDelegate.isEnd;
+      top != oldDelegate.top ||
+      edge != oldDelegate.edge ||
+      isEnd != oldDelegate.isEnd;
 }

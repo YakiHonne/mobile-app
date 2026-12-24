@@ -1,12 +1,25 @@
 import 'dart:math' as math;
 
+import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
 import 'package:liquid_glass_widgets/liquid_glass_widgets.dart';
+import 'package:lucide_icons_flutter/lucide_icons.dart';
 import 'package:nostr_core_enhanced/models/models.dart';
 
 import '../../../utils/utils.dart';
 import '../../widgets/common_thumbnail.dart';
 import '../../widgets/fluid_glass_tab_bar.dart';
+
+const double communityContentWidth = 720;
+
+double communitySideInset(
+  BuildContext context, {
+  double min = kDefaultPadding / 1.5,
+}) =>
+    math.max(
+      min,
+      (MediaQuery.sizeOf(context).width - communityContentWidth) / 2,
+    );
 
 class CommunityAvatar extends StatelessWidget {
   const CommunityAvatar({
@@ -115,6 +128,104 @@ ButtonStyle communitySecondaryButtonStyle(BuildContext context) {
     side: BorderSide(color: theme.dividerColor, width: 0.5),
     backgroundBuilder: (_, __, child) => child!,
   );
+}
+
+class CommunityRightClick extends StatelessWidget {
+  const CommunityRightClick({
+    super.key,
+    required this.onRightClick,
+    required this.child,
+  });
+
+  final VoidCallback onRightClick;
+  final Widget child;
+
+  @override
+  Widget build(BuildContext context) => !isDesktopPlatform
+      ? child
+      : RawGestureDetector(
+          gestures: {
+            _RightClickRecognizer:
+                GestureRecognizerFactoryWithHandlers<_RightClickRecognizer>(
+              _RightClickRecognizer.new,
+              (recognizer) => recognizer.onSecondaryTap = onRightClick,
+            ),
+          },
+          child: child,
+        );
+}
+
+class _RightClickRecognizer extends TapGestureRecognizer {
+  @override
+  void addAllowedPointer(PointerDownEvent event) {
+    super.addAllowedPointer(event);
+    resolve(GestureDisposition.accepted);
+  }
+}
+
+class CommunityFloatingActions extends StatelessWidget {
+  const CommunityFloatingActions({
+    super.key,
+    required this.label,
+    required this.isLoading,
+    required this.onRefresh,
+    this.onCreate,
+  });
+
+  final String label;
+  final bool isLoading;
+  final VoidCallback onRefresh;
+  final VoidCallback? onCreate;
+
+  static bool isShown({required bool canPost}) => canPost || isDesktopPlatform;
+
+  @override
+  Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    return Row(
+      mainAxisSize: MainAxisSize.min,
+      spacing: kDefaultPadding / 2,
+      children: [
+        if (isDesktopPlatform)
+          IconButton(
+            tooltip: context.t.refresh.capitalizeFirst(),
+            onPressed: isLoading ? null : onRefresh,
+            style: IconButton.styleFrom(
+              backgroundColor: Color.alphaBlend(
+                theme.cardColor,
+                theme.scaffoldBackgroundColor,
+              ),
+              disabledBackgroundColor: Color.alphaBlend(
+                theme.cardColor,
+                theme.scaffoldBackgroundColor,
+              ),
+              side: BorderSide(color: theme.dividerColor, width: 0.5),
+              shape: const CircleBorder(),
+            ),
+            icon: Icon(
+              LucideIcons.refreshCw,
+              size: 18,
+              color: isLoading ? theme.highlightColor : theme.primaryColorDark,
+            ),
+          ),
+        if (onCreate != null)
+          TextButton.icon(
+            onPressed: onCreate,
+            icon: const Icon(LucideIcons.plus, size: 20),
+            label: Text(label),
+            style: communityPrimaryButtonStyle(context).copyWith(
+              shape: const WidgetStatePropertyAll(StadiumBorder()),
+              padding: const WidgetStatePropertyAll(
+                EdgeInsets.symmetric(
+                  horizontal: kDefaultPadding,
+                  vertical: kDefaultPadding / 1.5,
+                ),
+              ),
+            ),
+          ),
+      ],
+    );
+  }
 }
 
 String communityMembersLabel(BuildContext context, int count) => count == 1

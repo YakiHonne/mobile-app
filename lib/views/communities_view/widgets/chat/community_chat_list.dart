@@ -213,7 +213,7 @@ class CommunityChatListState extends State<CommunityChatList> {
           children: [
             Positioned.fill(child: _list()),
             PositionedDirectional(
-              end: kDefaultPadding / 1.5,
+              end: communitySideInset(context),
               bottom: kDefaultPadding / 1.5,
               child: _jumpButton(context),
             ),
@@ -271,7 +271,7 @@ class CommunityChatListState extends State<CommunityChatList> {
     final indexes = {for (var i = 0; i < rows.length; i++) rows[i].id: i};
     return SliverPadding(
       key: key,
-      padding: const EdgeInsets.symmetric(horizontal: kDefaultPadding / 1.5),
+      padding: EdgeInsets.symmetric(horizontal: communitySideInset(context)),
       sliver: SliverList(
         delegate: SliverChildBuilderDelegate(
           (context, index) => _item(rows[index]),

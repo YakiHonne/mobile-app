@@ -127,24 +127,27 @@ class CommunityThreadReply extends StatelessWidget {
       );
 
   Widget _bubble(BuildContext context, {required bool isMine}) {
-    return RawGestureDetector(
-      behavior: HitTestBehavior.opaque,
-      gestures: {
-        LongPressGestureRecognizer:
-            GestureRecognizerFactoryWithHandlers<LongPressGestureRecognizer>(
-          () => LongPressGestureRecognizer(
-            duration: const Duration(milliseconds: 350),
+    return CommunityRightClick(
+      onRightClick: onHold,
+      child: RawGestureDetector(
+        behavior: HitTestBehavior.opaque,
+        gestures: {
+          LongPressGestureRecognizer:
+              GestureRecognizerFactoryWithHandlers<LongPressGestureRecognizer>(
+            () => LongPressGestureRecognizer(
+              duration: const Duration(milliseconds: 350),
+            ),
+            (recognizer) => recognizer.onLongPress = onHold,
           ),
-          (recognizer) => recognizer.onLongPress = onHold,
+        },
+        child: Container(
+          padding: const EdgeInsets.symmetric(
+            horizontal: kDefaultPadding / 1.5,
+            vertical: kDefaultPadding / 2,
+          ),
+          decoration: communityBubbleDecoration(context, isMine: isMine),
+          child: CommunityThreadText(event: reply.event, isInBubble: true),
         ),
-      },
-      child: Container(
-        padding: const EdgeInsets.symmetric(
-          horizontal: kDefaultPadding / 1.5,
-          vertical: kDefaultPadding / 2,
-        ),
-        decoration: communityBubbleDecoration(context, isMine: isMine),
-        child: CommunityThreadText(event: reply.event, isInBubble: true),
       ),
     );
   }

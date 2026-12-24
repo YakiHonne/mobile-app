@@ -35,8 +35,8 @@ class CommunityMoveCard extends StatelessWidget {
 
         return Container(
           width: double.infinity,
-          margin: const EdgeInsets.symmetric(
-            horizontal: kDefaultPadding / 2,
+          margin: EdgeInsets.symmetric(
+            horizontal: communitySideInset(context, min: kDefaultPadding / 2),
             vertical: kDefaultPadding / 4,
           ),
           padding: const EdgeInsets.all(kDefaultPadding / 1.5),

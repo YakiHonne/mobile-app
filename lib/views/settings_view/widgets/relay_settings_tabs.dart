@@ -11,6 +11,7 @@ import 'package:nostr_core_enhanced/utils/utils.dart';
 import '../../../logic/properties_cubit/update_relays_cubit/update_relays_cubit.dart';
 import '../../../utils/bot_toast_util.dart';
 import '../../../utils/utils.dart';
+import '../../communities_view/widgets/community_common.dart';
 import '../../widgets/data_providers.dart';
 import '../../widgets/fluid_sheet.dart';
 import 'properties_relay_list.dart';
@@ -375,8 +376,8 @@ class _RelayTabList extends StatelessWidget {
   @override
   Widget build(BuildContext context) => ListView(
         keyboardDismissBehavior: ScrollViewKeyboardDismissBehavior.onDrag,
-        padding: const EdgeInsets.symmetric(
-          horizontal: kDefaultPadding / 2,
+        padding: EdgeInsets.symmetric(
+          horizontal: communitySideInset(context, min: kDefaultPadding / 2),
         ).copyWith(
           top: topInset + kDefaultPadding / 4,
           bottom: kDefaultPadding * 2 + MediaQuery.paddingOf(context).bottom,

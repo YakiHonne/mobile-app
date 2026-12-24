@@ -2,6 +2,7 @@ import 'dart:async';
 import 'dart:math' as math;
 
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_spinkit/flutter_spinkit.dart';
 import 'package:lucide_icons_flutter/lucide_icons.dart';
 import 'package:pull_down_button/pull_down_button.dart';
@@ -13,6 +14,7 @@ import '../../widgets/custom_emoji_picker.dart';
 import '../../widgets/fluid_pull_down_button.dart';
 import 'chat/community_composer_controller.dart';
 import 'chat/community_mention_list.dart';
+import 'community_common.dart';
 
 double communityBottomInset(BuildContext context) => math.max(
       MediaQuery.viewInsetsOf(context).bottom,
@@ -57,6 +59,7 @@ class _CommunityComposerState extends State<CommunityComposer> {
   );
   late final FocusNode _ownFocus = FocusNode();
   final ValueNotifier<double?> _upload = ValueNotifier(null);
+  final GlobalKey<CommunityMentionListState> _mentions = GlobalKey();
 
   FocusNode get _focus => widget.focusNode ?? _ownFocus;
 
@@ -160,6 +163,26 @@ class _CommunityComposerState extends State<CommunityComposer> {
     }
   }
 
+  KeyEventResult _onKey(FocusNode node, KeyEvent event) {
+    final isEnter = event.logicalKey == LogicalKeyboardKey.enter ||
+        event.logicalKey == LogicalKeyboardKey.numpadEnter;
+    final keyboard = HardwareKeyboard.instance;
+    final composing = _controller.value.composing;
+    if (!isDesktopPlatform ||
+        !isEnter ||
+        event is KeyUpEvent ||
+        keyboard.isShiftPressed ||
+        keyboard.isAltPressed ||
+        (composing.isValid && !composing.isCollapsed)) {
+      return KeyEventResult.ignored;
+    }
+    if (event is KeyDownEvent &&
+        !(_mentions.currentState?.selectFirst() ?? false)) {
+      unawaited(_send());
+    }
+    return KeyEventResult.handled;
+  }
+
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
@@ -167,8 +190,8 @@ class _CommunityComposerState extends State<CommunityComposer> {
 
     return Container(
       padding: EdgeInsets.only(
-        left: kDefaultPadding / 1.6,
-        right: kDefaultPadding / 1.6,
+        left: communitySideInset(context, min: kDefaultPadding / 1.6),
+        right: communitySideInset(context, min: kDefaultPadding / 1.6),
         top: kDefaultPadding / 2,
         bottom: kDefaultPadding / 2 + communityBottomInset(context),
       ),
@@ -189,6 +212,7 @@ class _CommunityComposerState extends State<CommunityComposer> {
               return query == null
                   ? const SizedBox.shrink()
                   : CommunityMentionList(
+                      key: _mentions,
                       query: query,
                       onSelected: (person) => _controller.addMention(
                         name: person.getName(),
@@ -275,27 +299,32 @@ class _CommunityComposerState extends State<CommunityComposer> {
           crossAxisAlignment: CrossAxisAlignment.end,
           children: [
             Expanded(
-              child: TextField(
-                controller: _controller,
-                focusNode: _focus,
-                minLines: 1,
-                maxLines: 5,
-                textCapitalization: TextCapitalization.sentences,
-                keyboardType: TextInputType.multiline,
-                style: theme.textTheme.bodyMedium,
-                decoration: InputDecoration(
-                  isDense: true,
-                  filled: false,
-                  hintText: widget.hint,
-                  hintMaxLines: 1,
-                  hintStyle: theme.textTheme.bodyMedium!.copyWith(
-                    color: theme.highlightColor,
-                  ),
-                  border: InputBorder.none,
-                  enabledBorder: InputBorder.none,
-                  focusedBorder: InputBorder.none,
-                  contentPadding: const EdgeInsets.symmetric(
-                    vertical: kDefaultPadding / 1.7,
+              child: Focus(
+                canRequestFocus: false,
+                skipTraversal: true,
+                onKeyEvent: _onKey,
+                child: TextField(
+                  controller: _controller,
+                  focusNode: _focus,
+                  minLines: 1,
+                  maxLines: 5,
+                  textCapitalization: TextCapitalization.sentences,
+                  keyboardType: TextInputType.multiline,
+                  style: theme.textTheme.bodyMedium,
+                  decoration: InputDecoration(
+                    isDense: true,
+                    filled: false,
+                    hintText: widget.hint,
+                    hintMaxLines: 1,
+                    hintStyle: theme.textTheme.bodyMedium!.copyWith(
+                      color: theme.highlightColor,
+                    ),
+                    border: InputBorder.none,
+                    enabledBorder: InputBorder.none,
+                    focusedBorder: InputBorder.none,
+                    contentPadding: const EdgeInsets.symmetric(
+                      vertical: kDefaultPadding / 1.7,
+                    ),
                   ),
                 ),
               ),

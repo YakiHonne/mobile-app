@@ -1,4 +1,6 @@
+import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:lucide_icons_flutter/lucide_icons.dart';
@@ -475,6 +477,90 @@ void main() {
       await tester.pumpAndSettle();
       expect(room.calls, contains('send yes $long'));
       expect(find.byIcon(LucideIcons.x), findsNothing);
+    });
+
+    testWidgets('Enter sends and Shift+Enter does not', (tester) async {
+      final room = _Room(stateOf([]));
+      await pump(tester, room);
+      await tester.enterText(find.byType(TextField), 'hello');
+      await tester.pump();
+      await tester.sendKeyDownEvent(LogicalKeyboardKey.shiftLeft);
+      await tester.sendKeyEvent(LogicalKeyboardKey.enter);
+      await tester.sendKeyUpEvent(LogicalKeyboardKey.shiftLeft);
+      await tester.pump();
+      expect(room.calls.where((c) => c.startsWith('send')), isEmpty);
+
+      await tester.sendKeyEvent(LogicalKeyboardKey.enter);
+      await tester.pump();
+      expect(room.calls.where((c) => c.startsWith('send')), hasLength(1));
+      expect(
+        tester.widget<TextField>(find.byType(TextField)).controller!.text,
+        isEmpty,
+      );
+    });
+
+    testWidgets('a right click in a side pane opens the menu on the message',
+        (tester) async {
+      for (final author in [me, _alice]) {
+        final room = _Room(stateOf([_message(1, author, _start, text: 'hey')]));
+        await pump(
+          tester,
+          room,
+          child: Align(
+            alignment: Alignment.centerRight,
+            child: SizedBox(
+              width: 500,
+              child: Builder(
+                builder: (context) => MediaQuery(
+                  data: MediaQuery.of(context).copyWith(
+                    size: const Size(500, 800),
+                  ),
+                  child: CommunityChatTab(key: ValueKey(author)),
+                ),
+              ),
+            ),
+          ),
+        );
+        tester.view.physicalSize = const Size(1100, 800);
+        await tester.pumpAndSettle();
+        final message = find.text('hey', findRichText: true).first;
+        final before = tester.getRect(message);
+        await tester.tap(message, buttons: kSecondaryButton);
+        await tester.pumpAndSettle();
+        final after = tester.getRect(
+          find
+              .descendant(
+                of: find.byType(CommunityMessageMenu),
+                matching: find.text('hey', findRichText: true),
+              )
+              .first,
+        );
+        expect(after.left, moreOrLessEquals(before.left, epsilon: 1));
+        expect(tester.getRect(find.text(t.copyText)).left, greaterThan(600));
+        await tester.tapAt(const Offset(20, 20));
+        await tester.pumpAndSettle();
+      }
+    });
+
+    testWidgets('a wide window keeps the chat in a readable column',
+        (tester) async {
+      final room = _Room(
+        stateOf([
+          _message(1, _alice, _start, text: 'left'),
+          _message(2, me, _start, text: 'right'),
+        ]),
+      );
+      await pump(tester, room);
+      tester.view.physicalSize = const Size(1600, 900);
+      await tester.pumpAndSettle();
+      final left = tester.getRect(find.text('left', findRichText: true).first);
+      final right =
+          tester.getRect(find.text('right', findRichText: true).first);
+      final field = tester.getRect(find.byType(TextField));
+      expect(left.left, greaterThan(430));
+      expect(right.right, lessThan(1170));
+      expect(field.width, lessThan(720));
+      expect(tester.takeException(), isNull);
     });
 
     testWidgets('a tap beside the message or its menu closes it',

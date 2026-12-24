@@ -23,10 +23,10 @@ class CommunityMentionList extends StatefulWidget {
   final ValueChanged<Metadata> onSelected;
 
   @override
-  State<CommunityMentionList> createState() => _CommunityMentionListState();
+  State<CommunityMentionList> createState() => CommunityMentionListState();
 }
 
-class _CommunityMentionListState extends State<CommunityMentionList> {
+class CommunityMentionListState extends State<CommunityMentionList> {
   static const int _limit = 8;
   static const int _membersToLoad = 200;
   static const double _rowHeight = kDefaultPadding * 2.4;
@@ -131,6 +131,14 @@ class _CommunityMentionListState extends State<CommunityMentionList> {
     if (mounted && request == _request) {
       setState(() => _people = found.values.take(_limit).toList());
     }
+  }
+
+  bool selectFirst() {
+    if (_people.isEmpty) {
+      return false;
+    }
+    widget.onSelected(_people.first);
+    return true;
   }
 
   @override

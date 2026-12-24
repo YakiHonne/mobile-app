@@ -60,7 +60,10 @@ class CommunityJoinBar extends HookWidget {
           child: SafeArea(
             top: false,
             child: Padding(
-              padding: const EdgeInsets.all(kDefaultPadding / 1.5),
+              padding: EdgeInsets.symmetric(
+                horizontal: communitySideInset(context),
+                vertical: kDefaultPadding / 1.5,
+              ),
               child: needsInvite
                   ? Column(
                       mainAxisSize: MainAxisSize.min,

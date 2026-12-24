@@ -47,6 +47,7 @@ class CommunityEventsList extends StatelessWidget {
     final canPost = context.select<CommunityRoomCubit, bool>(
       (cubit) => cubit.state.canPost(EventKind.CALENDAR_TIME_EVENT),
     );
+    final hasActions = CommunityFloatingActions.isShown(canPost: canPost);
     final bottom = MediaQuery.paddingOf(context).bottom + kDefaultPadding;
 
     return Stack(
@@ -60,28 +61,22 @@ class CommunityEventsList extends StatelessWidget {
               child: _content(
                 context,
                 state,
-                bottom: bottom + (canPost ? kDefaultPadding * 3.5 : 0),
+                bottom: bottom + (hasActions ? kDefaultPadding * 3.5 : 0),
               ),
             ),
           ),
         ),
-        if (canPost)
+        if (hasActions)
           PositionedDirectional(
-            end: kDefaultPadding,
+            end: communitySideInset(context, min: kDefaultPadding),
             bottom: bottom,
-            child: TextButton.icon(
-              onPressed: () => _create(context),
-              icon: const Icon(LucideIcons.plus, size: 20),
-              label: Text(context.t.cmPstNewEvent),
-              style: communityPrimaryButtonStyle(context).copyWith(
-                shape: const WidgetStatePropertyAll(StadiumBorder()),
-                padding: const WidgetStatePropertyAll(
-                  EdgeInsets.symmetric(
-                    horizontal: kDefaultPadding,
-                    vertical: kDefaultPadding / 1.5,
-                  ),
-                ),
+            child: CommunityFloatingActions(
+              label: context.t.cmPstNewEvent,
+              isLoading: context.select(
+                (CommunityEventsCubit cubit) => cubit.state.isLoading,
               ),
+              onRefresh: context.read<CommunityEventsCubit>().load,
+              onCreate: canPost ? () => _create(context) : null,
             ),
           ),
       ],
@@ -118,9 +113,9 @@ class CommunityEventsList extends StatelessWidget {
     return ListView.separated(
       physics: const AlwaysScrollableScrollPhysics(),
       padding: EdgeInsets.fromLTRB(
-        kDefaultPadding / 1.5,
+        communitySideInset(context),
         topInset,
-        kDefaultPadding / 1.5,
+        communitySideInset(context),
         bottom,
       ),
       itemCount: rows.length,

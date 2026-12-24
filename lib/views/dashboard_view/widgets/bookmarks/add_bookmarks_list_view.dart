@@ -4,7 +4,6 @@ import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_hooks/flutter_hooks.dart';
-import 'package:responsive_framework/responsive_framework.dart';
 
 import '../../../../logic/dashboard_cubits/dashboard_bookmarks_cubit/bookmarks_cubit.dart';
 import '../../../../models/bookmark_list_model.dart';
@@ -14,6 +13,7 @@ import '../../../widgets/app_icon.dart';
 import '../../../widgets/common_thumbnail.dart';
 import '../../../widgets/fluid_scaffold.dart';
 import '../../../widgets/single_image_selector.dart';
+import '../dashboard_layout.dart';
 
 class AddBookmarksListView extends HookWidget {
   AddBookmarksListView({
@@ -45,7 +45,6 @@ class AddBookmarksListView extends HookWidget {
 
   @override
   Widget build(BuildContext context) {
-    final isTablet = ResponsiveBreakpoints.of(context).largerThan(MOBILE);
     final imageUrl = useState(bookmarkListModel?.image ?? '');
     useMemoized(() {
       if (bookmarkListModel != null) {
@@ -62,10 +61,10 @@ class AddBookmarksListView extends HookWidget {
         body: BlocBuilder<DashboardBookmarksCubit, DashboardBookmarksState>(
           builder: (context, state) {
             return ListView(
-              padding: EdgeInsets.all(isDesktopPlatform
-                      ? kDefaultPadding
-                      : (isTablet ? 15.w : kDefaultPadding / 2))
-                  .copyWith(top: fluidScaffoldTopInset(context)),
+              padding: EdgeInsets.symmetric(
+                horizontal: dashboardSideInset(context),
+                vertical: kDefaultPadding,
+              ).copyWith(top: fluidScaffoldTopInset(context)),
               children: [
                 const SizedBox(
                   height: kDefaultPadding,

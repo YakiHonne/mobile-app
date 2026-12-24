@@ -57,8 +57,8 @@ class CommunityInfoPage extends HookWidget {
               SliverPadding(
                 padding: EdgeInsets.only(
                   top: fluidScaffoldTopInset(context),
-                  left: kDefaultPadding / 1.5,
-                  right: kDefaultPadding / 1.5,
+                  left: communitySideInset(context),
+                  right: communitySideInset(context),
                 ),
                 sliver: SliverList.list(
                   children: [
@@ -135,8 +135,8 @@ class CommunityInfoPage extends HookWidget {
                 ),
               ),
               SliverPadding(
-                padding: const EdgeInsets.symmetric(
-                  horizontal: kDefaultPadding / 1.5,
+                padding: EdgeInsets.symmetric(
+                  horizontal: communitySideInset(context),
                 ),
                 sliver: SliverList.separated(
                   itemCount: shown.length,
@@ -153,8 +153,8 @@ class CommunityInfoPage extends HookWidget {
               ),
               SliverPadding(
                 padding: EdgeInsets.only(
-                  left: kDefaultPadding / 1.5,
-                  right: kDefaultPadding / 1.5,
+                  left: communitySideInset(context),
+                  right: communitySideInset(context),
                   bottom:
                       MediaQuery.paddingOf(context).bottom + kDefaultPadding,
                 ),

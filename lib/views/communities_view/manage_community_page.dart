@@ -59,7 +59,10 @@ class ManageCommunityPage extends HookWidget {
             ),
             Padding(
               padding: EdgeInsets.symmetric(
-                horizontal: isFluid() ? 0 : kDefaultPadding / 1.5,
+                horizontal: communitySideInset(
+                  context,
+                  min: isFluid() ? 0 : kDefaultPadding / 1.5,
+                ),
               ),
               child: CommunityTabs(
                 controller: tabs,

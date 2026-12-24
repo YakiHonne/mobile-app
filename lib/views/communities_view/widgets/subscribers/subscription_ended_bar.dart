@@ -33,8 +33,8 @@ class SubscriptionEndedBar extends StatelessWidget {
           child: (creator, _) => Container(
             width: double.infinity,
             color: theme.primaryColor.withValues(alpha: 0.18),
-            padding: const EdgeInsets.symmetric(
-              horizontal: kDefaultPadding / 1.5,
+            padding: EdgeInsets.symmetric(
+              horizontal: communitySideInset(context),
               vertical: kDefaultPadding / 2,
             ),
             child: Row(

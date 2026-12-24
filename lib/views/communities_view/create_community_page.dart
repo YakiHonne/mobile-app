@@ -80,7 +80,10 @@ class CreateCommunityContent extends StatelessWidget {
                   Expanded(
                     child: SingleChildScrollView(
                       key: ValueKey(state.step),
-                      padding: const EdgeInsets.all(kDefaultPadding / 1.5),
+                      padding: EdgeInsets.symmetric(
+                        horizontal: communitySideInset(context),
+                        vertical: kDefaultPadding / 1.5,
+                      ),
                       keyboardDismissBehavior:
                           ScrollViewKeyboardDismissBehavior.onDrag,
                       child: switch (state.step) {
@@ -92,7 +95,10 @@ class CreateCommunityContent extends StatelessWidget {
                     ),
                   ),
                   Padding(
-                    padding: const EdgeInsets.all(kDefaultPadding / 1.5),
+                    padding: EdgeInsets.symmetric(
+                      horizontal: communitySideInset(context),
+                      vertical: kDefaultPadding / 1.5,
+                    ),
                     child: SizedBox(
                       width: double.infinity,
                       height: 48,
@@ -214,7 +220,7 @@ class _Progress extends StatelessWidget {
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
     return Padding(
-      padding: const EdgeInsets.symmetric(horizontal: kDefaultPadding / 1.5),
+      padding: EdgeInsets.symmetric(horizontal: communitySideInset(context)),
       child: Row(
         spacing: kDefaultPadding / 3,
         children: [

@@ -8,9 +8,9 @@ import '../../../widgets/response_snackbar.dart';
 import '../community_common.dart';
 
 EdgeInsets manageTabPadding(BuildContext context) => EdgeInsets.fromLTRB(
-      kDefaultPadding / 1.5,
+      communitySideInset(context),
       kDefaultPadding / 2,
-      kDefaultPadding / 1.5,
+      communitySideInset(context),
       MediaQuery.paddingOf(context).bottom + kDefaultPadding,
     );
 

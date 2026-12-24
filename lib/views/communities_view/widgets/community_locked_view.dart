@@ -20,7 +20,10 @@ class CommunityLockedView extends StatelessWidget {
     final theme = Theme.of(context);
 
     return SingleChildScrollView(
-      padding: const EdgeInsets.all(kDefaultPadding / 1.5),
+      padding: EdgeInsets.symmetric(
+        horizontal: communitySideInset(context),
+        vertical: kDefaultPadding / 1.5,
+      ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         spacing: kDefaultPadding / 1.5,

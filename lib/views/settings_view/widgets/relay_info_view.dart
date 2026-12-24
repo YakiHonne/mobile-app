@@ -6,6 +6,7 @@ import 'package:lucide_icons_flutter/lucide_icons.dart';
 import 'package:nostr_core_enhanced/models/models.dart';
 
 import '../../../utils/utils.dart';
+import '../../communities_view/widgets/community_common.dart';
 import '../../widgets/content_manager/dicover_settings_views/relay_settings_view.dart';
 import '../../widgets/data_providers.dart';
 import '../../widgets/fluid_scaffold.dart';
@@ -41,8 +42,9 @@ class RelayInfoView extends HookWidget {
     return FluidScaffold(
       title: relayInfo.name,
       body: ListView(
-        padding: const EdgeInsets.all(
-          kDefaultPadding / 2,
+        padding: EdgeInsets.symmetric(
+          horizontal: communitySideInset(context, min: kDefaultPadding / 2),
+          vertical: kDefaultPadding / 2,
         ).copyWith(top: kDefaultPadding / 2 + fluidScaffoldTopInset(context)),
         children: [
           _header(context),
