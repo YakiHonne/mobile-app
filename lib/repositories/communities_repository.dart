@@ -4,6 +4,7 @@ import 'package:equatable/equatable.dart';
 import 'package:nostr_core_enhanced/models/models.dart';
 import 'package:nostr_core_enhanced/nostr/nostr.dart';
 import 'package:nostr_core_enhanced/nostr_core.dart';
+import 'package:nostr_core_enhanced/services/group_move_service.dart';
 import 'package:nostr_core_enhanced/services/group_relay_service.dart';
 import 'package:nostr_core_enhanced/services/groups_list_service.dart';
 import 'package:nostr_core_enhanced/utils/utils.dart';
@@ -32,6 +33,8 @@ enum CommunityLeaveStatus {
   noAnswer,
   notSigned,
 }
+
+enum CommunitySwitchStatus { switched, switchedNotSaved, notThere }
 
 class CommunityPreview {
   const CommunityPreview({required this.info, this.membersCount});
@@ -70,14 +73,21 @@ class CommunitiesRepository {
       Duration(minutes: 5),
       Duration(minutes: 15),
     ],
-  });
+    GroupMoveService? moves,
+    List<String> Function()? followed,
+  })  : _givenMoves = moves,
+        _followed = followed ?? (() => contactListCubit.contacts);
 
   static const Duration _documentMaxAge = Duration(days: 1);
   static const int _relayPreviewLimit = 20;
   static const int _relayPreviewNames = 3;
   static const int _invitesLimit = 100;
 
+  static const Duration _moveCheckAge = Duration(days: 1);
+
   final List<Duration> retryDelays;
+  final GroupMoveService? _givenMoves;
+  final List<String> Function() _followed;
   Timer? _retryTimer;
   int _retries = 0;
 
@@ -117,6 +127,18 @@ class CommunitiesRepository {
       relyOnUnsentEvents: false,
     ),
   );
+
+  late final GroupMoveService _moves = _givenMoves ??
+      GroupMoveService(
+        fetch: GroupMoveService.coreFetch(
+          nc,
+          () => {
+            ...currentUserRelayList.urls,
+            ...DEFAULT_BOOTSTRAP_RELAYS,
+          }.toList(),
+          excludedRelays: communityRelays,
+        ),
+      );
 
   GroupsList? get groupsList {
     final saved =
@@ -507,6 +529,72 @@ class CommunitiesRepository {
 
   Future<bool> removeFromList(GroupId groupId) =>
       _changeList((s) => s.withLeft(groupId));
+
+  Future<void> rememberAdmins(Map<GroupId, List<String>> found) async {
+    final known = {
+      for (final entry in found.entries)
+        if (entry.value.isNotEmpty && isInList(entry.key))
+          entry.key: entry.value,
+    };
+    if (known.isNotEmpty) {
+      await updateSettings((s) => s.withAdmins(known));
+    }
+  }
+
+  Future<GroupMove?> findMove(
+    GroupId groupId, {
+    bool isRelayDown = false,
+    bool isGone = false,
+  }) async {
+    final pubkey = currentSigner?.getPublicKey();
+    if (pubkey == null || !isInList(groupId)) {
+      return null;
+    }
+    final now = DateTime.now().millisecondsSinceEpoch ~/ 1000;
+    final isWorking = !isRelayDown && !isGone;
+    if (isWorking &&
+        now - settings.moveCheckOf(groupId) < _moveCheckAge.inSeconds) {
+      return null;
+    }
+
+    final moves = await _moves.find(
+      groupId: groupId,
+      admins: settings.adminsOf(groupId),
+      isRelayDown: !isWorking,
+      followed: isRelayDown ? _followed() : const [],
+      known: {...?groupsList?.groups.map((g) => g.groupId)},
+      me: pubkey,
+    );
+    if (moves == null || currentSigner?.getPublicKey() != pubkey) {
+      return null;
+    }
+    for (final move in moves) {
+      if (!settings.isMoveIgnored(groupId, move.to)) {
+        return move;
+      }
+    }
+    if (isWorking) {
+      await updateSettings((s) => s.withMoveCheck(groupId, now));
+    }
+    return null;
+  }
+
+  Future<void> ignoreMove(GroupMove move) =>
+      updateSettings((s) => s.withMoveIgnored(move.from, move.to));
+
+  Future<CommunitySwitchStatus> switchTo(GroupMove move) async {
+    final preview = await previewOf(move.to);
+    if (preview == null) {
+      return CommunitySwitchStatus.notThere;
+    }
+    final name = preview.info.name.trim();
+    final isSaved = await _changeList(
+      (s) => s.withMoved(move.from, move.to, name.isEmpty ? move.name : name),
+    );
+    return isSaved
+        ? CommunitySwitchStatus.switched
+        : CommunitySwitchStatus.switchedNotSaved;
+  }
 
   Future<bool> approveSignIn(GroupId groupId) async {
     await relays.open(groupId);

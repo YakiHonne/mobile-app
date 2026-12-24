@@ -13,6 +13,9 @@ class CommunitySettings extends Equatable {
     this.notifications = CommunityNotificationsMode.mentions,
     this.newCommunitiesRelay,
     this.waiting = const {},
+    this.admins = const {},
+    this.moveChecks = const {},
+    this.ignoredMoves = const {},
   });
 
   factory CommunitySettings.fromJson(Map<String, dynamic> json) =>
@@ -39,6 +42,17 @@ class CommunitySettings extends Equatable {
               in (json['waiting'] as Map<String, dynamic>? ?? {}).entries)
             if (entry.value is String) entry.key: entry.value as String,
         },
+        admins: {
+          for (final entry
+              in (json['admins'] as Map<String, dynamic>? ?? {}).entries)
+            entry.key: _strings(entry.value),
+        },
+        moveChecks: {
+          for (final entry
+              in (json['move_checks'] as Map<String, dynamic>? ?? {}).entries)
+            if (entry.value is int) entry.key: entry.value as int,
+        },
+        ignoredMoves: _strings(json['ignored_moves']),
       );
 
   static const String defaultNewCommunitiesRelay =
@@ -51,6 +65,43 @@ class CommunitySettings extends Equatable {
   final CommunityNotificationsMode notifications;
   final String? newCommunitiesRelay;
   final Map<String, String> waiting;
+  final Map<String, Set<String>> admins;
+  final Map<String, int> moveChecks;
+  final Set<String> ignoredMoves;
+
+  Set<String> adminsOf(GroupId groupId) => admins[keyOf(groupId)] ?? const {};
+
+  int moveCheckOf(GroupId groupId) => moveChecks[keyOf(groupId)] ?? 0;
+
+  static String _moveKey(GroupId from, GroupId to) =>
+      '${keyOf(from)} ${keyOf(to)}';
+
+  bool isMoveIgnored(GroupId from, GroupId to) =>
+      ignoredMoves.contains(_moveKey(from, to));
+
+  CommunitySettings withAdmins(Map<GroupId, Iterable<String>> found) => _copy(
+        admins: {
+          ...admins,
+          for (final entry in found.entries)
+            keyOf(entry.key): entry.value.toSet(),
+        },
+      );
+
+  CommunitySettings withMoveCheck(GroupId groupId, int checkedAt) =>
+      _copy(moveChecks: {...moveChecks, keyOf(groupId): checkedAt});
+
+  CommunitySettings withMoveIgnored(GroupId from, GroupId to) =>
+      _copy(ignoredMoves: {...ignoredMoves, _moveKey(from, to)});
+
+  CommunitySettings withMoved(GroupId from, GroupId to, String name) {
+    final read = lastReadOf(from);
+    return withLeft(from).withJoined(to, name)._copy(
+          muted: isMuted(from)
+              ? ({...muted, keyOf(to)}..remove(keyOf(from)))
+              : muted,
+          lastRead: read == null ? lastRead : {...lastRead, keyOf(to): read},
+        );
+  }
 
   String? waitingCreatorOf(GroupId groupId) => waiting[keyOf(groupId)];
 
@@ -107,6 +158,8 @@ class CommunitySettings extends Equatable {
 
   CommunitySettings withLeft(GroupId groupId) => _copy(
         unsavedChanges: {...unsavedChanges, keyOf(groupId): null},
+        admins: {...admins}..remove(keyOf(groupId)),
+        moveChecks: {...moveChecks}..remove(keyOf(groupId)),
       );
 
   CommunitySettings withSaved(Map<String, String?> saved) => _copy(
@@ -143,6 +196,9 @@ class CommunitySettings extends Equatable {
     CommunityNotificationsMode? notifications,
     String? newCommunitiesRelay,
     Map<String, String>? waiting,
+    Map<String, Set<String>>? admins,
+    Map<String, int>? moveChecks,
+    Set<String>? ignoredMoves,
   }) =>
       CommunitySettings(
         signInOff: signInOff ?? this.signInOff,
@@ -152,6 +208,9 @@ class CommunitySettings extends Equatable {
         notifications: notifications ?? this.notifications,
         newCommunitiesRelay: newCommunitiesRelay ?? this.newCommunitiesRelay,
         waiting: waiting ?? this.waiting,
+        admins: admins ?? this.admins,
+        moveChecks: moveChecks ?? this.moveChecks,
+        ignoredMoves: ignoredMoves ?? this.ignoredMoves,
       );
 
   Map<String, dynamic> toJson() => {
@@ -163,6 +222,9 @@ class CommunitySettings extends Equatable {
         if (newCommunitiesRelay != null)
           'new_communities_relay': newCommunitiesRelay,
         'waiting': waiting,
+        'admins': admins.map((k, v) => MapEntry(k, v.toList())),
+        'move_checks': moveChecks,
+        'ignored_moves': ignoredMoves.toList(),
       };
 
   @override
@@ -174,5 +236,8 @@ class CommunitySettings extends Equatable {
         notifications,
         newCommunitiesRelay,
         waiting,
+        admins,
+        moveChecks,
+        ignoredMoves,
       ];
 }

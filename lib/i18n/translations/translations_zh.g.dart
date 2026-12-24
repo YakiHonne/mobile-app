@@ -2570,6 +2570,18 @@ class TranslationsZh extends Translations {
 	@override String get cmNotAllowed => '你无法执行此操作，你的角色可能已更改。';
 	@override String get premiumPostNotice => '只有你的订阅者能看到此帖子，但拥有文件直接链接的人仍可打开该文件。';
 	@override String get premiumMediaEmpty => '你订阅的创作者还没有发布付费图片或视频';
+	@override String get cmMoveTitle => '此社区可能已迁移';
+	@override String cmMoveByAdmin({required Object name, required Object relay}) => '管理员 ${name} 的列表显示它在 ${relay} 上。';
+	@override String cmMoveByAdmins({required Object name, required Object relay}) => '包括 ${name} 在内的多位管理员的列表显示它在 ${relay} 上。';
+	@override String cmMoveByFollowed({required Object name, required Object relay}) => '${name} 和你关注的其他人的列表显示它在 ${relay} 上。';
+	@override String get cmMoveIgnore => '忽略';
+	@override String get cmMoveSwitch => '切换';
+	@override String cmMoveConfirmTitle({required Object relay}) => '切换到 ${relay}？';
+	@override String cmMoveConfirmDesc({required Object relay}) => '它将替换你社区列表中的 ${relay}。旧消息可能不在那里，你可能需要重新加入。';
+	@override String get cmMoveWarning => '它也可能是由其他人运营的副本。仅在信任时切换。';
+	@override String cmMoveNotThere({required Object relay}) => '在 ${relay} 上未找到该社区。未做任何更改。';
+	@override String cmMoveSwitched({required Object relay}) => '已切换到 ${relay}';
+	@override String get cmMoveNotSaved => '已切换。你的中继响应后将保存列表。';
 }
 
 /// The flat map containing all translations for locale <zh>.
@@ -5143,6 +5155,18 @@ extension on TranslationsZh {
 			'cmNotAllowed' => '你无法执行此操作，你的角色可能已更改。',
 			'premiumPostNotice' => '只有你的订阅者能看到此帖子，但拥有文件直接链接的人仍可打开该文件。',
 			'premiumMediaEmpty' => '你订阅的创作者还没有发布付费图片或视频',
+			'cmMoveTitle' => '此社区可能已迁移',
+			'cmMoveByAdmin' => ({required Object name, required Object relay}) => '管理员 ${name} 的列表显示它在 ${relay} 上。',
+			'cmMoveByAdmins' => ({required Object name, required Object relay}) => '包括 ${name} 在内的多位管理员的列表显示它在 ${relay} 上。',
+			'cmMoveByFollowed' => ({required Object name, required Object relay}) => '${name} 和你关注的其他人的列表显示它在 ${relay} 上。',
+			'cmMoveIgnore' => '忽略',
+			'cmMoveSwitch' => '切换',
+			'cmMoveConfirmTitle' => ({required Object relay}) => '切换到 ${relay}？',
+			'cmMoveConfirmDesc' => ({required Object relay}) => '它将替换你社区列表中的 ${relay}。旧消息可能不在那里，你可能需要重新加入。',
+			'cmMoveWarning' => '它也可能是由其他人运营的副本。仅在信任时切换。',
+			'cmMoveNotThere' => ({required Object relay}) => '在 ${relay} 上未找到该社区。未做任何更改。',
+			'cmMoveSwitched' => ({required Object relay}) => '已切换到 ${relay}',
+			'cmMoveNotSaved' => '已切换。你的中继响应后将保存列表。',
 			_ => null,
 		};
 	}

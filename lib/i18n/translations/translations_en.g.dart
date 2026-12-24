@@ -7633,6 +7633,42 @@ class Translations implements BaseTranslations<AppLocale, Translations> {
 
 	/// en: 'No premium pictures or videos yet from the creators you subscribe to'
 	String get premiumMediaEmpty => 'No premium pictures or videos yet from the creators you subscribe to';
+
+	/// en: 'This community may have moved'
+	String get cmMoveTitle => 'This community may have moved';
+
+	/// en: '{{name}}, an admin, lists it on {{relay}}.'
+	String cmMoveByAdmin({required Object name, required Object relay}) => '${name}, an admin, lists it on ${relay}.';
+
+	/// en: 'Several admins, including {{name}}, list it on {{relay}}.'
+	String cmMoveByAdmins({required Object name, required Object relay}) => 'Several admins, including ${name}, list it on ${relay}.';
+
+	/// en: '{{name}} and other people you follow list it on {{relay}}.'
+	String cmMoveByFollowed({required Object name, required Object relay}) => '${name} and other people you follow list it on ${relay}.';
+
+	/// en: 'Ignore'
+	String get cmMoveIgnore => 'Ignore';
+
+	/// en: 'Switch'
+	String get cmMoveSwitch => 'Switch';
+
+	/// en: 'Switch to {{relay}}?'
+	String cmMoveConfirmTitle({required Object relay}) => 'Switch to ${relay}?';
+
+	/// en: 'It will replace {{relay}} in your communities list. Older messages may not be there, and you may need to join again.'
+	String cmMoveConfirmDesc({required Object relay}) => 'It will replace ${relay} in your communities list. Older messages may not be there, and you may need to join again.';
+
+	/// en: 'It could also be a copy run by other people. Switch only if you trust it.'
+	String get cmMoveWarning => 'It could also be a copy run by other people. Switch only if you trust it.';
+
+	/// en: 'The community wasn't found on {{relay}}. Nothing was changed.'
+	String cmMoveNotThere({required Object relay}) => 'The community wasn\'t found on ${relay}. Nothing was changed.';
+
+	/// en: 'You switched to {{relay}}'
+	String cmMoveSwitched({required Object relay}) => 'You switched to ${relay}';
+
+	/// en: 'You switched. Your list will be saved when your relays answer.'
+	String get cmMoveNotSaved => 'You switched. Your list will be saved when your relays answer.';
 }
 
 /// The flat map containing all translations for locale <en>.
@@ -10206,6 +10242,18 @@ extension on Translations {
 			'cmNotAllowed' => 'You can\'t do this. Your role may have changed.',
 			'premiumPostNotice' => 'Only your subscribers will see this post. Anyone who has the direct file link can still open the file.',
 			'premiumMediaEmpty' => 'No premium pictures or videos yet from the creators you subscribe to',
+			'cmMoveTitle' => 'This community may have moved',
+			'cmMoveByAdmin' => ({required Object name, required Object relay}) => '${name}, an admin, lists it on ${relay}.',
+			'cmMoveByAdmins' => ({required Object name, required Object relay}) => 'Several admins, including ${name}, list it on ${relay}.',
+			'cmMoveByFollowed' => ({required Object name, required Object relay}) => '${name} and other people you follow list it on ${relay}.',
+			'cmMoveIgnore' => 'Ignore',
+			'cmMoveSwitch' => 'Switch',
+			'cmMoveConfirmTitle' => ({required Object relay}) => 'Switch to ${relay}?',
+			'cmMoveConfirmDesc' => ({required Object relay}) => 'It will replace ${relay} in your communities list. Older messages may not be there, and you may need to join again.',
+			'cmMoveWarning' => 'It could also be a copy run by other people. Switch only if you trust it.',
+			'cmMoveNotThere' => ({required Object relay}) => 'The community wasn\'t found on ${relay}. Nothing was changed.',
+			'cmMoveSwitched' => ({required Object relay}) => 'You switched to ${relay}',
+			'cmMoveNotSaved' => 'You switched. Your list will be saved when your relays answer.',
 			_ => null,
 		};
 	}

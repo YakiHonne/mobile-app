@@ -2570,6 +2570,18 @@ class TranslationsJa extends Translations {
 	@override String get cmNotAllowed => 'この操作はできません。役割が変わった可能性があります。';
 	@override String get premiumPostNotice => 'この投稿はサブスクライバーだけに表示されます。ファイルの直接リンクを知っている人はファイルを開けます。';
 	@override String get premiumMediaEmpty => '登録中のクリエイターのプレミアム写真や動画はまだありません';
+	@override String get cmMoveTitle => 'このコミュニティは移転した可能性があります';
+	@override String cmMoveByAdmin({required Object name, required Object relay}) => '管理者の${name}さんのリストでは${relay}にあります。';
+	@override String cmMoveByAdmins({required Object name, required Object relay}) => '${name}さんを含む複数の管理者のリストでは${relay}にあります。';
+	@override String cmMoveByFollowed({required Object name, required Object relay}) => '${name}さんやフォロー中の他の人のリストでは${relay}にあります。';
+	@override String get cmMoveIgnore => '無視';
+	@override String get cmMoveSwitch => '切り替え';
+	@override String cmMoveConfirmTitle({required Object relay}) => '${relay}に切り替えますか？';
+	@override String cmMoveConfirmDesc({required Object relay}) => 'コミュニティリストの${relay}と置き換わります。過去のメッセージがない場合や、再度参加が必要な場合があります。';
+	@override String get cmMoveWarning => '他の人が運営するコピーの可能性もあります。信頼できる場合のみ切り替えてください。';
+	@override String cmMoveNotThere({required Object relay}) => '${relay}にコミュニティが見つかりませんでした。何も変更されていません。';
+	@override String cmMoveSwitched({required Object relay}) => '${relay}に切り替えました';
+	@override String get cmMoveNotSaved => '切り替えました。リレーが応答したらリストが保存されます。';
 }
 
 /// The flat map containing all translations for locale <ja>.
@@ -5143,6 +5155,18 @@ extension on TranslationsJa {
 			'cmNotAllowed' => 'この操作はできません。役割が変わった可能性があります。',
 			'premiumPostNotice' => 'この投稿はサブスクライバーだけに表示されます。ファイルの直接リンクを知っている人はファイルを開けます。',
 			'premiumMediaEmpty' => '登録中のクリエイターのプレミアム写真や動画はまだありません',
+			'cmMoveTitle' => 'このコミュニティは移転した可能性があります',
+			'cmMoveByAdmin' => ({required Object name, required Object relay}) => '管理者の${name}さんのリストでは${relay}にあります。',
+			'cmMoveByAdmins' => ({required Object name, required Object relay}) => '${name}さんを含む複数の管理者のリストでは${relay}にあります。',
+			'cmMoveByFollowed' => ({required Object name, required Object relay}) => '${name}さんやフォロー中の他の人のリストでは${relay}にあります。',
+			'cmMoveIgnore' => '無視',
+			'cmMoveSwitch' => '切り替え',
+			'cmMoveConfirmTitle' => ({required Object relay}) => '${relay}に切り替えますか？',
+			'cmMoveConfirmDesc' => ({required Object relay}) => 'コミュニティリストの${relay}と置き換わります。過去のメッセージがない場合や、再度参加が必要な場合があります。',
+			'cmMoveWarning' => '他の人が運営するコピーの可能性もあります。信頼できる場合のみ切り替えてください。',
+			'cmMoveNotThere' => ({required Object relay}) => '${relay}にコミュニティが見つかりませんでした。何も変更されていません。',
+			'cmMoveSwitched' => ({required Object relay}) => '${relay}に切り替えました',
+			'cmMoveNotSaved' => '切り替えました。リレーが応答したらリストが保存されます。',
 			_ => null,
 		};
 	}

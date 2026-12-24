@@ -2529,5 +2529,17 @@
   "cmUnpinned": "Unpinned",
   "cmNotAllowed": "You can't do this. Your role may have changed.",
   "premiumPostNotice": "Only your subscribers will see this post. Anyone who has the direct file link can still open the file.",
-  "premiumMediaEmpty": "No premium pictures or videos yet from the creators you subscribe to"
+  "premiumMediaEmpty": "No premium pictures or videos yet from the creators you subscribe to",
+  "cmMoveTitle": "This community may have moved",
+  "cmMoveByAdmin": "{{name}}, an admin, lists it on {{relay}}.",
+  "cmMoveByAdmins": "Several admins, including {{name}}, list it on {{relay}}.",
+  "cmMoveByFollowed": "{{name}} and other people you follow list it on {{relay}}.",
+  "cmMoveIgnore": "Ignore",
+  "cmMoveSwitch": "Switch",
+  "cmMoveConfirmTitle": "Switch to {{relay}}?",
+  "cmMoveConfirmDesc": "It will replace {{relay}} in your communities list. Older messages may not be there, and you may need to join again.",
+  "cmMoveWarning": "It could also be a copy run by other people. Switch only if you trust it.",
+  "cmMoveNotThere": "The community wasn't found on {{relay}}. Nothing was changed.",
+  "cmMoveSwitched": "You switched to {{relay}}",
+  "cmMoveNotSaved": "You switched. Your list will be saved when your relays answer."
 }

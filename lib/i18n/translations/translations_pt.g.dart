@@ -2570,6 +2570,18 @@ class TranslationsPt extends Translations {
 	@override String get cmNotAllowed => 'Você não pode fazer isso. Sua função pode ter mudado.';
 	@override String get premiumPostNotice => 'Só seus assinantes verão esta publicação. Quem tiver o link direto do arquivo ainda pode abri-lo.';
 	@override String get premiumMediaEmpty => 'Ainda não há fotos nem vídeos premium dos criadores que você assina';
+	@override String get cmMoveTitle => 'Esta comunidade pode ter mudado de lugar';
+	@override String cmMoveByAdmin({required Object name, required Object relay}) => '${name}, da administração, tem-na em ${relay}.';
+	@override String cmMoveByAdmins({required Object name, required Object relay}) => 'Vários administradores, incluindo ${name}, têm-na em ${relay}.';
+	@override String cmMoveByFollowed({required Object name, required Object relay}) => '${name} e outras pessoas que você segue têm-na em ${relay}.';
+	@override String get cmMoveIgnore => 'Ignorar';
+	@override String get cmMoveSwitch => 'Mudar';
+	@override String cmMoveConfirmTitle({required Object relay}) => 'Mudar para ${relay}?';
+	@override String cmMoveConfirmDesc({required Object relay}) => 'Vai substituir ${relay} na sua lista de comunidades. As mensagens antigas podem não estar lá e talvez precise entrar de novo.';
+	@override String get cmMoveWarning => 'Também pode ser uma cópia gerida por outras pessoas. Mude apenas se confiar nela.';
+	@override String cmMoveNotThere({required Object relay}) => 'A comunidade não foi encontrada em ${relay}. Nada foi alterado.';
+	@override String cmMoveSwitched({required Object relay}) => 'Você mudou para ${relay}';
+	@override String get cmMoveNotSaved => 'Mudança feita. A sua lista será salva quando os seus relays responderem.';
 }
 
 /// The flat map containing all translations for locale <pt>.
@@ -5143,6 +5155,18 @@ extension on TranslationsPt {
 			'cmNotAllowed' => 'Você não pode fazer isso. Sua função pode ter mudado.',
 			'premiumPostNotice' => 'Só seus assinantes verão esta publicação. Quem tiver o link direto do arquivo ainda pode abri-lo.',
 			'premiumMediaEmpty' => 'Ainda não há fotos nem vídeos premium dos criadores que você assina',
+			'cmMoveTitle' => 'Esta comunidade pode ter mudado de lugar',
+			'cmMoveByAdmin' => ({required Object name, required Object relay}) => '${name}, da administração, tem-na em ${relay}.',
+			'cmMoveByAdmins' => ({required Object name, required Object relay}) => 'Vários administradores, incluindo ${name}, têm-na em ${relay}.',
+			'cmMoveByFollowed' => ({required Object name, required Object relay}) => '${name} e outras pessoas que você segue têm-na em ${relay}.',
+			'cmMoveIgnore' => 'Ignorar',
+			'cmMoveSwitch' => 'Mudar',
+			'cmMoveConfirmTitle' => ({required Object relay}) => 'Mudar para ${relay}?',
+			'cmMoveConfirmDesc' => ({required Object relay}) => 'Vai substituir ${relay} na sua lista de comunidades. As mensagens antigas podem não estar lá e talvez precise entrar de novo.',
+			'cmMoveWarning' => 'Também pode ser uma cópia gerida por outras pessoas. Mude apenas se confiar nela.',
+			'cmMoveNotThere' => ({required Object relay}) => 'A comunidade não foi encontrada em ${relay}. Nada foi alterado.',
+			'cmMoveSwitched' => ({required Object relay}) => 'Você mudou para ${relay}',
+			'cmMoveNotSaved' => 'Mudança feita. A sua lista será salva quando os seus relays responderem.',
 			_ => null,
 		};
 	}

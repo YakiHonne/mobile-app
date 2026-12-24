@@ -2529,5 +2529,17 @@
   "cmUnpinned": "ピン留めを外しました",
   "cmNotAllowed": "この操作はできません。役割が変わった可能性があります。",
   "premiumPostNotice": "この投稿はサブスクライバーだけに表示されます。ファイルの直接リンクを知っている人はファイルを開けます。",
-  "premiumMediaEmpty": "登録中のクリエイターのプレミアム写真や動画はまだありません"
+  "premiumMediaEmpty": "登録中のクリエイターのプレミアム写真や動画はまだありません",
+  "cmMoveTitle": "このコミュニティは移転した可能性があります",
+  "cmMoveByAdmin": "管理者の{{name}}さんのリストでは{{relay}}にあります。",
+  "cmMoveByAdmins": "{{name}}さんを含む複数の管理者のリストでは{{relay}}にあります。",
+  "cmMoveByFollowed": "{{name}}さんやフォロー中の他の人のリストでは{{relay}}にあります。",
+  "cmMoveIgnore": "無視",
+  "cmMoveSwitch": "切り替え",
+  "cmMoveConfirmTitle": "{{relay}}に切り替えますか？",
+  "cmMoveConfirmDesc": "コミュニティリストの{{relay}}と置き換わります。過去のメッセージがない場合や、再度参加が必要な場合があります。",
+  "cmMoveWarning": "他の人が運営するコピーの可能性もあります。信頼できる場合のみ切り替えてください。",
+  "cmMoveNotThere": "{{relay}}にコミュニティが見つかりませんでした。何も変更されていません。",
+  "cmMoveSwitched": "{{relay}}に切り替えました",
+  "cmMoveNotSaved": "切り替えました。リレーが応答したらリストが保存されます。"
 }

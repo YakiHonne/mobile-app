@@ -2529,5 +2529,17 @@
   "cmUnpinned": "Ya no está fijado",
   "cmNotAllowed": "No puedes hacer esto. Puede que tu rol haya cambiado.",
   "premiumPostNotice": "Solo tus suscriptores verán esta publicación. Quien tenga el enlace directo al archivo podrá abrirlo.",
-  "premiumMediaEmpty": "Aún no hay fotos ni vídeos premium de los creadores a los que te suscribes"
+  "premiumMediaEmpty": "Aún no hay fotos ni vídeos premium de los creadores a los que te suscribes",
+  "cmMoveTitle": "Puede que esta comunidad se haya mudado",
+  "cmMoveByAdmin": "{{name}}, de la administración, la tiene en {{relay}}.",
+  "cmMoveByAdmins": "Varios administradores, entre ellos {{name}}, la tienen en {{relay}}.",
+  "cmMoveByFollowed": "{{name}} y otras personas que sigues la tienen en {{relay}}.",
+  "cmMoveIgnore": "Ignorar",
+  "cmMoveSwitch": "Cambiar",
+  "cmMoveConfirmTitle": "¿Cambiar a {{relay}}?",
+  "cmMoveConfirmDesc": "Sustituirá a {{relay}} en tu lista de comunidades. Puede que los mensajes antiguos no estén allí y que tengas que unirte de nuevo.",
+  "cmMoveWarning": "También podría ser una copia gestionada por otras personas. Cambia solo si te fías.",
+  "cmMoveNotThere": "No se encontró la comunidad en {{relay}}. No se ha cambiado nada.",
+  "cmMoveSwitched": "Has cambiado a {{relay}}",
+  "cmMoveNotSaved": "Has cambiado. Tu lista se guardará cuando tus relés respondan."
 }

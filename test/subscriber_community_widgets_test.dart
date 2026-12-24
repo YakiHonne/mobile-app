@@ -9,6 +9,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:nostr_core_enhanced/models/models.dart';
 import 'package:nostr_core_enhanced/nostr/nostr.dart';
 import 'package:shared_preferences/shared_preferences.dart';
+import 'package:yakihonne/logic/community_move_cubit/community_move_cubit.dart';
 import 'package:yakihonne/logic/community_room_cubit/community_room_cubit.dart';
 import 'package:yakihonne/logic/metadata_cubit/metadata_cubit.dart';
 import 'package:yakihonne/logic/subscriber_community_cubit/subscriber_community_cubit.dart';
@@ -53,6 +54,13 @@ class _Metadata extends MetadataCubit {
 
 class _Room extends Cubit<CommunityRoomState> implements CommunityRoomCubit {
   _Room(super.state);
+
+  @override
+  dynamic noSuchMethod(Invocation invocation) => super.noSuchMethod(invocation);
+}
+
+class _Move extends Cubit<CommunityMoveState> implements CommunityMoveCubit {
+  _Move() : super(const CommunityMoveState());
 
   @override
   dynamic noSuchMethod(Invocation invocation) => super.noSuchMethod(invocation);
@@ -300,7 +308,10 @@ void main() {
                 : CommunityMembership.visitor,
           ),
         ),
-        child: const CommunityPageContent(),
+        child: BlocProvider<CommunityMoveCubit>(
+          create: (_) => _Move(),
+          child: const CommunityPageContent(),
+        ),
       );
 
   testWidgets('the page picks the right view', (tester) async {

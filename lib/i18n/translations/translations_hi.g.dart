@@ -2570,6 +2570,18 @@ class TranslationsHi extends Translations {
 	@override String get cmNotAllowed => 'आप यह नहीं कर सकते। शायद आपकी भूमिका बदल गई है।';
 	@override String get premiumPostNotice => 'यह पोस्ट केवल आपके सब्सक्राइबर देखेंगे। जिसके पास फ़ाइल का सीधा लिंक है, वह फिर भी उसे खोल सकता है।';
 	@override String get premiumMediaEmpty => 'आप जिन क्रिएटर को सब्सक्राइब करते हैं, उनकी अभी कोई प्रीमियम तस्वीर या वीडियो नहीं';
+	@override String get cmMoveTitle => 'शायद यह समुदाय कहीं और चला गया है';
+	@override String cmMoveByAdmin({required Object name, required Object relay}) => 'एडमिन ${name} की सूची में यह ${relay} पर है।';
+	@override String cmMoveByAdmins({required Object name, required Object relay}) => '${name} सहित कई एडमिन की सूची में यह ${relay} पर है।';
+	@override String cmMoveByFollowed({required Object name, required Object relay}) => '${name} और आपके फ़ॉलो किए अन्य लोगों की सूची में यह ${relay} पर है।';
+	@override String get cmMoveIgnore => 'अनदेखा करें';
+	@override String get cmMoveSwitch => 'बदलें';
+	@override String cmMoveConfirmTitle({required Object relay}) => '${relay} पर जाएँ?';
+	@override String cmMoveConfirmDesc({required Object relay}) => 'यह आपकी समुदाय सूची में ${relay} की जगह लेगा। हो सकता है पुराने संदेश वहाँ न हों और आपको फिर से जुड़ना पड़े।';
+	@override String get cmMoveWarning => 'यह दूसरे लोगों की चलाई हुई प्रति भी हो सकती है। भरोसा हो तभी बदलें।';
+	@override String cmMoveNotThere({required Object relay}) => '${relay} पर यह समुदाय नहीं मिला। कुछ भी नहीं बदला गया।';
+	@override String cmMoveSwitched({required Object relay}) => 'अब आप ${relay} पर हैं';
+	@override String get cmMoveNotSaved => 'बदल दिया गया। आपके रिले के जवाब देने पर सूची सहेजी जाएगी।';
 }
 
 /// The flat map containing all translations for locale <hi>.
@@ -5143,6 +5155,18 @@ extension on TranslationsHi {
 			'cmNotAllowed' => 'आप यह नहीं कर सकते। शायद आपकी भूमिका बदल गई है।',
 			'premiumPostNotice' => 'यह पोस्ट केवल आपके सब्सक्राइबर देखेंगे। जिसके पास फ़ाइल का सीधा लिंक है, वह फिर भी उसे खोल सकता है।',
 			'premiumMediaEmpty' => 'आप जिन क्रिएटर को सब्सक्राइब करते हैं, उनकी अभी कोई प्रीमियम तस्वीर या वीडियो नहीं',
+			'cmMoveTitle' => 'शायद यह समुदाय कहीं और चला गया है',
+			'cmMoveByAdmin' => ({required Object name, required Object relay}) => 'एडमिन ${name} की सूची में यह ${relay} पर है।',
+			'cmMoveByAdmins' => ({required Object name, required Object relay}) => '${name} सहित कई एडमिन की सूची में यह ${relay} पर है।',
+			'cmMoveByFollowed' => ({required Object name, required Object relay}) => '${name} और आपके फ़ॉलो किए अन्य लोगों की सूची में यह ${relay} पर है।',
+			'cmMoveIgnore' => 'अनदेखा करें',
+			'cmMoveSwitch' => 'बदलें',
+			'cmMoveConfirmTitle' => ({required Object relay}) => '${relay} पर जाएँ?',
+			'cmMoveConfirmDesc' => ({required Object relay}) => 'यह आपकी समुदाय सूची में ${relay} की जगह लेगा। हो सकता है पुराने संदेश वहाँ न हों और आपको फिर से जुड़ना पड़े।',
+			'cmMoveWarning' => 'यह दूसरे लोगों की चलाई हुई प्रति भी हो सकती है। भरोसा हो तभी बदलें।',
+			'cmMoveNotThere' => ({required Object relay}) => '${relay} पर यह समुदाय नहीं मिला। कुछ भी नहीं बदला गया।',
+			'cmMoveSwitched' => ({required Object relay}) => 'अब आप ${relay} पर हैं',
+			'cmMoveNotSaved' => 'बदल दिया गया। आपके रिले के जवाब देने पर सूची सहेजी जाएगी।',
 			_ => null,
 		};
 	}

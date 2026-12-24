@@ -2570,6 +2570,18 @@ class TranslationsFr extends Translations {
 	@override String get cmNotAllowed => 'Vous ne pouvez pas faire cela. Votre rôle a peut-être changé.';
 	@override String get premiumPostNotice => 'Seuls vos abonnés verront cette publication. Toute personne ayant le lien direct du fichier peut quand même l\'ouvrir.';
 	@override String get premiumMediaEmpty => 'Pas encore de photos ni de vidéos premium des créateurs auxquels vous êtes abonné';
+	@override String get cmMoveTitle => 'Cette communauté a peut-être déménagé';
+	@override String cmMoveByAdmin({required Object name, required Object relay}) => '${name}, de l\'équipe d\'administration, l\'a sur ${relay}.';
+	@override String cmMoveByAdmins({required Object name, required Object relay}) => 'Plusieurs admins, dont ${name}, l\'ont sur ${relay}.';
+	@override String cmMoveByFollowed({required Object name, required Object relay}) => '${name} et d\'autres personnes que vous suivez l\'ont sur ${relay}.';
+	@override String get cmMoveIgnore => 'Ignorer';
+	@override String get cmMoveSwitch => 'Changer';
+	@override String cmMoveConfirmTitle({required Object relay}) => 'Passer à ${relay} ?';
+	@override String cmMoveConfirmDesc({required Object relay}) => 'Il remplacera ${relay} dans votre liste de communautés. Les anciens messages n\'y sont peut-être pas, et vous devrez peut-être rejoindre à nouveau.';
+	@override String get cmMoveWarning => 'Il peut aussi s\'agir d\'une copie gérée par d\'autres personnes. Changez seulement si vous lui faites confiance.';
+	@override String cmMoveNotThere({required Object relay}) => 'La communauté est introuvable sur ${relay}. Rien n\'a été modifié.';
+	@override String cmMoveSwitched({required Object relay}) => 'Vous êtes passé à ${relay}';
+	@override String get cmMoveNotSaved => 'Changement effectué. Votre liste sera enregistrée quand vos relais répondront.';
 }
 
 /// The flat map containing all translations for locale <fr>.
@@ -5143,6 +5155,18 @@ extension on TranslationsFr {
 			'cmNotAllowed' => 'Vous ne pouvez pas faire cela. Votre rôle a peut-être changé.',
 			'premiumPostNotice' => 'Seuls vos abonnés verront cette publication. Toute personne ayant le lien direct du fichier peut quand même l\'ouvrir.',
 			'premiumMediaEmpty' => 'Pas encore de photos ni de vidéos premium des créateurs auxquels vous êtes abonné',
+			'cmMoveTitle' => 'Cette communauté a peut-être déménagé',
+			'cmMoveByAdmin' => ({required Object name, required Object relay}) => '${name}, de l\'équipe d\'administration, l\'a sur ${relay}.',
+			'cmMoveByAdmins' => ({required Object name, required Object relay}) => 'Plusieurs admins, dont ${name}, l\'ont sur ${relay}.',
+			'cmMoveByFollowed' => ({required Object name, required Object relay}) => '${name} et d\'autres personnes que vous suivez l\'ont sur ${relay}.',
+			'cmMoveIgnore' => 'Ignorer',
+			'cmMoveSwitch' => 'Changer',
+			'cmMoveConfirmTitle' => ({required Object relay}) => 'Passer à ${relay} ?',
+			'cmMoveConfirmDesc' => ({required Object relay}) => 'Il remplacera ${relay} dans votre liste de communautés. Les anciens messages n\'y sont peut-être pas, et vous devrez peut-être rejoindre à nouveau.',
+			'cmMoveWarning' => 'Il peut aussi s\'agir d\'une copie gérée par d\'autres personnes. Changez seulement si vous lui faites confiance.',
+			'cmMoveNotThere' => ({required Object relay}) => 'La communauté est introuvable sur ${relay}. Rien n\'a été modifié.',
+			'cmMoveSwitched' => ({required Object relay}) => 'Vous êtes passé à ${relay}',
+			'cmMoveNotSaved' => 'Changement effectué. Votre liste sera enregistrée quand vos relais répondront.',
 			_ => null,
 		};
 	}

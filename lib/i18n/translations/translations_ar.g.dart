@@ -2570,6 +2570,18 @@ class TranslationsAr extends Translations {
 	@override String get cmNotAllowed => 'لا يمكنك فعل ذلك. ربما تغيّر دورك.';
 	@override String get premiumPostNotice => 'سيرى المشتركون لديك فقط هذا المنشور. يمكن لمن لديه رابط الملف المباشر فتح الملف.';
 	@override String get premiumMediaEmpty => 'لا توجد صور أو فيديوهات مميزة بعد من صناع المحتوى الذين تشترك معهم';
+	@override String get cmMoveTitle => 'ربما انتقل هذا المجتمع';
+	@override String cmMoveByAdmin({required Object name, required Object relay}) => '${name}، أحد المشرفين، يُدرجه على ${relay}.';
+	@override String cmMoveByAdmins({required Object name, required Object relay}) => 'عدة مشرفين، منهم ${name}، يُدرجونه على ${relay}.';
+	@override String cmMoveByFollowed({required Object name, required Object relay}) => '${name} وأشخاص آخرون تتابعهم يُدرجونه على ${relay}.';
+	@override String get cmMoveIgnore => 'تجاهل';
+	@override String get cmMoveSwitch => 'انتقال';
+	@override String cmMoveConfirmTitle({required Object relay}) => 'الانتقال إلى ${relay}؟';
+	@override String cmMoveConfirmDesc({required Object relay}) => 'سيحل محل ${relay} في قائمة مجتمعاتك. قد لا تكون الرسائل القديمة هناك، وقد تحتاج إلى الانضمام مجددًا.';
+	@override String get cmMoveWarning => 'قد يكون أيضًا نسخة يديرها أشخاص آخرون. انتقل فقط إذا كنت تثق به.';
+	@override String cmMoveNotThere({required Object relay}) => 'لم يُعثر على المجتمع على ${relay}. لم يتغير شيء.';
+	@override String cmMoveSwitched({required Object relay}) => 'انتقلت إلى ${relay}';
+	@override String get cmMoveNotSaved => 'تم الانتقال. ستُحفظ قائمتك عندما تستجيب مرحلاتك.';
 }
 
 /// The flat map containing all translations for locale <ar>.
@@ -5143,6 +5155,18 @@ extension on TranslationsAr {
 			'cmNotAllowed' => 'لا يمكنك فعل ذلك. ربما تغيّر دورك.',
 			'premiumPostNotice' => 'سيرى المشتركون لديك فقط هذا المنشور. يمكن لمن لديه رابط الملف المباشر فتح الملف.',
 			'premiumMediaEmpty' => 'لا توجد صور أو فيديوهات مميزة بعد من صناع المحتوى الذين تشترك معهم',
+			'cmMoveTitle' => 'ربما انتقل هذا المجتمع',
+			'cmMoveByAdmin' => ({required Object name, required Object relay}) => '${name}، أحد المشرفين، يُدرجه على ${relay}.',
+			'cmMoveByAdmins' => ({required Object name, required Object relay}) => 'عدة مشرفين، منهم ${name}، يُدرجونه على ${relay}.',
+			'cmMoveByFollowed' => ({required Object name, required Object relay}) => '${name} وأشخاص آخرون تتابعهم يُدرجونه على ${relay}.',
+			'cmMoveIgnore' => 'تجاهل',
+			'cmMoveSwitch' => 'انتقال',
+			'cmMoveConfirmTitle' => ({required Object relay}) => 'الانتقال إلى ${relay}؟',
+			'cmMoveConfirmDesc' => ({required Object relay}) => 'سيحل محل ${relay} في قائمة مجتمعاتك. قد لا تكون الرسائل القديمة هناك، وقد تحتاج إلى الانضمام مجددًا.',
+			'cmMoveWarning' => 'قد يكون أيضًا نسخة يديرها أشخاص آخرون. انتقل فقط إذا كنت تثق به.',
+			'cmMoveNotThere' => ({required Object relay}) => 'لم يُعثر على المجتمع على ${relay}. لم يتغير شيء.',
+			'cmMoveSwitched' => ({required Object relay}) => 'انتقلت إلى ${relay}',
+			'cmMoveNotSaved' => 'تم الانتقال. ستُحفظ قائمتك عندما تستجيب مرحلاتك.',
 			_ => null,
 		};
 	}

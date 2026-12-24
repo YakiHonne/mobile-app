@@ -2570,6 +2570,18 @@ class TranslationsRu extends Translations {
 	@override String get cmNotAllowed => 'Это действие вам недоступно. Возможно, ваша роль изменилась.';
 	@override String get premiumPostNotice => 'Эту публикацию увидят только ваши подписчики. Но файл откроется у любого, у кого есть прямая ссылка на него.';
 	@override String get premiumMediaEmpty => 'Пока нет премиум-фото и видео от авторов, на которых вы подписаны';
+	@override String get cmMoveTitle => 'Возможно, сообщество переехало';
+	@override String cmMoveByAdmin({required Object name, required Object relay}) => 'У администратора ${name} оно указано на ${relay}.';
+	@override String cmMoveByAdmins({required Object name, required Object relay}) => 'У нескольких администраторов, включая ${name}, оно указано на ${relay}.';
+	@override String cmMoveByFollowed({required Object name, required Object relay}) => 'У ${name} и других, на кого вы подписаны, оно указано на ${relay}.';
+	@override String get cmMoveIgnore => 'Игнорировать';
+	@override String get cmMoveSwitch => 'Перейти';
+	@override String cmMoveConfirmTitle({required Object relay}) => 'Перейти на ${relay}?';
+	@override String cmMoveConfirmDesc({required Object relay}) => 'Он заменит ${relay} в вашем списке сообществ. Старых сообщений там может не быть, и, возможно, придётся вступить заново.';
+	@override String get cmMoveWarning => 'Это может быть и копия, которой управляют другие люди. Переходите, только если доверяете ей.';
+	@override String cmMoveNotThere({required Object relay}) => 'Сообщество не найдено на ${relay}. Ничего не изменилось.';
+	@override String cmMoveSwitched({required Object relay}) => 'Вы перешли на ${relay}';
+	@override String get cmMoveNotSaved => 'Вы перешли. Список сохранится, когда ваши релеи ответят.';
 }
 
 /// The flat map containing all translations for locale <ru>.
@@ -5143,6 +5155,18 @@ extension on TranslationsRu {
 			'cmNotAllowed' => 'Это действие вам недоступно. Возможно, ваша роль изменилась.',
 			'premiumPostNotice' => 'Эту публикацию увидят только ваши подписчики. Но файл откроется у любого, у кого есть прямая ссылка на него.',
 			'premiumMediaEmpty' => 'Пока нет премиум-фото и видео от авторов, на которых вы подписаны',
+			'cmMoveTitle' => 'Возможно, сообщество переехало',
+			'cmMoveByAdmin' => ({required Object name, required Object relay}) => 'У администратора ${name} оно указано на ${relay}.',
+			'cmMoveByAdmins' => ({required Object name, required Object relay}) => 'У нескольких администраторов, включая ${name}, оно указано на ${relay}.',
+			'cmMoveByFollowed' => ({required Object name, required Object relay}) => 'У ${name} и других, на кого вы подписаны, оно указано на ${relay}.',
+			'cmMoveIgnore' => 'Игнорировать',
+			'cmMoveSwitch' => 'Перейти',
+			'cmMoveConfirmTitle' => ({required Object relay}) => 'Перейти на ${relay}?',
+			'cmMoveConfirmDesc' => ({required Object relay}) => 'Он заменит ${relay} в вашем списке сообществ. Старых сообщений там может не быть, и, возможно, придётся вступить заново.',
+			'cmMoveWarning' => 'Это может быть и копия, которой управляют другие люди. Переходите, только если доверяете ей.',
+			'cmMoveNotThere' => ({required Object relay}) => 'Сообщество не найдено на ${relay}. Ничего не изменилось.',
+			'cmMoveSwitched' => ({required Object relay}) => 'Вы перешли на ${relay}',
+			'cmMoveNotSaved' => 'Вы перешли. Список сохранится, когда ваши релеи ответят.',
 			_ => null,
 		};
 	}

@@ -101,6 +101,12 @@ class CommunityRoomCubit extends Cubit<CommunityRoomState> {
     }
     _isOpening = false;
 
+    final isRelayDown = result.events.isEmpty &&
+        (result.status == GroupQueryStatus.unreachable ||
+            result.status == GroupQueryStatus.timeout);
+    if (isRelayDown != state.isRelayDown) {
+      emit(state.copyWith(isRelayDown: isRelayDown));
+    }
     result.events.forEach(_applyInfo);
     if (state.info?.event == null) {
       final isGone = result.isComplete || result.isLocked;
@@ -145,6 +151,7 @@ class CommunityRoomCubit extends Cubit<CommunityRoomState> {
           return false;
         }
         emit(state.copyWith(admins: admins));
+        unawaited(_repository.rememberAdmins({groupId: admins.pubkeys}));
       case EventKind.GROUP_MEMBERS:
         final members = GroupMembers.fromEvent(event, relay);
         if (members == null ||

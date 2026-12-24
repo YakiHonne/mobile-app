@@ -2570,6 +2570,18 @@ class TranslationsTh extends Translations {
 	@override String get cmNotAllowed => 'คุณทำสิ่งนี้ไม่ได้ บทบาทของคุณอาจเปลี่ยนไป';
 	@override String get premiumPostNotice => 'เฉพาะผู้สมัครสมาชิกของคุณเท่านั้นที่เห็นโพสต์นี้ แต่ผู้ที่มีลิงก์ไฟล์โดยตรงยังเปิดไฟล์ได้';
 	@override String get premiumMediaEmpty => 'ยังไม่มีรูปภาพหรือวิดีโอพรีเมียมจากครีเอเตอร์ที่คุณสมัครสมาชิก';
+	@override String get cmMoveTitle => 'ชุมชนนี้อาจย้ายที่แล้ว';
+	@override String cmMoveByAdmin({required Object name, required Object relay}) => '${name} ซึ่งเป็นผู้ดูแล ระบุว่าอยู่ที่ ${relay}';
+	@override String cmMoveByAdmins({required Object name, required Object relay}) => 'ผู้ดูแลหลายคน รวมถึง ${name} ระบุว่าอยู่ที่ ${relay}';
+	@override String cmMoveByFollowed({required Object name, required Object relay}) => '${name} และคนอื่นที่คุณติดตามระบุว่าอยู่ที่ ${relay}';
+	@override String get cmMoveIgnore => 'ละเว้น';
+	@override String get cmMoveSwitch => 'เปลี่ยน';
+	@override String cmMoveConfirmTitle({required Object relay}) => 'เปลี่ยนไปใช้ ${relay} ไหม';
+	@override String cmMoveConfirmDesc({required Object relay}) => 'จะแทนที่ ${relay} ในรายการชุมชนของคุณ ข้อความเก่าอาจไม่มีอยู่ที่นั่น และคุณอาจต้องเข้าร่วมใหม่';
+	@override String get cmMoveWarning => 'อาจเป็นสำเนาที่คนอื่นดูแลก็ได้ เปลี่ยนเฉพาะเมื่อคุณไว้ใจ';
+	@override String cmMoveNotThere({required Object relay}) => 'ไม่พบชุมชนนี้บน ${relay} ไม่มีอะไรเปลี่ยนแปลง';
+	@override String cmMoveSwitched({required Object relay}) => 'คุณเปลี่ยนไปใช้ ${relay} แล้ว';
+	@override String get cmMoveNotSaved => 'เปลี่ยนแล้ว รายการของคุณจะถูกบันทึกเมื่อรีเลย์ของคุณตอบสนอง';
 }
 
 /// The flat map containing all translations for locale <th>.
@@ -5143,6 +5155,18 @@ extension on TranslationsTh {
 			'cmNotAllowed' => 'คุณทำสิ่งนี้ไม่ได้ บทบาทของคุณอาจเปลี่ยนไป',
 			'premiumPostNotice' => 'เฉพาะผู้สมัครสมาชิกของคุณเท่านั้นที่เห็นโพสต์นี้ แต่ผู้ที่มีลิงก์ไฟล์โดยตรงยังเปิดไฟล์ได้',
 			'premiumMediaEmpty' => 'ยังไม่มีรูปภาพหรือวิดีโอพรีเมียมจากครีเอเตอร์ที่คุณสมัครสมาชิก',
+			'cmMoveTitle' => 'ชุมชนนี้อาจย้ายที่แล้ว',
+			'cmMoveByAdmin' => ({required Object name, required Object relay}) => '${name} ซึ่งเป็นผู้ดูแล ระบุว่าอยู่ที่ ${relay}',
+			'cmMoveByAdmins' => ({required Object name, required Object relay}) => 'ผู้ดูแลหลายคน รวมถึง ${name} ระบุว่าอยู่ที่ ${relay}',
+			'cmMoveByFollowed' => ({required Object name, required Object relay}) => '${name} และคนอื่นที่คุณติดตามระบุว่าอยู่ที่ ${relay}',
+			'cmMoveIgnore' => 'ละเว้น',
+			'cmMoveSwitch' => 'เปลี่ยน',
+			'cmMoveConfirmTitle' => ({required Object relay}) => 'เปลี่ยนไปใช้ ${relay} ไหม',
+			'cmMoveConfirmDesc' => ({required Object relay}) => 'จะแทนที่ ${relay} ในรายการชุมชนของคุณ ข้อความเก่าอาจไม่มีอยู่ที่นั่น และคุณอาจต้องเข้าร่วมใหม่',
+			'cmMoveWarning' => 'อาจเป็นสำเนาที่คนอื่นดูแลก็ได้ เปลี่ยนเฉพาะเมื่อคุณไว้ใจ',
+			'cmMoveNotThere' => ({required Object relay}) => 'ไม่พบชุมชนนี้บน ${relay} ไม่มีอะไรเปลี่ยนแปลง',
+			'cmMoveSwitched' => ({required Object relay}) => 'คุณเปลี่ยนไปใช้ ${relay} แล้ว',
+			'cmMoveNotSaved' => 'เปลี่ยนแล้ว รายการของคุณจะถูกบันทึกเมื่อรีเลย์ของคุณตอบสนอง',
 			_ => null,
 		};
 	}

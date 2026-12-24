@@ -7,6 +7,7 @@ import 'package:flutter_spinkit/flutter_spinkit.dart';
 import 'package:lucide_icons_flutter/lucide_icons.dart';
 import 'package:nostr_core_enhanced/models/models.dart';
 
+import '../../logic/community_move_cubit/community_move_cubit.dart';
 import '../../logic/community_room_cubit/community_room_cubit.dart';
 import '../../logic/subscriber_community_cubit/subscriber_community_cubit.dart';
 import '../../routes/navigator.dart';
@@ -21,6 +22,7 @@ import 'widgets/community_common.dart';
 import 'widgets/community_events_tab.dart';
 import 'widgets/community_join_bar.dart';
 import 'widgets/community_locked_view.dart';
+import 'widgets/community_move_card.dart';
 import 'widgets/community_sign_in_sheet.dart';
 import 'widgets/community_threads_tab.dart';
 import 'widgets/subscribers/subscriber_locked_view.dart';
@@ -50,6 +52,11 @@ class CommunityPage extends StatelessWidget {
         BlocProvider(create: (_) => CommunityRoomCubit(groupId: groupId)),
         BlocProvider(
           create: (context) => SubscriberCommunityCubit(
+            room: context.read<CommunityRoomCubit>(),
+          ),
+        ),
+        BlocProvider(
+          create: (context) => CommunityMoveCubit(
             room: context.read<CommunityRoomCubit>(),
           ),
         ),
@@ -101,6 +108,10 @@ class CommunityPageContent extends HookWidget {
     final subscriber = context.select(
       (SubscriberCommunityCubit c) => c.state.stage,
     );
+    final hasMove = context.select(
+      (CommunityMoveCubit c) => c.state.move != null,
+    );
+    final isBelowBar = hasMove || subscriber == SubscriberStage.ended;
     useOnAppLifecycleStateChange((_, current) {
       if (current == AppLifecycleState.resumed) {
         unawaited(context.read<SubscriberCommunityCubit>().onResumed());
@@ -131,17 +142,23 @@ class CommunityPageContent extends HookWidget {
                   size: 32,
                 ),
               ),
-            CommunityRoomStatus.unreachable => CommunityNotice(
-                icon: LucideIcons.wifiOff,
-                title: context.t.cmRelayOffline,
-                description: state.groupId.host,
-                actionLabel: context.t.retry.capitalizeFirst(),
-                onAction: cubit.open,
+            CommunityRoomStatus.unreachable => _belowMove(
+                context,
+                CommunityNotice(
+                  icon: LucideIcons.wifiOff,
+                  title: context.t.cmRelayOffline,
+                  description: state.groupId.host,
+                  actionLabel: context.t.retry.capitalizeFirst(),
+                  onAction: cubit.open,
+                ),
               ),
-            CommunityRoomStatus.notFound => CommunityNotice(
-                icon: LucideIcons.searchX,
-                title: context.t.cmNotFound,
-                description: state.groupId.host,
+            CommunityRoomStatus.notFound => _belowMove(
+                context,
+                CommunityNotice(
+                  icon: LucideIcons.searchX,
+                  title: context.t.cmNotFound,
+                  description: state.groupId.host,
+                ),
               ),
             CommunityRoomStatus.locked
                 when subscriber != SubscriberStage.notForSubscribers =>
@@ -149,21 +166,23 @@ class CommunityPageContent extends HookWidget {
             CommunityRoomStatus.locked => Column(
                 children: [
                   SizedBox(height: fluidScaffoldTopInset(context)),
+                  const CommunityMoveCard(),
                   const Expanded(child: CommunityLockedView()),
                   CommunityJoinBar(inviteCode: inviteCode),
                 ],
               ),
             CommunityRoomStatus.ready => Column(
                 children: [
-                  if (subscriber == SubscriberStage.ended) ...[
+                  if (isBelowBar)
                     SizedBox(height: fluidScaffoldTopInset(context)),
+                  if (subscriber == SubscriberStage.ended)
                     const SubscriptionEndedBar(),
-                  ],
+                  if (hasMove) const CommunityMoveCard(),
                   Expanded(
                     key: const ValueKey('tabs'),
                     child: _FloatingTabsBody(
                       controller: tabs,
-                      isBelowBar: subscriber == SubscriberStage.ended,
+                      isBelowBar: isBelowBar,
                     ),
                   ),
                   if (state.isVisitor) CommunityJoinBar(inviteCode: inviteCode),
@@ -175,10 +194,19 @@ class CommunityPageContent extends HookWidget {
     );
   }
 
+  Widget _belowMove(BuildContext context, Widget child) => Column(
+        children: [
+          SizedBox(height: fluidScaffoldTopInset(context)),
+          const CommunityMoveCard(),
+          Expanded(child: child),
+        ],
+      );
+
   Widget _subscriberLocked(BuildContext context, CommunityRoomState state) =>
       Column(
         children: [
           SizedBox(height: fluidScaffoldTopInset(context)),
+          const CommunityMoveCard(),
           Expanded(
             child: SubscriberLockedView(
               groupId: state.groupId,

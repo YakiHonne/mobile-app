@@ -2529,5 +2529,17 @@
   "cmUnpinned": "Désépinglé",
   "cmNotAllowed": "Vous ne pouvez pas faire cela. Votre rôle a peut-être changé.",
   "premiumPostNotice": "Seuls vos abonnés verront cette publication. Toute personne ayant le lien direct du fichier peut quand même l'ouvrir.",
-  "premiumMediaEmpty": "Pas encore de photos ni de vidéos premium des créateurs auxquels vous êtes abonné"
+  "premiumMediaEmpty": "Pas encore de photos ni de vidéos premium des créateurs auxquels vous êtes abonné",
+  "cmMoveTitle": "Cette communauté a peut-être déménagé",
+  "cmMoveByAdmin": "{{name}}, de l'équipe d'administration, l'a sur {{relay}}.",
+  "cmMoveByAdmins": "Plusieurs admins, dont {{name}}, l'ont sur {{relay}}.",
+  "cmMoveByFollowed": "{{name}} et d'autres personnes que vous suivez l'ont sur {{relay}}.",
+  "cmMoveIgnore": "Ignorer",
+  "cmMoveSwitch": "Changer",
+  "cmMoveConfirmTitle": "Passer à {{relay}} ?",
+  "cmMoveConfirmDesc": "Il remplacera {{relay}} dans votre liste de communautés. Les anciens messages n'y sont peut-être pas, et vous devrez peut-être rejoindre à nouveau.",
+  "cmMoveWarning": "Il peut aussi s'agir d'une copie gérée par d'autres personnes. Changez seulement si vous lui faites confiance.",
+  "cmMoveNotThere": "La communauté est introuvable sur {{relay}}. Rien n'a été modifié.",
+  "cmMoveSwitched": "Vous êtes passé à {{relay}}",
+  "cmMoveNotSaved": "Changement effectué. Votre liste sera enregistrée quand vos relais répondront."
 }

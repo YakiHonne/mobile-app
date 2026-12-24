@@ -22,6 +22,7 @@ class CommunityRoomState extends Equatable {
     this.askToSignIn = false,
     this.isJoining = false,
     this.isMuted = false,
+    this.isRelayDown = false,
   });
 
   final GroupId groupId;
@@ -42,6 +43,7 @@ class CommunityRoomState extends Equatable {
   final bool askToSignIn;
   final bool isJoining;
   final bool isMuted;
+  final bool isRelayDown;
 
   String get name {
     final current = info?.name.trim() ?? '';
@@ -133,6 +135,7 @@ class CommunityRoomState extends Equatable {
     bool? askToSignIn,
     bool? isJoining,
     bool? isMuted,
+    bool? isRelayDown,
   }) =>
       CommunityRoomState(
         groupId: groupId,
@@ -153,6 +156,7 @@ class CommunityRoomState extends Equatable {
         askToSignIn: askToSignIn ?? this.askToSignIn,
         isJoining: isJoining ?? this.isJoining,
         isMuted: isMuted ?? this.isMuted,
+        isRelayDown: isRelayDown ?? this.isRelayDown,
       );
 
   @override
@@ -175,5 +179,6 @@ class CommunityRoomState extends Equatable {
         askToSignIn,
         isJoining,
         isMuted,
+        isRelayDown,
       ];
 }
