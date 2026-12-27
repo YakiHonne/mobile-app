@@ -1318,7 +1318,8 @@ class TranslationsJa extends Translations {
 	@override String get zapDesc => '投稿でBitcoinチップ (zap) 受信時通知受信。';
 	@override String get muteListDesc => 'フィードに現れないようブロックしたユーザー表示・管理。';
 	@override String get mediaUploaderDesc => '画像・メディアファイルアップロードサービス選択。';
-	@override String get autoSignDesc => 'ミニアプリ (アクション/ツールスマートウィジェット) 要求イベントを毎回手動確認なし自動署名。';
+	@override String get autoSignDesc => 'ミニアプリが、ノート、コメント、リアクション、リポスト、投票を毎回確認せずに公開できるようにします。プロフィールやフォローリストなど、それ以外は必ず確認します。';
+	@override String get miniAppMovedAway => 'この別サイトはアカウントを使用できません。戻るには更新してください。';
 	@override String get gossipDesc => '洗練リレー管理がフォロー投稿を異なるリレーで自動発見、コネクション最小化、オフラインリレー適応。';
 	@override String get useExternalBrowsDesc => '内蔵ブラウザではなくデフォルトブラウザアプリでリンクオープン。';
 	@override String get secureDmDesc => '先進暗号化最新プライベートメッセージングスタンダード (NIP-17) 使用。互換のため旧NIP-4フォーマット使用で無効化。';
@@ -3958,7 +3959,8 @@ extension on TranslationsJa {
 			'zapDesc' => '投稿でBitcoinチップ (zap) 受信時通知受信。',
 			'muteListDesc' => 'フィードに現れないようブロックしたユーザー表示・管理。',
 			'mediaUploaderDesc' => '画像・メディアファイルアップロードサービス選択。',
-			'autoSignDesc' => 'ミニアプリ (アクション/ツールスマートウィジェット) 要求イベントを毎回手動確認なし自動署名。',
+			'autoSignDesc' => 'ミニアプリが、ノート、コメント、リアクション、リポスト、投票を毎回確認せずに公開できるようにします。プロフィールやフォローリストなど、それ以外は必ず確認します。',
+			'miniAppMovedAway' => 'この別サイトはアカウントを使用できません。戻るには更新してください。',
 			'gossipDesc' => '洗練リレー管理がフォロー投稿を異なるリレーで自動発見、コネクション最小化、オフラインリレー適応。',
 			'useExternalBrowsDesc' => '内蔵ブラウザではなくデフォルトブラウザアプリでリンクオープン。',
 			'secureDmDesc' => '先進暗号化最新プライベートメッセージングスタンダード (NIP-17) 使用。互換のため旧NIP-4フォーマット使用で無効化。',
@@ -4214,13 +4216,13 @@ extension on TranslationsJa {
 			'invalidToken' => '無効なトークン',
 			'tokenRedeemed' => 'トークンが正常に換金されました',
 			'noMintsAvailable' => '利用可能なMintがありません',
-			'currencies' => '通貨',
 			_ => null,
 		};
 	}
 
 	dynamic _flatMapFunction$3(String path) {
 		return switch (path) {
+			'currencies' => '通貨',
 			'nuts' => 'NUTs',
 			'errorUpdatingMint' => 'Mintリストの更新中にエラーが発生しました',
 			'active' => 'アクティブ',
@@ -4732,13 +4734,13 @@ extension on TranslationsJa {
 			'pomRecoverTitle' => '秘密鍵を復元',
 			'pomRecoverDesc' => ({required Object total, required Object threshold}) => 'オペレーターのサーバーに接続して秘密鍵を復元します。${total}個中${threshold}個のシャードが必要です。',
 			'pomRecoverShard' => 'シャードを復元',
-			'pomShardCollected' => 'シャードを取得しました',
 			_ => null,
 		};
 	}
 
 	dynamic _flatMapFunction$4(String path) {
 		return switch (path) {
+			'pomShardCollected' => 'シャードを取得しました',
 			'pomShardsProgress' => ({required Object collected, required Object threshold}) => '${collected}/${threshold} 個のシャードを取得',
 			'pomRecoverSuccess' => '秘密鍵を復元しました',
 			'pomDownloadKey' => '鍵をダウンロード',
@@ -5250,13 +5252,13 @@ extension on TranslationsJa {
 			'rsBrowse' => 'オンラインのリレーを探す',
 			'rsBrowseSearch' => '検索リレーを探す',
 			'rsWaiting' => '保存待ち',
-			'rsNotConnected' => '未接続',
 			_ => null,
 		};
 	}
 
 	dynamic _flatMapFunction$5(String path) {
 		return switch (path) {
+			'rsNotConnected' => '未接続',
 			'rsChecking' => '確認中',
 			'rsReadAndWrite' => '読み書き',
 			'rsWillAdd' => '追加予定',

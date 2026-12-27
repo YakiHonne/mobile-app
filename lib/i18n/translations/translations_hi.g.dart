@@ -1318,7 +1318,8 @@ class TranslationsHi extends Translations {
 	@override String get zapDesc => 'जब आप अपनी पोस्ट पर Bitcoin टिप्स (Zap) प्राप्त करते हैं तो नोटिफिकेशन प्राप्त करें.';
 	@override String get muteListDesc => 'अपने फीड में दिखने से रोकने के लिए ब्लॉक किए गए उपयोगकर्ताओं को देखें और प्रबंधित करें.';
 	@override String get mediaUploaderDesc => 'अपनी छवियों और मीडिया फाइलों को अपलोड करने के लिए सेवा चुनें.';
-	@override String get autoSignDesc => 'मिनी ऐप्स (एक्शन/टूल स्मार्ट विजेट) द्वारा रिक्वेस्ट किए गए इवेंट्स को हर बार मैनुअल कन्फर्मेशन के बिना ऑटोमैटिकली साइन करें.';
+	@override String get autoSignDesc => 'मिनी ऐप्स को हर बार पूछे बिना नोट्स, कमेंट्स, रिएक्शन, रीपोस्ट और पोल पब्लिश करने दें. बाकी सब कुछ, जैसे आपकी प्रोफ़ाइल या फ़ॉलो लिस्ट, के लिए हमेशा पूछा जाएगा.';
+	@override String get miniAppMovedAway => 'यह दूसरी साइट आपका अकाउंट इस्तेमाल नहीं कर सकती. वापस जाने के लिए रिफ़्रेश करें.';
 	@override String get gossipDesc => 'सोफिस्टिकेटेड रिले मैनेजमेंट जो विभिन्न रिले में आपके फॉलोइंग की पोस्ट ऑटोमैटिकली ढूंढता है कनेक्शन कम करके और ऑफलाइन रिले से एडाप्ट करके.';
 	@override String get useExternalBrowsDesc => 'इनबिल्ट ब्राउजर के बजाय डिफॉल्ट ब्राउजर ऐप में लिंक्स खोलें.';
 	@override String get secureDmDesc => 'एडवांस्ड एन्क्रिप्शन के साथ नवीनतम प्राइवेट मैसेजिंग स्टैंडर्ड (NIP-17) उपयोग करें. कॉम्पैटिबिलिटी के लिए पुराने NIP-4 फॉर्मेट उपयोग करने के लिए अक्षम करें.';
@@ -3958,7 +3959,8 @@ extension on TranslationsHi {
 			'zapDesc' => 'जब आप अपनी पोस्ट पर Bitcoin टिप्स (Zap) प्राप्त करते हैं तो नोटिफिकेशन प्राप्त करें.',
 			'muteListDesc' => 'अपने फीड में दिखने से रोकने के लिए ब्लॉक किए गए उपयोगकर्ताओं को देखें और प्रबंधित करें.',
 			'mediaUploaderDesc' => 'अपनी छवियों और मीडिया फाइलों को अपलोड करने के लिए सेवा चुनें.',
-			'autoSignDesc' => 'मिनी ऐप्स (एक्शन/टूल स्मार्ट विजेट) द्वारा रिक्वेस्ट किए गए इवेंट्स को हर बार मैनुअल कन्फर्मेशन के बिना ऑटोमैटिकली साइन करें.',
+			'autoSignDesc' => 'मिनी ऐप्स को हर बार पूछे बिना नोट्स, कमेंट्स, रिएक्शन, रीपोस्ट और पोल पब्लिश करने दें. बाकी सब कुछ, जैसे आपकी प्रोफ़ाइल या फ़ॉलो लिस्ट, के लिए हमेशा पूछा जाएगा.',
+			'miniAppMovedAway' => 'यह दूसरी साइट आपका अकाउंट इस्तेमाल नहीं कर सकती. वापस जाने के लिए रिफ़्रेश करें.',
 			'gossipDesc' => 'सोफिस्टिकेटेड रिले मैनेजमेंट जो विभिन्न रिले में आपके फॉलोइंग की पोस्ट ऑटोमैटिकली ढूंढता है कनेक्शन कम करके और ऑफलाइन रिले से एडाप्ट करके.',
 			'useExternalBrowsDesc' => 'इनबिल्ट ब्राउजर के बजाय डिफॉल्ट ब्राउजर ऐप में लिंक्स खोलें.',
 			'secureDmDesc' => 'एडवांस्ड एन्क्रिप्शन के साथ नवीनतम प्राइवेट मैसेजिंग स्टैंडर्ड (NIP-17) उपयोग करें. कॉम्पैटिबिलिटी के लिए पुराने NIP-4 फॉर्मेट उपयोग करने के लिए अक्षम करें.',
@@ -4214,13 +4216,13 @@ extension on TranslationsHi {
 			'invalidToken' => 'अमान्य टोकन',
 			'tokenRedeemed' => 'टोकन सफलतापूर्वक रिडीम किया गया',
 			'noMintsAvailable' => 'कोई मिंट उपलब्ध नहीं है',
-			'currencies' => 'मुद्राएं',
 			_ => null,
 		};
 	}
 
 	dynamic _flatMapFunction$3(String path) {
 		return switch (path) {
+			'currencies' => 'मुद्राएं',
 			'nuts' => 'NUTs',
 			'errorUpdatingMint' => 'मिंट सूची अपडेट करते समय त्रुटि हुई',
 			'active' => 'सक्रिय',
@@ -4732,13 +4734,13 @@ extension on TranslationsHi {
 			'pomRecoverTitle' => 'निजी कुंजी पुनर्प्राप्त करें',
 			'pomRecoverDesc' => ({required Object total, required Object threshold}) => 'अपनी निजी कुंजी पुनर्प्राप्त करने के लिए ऑपरेटर सर्वरों से कनेक्ट करें। आपको ${total} में से ${threshold} शार्ड चाहिए।',
 			'pomRecoverShard' => 'शार्ड पुनर्प्राप्त करें',
-			'pomShardCollected' => 'शार्ड प्राप्त हुआ',
 			_ => null,
 		};
 	}
 
 	dynamic _flatMapFunction$4(String path) {
 		return switch (path) {
+			'pomShardCollected' => 'शार्ड प्राप्त हुआ',
 			'pomShardsProgress' => ({required Object collected, required Object threshold}) => '${collected}/${threshold} शार्ड प्राप्त हुए',
 			'pomRecoverSuccess' => 'निजी कुंजी पुनर्प्राप्त हो गई',
 			'pomDownloadKey' => 'कुंजी डाउनलोड करें',
@@ -5250,13 +5252,13 @@ extension on TranslationsHi {
 			'rsBrowse' => 'ऑनलाइन रिले देखें',
 			'rsBrowseSearch' => 'खोज रिले देखें',
 			'rsWaiting' => 'सेव होना बाकी है',
-			'rsNotConnected' => 'कनेक्टेड नहीं',
 			_ => null,
 		};
 	}
 
 	dynamic _flatMapFunction$5(String path) {
 		return switch (path) {
+			'rsNotConnected' => 'कनेक्टेड नहीं',
 			'rsChecking' => 'जाँच हो रही है',
 			'rsReadAndWrite' => 'पढ़ें और लिखें',
 			'rsWillAdd' => 'जोड़ा जाएगा',

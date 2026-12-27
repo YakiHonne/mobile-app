@@ -15,20 +15,33 @@ import '../../models/app_models/diverse_functions.dart';
 import '../../repositories/nostr_functions_repository.dart';
 import '../../utils/utils.dart';
 import '../../views/wallet_view/send_zaps_view/send_zaps_view.dart';
+import 'mini_app_bridge.dart';
 
 part 'smart_widget_app_state.dart';
 
 class SmartWidgetAppCubit extends Cubit<SmartWidgetAppState> {
-  SmartWidgetAppCubit({required this.onSignEvent, this.onCustomDataAdded})
-      : super(const SmartWidgetAppState(isReady: false));
+  SmartWidgetAppCubit({
+    required this.onSignEvent,
+    this.onCustomDataAdded,
+    this.onMovedAway,
+    Future<Object?> Function(String script)? evaluate,
+    Future<void> Function(String script)? run,
+  })  : _evaluate = evaluate,
+        _run = run,
+        super(const SmartWidgetAppState(isReady: false));
   // ========================
   // PROPERTIES & CONSTRUCTOR
   // ========================
 
   late WebViewController controller;
   final Function(String)? onCustomDataAdded;
-  final Future<bool> Function(bool isSignPublish, Map<String, dynamic> content)
-      onSignEvent;
+  final Future<bool> Function(MiniAppSignRequest request) onSignEvent;
+  final void Function()? onMovedAway;
+  final Future<Object?> Function(String script)? _evaluate;
+  final Future<void> Function(String script)? _run;
+  final MiniAppOriginGuard _guard = MiniAppOriginGuard();
+  Future<void> _signQueue = Future.value();
+  bool _isMoveReported = false;
 
   // ========================
   // WEBVIEW CONTROLLER SETUP
@@ -36,6 +49,37 @@ class SmartWidgetAppCubit extends Cubit<SmartWidgetAppState> {
 
   void setController(WebViewController controller) {
     this.controller = controller;
+  }
+
+  void onNavigated(String? url) {
+    _guard.onNavigated(url);
+    _reportMove();
+  }
+
+  Future<void> refresh(String url) async {
+    if (!_guard.isRevoked) {
+      await controller.reload();
+      return;
+    }
+
+    _guard.reset();
+    _isMoveReported = false;
+    await controller.loadRequest(Uri.parse(url.trim()));
+  }
+
+  void _reportMove() {
+    if (_guard.isRevoked && !_isMoveReported) {
+      _isMoveReported = true;
+      onMovedAway?.call();
+    }
+  }
+
+  Future<bool> _isFromOpenedSite() async {
+    final result = await (_evaluate?.call('window.location.origin') ??
+        controller.runJavaScriptReturningResult('window.location.origin'));
+    final isAccepted = _guard.accepts(miniAppOriginOf(result?.toString()));
+    _reportMove();
+    return isAccepted && !isClosed;
   }
 
   // ========================
@@ -48,6 +92,10 @@ class SmartWidgetAppCubit extends Cubit<SmartWidgetAppState> {
       final messageData = jsonDecode(message.message);
 
       if (messageData['scope'] != 'sw-data') {
+        return;
+      }
+
+      if (!await _isFromOpenedSite()) {
         return;
       }
 
@@ -66,9 +114,9 @@ class SmartWidgetAppCubit extends Cubit<SmartWidgetAppState> {
       case 'app-loaded':
         _handleAppLoaded();
       case 'sign-event':
-        await _handleSignEvent(data, shouldPublish: false);
+        await _queueSignEvent(data, shouldPublish: false);
       case 'sign-publish':
-        await _handleSignEvent(data, shouldPublish: true);
+        await _queueSignEvent(data, shouldPublish: true);
       case 'payment-request':
         await _handlePaymentRequest(data);
       case 'custom-data':
@@ -224,55 +272,68 @@ class SmartWidgetAppCubit extends Cubit<SmartWidgetAppState> {
   // EVENT SIGNING & PUBLISHING
   // ========================
 
-  Future<void> _handleSignEvent(Map<String, dynamic>? unsignedEvent,
+  Future<void> _queueSignEvent(Object? data, {required bool shouldPublish}) {
+    return _signQueue = _signQueue.then(
+      (_) => _handleSignEvent(data, shouldPublish: shouldPublish),
+    );
+  }
+
+  Future<void> _handleSignEvent(Object? data,
       {required bool shouldPublish}) async {
+    final origin = _guard.origin;
+    if (isClosed || _guard.isRevoked || origin == null) {
+      return;
+    }
+
     if (!canSign()) {
       _sendErrorResponse(gc.t.userCannotSignEvent);
       return;
     }
 
-    if (unsignedEvent == null) {
+    final request = MiniAppSignRequest.parse(
+      data: data,
+      origin: origin,
+      shouldPublish: shouldPublish,
+    );
+    if (request == null) {
       _sendErrorResponse(gc.t.invalidEvent);
       return;
     }
 
     try {
-      final canProceed =
-          await _checkSigningPermission(shouldPublish, unsignedEvent);
-      if (!canProceed) {
+      final signer = currentSigner;
+      final isApproved = await _checkSigningPermission(request);
+      if (isClosed || _guard.isRevoked) {
+        return;
+      }
+      if (!isApproved || !identical(signer, currentSigner)) {
         _sendErrorResponse(gc.t.eventCannotBeSigned);
         return;
       }
 
-      await _processEventSigning(unsignedEvent, shouldPublish);
+      await _processEventSigning(request, signer);
     } catch (e) {
       lg.i('Error signing event: $e');
       _sendErrorResponse(gc.t.invalidEvent);
     }
   }
 
-  Future<bool> _checkSigningPermission(
-    bool shouldPublish,
-    Map<String, dynamic> unsignedEvent,
-  ) async {
-    if (localDatabaseRepository.getAutomaticSigning()) {
+  Future<bool> _checkSigningPermission(MiniAppSignRequest request) async {
+    if (request.canSignAutomatically &&
+        localDatabaseRepository.getAutomaticSigning()) {
       return true;
     }
 
-    return onSignEvent.call(shouldPublish, unsignedEvent);
+    return onSignEvent.call(request);
   }
 
   Future<void> _processEventSigning(
-      Map<String, dynamic> unsignedEvent, bool shouldPublish) async {
-    final content = unsignedEvent['content'];
-    final kind = unsignedEvent['kind'];
-    final tags = _parseTags(unsignedEvent['tags']);
-
+      MiniAppSignRequest request, EventSigner? signer) async {
     final event = await Event.genEvent(
-      content: content,
-      kind: kind,
-      tags: tags,
-      signer: currentSigner,
+      content: request.content,
+      kind: request.kind,
+      tags: request.tags,
+      signer: signer,
     );
 
     if (event == null) {
@@ -280,19 +341,11 @@ class SmartWidgetAppCubit extends Cubit<SmartWidgetAppState> {
       return;
     }
 
-    if (shouldPublish) {
+    if (request.shouldPublish) {
       await _publishEvent(event);
     } else {
       _sendEventResponse(event);
     }
-  }
-
-  List<List<String>> _parseTags(dynamic tagsData) {
-    return (tagsData as List<dynamic>)
-        .map((innerList) => (innerList as List<dynamic>)
-            .map((item) => item.toString())
-            .toList())
-        .toList();
   }
 
   Future<void> _publishEvent(Event event) async {
@@ -348,8 +401,14 @@ class SmartWidgetAppCubit extends Cubit<SmartWidgetAppState> {
   }
 
   Future<void> sendData(String data) async {
+    final origin = _guard.origin;
+    if (origin == null || _guard.isRevoked) {
+      return;
+    }
+
     try {
-      await controller.runJavaScript('window.postMessage($data, "*");');
+      final script = 'window.postMessage($data, ${jsonEncode(origin)});';
+      await (_run?.call(script) ?? controller.runJavaScript(script));
     } catch (e) {
       lg.i('Error sending data to WebView: $e');
     }

@@ -1318,7 +1318,8 @@ class TranslationsZh extends Translations {
 	@override String get zapDesc => '当您在帖子上收到Bitcoin小费（zap）时接收通知。';
 	@override String get muteListDesc => '查看和管理您阻塞的用户以防止他们在您的Feed中出现。';
 	@override String get mediaUploaderDesc => '选择上传您的图像和媒体文件的服务。';
-	@override String get autoSignDesc => '自动签名mini app（动作/工具智能部件）请求事件，而无需每次手动确认。';
+	@override String get autoSignDesc => '允许小程序发布笔记、评论、回应、转发和投票，无需每次询问。其他操作（例如修改个人资料或关注列表）始终需要您确认。';
+	@override String get miniAppMovedAway => '此其他网站无法使用您的账户。请刷新以返回。';
 	@override String get gossipDesc => '复杂中继管理自动查找您的关注帖子通过不同中继最小化连接并适应离线中继。';
 	@override String get useExternalBrowsDesc => '在您的默认浏览器app中打开链接而不是内置浏览器。';
 	@override String get secureDmDesc => '使用先进加密的最新私聊标准（NIP-17）。为兼容禁用使用旧NIP-4格式。';
@@ -3958,7 +3959,8 @@ extension on TranslationsZh {
 			'zapDesc' => '当您在帖子上收到Bitcoin小费（zap）时接收通知。',
 			'muteListDesc' => '查看和管理您阻塞的用户以防止他们在您的Feed中出现。',
 			'mediaUploaderDesc' => '选择上传您的图像和媒体文件的服务。',
-			'autoSignDesc' => '自动签名mini app（动作/工具智能部件）请求事件，而无需每次手动确认。',
+			'autoSignDesc' => '允许小程序发布笔记、评论、回应、转发和投票，无需每次询问。其他操作（例如修改个人资料或关注列表）始终需要您确认。',
+			'miniAppMovedAway' => '此其他网站无法使用您的账户。请刷新以返回。',
 			'gossipDesc' => '复杂中继管理自动查找您的关注帖子通过不同中继最小化连接并适应离线中继。',
 			'useExternalBrowsDesc' => '在您的默认浏览器app中打开链接而不是内置浏览器。',
 			'secureDmDesc' => '使用先进加密的最新私聊标准（NIP-17）。为兼容禁用使用旧NIP-4格式。',
@@ -4214,13 +4216,13 @@ extension on TranslationsZh {
 			'invalidToken' => '无效代币',
 			'tokenRedeemed' => '代币兑换成功',
 			'noMintsAvailable' => '没有可用的 Mints',
-			'currencies' => '货币',
 			_ => null,
 		};
 	}
 
 	dynamic _flatMapFunction$3(String path) {
 		return switch (path) {
+			'currencies' => '货币',
 			'nuts' => 'NUTs',
 			'errorUpdatingMint' => '更新 Mints 列表时出错',
 			'active' => '活跃',
@@ -4732,13 +4734,13 @@ extension on TranslationsZh {
 			'pomRecoverTitle' => '恢复私钥',
 			'pomRecoverDesc' => ({required Object total, required Object threshold}) => '连接到运营方服务器以恢复你的私钥。你需要 ${total} 个分片中的 ${threshold} 个。',
 			'pomRecoverShard' => '恢复分片',
-			'pomShardCollected' => '已获取分片',
 			_ => null,
 		};
 	}
 
 	dynamic _flatMapFunction$4(String path) {
 		return switch (path) {
+			'pomShardCollected' => '已获取分片',
 			'pomShardsProgress' => ({required Object collected, required Object threshold}) => '已获取 ${collected}/${threshold} 个分片',
 			'pomRecoverSuccess' => '私钥已恢复',
 			'pomDownloadKey' => '下载密钥',
@@ -5250,13 +5252,13 @@ extension on TranslationsZh {
 			'rsBrowse' => '浏览在线中继',
 			'rsBrowseSearch' => '浏览搜索中继',
 			'rsWaiting' => '等待保存',
-			'rsNotConnected' => '未连接',
 			_ => null,
 		};
 	}
 
 	dynamic _flatMapFunction$5(String path) {
 		return switch (path) {
+			'rsNotConnected' => '未连接',
 			'rsChecking' => '正在检查',
 			'rsReadAndWrite' => '读写',
 			'rsWillAdd' => '将添加',

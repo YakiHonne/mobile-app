@@ -1318,7 +1318,8 @@ class TranslationsTh extends Translations {
 	@override String get zapDesc => 'รับการแจ้งเตือนเมื่อคุณได้รับทิป Bitcoin (Zap) บนโพสต์ของคุณ';
 	@override String get muteListDesc => 'ดูและจัดการผู้ใช้ที่คุณบล็อกไม่ให้ปรากฏในฟีดของคุณ';
 	@override String get mediaUploaderDesc => 'เลือกบริการที่อัปโหลดภาพและไฟล์สื่อของคุณ';
-	@override String get autoSignDesc => 'ลงนามเหตุการณ์ที่ร้องขอจากมินิแอป (วิดเจ็ตอัจฉริยะการกระทำ/เครื่องมือ) โดยอัตโนมัติโดยไม่ยืนยันด้วยมือทุกครั้ง';
+	@override String get autoSignDesc => 'อนุญาตให้มินิแอปเผยแพร่โน้ต ความคิดเห็น รีแอ็กชัน รีโพสต์ และโพลโดยไม่ต้องถามทุกครั้ง ส่วนอย่างอื่น เช่น โปรไฟล์หรือรายชื่อที่ติดตาม จะถามเสมอ';
+	@override String get miniAppMovedAway => 'เว็บไซต์อื่นนี้ใช้บัญชีของคุณไม่ได้ รีเฟรชเพื่อกลับไป';
 	@override String get gossipDesc => 'การจัดการรีเลย์ที่ซับซ้อนซึ่งค้นหาโพสต์ของผู้ที่คุณติดตามโดยอัตโนมัติผ่านรีเลย์ต่าง ๆ ลดการเชื่อมต่อและปรับให้เข้ากับรีเลย์ออฟไลน์';
 	@override String get useExternalBrowsDesc => 'เปิดลิงก์ในแอปเบราว์เซอร์เริ่มต้นแทนเบราว์เซอร์ในตัว';
 	@override String get secureDmDesc => 'ใช้มาตรฐานการส่งข้อความส่วนตัวล่าสุด (NIP-17) ด้วยการเข้ารหัสขั้นสูง ปิดใช้งานเพื่อใช้รูปแบบ NIP-4 เก่าเพื่อความเข้ากันได้';
@@ -3958,7 +3959,8 @@ extension on TranslationsTh {
 			'zapDesc' => 'รับการแจ้งเตือนเมื่อคุณได้รับทิป Bitcoin (Zap) บนโพสต์ของคุณ',
 			'muteListDesc' => 'ดูและจัดการผู้ใช้ที่คุณบล็อกไม่ให้ปรากฏในฟีดของคุณ',
 			'mediaUploaderDesc' => 'เลือกบริการที่อัปโหลดภาพและไฟล์สื่อของคุณ',
-			'autoSignDesc' => 'ลงนามเหตุการณ์ที่ร้องขอจากมินิแอป (วิดเจ็ตอัจฉริยะการกระทำ/เครื่องมือ) โดยอัตโนมัติโดยไม่ยืนยันด้วยมือทุกครั้ง',
+			'autoSignDesc' => 'อนุญาตให้มินิแอปเผยแพร่โน้ต ความคิดเห็น รีแอ็กชัน รีโพสต์ และโพลโดยไม่ต้องถามทุกครั้ง ส่วนอย่างอื่น เช่น โปรไฟล์หรือรายชื่อที่ติดตาม จะถามเสมอ',
+			'miniAppMovedAway' => 'เว็บไซต์อื่นนี้ใช้บัญชีของคุณไม่ได้ รีเฟรชเพื่อกลับไป',
 			'gossipDesc' => 'การจัดการรีเลย์ที่ซับซ้อนซึ่งค้นหาโพสต์ของผู้ที่คุณติดตามโดยอัตโนมัติผ่านรีเลย์ต่าง ๆ ลดการเชื่อมต่อและปรับให้เข้ากับรีเลย์ออฟไลน์',
 			'useExternalBrowsDesc' => 'เปิดลิงก์ในแอปเบราว์เซอร์เริ่มต้นแทนเบราว์เซอร์ในตัว',
 			'secureDmDesc' => 'ใช้มาตรฐานการส่งข้อความส่วนตัวล่าสุด (NIP-17) ด้วยการเข้ารหัสขั้นสูง ปิดใช้งานเพื่อใช้รูปแบบ NIP-4 เก่าเพื่อความเข้ากันได้',
@@ -4214,13 +4216,13 @@ extension on TranslationsTh {
 			'invalidToken' => 'โทเค็นไม่ถูกต้อง',
 			'tokenRedeemed' => 'แลกโทเค็นสำเร็จ',
 			'noMintsAvailable' => 'ไม่มี Mints ที่ใช้ได้',
-			'currencies' => 'สกุลเงิน',
 			_ => null,
 		};
 	}
 
 	dynamic _flatMapFunction$3(String path) {
 		return switch (path) {
+			'currencies' => 'สกุลเงิน',
 			'nuts' => 'NUTs',
 			'errorUpdatingMint' => 'เกิดข้อผิดพลาดขณะอัปเดตรายการ Mints',
 			'active' => 'ใช้งานอยู่',
@@ -4732,13 +4734,13 @@ extension on TranslationsTh {
 			'pomRecoverTitle' => 'กู้คืนคีย์ส่วนตัว',
 			'pomRecoverDesc' => ({required Object threshold, required Object total}) => 'เชื่อมต่อกับเซิร์ฟเวอร์ของผู้ให้บริการเพื่อกู้คืนคีย์ส่วนตัวของคุณ คุณต้องมี ${threshold} จาก ${total} ชิ้นส่วน',
 			'pomRecoverShard' => 'กู้คืนชิ้นส่วน',
-			'pomShardCollected' => 'เก็บชิ้นส่วนแล้ว',
 			_ => null,
 		};
 	}
 
 	dynamic _flatMapFunction$4(String path) {
 		return switch (path) {
+			'pomShardCollected' => 'เก็บชิ้นส่วนแล้ว',
 			'pomShardsProgress' => ({required Object collected, required Object threshold}) => 'เก็บชิ้นส่วนแล้ว ${collected}/${threshold}',
 			'pomRecoverSuccess' => 'กู้คืนคีย์ส่วนตัวแล้ว',
 			'pomDownloadKey' => 'ดาวน์โหลดคีย์',
@@ -5250,13 +5252,13 @@ extension on TranslationsTh {
 			'rsBrowse' => 'ดูรีเลย์ที่ออนไลน์',
 			'rsBrowseSearch' => 'ดูรีเลย์สำหรับค้นหา',
 			'rsWaiting' => 'รอการบันทึก',
-			'rsNotConnected' => 'ไม่ได้เชื่อมต่อ',
 			_ => null,
 		};
 	}
 
 	dynamic _flatMapFunction$5(String path) {
 		return switch (path) {
+			'rsNotConnected' => 'ไม่ได้เชื่อมต่อ',
 			'rsChecking' => 'กำลังตรวจสอบ',
 			'rsReadAndWrite' => 'อ่านและเขียน',
 			'rsWillAdd' => 'จะถูกเพิ่ม',

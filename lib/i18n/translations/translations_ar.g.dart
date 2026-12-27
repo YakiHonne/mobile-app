@@ -1318,7 +1318,8 @@ class TranslationsAr extends Translations {
 	@override String get zapDesc => 'احصل على إشعارات عندما تستلم نصائح Bitcoin (زابات) على منشوراتك.';
 	@override String get muteListDesc => 'عرض وإدارة المستخدمين الذين حظرتهم من الظهور في تغذيتك.';
 	@override String get mediaUploaderDesc => 'اختر الخدمة التي ترفع صورك وملفات الوسائط.';
-	@override String get autoSignDesc => 'توقيع الأحداث تلقائيًا المطلوبة من التطبيقات الصغيرة (ودجيتات الإجراء/الأداة) دون تأكيد يدوي كل مرة.';
+	@override String get autoSignDesc => 'السماح للتطبيقات الصغيرة بنشر الملاحظات والتعليقات والتفاعلات وإعادات النشر والاستطلاعات دون سؤالك كل مرة. أي شيء آخر، مثل ملفك الشخصي أو قائمة المتابَعين، يتطلب موافقتك دائمًا.';
+	@override String get miniAppMovedAway => 'لا يمكن لهذا الموقع الآخر استخدام حسابك. حدّث للعودة.';
 	@override String get gossipDesc => 'إدارة ترحيلات متطورة تجد تلقائيًا منشورات متابعيك عبر ترحيلات مختلفة مع تقليل الاتصالات والتكيف مع الترحيلات غير المتصلة.';
 	@override String get useExternalBrowsDesc => 'فتح الروابط في تطبيق المتصفح الافتراضي بدلاً من المتصفح المدمج.';
 	@override String get secureDmDesc => 'استخدم أحدث معيار للرسائل الخاصة (NIP-17) مع تشفير متقدم. تعطيل لاستخدام تنسيق NIP-4 القديم للتوافق.';
@@ -3958,7 +3959,8 @@ extension on TranslationsAr {
 			'zapDesc' => 'احصل على إشعارات عندما تستلم نصائح Bitcoin (زابات) على منشوراتك.',
 			'muteListDesc' => 'عرض وإدارة المستخدمين الذين حظرتهم من الظهور في تغذيتك.',
 			'mediaUploaderDesc' => 'اختر الخدمة التي ترفع صورك وملفات الوسائط.',
-			'autoSignDesc' => 'توقيع الأحداث تلقائيًا المطلوبة من التطبيقات الصغيرة (ودجيتات الإجراء/الأداة) دون تأكيد يدوي كل مرة.',
+			'autoSignDesc' => 'السماح للتطبيقات الصغيرة بنشر الملاحظات والتعليقات والتفاعلات وإعادات النشر والاستطلاعات دون سؤالك كل مرة. أي شيء آخر، مثل ملفك الشخصي أو قائمة المتابَعين، يتطلب موافقتك دائمًا.',
+			'miniAppMovedAway' => 'لا يمكن لهذا الموقع الآخر استخدام حسابك. حدّث للعودة.',
 			'gossipDesc' => 'إدارة ترحيلات متطورة تجد تلقائيًا منشورات متابعيك عبر ترحيلات مختلفة مع تقليل الاتصالات والتكيف مع الترحيلات غير المتصلة.',
 			'useExternalBrowsDesc' => 'فتح الروابط في تطبيق المتصفح الافتراضي بدلاً من المتصفح المدمج.',
 			'secureDmDesc' => 'استخدم أحدث معيار للرسائل الخاصة (NIP-17) مع تشفير متقدم. تعطيل لاستخدام تنسيق NIP-4 القديم للتوافق.',
@@ -4214,13 +4216,13 @@ extension on TranslationsAr {
 			'invalidToken' => 'رمز غير صالح',
 			'tokenRedeemed' => 'تم استرداد الرمز بنجاح',
 			'noMintsAvailable' => 'لا توجد Mints متاحة',
-			'currencies' => 'عملات',
 			_ => null,
 		};
 	}
 
 	dynamic _flatMapFunction$3(String path) {
 		return switch (path) {
+			'currencies' => 'عملات',
 			'nuts' => 'NUTs',
 			'errorUpdatingMint' => 'حدث خطأ أثناء تحديث قائمة Mints',
 			'active' => 'نشط',
@@ -4732,13 +4734,13 @@ extension on TranslationsAr {
 			'pomRecoverTitle' => 'استعادة المفتاح الخاص',
 			'pomRecoverDesc' => ({required Object threshold, required Object total}) => 'اتصل بخوادم المشغّلين لاستعادة مفتاحك الخاص. تحتاج إلى ${threshold} من أصل ${total} أجزاء.',
 			'pomRecoverShard' => 'استعادة الجزء',
-			'pomShardCollected' => 'تم جمع الجزء',
 			_ => null,
 		};
 	}
 
 	dynamic _flatMapFunction$4(String path) {
 		return switch (path) {
+			'pomShardCollected' => 'تم جمع الجزء',
 			'pomShardsProgress' => ({required Object collected, required Object threshold}) => '${collected}/${threshold} أجزاء تم جمعها',
 			'pomRecoverSuccess' => 'تمت استعادة المفتاح الخاص',
 			'pomDownloadKey' => 'تنزيل المفتاح',
@@ -5250,13 +5252,13 @@ extension on TranslationsAr {
 			'rsBrowse' => 'تصفح الترحيلات المتصلة',
 			'rsBrowseSearch' => 'تصفح ترحيلات البحث',
 			'rsWaiting' => 'في انتظار الحفظ',
-			'rsNotConnected' => 'غير متصل',
 			_ => null,
 		};
 	}
 
 	dynamic _flatMapFunction$5(String path) {
 		return switch (path) {
+			'rsNotConnected' => 'غير متصل',
 			'rsChecking' => 'جارٍ التحقق',
 			'rsReadAndWrite' => 'قراءة وكتابة',
 			'rsWillAdd' => 'ستتم إضافته',

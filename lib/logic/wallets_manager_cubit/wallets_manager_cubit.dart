@@ -14,7 +14,9 @@ import 'package:nostr_core_enhanced/utils/utils.dart';
 import 'package:url_launcher/url_launcher_string.dart';
 
 import '../../common/common_regex.dart';
+import '../../common/nostr_features/checked_invoice.dart';
 import '../../common/nostr_features/event_queries.dart';
+import '../../common/nostr_features/zap_split_amounts.dart';
 import '../../models/app_models/diverse_functions.dart';
 import '../../models/article_model.dart';
 import '../../models/lightning_invoice_model.dart';
@@ -1061,7 +1063,7 @@ class WalletsManagerCubit extends Cubit<WalletsManagerState>
       emit(state.copyWith(isLoading: true));
     }
 
-    final invoice = await ZapAction.genInvoiceCode(
+    final invoice = await genCheckedInvoice(
       sats,
       user != null
           ? user.copyWith(
@@ -1108,7 +1110,7 @@ class WalletsManagerCubit extends Cubit<WalletsManagerState>
     Function(bool)? onFinished,
     bool useDefaultWallet = false,
   }) async {
-    if (invoice.key.isEmpty || extractLnbc(invoice.key.toLowerCase()) == null) {
+    if (invoiceMillisats(invoice.key) == null) {
       final message = mainContext.t.submitValidInvoice.capitalizeFirst();
       _handlePaymentFailure(onFailure, message);
       return;
@@ -1244,7 +1246,7 @@ class WalletsManagerCubit extends Cubit<WalletsManagerState>
     Function(String)? onFailure,
     bool useDefaultWallet = false,
   }) async {
-    if (invoice.isEmpty || extractLnbc(invoice) == null) {
+    if (invoiceMillisats(invoice) == null) {
       final message = mainContext.t.submitValidInvoice.capitalizeFirst();
       _handlePaymentFailure(onFailure, message);
       return;
@@ -1356,13 +1358,14 @@ class WalletsManagerCubit extends Cubit<WalletsManagerState>
       _setInvoiceLoadingState();
       zapsToPoints.clear();
 
-      final futures = zapSplits.map((ZapSplit e) async {
-        final num satsAmount = getSpecificZapValue(
-          currentZapValue: currentZapValue,
-          zaps: zapSplits,
-          currentZap: e,
-        );
+      final amounts = zapSplitAmounts(currentZapValue, zapSplits);
+      final paid = [
+        for (int i = 0; i < zapSplits.length; i++)
+          if (amounts[i] > 0) (pubkey: zapSplits[i].pubkey, sats: amounts[i]),
+      ];
 
+      final futures = paid.map((e) async {
+        final satsAmount = e.sats;
         final metadata = await metadataCubit.getCachedMetadata(e.pubkey) ??
             Metadata.empty().copyWith(pubkey: e.pubkey);
 
@@ -1379,7 +1382,7 @@ class WalletsManagerCubit extends Cubit<WalletsManagerState>
           ...currentUserRelayList.reads
         ];
 
-        return ZapAction.genInvoiceCode(
+        return genCheckedInvoice(
           satsAmount,
           metadata,
           currentSigner!,
@@ -1394,8 +1397,8 @@ class WalletsManagerCubit extends Cubit<WalletsManagerState>
 
       final Map<String, String?> invoices = <String, String?>{};
 
-      for (int i = 0; i < zapSplits.length; i++) {
-        invoices[zapSplits[i].pubkey] = res[i]?.key;
+      for (int i = 0; i < paid.length; i++) {
+        invoices[paid[i].pubkey] = res[i]?.key;
       }
 
       _updateInvoicesState(invoices, currentZapValue, onFailure);
@@ -1426,7 +1429,7 @@ class WalletsManagerCubit extends Cubit<WalletsManagerState>
         state.copyWith(
           isLoading: false,
           areInvoicesAvailable: areInvoicesAvailable,
-          invoices: areInvoicesAvailable ? invoices : null,
+          invoices: areInvoicesAvailable ? invoices : const {},
           toBeZappedValue: currentZapValue,
         ),
       );
@@ -1436,29 +1439,6 @@ class WalletsManagerCubit extends Cubit<WalletsManagerState>
       onFailure?.call(
         mainContext.t.errorGeneratingInvoice.capitalizeFirst(),
       );
-    }
-  }
-
-  num getSpecificZapValue({
-    required num currentZapValue,
-    required List<ZapSplit> zaps,
-    required ZapSplit currentZap,
-  }) {
-    if (zaps.isEmpty) {
-      return 0;
-    }
-
-    num total = 0;
-    for (final zap in zaps) {
-      total += zap.percentage;
-    }
-
-    if (total == 0) {
-      return 0;
-    } else {
-      return ((currentZap.percentage * 100 / total).round()) *
-          currentZapValue /
-          100;
     }
   }
 
@@ -1938,7 +1918,7 @@ class WalletsManagerCubit extends Cubit<WalletsManagerState>
     lg.i(relays);
     final invoice =
         (externalInvoice != null ? MapEntry(externalInvoice, null) : null) ??
-            await ZapAction.genInvoiceCode(
+            await genCheckedInvoice(
               sats,
               user,
               currentSigner!,
@@ -2059,59 +2039,66 @@ class WalletsManagerCubit extends Cubit<WalletsManagerState>
 
     _setZapLoadingState();
 
-    await ZapAction.handleZap(
+    final wallet = wallets[state.defaultExternalWallet]!['deeplink']!;
+    final invoice = (await genCheckedInvoice(
       sats,
       user,
+      currentSigner!,
+      {...currentUserRelayList.reads, ...mandatoryRelays, ...receiptRelays}
+          .toList(),
       comment: comment.isEmpty ? null : comment,
       eventId: eventId,
       aTag: aTag,
       pollOption: pollOption,
       extraTags: extraTags,
       removeNostrEvent: removeNostrEvent,
-      currentSigner!,
-      {...currentUserRelayList.reads, ...mandatoryRelays, ...receiptRelays}
-          .toList(),
-      specifiedWallet: wallets[state.defaultExternalWallet]!['deeplink'],
-      onZapped: (invoice, isSuccessful) {
-        _setZapLoadingState(false);
+    ))
+        ?.key;
 
-        if (!isSuccessful) {
-          onFailure.call(
-            mainContext.t.unreachableExternalWallet.capitalizeFirst(),
-          );
+    if (invoice == null) {
+      _setZapLoadingState(false);
+      onFailure.call(mainContext.t.errorGeneratingInvoice.capitalizeFirst());
+      return;
+    }
 
-          return;
-        }
+    bool isSuccessful = false;
+    try {
+      isSuccessful = await ZapAction.forwardInvoice(
+        invoice: invoice,
+        specifiedWallet: wallet,
+      );
+    } catch (e) {
+      lg.i('Error opening the external wallet: $e');
+    }
 
-        if (invoice.isEmpty) {
-          onFailure.call(
-            mainContext.t.errorGeneratingInvoice.capitalizeFirst(),
-          );
+    _setZapLoadingState(false);
 
-          return;
-        }
+    if (!isSuccessful) {
+      onFailure.call(
+        mainContext.t.unreachableExternalWallet.capitalizeFirst(),
+      );
+      return;
+    }
 
-        if (!isClosed) {
-          emit(state.copyWith(confirmPayment: true));
-        }
+    if (!isClosed) {
+      emit(state.copyWith(confirmPayment: true));
+    }
 
-        final invoiceRecord = LightningInvoice(
-          id: uuid.v4(),
-          invoice: invoice,
-          paymentHash: invoice.hashCode.toString(),
-          amountSats: sats.toInt(),
-          recipientPubkey: user.pubkey,
-          eventId: eventId,
-          aTag: aTag,
-          comment: comment.isEmpty ? null : comment,
-          createdAt: DateTime.now(),
-          currentPubkey: currentSigner?.getPublicKey() ?? '',
-        );
-
-        unprocessedInvoices.add(invoiceRecord);
-        onFinished.call(true);
-      },
+    unprocessedInvoices.add(
+      LightningInvoice(
+        id: uuid.v4(),
+        invoice: invoice,
+        paymentHash: invoice.hashCode.toString(),
+        amountSats: sats.toInt(),
+        recipientPubkey: user.pubkey,
+        eventId: eventId,
+        aTag: aTag,
+        comment: comment.isEmpty ? null : comment,
+        createdAt: DateTime.now(),
+        currentPubkey: currentSigner?.getPublicKey() ?? '',
+      ),
     );
+    onFinished.call(true);
   }
 
   Future<void> processUnprocessedInvoices() async {
@@ -2217,7 +2204,7 @@ class WalletsManagerCubit extends Cubit<WalletsManagerState>
       ...receiptRelays,
     }.toList();
 
-    final code = await ZapAction.genInvoiceCode(
+    final code = await genCheckedInvoice(
       sats,
       user,
       currentSigner!,

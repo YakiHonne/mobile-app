@@ -1318,7 +1318,8 @@ class TranslationsRu extends Translations {
 	@override String get zapDesc => 'Уведомления о полученных Bitcoin-запах (чаевых) на ваши посты.';
 	@override String get muteListDesc => 'Просмотр и управление пользователями, которых вы скрыли из ленты.';
 	@override String get mediaUploaderDesc => 'Выберите сервис для загрузки изображений и медиа.';
-	@override String get autoSignDesc => 'Автоматически подписывать события, запрашиваемые мини-приложениями (смарт-виджетами-инструментами), без подтверждения каждый раз.';
+	@override String get autoSignDesc => 'Разрешить мини-приложениям публиковать заметки, комментарии, реакции, репосты и опросы без запроса каждый раз. Для всего остального, например профиля или списка подписок, подтверждение нужно всегда.';
+	@override String get miniAppMovedAway => 'Другой сайт не может использовать ваш аккаунт. Обновите, чтобы вернуться.';
 	@override String get gossipDesc => 'Продвинутое управление релеями, которое автоматически находит посты ваших подписок на разных релеях, минимизируя подключения и адаптируясь к офлайн-релеям.';
 	@override String get useExternalBrowsDesc => 'Открывать ссылки в стандартном браузере вместо встроенного.';
 	@override String get secureDmDesc => 'Использовать новейший стандарт приватных сообщений (NIP-17) с продвинутым шифрованием. Отключите для совместимости со старым форматом NIP-4.';
@@ -3958,7 +3959,8 @@ extension on TranslationsRu {
 			'zapDesc' => 'Уведомления о полученных Bitcoin-запах (чаевых) на ваши посты.',
 			'muteListDesc' => 'Просмотр и управление пользователями, которых вы скрыли из ленты.',
 			'mediaUploaderDesc' => 'Выберите сервис для загрузки изображений и медиа.',
-			'autoSignDesc' => 'Автоматически подписывать события, запрашиваемые мини-приложениями (смарт-виджетами-инструментами), без подтверждения каждый раз.',
+			'autoSignDesc' => 'Разрешить мини-приложениям публиковать заметки, комментарии, реакции, репосты и опросы без запроса каждый раз. Для всего остального, например профиля или списка подписок, подтверждение нужно всегда.',
+			'miniAppMovedAway' => 'Другой сайт не может использовать ваш аккаунт. Обновите, чтобы вернуться.',
 			'gossipDesc' => 'Продвинутое управление релеями, которое автоматически находит посты ваших подписок на разных релеях, минимизируя подключения и адаптируясь к офлайн-релеям.',
 			'useExternalBrowsDesc' => 'Открывать ссылки в стандартном браузере вместо встроенного.',
 			'secureDmDesc' => 'Использовать новейший стандарт приватных сообщений (NIP-17) с продвинутым шифрованием. Отключите для совместимости со старым форматом NIP-4.',
@@ -4214,13 +4216,13 @@ extension on TranslationsRu {
 			'invalidToken' => 'Неверный токен',
 			'tokenRedeemed' => 'Токен успешно погашен',
 			'noMintsAvailable' => 'Нет доступных mints',
-			'currencies' => 'Валюты',
 			_ => null,
 		};
 	}
 
 	dynamic _flatMapFunction$3(String path) {
 		return switch (path) {
+			'currencies' => 'Валюты',
 			'nuts' => 'NUTs',
 			'errorUpdatingMint' => 'Ошибка при обновлении списка mints',
 			'active' => 'Активный',
@@ -4732,13 +4734,13 @@ extension on TranslationsRu {
 			'pomRecoverTitle' => 'Восстановить приватный ключ',
 			'pomRecoverDesc' => ({required Object threshold, required Object total}) => 'Подключитесь к серверам операторов, чтобы восстановить приватный ключ. Нужно ${threshold} из ${total} фрагментов.',
 			'pomRecoverShard' => 'Восстановить фрагмент',
-			'pomShardCollected' => 'Фрагмент получен',
 			_ => null,
 		};
 	}
 
 	dynamic _flatMapFunction$4(String path) {
 		return switch (path) {
+			'pomShardCollected' => 'Фрагмент получен',
 			'pomShardsProgress' => ({required Object collected, required Object threshold}) => 'Получено фрагментов: ${collected}/${threshold}',
 			'pomRecoverSuccess' => 'Приватный ключ восстановлен',
 			'pomDownloadKey' => 'Скачать ключ',
@@ -5250,13 +5252,13 @@ extension on TranslationsRu {
 			'rsBrowse' => 'Релеи в сети',
 			'rsBrowseSearch' => 'Поисковые релеи',
 			'rsWaiting' => 'Ожидают сохранения',
-			'rsNotConnected' => 'Не подключено',
 			_ => null,
 		};
 	}
 
 	dynamic _flatMapFunction$5(String path) {
 		return switch (path) {
+			'rsNotConnected' => 'Не подключено',
 			'rsChecking' => 'Проверка',
 			'rsReadAndWrite' => 'Чтение и запись',
 			'rsWillAdd' => 'Будет добавлен',

@@ -1318,7 +1318,8 @@ class TranslationsEs extends Translations {
 	@override String get zapDesc => 'Recibe notificaciones cuando recibes propinas Bitcoin (zaps) en tus publicaciones.';
 	@override String get muteListDesc => 'Ver y gestionar usuarios que has bloqueado para que no aparezcan en tu feed.';
 	@override String get mediaUploaderDesc => 'Elige qué servicio sube tus imágenes y archivos de medios.';
-	@override String get autoSignDesc => 'Firma automáticamente eventos solicitados por mini apps (widgets inteligentes de acción/herramienta) sin confirmación manual cada vez.';
+	@override String get autoSignDesc => 'Permite que las mini apps publiquen notas, comentarios, reacciones, reposts y encuestas sin preguntarte cada vez. Todo lo demás, como tu perfil o tu lista de seguidos, siempre te pide confirmación.';
+	@override String get miniAppMovedAway => 'Este otro sitio no puede usar tu cuenta. Actualiza para volver.';
 	@override String get gossipDesc => 'Gestión sofisticada de relays que encuentra automáticamente publicaciones de tus seguidos en diferentes relays minimizando conexiones y adaptándose a relays offline.';
 	@override String get useExternalBrowsDesc => 'Abre enlaces en tu app de navegador predeterminada en lugar del navegador integrado.';
 	@override String get secureDmDesc => 'Usa el estándar más reciente de mensajería privada (NIP-17) con encriptación avanzada. Deshabilita para usar formato antiguo NIP-4 por compatibilidad.';
@@ -3958,7 +3959,8 @@ extension on TranslationsEs {
 			'zapDesc' => 'Recibe notificaciones cuando recibes propinas Bitcoin (zaps) en tus publicaciones.',
 			'muteListDesc' => 'Ver y gestionar usuarios que has bloqueado para que no aparezcan en tu feed.',
 			'mediaUploaderDesc' => 'Elige qué servicio sube tus imágenes y archivos de medios.',
-			'autoSignDesc' => 'Firma automáticamente eventos solicitados por mini apps (widgets inteligentes de acción/herramienta) sin confirmación manual cada vez.',
+			'autoSignDesc' => 'Permite que las mini apps publiquen notas, comentarios, reacciones, reposts y encuestas sin preguntarte cada vez. Todo lo demás, como tu perfil o tu lista de seguidos, siempre te pide confirmación.',
+			'miniAppMovedAway' => 'Este otro sitio no puede usar tu cuenta. Actualiza para volver.',
 			'gossipDesc' => 'Gestión sofisticada de relays que encuentra automáticamente publicaciones de tus seguidos en diferentes relays minimizando conexiones y adaptándose a relays offline.',
 			'useExternalBrowsDesc' => 'Abre enlaces en tu app de navegador predeterminada en lugar del navegador integrado.',
 			'secureDmDesc' => 'Usa el estándar más reciente de mensajería privada (NIP-17) con encriptación avanzada. Deshabilita para usar formato antiguo NIP-4 por compatibilidad.',
@@ -4214,13 +4216,13 @@ extension on TranslationsEs {
 			'invalidToken' => 'Token inválido',
 			'tokenRedeemed' => 'Token canjeado exitosamente',
 			'noMintsAvailable' => 'No hay mints disponibles',
-			'currencies' => 'Monedas',
 			_ => null,
 		};
 	}
 
 	dynamic _flatMapFunction$3(String path) {
 		return switch (path) {
+			'currencies' => 'Monedas',
 			'nuts' => 'NUTs',
 			'errorUpdatingMint' => 'Error al actualizar la lista de mints',
 			'active' => 'Activo',
@@ -4732,13 +4734,13 @@ extension on TranslationsEs {
 			'pomRecoverTitle' => 'Recuperar clave privada',
 			'pomRecoverDesc' => ({required Object threshold, required Object total}) => 'Conéctate a los servidores de los operadores para recuperar tu clave privada. Necesitas ${threshold} de ${total} fragmentos.',
 			'pomRecoverShard' => 'Recuperar fragmento',
-			'pomShardCollected' => 'Fragmento recuperado',
 			_ => null,
 		};
 	}
 
 	dynamic _flatMapFunction$4(String path) {
 		return switch (path) {
+			'pomShardCollected' => 'Fragmento recuperado',
 			'pomShardsProgress' => ({required Object collected, required Object threshold}) => '${collected}/${threshold} fragmentos recuperados',
 			'pomRecoverSuccess' => 'Clave privada recuperada',
 			'pomDownloadKey' => 'Descargar clave',
@@ -5250,13 +5252,13 @@ extension on TranslationsEs {
 			'rsBrowse' => 'Explorar relays en línea',
 			'rsBrowseSearch' => 'Explorar relays de búsqueda',
 			'rsWaiting' => 'Pendiente de guardar',
-			'rsNotConnected' => 'Sin conexión',
 			_ => null,
 		};
 	}
 
 	dynamic _flatMapFunction$5(String path) {
 		return switch (path) {
+			'rsNotConnected' => 'Sin conexión',
 			'rsChecking' => 'Comprobando',
 			'rsReadAndWrite' => 'Lectura y escritura',
 			'rsWillAdd' => 'Se añadirá',

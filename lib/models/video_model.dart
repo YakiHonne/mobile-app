@@ -143,7 +143,7 @@ class VideoModel extends Equatable implements BaseEventModel {
         tags.add(tag[1]);
       } else if (tag.first == 'p' && tag.length > 1) {
         pTags.add(tag[1]);
-      } else if (tag.first == 'zap' && tag.length > 1) {
+      } else if (tag.first == 'zap' && tag.length > 3) {
         zaps.add(
           ZapSplit(pubkey: tag[1], percentage: int.tryParse(tag[3]) ?? 0),
         );

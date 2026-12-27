@@ -12,6 +12,7 @@ import 'package:webview_flutter/webview_flutter.dart';
 import '../../common/animations/heartbeat_fade.dart';
 import '../../logic/smart_widget_app_cubit/smart_widget_app_cubit.dart';
 import '../../models/smart_widgets_components.dart';
+import '../../utils/bot_toast_util.dart';
 import '../../utils/utils.dart';
 import '../widgets/app_icon.dart';
 import '../widgets/buttons_containers_widgets.dart';
@@ -49,16 +50,20 @@ class SmartWidgetAppView extends StatelessWidget {
     return BlocProvider(
       create: (context) => SmartWidgetAppCubit(
         onCustomDataAdded: onCustomDataAdded,
-        onSignEvent: (isSignPublish, content) async {
+        onMovedAway: () => BotToastUtils.showWarning(t.miniAppMovedAway),
+        onSignEvent: (request) async {
           bool onSign = false;
+
+          if (!context.mounted) {
+            return false;
+          }
 
           await showAdaptiveModal(
             context,
             dialogHeight: 620,
             builder: (_) {
               return SignerView(
-                isSignPublish: isSignPublish,
-                content: content,
+                request: request,
                 onSign: () {
                   onSign = true;
                   Navigator.pop(context);
@@ -219,7 +224,7 @@ class SmartWidgetAppView extends StatelessWidget {
           PullDownMenuItem(
             title: context.t.refresh.capitalize(),
             onTap: () {
-              context.read<SmartWidgetAppCubit>().controller.reload();
+              context.read<SmartWidgetAppCubit>().refresh(url);
             },
             itemTheme: PullDownMenuItemTheme(
               textStyle: textStyle,
@@ -233,7 +238,7 @@ class SmartWidgetAppView extends StatelessWidget {
         ];
       },
       buttonBuilder: (context, showMenu) => AppIconButton(
-        onClicked: () => showMenu,
+        onClicked: showMenu,
         icon: FeatureIcons.more,
         iconSize: 20,
         size: 30,
@@ -333,11 +338,15 @@ class _WebViewPageState extends State<WebViewPage> {
   void initState() {
     super.initState();
 
+    final cubit = context.read<SmartWidgetAppCubit>();
+
     controller = WebViewController()
       ..setJavaScriptMode(JavaScriptMode.unrestricted)
       ..setNavigationDelegate(
         NavigationDelegate(
+          onUrlChange: (change) => cubit.onNavigated(change.url),
           onPageStarted: (String url) async {
+            cubit.onNavigated(url);
             String system = '';
 
             if (Platform.isAndroid) {
@@ -361,11 +370,10 @@ class _WebViewPageState extends State<WebViewPage> {
       )
       ..addJavaScriptChannel(
         'parent',
-        onMessageReceived:
-            context.read<SmartWidgetAppCubit>().handleFrameMessage,
+        onMessageReceived: cubit.handleFrameMessage,
       );
 
-    context.read<SmartWidgetAppCubit>().setController(controller);
+    cubit.setController(controller);
     controller.loadRequest(
       Uri.parse(widget.url),
     );

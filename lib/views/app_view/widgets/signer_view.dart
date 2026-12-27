@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_hooks/flutter_hooks.dart';
+import 'package:lucide_icons_flutter/lucide_icons.dart';
 
+import '../../../logic/smart_widget_app_cubit/mini_app_bridge.dart';
 import '../../../utils/utils.dart';
 import '../../widgets/dotted_container.dart';
 import '../../widgets/modal_sheet_container.dart';
@@ -8,14 +10,12 @@ import '../../widgets/modal_sheet_container.dart';
 class SignerView extends HookWidget {
   const SignerView({
     super.key,
-    required this.isSignPublish,
+    required this.request,
     required this.onSign,
     required this.onCancel,
-    required this.content,
   });
 
-  final bool isSignPublish;
-  final Map<String, dynamic> content;
+  final MiniAppSignRequest request;
   final Function() onSign;
   final Function() onCancel;
 
@@ -68,21 +68,49 @@ class SignerView extends HookWidget {
                     textAlign: TextAlign.center,
                   ),
                   const SizedBox(
-                    height: kDefaultPadding,
+                    height: kDefaultPadding / 2,
+                  ),
+                  _site(context),
+                  const SizedBox(
+                    height: kDefaultPadding / 2,
                   ),
                   _signEventContentContainer(context),
                 ],
               ),
             ),
-            _automaticSigning(automaticSignIn, context),
-            _signButton(context),
+            if (request.canSignAutomatically)
+              _automaticSigning(automaticSignIn, context),
+            _signButton(context, automaticSignIn),
           ],
         ),
       ),
     );
   }
 
-  Container _signButton(BuildContext context) {
+  Widget _site(BuildContext context) {
+    return Row(
+      mainAxisAlignment: MainAxisAlignment.center,
+      spacing: kDefaultPadding / 4,
+      children: [
+        Icon(
+          LucideIcons.globe,
+          size: 16,
+          color: Theme.of(context).highlightColor,
+        ),
+        Flexible(
+          child: Text(
+            request.site,
+            style: Theme.of(context).textTheme.labelLarge!.copyWith(
+                  fontWeight: FontWeight.w700,
+                ),
+          ),
+        ),
+      ],
+    );
+  }
+
+  Container _signButton(
+      BuildContext context, ValueNotifier<bool> automaticSignIn) {
     return Container(
       height:
           kBottomNavigationBarHeight + MediaQuery.of(context).padding.bottom,
@@ -115,9 +143,15 @@ class SignerView extends HookWidget {
           ),
           Expanded(
             child: TextButton(
-              onPressed: onSign,
+              onPressed: () {
+                if (request.canSignAutomatically) {
+                  localDatabaseRepository
+                      .setAutomaticSigning(automaticSignIn.value);
+                }
+                onSign();
+              },
               child: Text(
-                isSignPublish
+                request.shouldPublish
                     ? context.t.signPublish.capitalize()
                     : context.t.sign.capitalizeFirst(),
               ),
@@ -133,7 +167,6 @@ class SignerView extends HookWidget {
     return GestureDetector(
       onTap: () {
         automaticSignIn.value = !automaticSignIn.value;
-        localDatabaseRepository.setAutomaticSigning(automaticSignIn.value);
       },
       child: Container(
         margin: const EdgeInsets.symmetric(
@@ -152,7 +185,6 @@ class SignerView extends HookWidget {
             Checkbox(
               value: automaticSignIn.value,
               onChanged: (val) {
-                localDatabaseRepository.setAutomaticSigning(val ?? false);
                 automaticSignIn.value = val ?? false;
               },
               activeColor: Theme.of(context).primaryColor,
@@ -190,7 +222,7 @@ class SignerView extends HookWidget {
                 fontFamily: 'Courier New',
               ),
             ),
-            ...content.entries.map((entry) {
+            ...request.preview.entries.map((entry) {
               return Padding(
                 padding: const EdgeInsets.only(
                   left: kDefaultPadding,

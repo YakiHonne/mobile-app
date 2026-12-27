@@ -15,6 +15,7 @@ import 'package:nostr_core_enhanced/utils/utils.dart';
 import 'package:path_provider/path_provider.dart';
 
 import '../common/common_regex.dart';
+import '../common/nostr_features/checked_invoice.dart';
 import '../models/app_models/diverse_functions.dart';
 import '../models/app_models/extended_model.dart';
 import '../models/app_models/pricing_plan_model.dart';
@@ -2005,7 +2006,8 @@ class HttpFunctionsRepository {
         callback,
         queryParameters: {'amount': amountSats * 1000, 'comment': comment},
       );
-      return (resp.data as Map<String, dynamic>?)?['pr'] as String?;
+      final invoice = (resp.data as Map<String, dynamic>?)?['pr'] as String?;
+      return isInvoiceForSats(invoice, amountSats) ? invoice : null;
     } catch (_) {
       return null;
     }

@@ -13,6 +13,7 @@ import 'package:nostr_core_enhanced/nostr/nostr.dart';
 import 'package:nostr_core_enhanced/utils/utils.dart';
 
 import '../../common/mixins/later_function.dart';
+import '../../common/nostr_features/checked_invoice.dart';
 import '../../models/app_models/diverse_functions.dart';
 import '../../models/dm_history_cursor.dart';
 import '../../models/dm_models.dart';
@@ -412,7 +413,7 @@ class DmsCubit extends Cubit<DmsState>
         lud16: 'giftbridge@wallet.yakihonne.com',
       );
 
-      final result = await ZapAction.genInvoiceCode(
+      final result = await genCheckedInvoice(
         amount,
         bridgeMetadata,
         currentSigner!,
@@ -420,7 +421,8 @@ class DmsCubit extends Cubit<DmsState>
         comment: encodedToken,
       );
 
-      if (result == null || result.key.isEmpty) {
+      if (result == null) {
+        BotToastUtils.showError(t.errorGeneratingInvoice.capitalizeFirst());
         return;
       }
 
@@ -476,7 +478,7 @@ class DmsCubit extends Cubit<DmsState>
 
       // 1. Simulate fake invoice for validation
       final mockMetadata = Metadata.empty().copyWith(lud16: receiverAddress);
-      final mockInvoiceResult = await ZapAction.genInvoiceCode(
+      final mockInvoiceResult = await genCheckedInvoice(
         1,
         mockMetadata,
         currentSigner!,

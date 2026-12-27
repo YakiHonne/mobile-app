@@ -9,6 +9,7 @@ import 'package:nostr_core_enhanced/models/metadata.dart';
 import 'package:numeral/numeral.dart';
 import 'package:qr_flutter/qr_flutter.dart';
 
+import '../../../common/nostr_features/zap_split_amounts.dart';
 import '../../../logic/cashu_wallet_manager_cubit/cashu_wallet_manager_cubit.dart';
 import '../../../logic/wallets_manager_cubit/wallets_manager_cubit.dart';
 import '../../../models/app_models/extended_model.dart';
@@ -84,6 +85,11 @@ class SendAmountSet extends HookWidget {
     final focusNode = useFocusNode();
 
     useEffect(() {
+      amount.addListener(() => _discardOutdatedInvoices(amount.value));
+      return null;
+    }, [amount]);
+
+    useEffect(() {
       if (lockAmount) {
         return null;
       }
@@ -122,6 +128,17 @@ class SendAmountSet extends HookWidget {
         ),
       ],
     );
+  }
+
+  bool _discardOutdatedInvoices(String amount) {
+    final state = walletManagerCubit.state;
+    if (!isZapSplit ||
+        !state.areInvoicesAvailable ||
+        num.tryParse(amount) == state.toBeZappedValue) {
+      return false;
+    }
+    walletManagerCubit.resetInvoice();
+    return true;
   }
 
   /// Get initial amount value
@@ -434,7 +451,7 @@ class SendAmountSet extends HookWidget {
               controller: pageController,
               itemBuilder: (context, index) => _buildZapSplitItem(
                 context,
-                zapSplits[index],
+                index,
                 amount,
                 state,
               ),
@@ -450,10 +467,12 @@ class SendAmountSet extends HookWidget {
   /// Build individual zap split item
   Widget _buildZapSplitItem(
     BuildContext context,
-    ZapSplit zap,
+    int index,
     ValueNotifier<String> amount,
     WalletsManagerState state,
   ) {
+    final zap = zapSplits[index];
+
     return MetadataProvider(
       pubkey: zap.pubkey,
       search: false,
@@ -463,7 +482,7 @@ class SendAmountSet extends HookWidget {
         decoration: _getZapSplitItemDecoration(context),
         child: Column(
           children: [
-            _buildZapSplitItemHeader(context, metadata, zap, amount),
+            _buildZapSplitItemHeader(context, metadata, index, amount),
             const SizedBox(height: kDefaultPadding / 2),
             _buildZapSplitContent(context, metadata, state, zap),
           ],
@@ -488,7 +507,7 @@ class SendAmountSet extends HookWidget {
   Widget _buildZapSplitItemHeader(
     BuildContext context,
     Metadata metadata,
-    ZapSplit zap,
+    int index,
     ValueNotifier<String> amount,
   ) {
     return Row(
@@ -497,7 +516,7 @@ class SendAmountSet extends HookWidget {
         _buildZapSplitProfilePicture(metadata),
         const SizedBox(width: kDefaultPadding / 2),
         _buildZapSplitUserInfo(context, metadata),
-        _buildZapSplitAmount(context, zap, amount),
+        _buildZapSplitAmount(context, index, amount),
       ],
     );
   }
@@ -537,14 +556,13 @@ class SendAmountSet extends HookWidget {
   /// Build zap split amount display
   Widget _buildZapSplitAmount(
     BuildContext context,
-    ZapSplit zap,
+    int index,
     ValueNotifier<String> amount,
   ) {
-    final zapAmount = getspecificZapValue(
-      currentZapValue: num.tryParse(amount.value) ?? 0,
-      zaps: zapSplits,
-      currentZap: zap,
-    );
+    final zapAmount = zapSplitAmounts(
+      num.tryParse(amount.value) ?? 0,
+      zapSplits,
+    )[index];
 
     return Text(
       '$zapAmount Sats',
@@ -1025,6 +1043,10 @@ class SendAmountSet extends HookWidget {
     ZapPaymentMethod paymentMethod,
     ValueNotifier<String> amount,
   ) async {
+    if (_discardOutdatedInvoices(amount.value)) {
+      return;
+    }
+
     if (paymentMethod != ZapPaymentMethod.external) {
       isSending.value = WalletSendingType.send;
     }
@@ -1266,29 +1288,6 @@ class SendAmountSet extends HookWidget {
     }
 
     return null;
-  }
-
-  num getspecificZapValue({
-    required num currentZapValue,
-    required List<ZapSplit> zaps,
-    required ZapSplit currentZap,
-  }) {
-    if (zaps.isEmpty) {
-      return 0;
-    }
-
-    num total = 0;
-    for (final zap in zaps) {
-      total += zap.percentage;
-    }
-
-    if (total == 0) {
-      return 0;
-    } else {
-      return ((currentZap.percentage * 100 / total).round()) *
-          currentZapValue /
-          100;
-    }
   }
 }
 

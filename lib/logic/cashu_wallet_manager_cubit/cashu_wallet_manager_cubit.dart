@@ -11,12 +11,13 @@ import 'package:nostr_core_enhanced/cashu/models/cashu_spending_data.dart';
 import 'package:nostr_core_enhanced/cashu/models/mint_info.dart';
 import 'package:nostr_core_enhanced/cashu/models/mint_model.dart';
 import 'package:nostr_core_enhanced/models/metadata.dart';
-import 'package:nostr_core_enhanced/nostr/zaps/zap_action.dart';
 import 'package:nostr_core_enhanced/utils/enums.dart';
 import 'package:nostr_core_enhanced/utils/spider_util.dart';
 import 'package:nostr_core_enhanced/utils/static_properties.dart';
 
 import '../../common/common_regex.dart';
+import '../../common/nostr_features/checked_invoice.dart';
+import '../../common/nostr_features/zap_split_amounts.dart';
 import '../../models/app_models/diverse_functions.dart';
 import '../../models/article_model.dart';
 import '../../models/cashu/nutzap.dart';
@@ -615,6 +616,11 @@ class CashuWalletManagerCubit extends Cubit<CashuWalletManagerState> {
       cancel();
 
       if (response.isSuccess) {
+        if (!isInvoiceForSats(response.data.request, amount)) {
+          BotToastUtils.showError(t.errorGeneratingInvoice.capitalizeFirst());
+          return null;
+        }
+
         return {
           'invoice': response.data.request,
           'quote': response.data.paymentKey,
@@ -802,6 +808,11 @@ class CashuWalletManagerCubit extends Cubit<CashuWalletManagerState> {
       return false;
     }
 
+    if (invoiceMillisats(invoice) == null) {
+      BotToastUtils.showError(t.invalidInvoice);
+      return false;
+    }
+
     final cancel = BotToastUtils.showLoading();
 
     try {
@@ -986,7 +997,7 @@ class CashuWalletManagerCubit extends Cubit<CashuWalletManagerState> {
 
       final relays = currentUserRelayList.reads;
 
-      final result = await ZapAction.genInvoiceCode(
+      final result = await genCheckedInvoice(
         amount,
         Metadata.empty().copyWith(
           lud16: lightningAddress,
@@ -1062,22 +1073,18 @@ class CashuWalletManagerCubit extends Cubit<CashuWalletManagerState> {
     }
 
     try {
-      // Calculate total percentage
-      final totalPercentage =
-          zapSplits.fold<int>(0, (sum, zap) => sum + zap.percentage);
-      if (totalPercentage == 0) {
+      final amounts = zapSplitAmounts(totalAmount, zapSplits);
+      if (amounts.every((amount) => amount == 0)) {
         onFailure.call('Invalid zap split percentages');
-        onFinished();
         return;
       }
 
       bool allSuccess = true;
       final List<String> failedRecipients = [];
 
-      for (final zap in zapSplits) {
-        // Calculate amount for this recipient
-        final zapAmount =
-            ((zap.percentage / totalPercentage) * totalAmount).round();
+      for (int i = 0; i < zapSplits.length; i++) {
+        final zap = zapSplits[i];
+        final zapAmount = amounts[i];
 
         if (zapAmount <= 0) {
           continue;

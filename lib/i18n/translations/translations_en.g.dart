@@ -3890,8 +3890,11 @@ class Translations implements BaseTranslations<AppLocale, Translations> {
 	/// en: 'Choose which service uploads your images and media files.'
 	String get mediaUploaderDesc => 'Choose which service uploads your images and media files.';
 
-	/// en: 'Automatically sign events requested by mini apps (action/tool smart widgets) without manual confirmation each time.'
-	String get autoSignDesc => 'Automatically sign events requested by mini apps (action/tool smart widgets) without manual confirmation each time.';
+	/// en: 'Let mini apps publish notes, comments, reactions, reposts and polls without asking each time. Everything else, like your profile or follow list, always asks.'
+	String get autoSignDesc => 'Let mini apps publish notes, comments, reactions, reposts and polls without asking each time. Everything else, like your profile or follow list, always asks.';
+
+	/// en: 'This other site can't use your account. Refresh to go back.'
+	String get miniAppMovedAway => 'This other site can\'t use your account. Refresh to go back.';
 
 	/// en: 'Sophisticated relay management that automatically finds your followees' posts across different relays while minimizing connections and adapting to offline relays.'
 	String get gossipDesc => 'Sophisticated relay management that automatically finds your followees\' posts across different relays while minimizing connections and adapting to offline relays.';
@@ -9181,7 +9184,8 @@ extension on Translations {
 			'zapDesc' => 'Get notified when you receive Bitcoin tips (zaps) on your posts.',
 			'muteListDesc' => 'View and manage users you\'ve blocked from appearing in your feed.',
 			'mediaUploaderDesc' => 'Choose which service uploads your images and media files.',
-			'autoSignDesc' => 'Automatically sign events requested by mini apps (action/tool smart widgets) without manual confirmation each time.',
+			'autoSignDesc' => 'Let mini apps publish notes, comments, reactions, reposts and polls without asking each time. Everything else, like your profile or follow list, always asks.',
+			'miniAppMovedAway' => 'This other site can\'t use your account. Refresh to go back.',
 			'gossipDesc' => 'Sophisticated relay management that automatically finds your followees\' posts across different relays while minimizing connections and adapting to offline relays.',
 			'useExternalBrowsDesc' => 'Open links in your default browser app instead of the built-in browser.',
 			'secureDmDesc' => 'Use the latest private messaging standard (NIP-17) with advanced encryption. Disable to use the older NIP-4 format for compatibility.',
@@ -9433,13 +9437,13 @@ extension on Translations {
 			'pasteToken' => 'Paste token',
 			'scanToken' => 'Scan',
 			'tokenDetails' => 'Token Details',
-			'issuingMint' => 'Issuing Mint',
 			_ => null,
 		};
 	}
 
 	dynamic _flatMapFunction$3(String path) {
 		return switch (path) {
+			'issuingMint' => 'Issuing Mint',
 			'proofs' => 'Proofs',
 			'redeemToken' => 'Redeem Token',
 			'invalidToken' => 'Invalid token',
@@ -9951,13 +9955,13 @@ extension on Translations {
 			'pomSignInWithGoogle' => 'Sign in with Google',
 			'pomLoginDesc' => 'Sign in using your Google account via the Pomegranate protocol',
 			'pomAuthenticating' => 'Authenticating with Google…',
-			'pomCheckingAccount' => 'Checking account…',
 			_ => null,
 		};
 	}
 
 	dynamic _flatMapFunction$4(String path) {
 		return switch (path) {
+			'pomCheckingAccount' => 'Checking account…',
 			'pomCreatingAccount' => 'Creating account…',
 			'pomNewAccountTitle' => 'Save your private key',
 			'pomSaveKeyDesc' => 'Your private key has been generated. Save it securely before creating your account.',
@@ -10469,13 +10473,13 @@ extension on Translations {
 			'rsBrowse' => 'Browse online relays',
 			'rsBrowseSearch' => 'Browse search relays',
 			'rsWaiting' => 'Waiting to be saved',
-			'rsNotConnected' => 'Not connected',
 			_ => null,
 		};
 	}
 
 	dynamic _flatMapFunction$5(String path) {
 		return switch (path) {
+			'rsNotConnected' => 'Not connected',
 			'rsChecking' => 'Checking',
 			'rsReadAndWrite' => 'Read and write',
 			'rsWillAdd' => 'Will be added',

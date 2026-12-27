@@ -89,7 +89,7 @@ class Curation extends Equatable implements BaseEventModel {
         if (c != null) {
           eventsIds.add(c);
         }
-      } else if (tag.first == 'zap' && tag.length > 1) {
+      } else if (tag.first == 'zap' && tag.length > 3) {
         zaps.add(
           ZapSplit(pubkey: tag[1], percentage: int.tryParse(tag[3]) ?? 0),
         );

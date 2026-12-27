@@ -48,7 +48,7 @@ class LocalDatabaseRepository {
   static const String _selectedWalletId = 'selected_wallet_id';
   static const String _defaultWallet = 'default_wallet';
   static const String _useDefaultWallet = 'use_default_wallet';
-  static const String _allowAutomaticSigning = 'allow_automatic_signing';
+  static const String _allowAutomaticSigning = 'allow_mini_app_auto_signing';
   static const String _activeCurrency = 'active_currency';
 
   // App Settings & Configuration
@@ -325,8 +325,7 @@ class LocalDatabaseRepository {
   }
 
   bool getAutomaticSigning() {
-    return _getPrefsData<bool>(_allowAutomaticSigning, defaultValue: true) ??
-        false;
+    return _getPrefsData<bool>(_allowAutomaticSigning) ?? false;
   }
 
   // ==================================================

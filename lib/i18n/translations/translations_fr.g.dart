@@ -1318,7 +1318,8 @@ class TranslationsFr extends Translations {
 	@override String get zapDesc => 'Recevez des notifications lorsque vous recevez des pourboires Bitcoin (zaps) sur vos publications.';
 	@override String get muteListDesc => 'Affichez et gérez les utilisateurs que vous avez bloqués pour qu\'ils n\'apparaissent pas dans votre flux.';
 	@override String get mediaUploaderDesc => 'Choisissez quel service télécharge vos images et fichiers médias.';
-	@override String get autoSignDesc => 'Signez automatiquement les événements demandés par les mini-apps (widgets intelligents d\'action/outil) sans confirmation manuelle à chaque fois.';
+	@override String get autoSignDesc => 'Autorisez les mini-apps à publier des notes, commentaires, réactions, republications et sondages sans demander à chaque fois. Tout le reste, comme votre profil ou votre liste d\'abonnements, demande toujours votre accord.';
+	@override String get miniAppMovedAway => 'Cet autre site ne peut pas utiliser votre compte. Actualisez pour revenir.';
 	@override String get gossipDesc => 'Gestion sophistiquée des relais qui trouve automatiquement les publications de vos suivis à travers différents relais en minimisant les connexions et s\'adaptant aux relais hors ligne.';
 	@override String get useExternalBrowsDesc => 'Ouvrez les liens dans votre app de navigateur par défaut au lieu du navigateur intégré.';
 	@override String get secureDmDesc => 'Utilisez le standard le plus récent de messagerie privée (NIP-17) avec chiffrement avancé. Désactivez pour utiliser l\'ancien format NIP-4 pour la compatibilité.';
@@ -3958,7 +3959,8 @@ extension on TranslationsFr {
 			'zapDesc' => 'Recevez des notifications lorsque vous recevez des pourboires Bitcoin (zaps) sur vos publications.',
 			'muteListDesc' => 'Affichez et gérez les utilisateurs que vous avez bloqués pour qu\'ils n\'apparaissent pas dans votre flux.',
 			'mediaUploaderDesc' => 'Choisissez quel service télécharge vos images et fichiers médias.',
-			'autoSignDesc' => 'Signez automatiquement les événements demandés par les mini-apps (widgets intelligents d\'action/outil) sans confirmation manuelle à chaque fois.',
+			'autoSignDesc' => 'Autorisez les mini-apps à publier des notes, commentaires, réactions, republications et sondages sans demander à chaque fois. Tout le reste, comme votre profil ou votre liste d\'abonnements, demande toujours votre accord.',
+			'miniAppMovedAway' => 'Cet autre site ne peut pas utiliser votre compte. Actualisez pour revenir.',
 			'gossipDesc' => 'Gestion sophistiquée des relais qui trouve automatiquement les publications de vos suivis à travers différents relais en minimisant les connexions et s\'adaptant aux relais hors ligne.',
 			'useExternalBrowsDesc' => 'Ouvrez les liens dans votre app de navigateur par défaut au lieu du navigateur intégré.',
 			'secureDmDesc' => 'Utilisez le standard le plus récent de messagerie privée (NIP-17) avec chiffrement avancé. Désactivez pour utiliser l\'ancien format NIP-4 pour la compatibilité.',
@@ -4214,13 +4216,13 @@ extension on TranslationsFr {
 			'invalidToken' => 'Jeton invalide',
 			'tokenRedeemed' => 'Jeton échangé avec succès',
 			'noMintsAvailable' => 'Aucun mint disponible',
-			'currencies' => 'Devises',
 			_ => null,
 		};
 	}
 
 	dynamic _flatMapFunction$3(String path) {
 		return switch (path) {
+			'currencies' => 'Devises',
 			'nuts' => 'NUTs',
 			'errorUpdatingMint' => 'Erreur lors de la mise à jour de la liste des mints',
 			'active' => 'Actif',
@@ -4732,13 +4734,13 @@ extension on TranslationsFr {
 			'pomRecoverTitle' => 'Récupérer la clé privée',
 			'pomRecoverDesc' => ({required Object threshold, required Object total}) => 'Connectez-vous aux serveurs des opérateurs pour récupérer votre clé privée. Il vous faut ${threshold} fragments sur ${total}.',
 			'pomRecoverShard' => 'Récupérer le fragment',
-			'pomShardCollected' => 'Fragment collecté',
 			_ => null,
 		};
 	}
 
 	dynamic _flatMapFunction$4(String path) {
 		return switch (path) {
+			'pomShardCollected' => 'Fragment collecté',
 			'pomShardsProgress' => ({required Object collected, required Object threshold}) => '${collected}/${threshold} fragments collectés',
 			'pomRecoverSuccess' => 'Clé privée récupérée',
 			'pomDownloadKey' => 'Télécharger la clé',
@@ -5250,13 +5252,13 @@ extension on TranslationsFr {
 			'rsBrowse' => 'Parcourir les relais en ligne',
 			'rsBrowseSearch' => 'Parcourir les relais de recherche',
 			'rsWaiting' => 'En attente d\'enregistrement',
-			'rsNotConnected' => 'Non connecté',
 			_ => null,
 		};
 	}
 
 	dynamic _flatMapFunction$5(String path) {
 		return switch (path) {
+			'rsNotConnected' => 'Non connecté',
 			'rsChecking' => 'Vérification',
 			'rsReadAndWrite' => 'Lecture et écriture',
 			'rsWillAdd' => 'Sera ajouté',
