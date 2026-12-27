@@ -215,7 +215,7 @@ class FluidScaffold extends StatelessWidget {
       buttonSettings: GlassSettings.innerAppBar(context),
       leading: leading ??
           AppIconButton(
-            icon: LucideIcons.chevronLeft,
+            icon: LucideIcons.chevronLeftDir,
             onClicked: onBackClicked ?? () => Navigator.pop(context),
           ),
       centerTitle: titleWidget == null,
@@ -281,30 +281,38 @@ class FluidScaffold extends StatelessWidget {
       ),
     ];
 
-    return Column(
-      mainAxisSize: MainAxisSize.min,
-      children: [
-        if (title != null)
-          Text(
-            title!,
-            style: textTheme.titleMedium!.copyWith(
-              fontWeight: FontWeight.w700,
-              shadows: halo,
-            ),
-            maxLines: 1,
-            overflow: TextOverflow.ellipsis,
+    return LayoutBuilder(
+      builder: (context, constraints) => FittedBox(
+        fit: BoxFit.scaleDown,
+        child: ConstrainedBox(
+          constraints: BoxConstraints(maxWidth: constraints.maxWidth),
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              if (title != null)
+                Text(
+                  title!,
+                  style: textTheme.titleMedium!.copyWith(
+                    fontWeight: FontWeight.w700,
+                    shadows: halo,
+                  ),
+                  maxLines: 1,
+                  overflow: TextOverflow.ellipsis,
+                ),
+              if (description != null)
+                Text(
+                  description!,
+                  style: textTheme.labelSmall!.copyWith(
+                    color: Theme.of(context).highlightColor,
+                    shadows: halo,
+                  ),
+                  maxLines: 1,
+                  overflow: TextOverflow.ellipsis,
+                ),
+            ],
           ),
-        if (description != null)
-          Text(
-            description!,
-            style: textTheme.labelSmall!.copyWith(
-              color: Theme.of(context).highlightColor,
-              shadows: halo,
-            ),
-            maxLines: 1,
-            overflow: TextOverflow.ellipsis,
-          ),
-      ],
+        ),
+      ),
     );
   }
 

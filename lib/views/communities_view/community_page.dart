@@ -252,29 +252,28 @@ class _FloatingTabsBody extends StatelessWidget {
             ],
           ),
         ),
-        if (isFluid())
-          Positioned(
-            left: 0,
-            right: 0,
-            top: 0,
-            height: contentTop,
-            child: IgnorePointer(
-              child: DecoratedBox(
-                decoration: BoxDecoration(
-                  gradient: LinearGradient(
-                    begin: Alignment.topCenter,
-                    end: Alignment.bottomCenter,
-                    stops: [0, top / contentTop, 1],
-                    colors: [
-                      background,
-                      background,
-                      background.withValues(alpha: 0),
-                    ],
-                  ),
+        Positioned(
+          left: 0,
+          right: 0,
+          top: 0,
+          height: contentTop,
+          child: IgnorePointer(
+            child: DecoratedBox(
+              decoration: BoxDecoration(
+                gradient: LinearGradient(
+                  begin: Alignment.topCenter,
+                  end: Alignment.bottomCenter,
+                  stops: [0, top / contentTop, 1],
+                  colors: [
+                    background,
+                    background,
+                    background.withValues(alpha: 0),
+                  ],
                 ),
               ),
             ),
           ),
+        ),
         Positioned(
           left: 0,
           right: 0,

@@ -595,8 +595,7 @@ class _DesktopComposeButtonState extends State<DesktopComposeButton> {
                   ),
                   child: Semantics(
                     label: context.t.compose.capitalizeFirst(),
-                    child: const AppIcon(FeatureIcons.addRaw,
-                        size: 22, color: kWhite),
+                    child: const AppIcon(FeatureIcons.addRaw, size: 22),
                   ),
                 ),
               ),
@@ -611,7 +610,7 @@ class _DesktopComposeButtonState extends State<DesktopComposeButton> {
               key: TourKeys.create,
               focusNode: _triggerFocus,
               onPressed: open,
-              icon: const AppIcon(FeatureIcons.addRaw, size: 22, color: kWhite),
+              icon: const AppIcon(FeatureIcons.addRaw, size: 22),
               label: Text(
                 context.t.compose.capitalizeFirst(),
                 textAlign: TextAlign.center,
@@ -733,11 +732,7 @@ class _AccountFooter extends StatelessWidget {
                       padding: EdgeInsets.zero,
                       shape: const CircleBorder(),
                     ),
-                    child: const AppIcon(
-                      FeatureIcons.log,
-                      size: 20,
-                      color: kWhite,
-                    ),
+                    child: const AppIcon(FeatureIcons.log, size: 20),
                   ),
                 ),
               )
@@ -745,8 +740,7 @@ class _AccountFooter extends StatelessWidget {
                 height: 42,
                 child: TextButton.icon(
                   onPressed: login,
-                  icon:
-                      const AppIcon(FeatureIcons.log, size: 18, color: kWhite),
+                  icon: const AppIcon(FeatureIcons.log, size: 18),
                   label: Text(context.t.login.capitalizeFirst()),
                 ),
               ),

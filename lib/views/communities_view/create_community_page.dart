@@ -68,7 +68,7 @@ class CreateCommunityContent extends StatelessWidget {
             description: _stepLabel(context, state.step),
             leading: _leading(
               context,
-              isFirst ? LucideIcons.x : LucideIcons.chevronLeft,
+              isFirst ? LucideIcons.x : LucideIcons.chevronLeftDir,
             ),
             actions: const [SizedBox.shrink()],
             body: SafeArea(

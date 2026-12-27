@@ -54,7 +54,7 @@ class CustomAppBar extends StatelessWidget implements PreferredSizeWidget {
             from: 30,
             child: Center(
               child: AppIconButton(
-                icon: LucideIcons.chevronLeft,
+                icon: LucideIcons.chevronLeftDir,
                 onClicked: onBackClicked ??
                     () {
                       if (context.mounted) {
