@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_hooks/flutter_hooks.dart';
 
 import '../../../common/notifications/notification_topics.dart';
+import '../../../utils/theme/custom/buttons_theme.dart';
 import '../../../utils/utils.dart';
 import '../../widgets/dotted_container.dart';
 import '../../widgets/modal_sheet_container.dart';
@@ -72,6 +73,7 @@ class NotificationTopicsCard extends HookWidget {
                   ),
                   Expanded(
                     child: TextButton(
+                      style: _turnOnStyle(context, isActive: hasChoice),
                       onPressed: hasChoice
                           ? () {
                               NotificationTopics.save(
@@ -94,5 +96,23 @@ class NotificationTopicsCard extends HookWidget {
         ),
       ),
     );
+  }
+
+  ButtonStyle _turnOnStyle(BuildContext context, {required bool isActive}) {
+    final theme = Theme.of(context);
+    final background = isActive ? theme.primaryColor : theme.cardColor;
+    final foreground = isActive ? kWhite : theme.highlightColor;
+
+    return isFluid()
+        ? TbuttonsTheme.solidTextButtonStyle(
+            background,
+            foregroundColor: foreground,
+          )
+        : TextButton.styleFrom(
+            backgroundColor: background,
+            foregroundColor: foreground,
+            disabledBackgroundColor: background,
+            disabledForegroundColor: foreground,
+          );
   }
 }

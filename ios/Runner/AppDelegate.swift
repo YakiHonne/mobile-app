@@ -7,6 +7,8 @@ import Security
 @objc class AppDelegate: FlutterAppDelegate {
     private var channel: FlutterMethodChannel?
     private var pendingNotification: [AnyHashable: Any]? = nil
+    private var pendingToken: String? = nil
+    private var isDartListening = false
 
     override func application(
         _ application: UIApplication,
@@ -32,6 +34,7 @@ import Security
             case "requestNotificationPermission":
                 self?.registerForPushNotifications()
                 result(true)
+                self?.deliverPendingMessages()
             default:
                 result(FlutterMethodNotImplemented)
             }
@@ -98,10 +101,9 @@ import Security
 
         registerForPushNotifications()
 
-        if let remoteNotification = launchOptions?[.remoteNotification] as? [AnyHashable: Any] {
-            DispatchQueue.main.asyncAfter(deadline: .now() + 2) {
-                self.channel?.invokeMethod("onNotificationTapped", arguments: remoteNotification)
-            }
+        if application.applicationState != .background,
+           let remoteNotification = launchOptions?[.remoteNotification] as? [AnyHashable: Any] {
+            pendingNotification = remoteNotification
         }
 
         return super.application(application, didFinishLaunchingWithOptions: launchOptions)
@@ -168,21 +170,43 @@ import Security
         }
     }
 
+    private func deliverPendingMessages() {
+        isDartListening = true
+
+        if let notification = pendingNotification {
+            pendingNotification = nil
+            channel?.invokeMethod("onNotificationTapped", arguments: notification)
+        }
+
+        if let token = pendingToken {
+            pendingToken = nil
+            channel?.invokeMethod("onAPNToken", arguments: token)
+        }
+    }
+
     override func application(_ application: UIApplication, didRegisterForRemoteNotificationsWithDeviceToken deviceToken: Data) {
         let token = deviceToken.map { String(format: "%02.2hhx", arguments: [$0]) }.joined()
         print("Received APN token: \(token)")
-        channel?.invokeMethod("onAPNToken", arguments: token)
+        if isDartListening {
+            channel?.invokeMethod("onAPNToken", arguments: token)
+        } else {
+            pendingToken = token
+        }
     }
 
     override func application(_ application: UIApplication, didFailToRegisterForRemoteNotificationsWithError error: Error) {
-        channel?.invokeMethod("onAPNTokenError", arguments: error.localizedDescription)
+        if isDartListening {
+            channel?.invokeMethod("onAPNTokenError", arguments: error.localizedDescription)
+        }
     }
 
     override func userNotificationCenter(_ center: UNUserNotificationCenter,
                                          willPresent notification: UNNotification,
                                          withCompletionHandler completionHandler: @escaping (UNNotificationPresentationOptions) -> Void) {
         let userInfo = notification.request.content.userInfo
-        channel?.invokeMethod("onNotificationReceived", arguments: userInfo)
+        if isDartListening {
+            channel?.invokeMethod("onNotificationReceived", arguments: userInfo)
+        }
 
         if #available(iOS 14.0, *) {
             completionHandler([.banner, .sound, .badge])
@@ -195,7 +219,11 @@ import Security
                                          didReceive response: UNNotificationResponse,
                                          withCompletionHandler completionHandler: @escaping () -> Void) {
         let userInfo = response.notification.request.content.userInfo
-        channel?.invokeMethod("onNotificationTapped", arguments: userInfo)
+        if isDartListening {
+            channel?.invokeMethod("onNotificationTapped", arguments: userInfo)
+        } else {
+            pendingNotification = userInfo
+        }
         completionHandler()
     }
 }
