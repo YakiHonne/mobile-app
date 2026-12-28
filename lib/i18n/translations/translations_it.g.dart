@@ -2656,6 +2656,7 @@ class TranslationsIt extends Translations {
 	@override String get notifTopicsTitle => 'Cos\'altro vorresti ricevere?';
 	@override String get notifTopicsDesc => 'Scegli solo ciò che vuoi. Puoi modificarlo in seguito nelle impostazioni delle notifiche.';
 	@override String get notifTurnOn => 'Attiva';
+	@override String get pushRegistrationFailed => 'Le notifiche non possono ancora arrivare su questo telefono. YakiHonne continuerà a provare. Sono necessari i servizi Google Play.';
 }
 
 /// The flat map containing all translations for locale <it>.
@@ -5322,6 +5323,7 @@ extension on TranslationsIt {
 			'notifTopicsTitle' => 'Cos\'altro vorresti ricevere?',
 			'notifTopicsDesc' => 'Scegli solo ciò che vuoi. Puoi modificarlo in seguito nelle impostazioni delle notifiche.',
 			'notifTurnOn' => 'Attiva',
+			'pushRegistrationFailed' => 'Le notifiche non possono ancora arrivare su questo telefono. YakiHonne continuerà a provare. Sono necessari i servizi Google Play.',
 			_ => null,
 		};
 	}

@@ -7891,6 +7891,9 @@ class Translations implements BaseTranslations<AppLocale, Translations> {
 
 	/// en: 'Turn on'
 	String get notifTurnOn => 'Turn on';
+
+	/// en: 'Notifications can't reach this phone yet. YakiHonne will keep trying. Google Play services are needed.'
+	String get pushRegistrationFailed => 'Notifications can\'t reach this phone yet. YakiHonne will keep trying. Google Play services are needed.';
 }
 
 /// The flat map containing all translations for locale <en>.
@@ -10557,6 +10560,7 @@ extension on Translations {
 			'notifTopicsTitle' => 'What else would you like to receive?',
 			'notifTopicsDesc' => 'Choose only what you want. You can change this later in the notification settings.',
 			'notifTurnOn' => 'Turn on',
+			'pushRegistrationFailed' => 'Notifications can\'t reach this phone yet. YakiHonne will keep trying. Google Play services are needed.',
 			_ => null,
 		};
 	}

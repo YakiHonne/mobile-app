@@ -32,7 +32,5 @@ class UPFunctions {
     await UnifiedPush.saveDistributor(distributor);
   }
 
-  static void onRegistrationFailed(String instance) {}
-
   static void onUnregistered(String instance) {}
 }

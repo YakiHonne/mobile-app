@@ -2615,5 +2615,6 @@
   "notifNewsDesc": "向我发送 YakiHonne 新闻、功能更新和 Premium 优惠。您可以随时关闭。",
   "notifTopicsTitle": "您还想接收哪些内容？",
   "notifTopicsDesc": "只选择您需要的内容。之后可以在通知设置中更改。",
-  "notifTurnOn": "开启"
+  "notifTurnOn": "开启",
+  "pushRegistrationFailed": "通知暂时无法送达此手机。YakiHonne 会继续尝试。需要 Google Play 服务。"
 }

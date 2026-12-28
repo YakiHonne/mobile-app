@@ -2615,5 +2615,6 @@
   "notifNewsDesc": "أرسل لي أخبار YakiHonne وتحديثات الميزات وعروض Premium. يمكنك إيقاف ذلك في أي وقت.",
   "notifTopicsTitle": "ما الذي تود تلقيه أيضًا؟",
   "notifTopicsDesc": "اختر ما تريده فقط. يمكنك تغيير ذلك لاحقًا في إعدادات الإشعارات.",
-  "notifTurnOn": "تفعيل"
+  "notifTurnOn": "تفعيل",
+  "pushRegistrationFailed": "لا يمكن للإشعارات الوصول إلى هذا الهاتف بعد. سيواصل YakiHonne المحاولة. يلزم وجود خدمات Google Play."
 }

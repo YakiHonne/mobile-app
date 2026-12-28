@@ -2656,6 +2656,7 @@ class TranslationsAr extends Translations {
 	@override String get notifTopicsTitle => 'ما الذي تود تلقيه أيضًا؟';
 	@override String get notifTopicsDesc => 'اختر ما تريده فقط. يمكنك تغيير ذلك لاحقًا في إعدادات الإشعارات.';
 	@override String get notifTurnOn => 'تفعيل';
+	@override String get pushRegistrationFailed => 'لا يمكن للإشعارات الوصول إلى هذا الهاتف بعد. سيواصل YakiHonne المحاولة. يلزم وجود خدمات Google Play.';
 }
 
 /// The flat map containing all translations for locale <ar>.
@@ -5322,6 +5323,7 @@ extension on TranslationsAr {
 			'notifTopicsTitle' => 'ما الذي تود تلقيه أيضًا؟',
 			'notifTopicsDesc' => 'اختر ما تريده فقط. يمكنك تغيير ذلك لاحقًا في إعدادات الإشعارات.',
 			'notifTurnOn' => 'تفعيل',
+			'pushRegistrationFailed' => 'لا يمكن للإشعارات الوصول إلى هذا الهاتف بعد. سيواصل YakiHonne المحاولة. يلزم وجود خدمات Google Play.',
 			_ => null,
 		};
 	}

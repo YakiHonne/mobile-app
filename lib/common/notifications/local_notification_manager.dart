@@ -8,7 +8,9 @@ import 'package:flutter/widgets.dart';
 
 import '../../models/app_models/diverse_functions.dart';
 import '../../utils/utils.dart';
+import 'grouped_notifications.dart';
 import 'notification_tap.dart';
+import 'push_core.dart';
 
 NotificationChannel? notificationChannel;
 
@@ -126,6 +128,9 @@ class LocalNotificationManager with WidgetsBindingObserver {
   /// Called by UnifiedPush (Android)
   Future<void> onNewEndpoint(String endpoint, String instance) async {
     final token = endpoint.split('token=').last;
+    if (token.isNotEmpty) {
+      PushCore.sharedInstance.registration.onToken();
+    }
     final isEnabled =
         nostrRepository.currentAppCustomization?.enablePushNotification ??
             false;
@@ -190,18 +195,20 @@ class LocalNotificationManager with WidgetsBindingObserver {
     }
 
     try {
-      await AwesomeNotifications().createNotification(
-        content: NotificationContent(
-          id: DateTime.now().millisecondsSinceEpoch % 10000,
-          channelKey: 'yaki_channel',
-          title: title,
-          body: body,
-          payload: payload,
-          wakeUpScreen: true,
-          icon: 'resource://drawable/ic_notification',
-          backgroundColor: kPurple,
-        ),
+      final content = NotificationContent(
+        id: DateTime.now().millisecondsSinceEpoch % 10000,
+        channelKey: 'yaki_channel',
+        title: title,
+        body: body,
+        payload: payload,
+        wakeUpScreen: true,
+        icon: 'resource://drawable/ic_notification',
+        backgroundColor: kPurple,
       );
+
+      if (!Platform.isAndroid || !await GroupedNotifications.show(content)) {
+        await AwesomeNotifications().createNotification(content: content);
+      }
     } catch (e) {
       // ponytail: user disabled the yaki_channel notification channel at OS level;
       // isNotificationAllowed() doesn't catch this per-channel case.

@@ -2656,6 +2656,7 @@ class TranslationsZh extends Translations {
 	@override String get notifTopicsTitle => '您还想接收哪些内容？';
 	@override String get notifTopicsDesc => '只选择您需要的内容。之后可以在通知设置中更改。';
 	@override String get notifTurnOn => '开启';
+	@override String get pushRegistrationFailed => '通知暂时无法送达此手机。YakiHonne 会继续尝试。需要 Google Play 服务。';
 }
 
 /// The flat map containing all translations for locale <zh>.
@@ -5322,6 +5323,7 @@ extension on TranslationsZh {
 			'notifTopicsTitle' => '您还想接收哪些内容？',
 			'notifTopicsDesc' => '只选择您需要的内容。之后可以在通知设置中更改。',
 			'notifTurnOn' => '开启',
+			'pushRegistrationFailed' => '通知暂时无法送达此手机。YakiHonne 会继续尝试。需要 Google Play 服务。',
 			_ => null,
 		};
 	}

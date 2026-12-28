@@ -1,4 +1,4 @@
-<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+<manifest xmlns:android="http://schemas.android.com/apk/res/android" xmlns:tools="http://schemas.android.com/tools">
   <uses-permission android:name="android.permission.VIBRATE"/>
   <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED"/>
   <uses-permission android:name="android.permission.POST_NOTIFICATIONS"/>
@@ -154,6 +154,15 @@
             <action android:name="org.unifiedpush.android.distributor.feature.BYTES_MESSAGE"/>
             <action android:name="org.unifiedpush.android.distributor.REGISTER"/>
             <action android:name="org.unifiedpush.android.distributor.UNREGISTER"/>
+        </intent-filter>
+    </receiver>
+    <receiver android:name="org.unifiedpush.flutter.connector.UnifiedPushReceiver" tools:node="remove" />
+    <receiver android:enabled="true" android:exported="false" android:name=".PushReceiver">
+        <intent-filter>
+            <action android:name="org.unifiedpush.flutter.connector.MESSAGE"/>
+            <action android:name="org.unifiedpush.flutter.connector.UNREGISTERED"/>
+            <action android:name="org.unifiedpush.flutter.connector.NEW_ENDPOINT"/>
+            <action android:name="org.unifiedpush.flutter.connector.REGISTRATION_FAILED"/>
         </intent-filter>
     </receiver>
   </application>

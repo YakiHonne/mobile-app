@@ -11,6 +11,7 @@ import 'package:nostr_core_enhanced/nostr/nostr.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:yakihonne/common/notifications/notification_helper.dart';
 import 'package:yakihonne/common/notifications/notification_topics.dart';
+import 'package:yakihonne/common/notifications/push_core.dart';
 import 'package:yakihonne/logic/main_cubit/main_cubit.dart';
 import 'package:yakihonne/logic/notifications_cubit/customize_notifications_cubit/customize_notifications_cubit.dart';
 import 'package:yakihonne/logic/notifications_cubit/notifications_cubit.dart';
@@ -436,12 +437,23 @@ void main() {
         expect(tester.takeException(), isNull);
         expect(find.text(t.notifTurnOn), findsOneWidget);
 
+        final registration = PushCore.sharedInstance.registration..onFailed();
+        addTearDown(registration.stop);
         await start(
           tester,
           const NotificationsCustomization(),
           locale: locale,
           textScale: 1.6,
         );
+        await tester.scrollUntilVisible(
+          find.text(t.pushRegistrationFailed),
+          100,
+          scrollable: find.byType(Scrollable).first,
+        );
+        expect(tester.takeException(), isNull);
+        registration.stop();
+        await tester.pump();
+        expect(find.text(t.pushRegistrationFailed), findsNothing);
         await tester.scrollUntilVisible(
           find.text(t.notifNewsDesc),
           200,

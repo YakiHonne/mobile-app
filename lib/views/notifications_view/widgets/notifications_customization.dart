@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:lucide_icons_flutter/lucide_icons.dart';
 
+import '../../../common/notifications/push_core.dart';
 import '../../../logic/notifications_cubit/customize_notifications_cubit/customize_notifications_cubit.dart';
 import '../../../utils/utils.dart';
 import '../../settings_view/widgets/settings_text.dart';
@@ -44,6 +46,8 @@ class NotificationsCustomization extends StatelessWidget {
                         .setPushNotification();
                   },
                 ),
+                if (state.enablePushNotification)
+                  const PushRegistrationNotice(),
                 const Divider(
                   height: kDefaultPadding * 1.5,
                   thickness: 0.5,
@@ -168,6 +172,44 @@ class NotificationsCustomization extends StatelessWidget {
           },
         ),
       ),
+    );
+  }
+}
+
+class PushRegistrationNotice extends StatelessWidget {
+  const PushRegistrationNotice({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    return ValueListenableBuilder<bool>(
+      valueListenable: PushCore.sharedInstance.registration.isFailing,
+      builder: (context, isFailing, _) {
+        if (!isFailing) {
+          return const SizedBox.shrink();
+        }
+
+        final color = Theme.of(context).colorScheme.error;
+
+        return Padding(
+          padding: const EdgeInsets.only(top: kDefaultPadding / 2),
+          child: Row(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            spacing: kDefaultPadding / 2,
+            children: [
+              Icon(LucideIcons.bellOff, size: 18, color: color),
+              Expanded(
+                child: Text(
+                  context.t.pushRegistrationFailed,
+                  style: Theme.of(context)
+                      .textTheme
+                      .labelLarge!
+                      .copyWith(color: color),
+                ),
+              ),
+            ],
+          ),
+        );
+      },
     );
   }
 }

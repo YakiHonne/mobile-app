@@ -13,6 +13,7 @@ import 'package:yakihonne/common/notifications/notification_tap.dart';
 import 'package:yakihonne/common/tracker/umami_tracker.dart';
 import 'package:yakihonne/logic/dms_cubit/dms_cubit.dart';
 import 'package:yakihonne/logic/main_cubit/main_cubit.dart';
+import 'package:yakihonne/logic/notifications_cubit/notifications_cubit.dart';
 import 'package:yakihonne/logic/single_event_cubit/single_event_cubit.dart';
 import 'package:yakihonne/logic/theme_cubit/theme_cubit.dart';
 import 'package:yakihonne/repositories/missing_event_finder.dart';
@@ -21,6 +22,7 @@ import 'package:yakihonne/utils/utils.dart';
 import 'package:yakihonne/views/article_view/article_view.dart';
 import 'package:yakihonne/views/dm_view/dm_view.dart';
 import 'package:yakihonne/views/dm_view/messages_page.dart';
+import 'package:yakihonne/views/notifications_view/notifications_page.dart';
 import 'package:yakihonne/views/notifications_view/widgets/notifications_customization.dart';
 import 'package:yakihonne/views/settings_view/settings_page.dart';
 import 'package:yakihonne/views/settings_view/widgets/property_appearance.dart';
@@ -51,8 +53,63 @@ class _Analytics extends Fake implements UmamiAnalytics {
   dynamic noSuchMethod(Invocation invocation) => Future<void>.value();
 }
 
+class _MainState extends Fake implements MainState {
+  _MainState(this.mainView);
+
+  @override
+  final MainViews mainView;
+}
+
+class _Notifications extends Cubit<NotificationsState>
+    implements NotificationsCubit {
+  _Notifications()
+      : super(const NotificationsState(
+          events: [],
+          index: 0,
+          isRead: true,
+          isLoading: false,
+          refresh: false,
+        ));
+
+  final views = <bool>[];
+  final filters = <int>[];
+  int loads = 0;
+  int reads = 0;
+
+  @override
+  bool isNotificationView = false;
+
+  @override
+  void setNotificationView(bool isNotification) {
+    isNotificationView = isNotification;
+    views.add(isNotification);
+  }
+
+  @override
+  void setIndex(int index) => filters.add(index);
+
+  @override
+  void markRead() => reads++;
+
+  @override
+  Future<void> loadHistory({
+    bool force = false,
+    bool restoreSnapshot = false,
+  }) async =>
+      loads++;
+
+  @override
+  dynamic noSuchMethod(Invocation invocation) => super.noSuchMethod(invocation);
+}
+
 class _MainCubit extends Fake implements MainCubit {
   _MainCubit(this.context);
+
+  @override
+  Stream<MainState> get stream => const Stream.empty();
+
+  @override
+  MainState state = _MainState(MainViews.leading);
 
   @override
   final BuildContext context;
@@ -170,6 +227,7 @@ void main() {
   group('a tap', () {
     late _Cubit cubit;
     late _MainCubit mainCubit;
+    late _Notifications notifications;
     late _Pages pages;
     late BuildContext context;
 
@@ -179,6 +237,7 @@ void main() {
       nostrRepository = NostrDataRepository();
       themeCubit = _ThemeCubit();
       singleEventCubit = cubit = _Cubit();
+      notificationsCubit = notifications = _Notifications();
       currentSigner = null;
     });
 
@@ -272,6 +331,80 @@ void main() {
         await tester.pump(const Duration(seconds: 10));
       });
     }
+
+    testWidgets('on a group opens the notifications tab', (tester) async {
+      await start(tester);
+      tap(NotificationTap.groupPayload);
+      expect(mainCubit.opened, [MainViews.notifications]);
+      expect(pages.names, isEmpty);
+      expect(notifications.filters, [0]);
+      expect(notifications.reads, 1);
+    });
+
+    testWidgets('on a group keeps the page that is open', (tester) async {
+      await start(tester);
+      Navigator.of(context).push(
+        MaterialPageRoute<void>(builder: (_) => const Text('unsent note')),
+      );
+      await tester.pumpAndSettle();
+      pages.names.clear();
+      tap(NotificationTap.groupPayload);
+      expect(pages.names, ['$NotificationsPage']);
+      expect(mainCubit.opened, isEmpty);
+      expect(find.text('unsent note', skipOffstage: false), findsOneWidget);
+      Navigator.of(context).pop();
+    });
+
+    for (final isFluid in [false, true]) {
+      testWidgets('notifications page loads and gives back, fluid: $isFluid',
+          (tester) async {
+        themeCubit = _ThemeCubit(isFluid: isFluid);
+        await start(tester);
+        Navigator.of(context).push(
+          MaterialPageRoute<void>(builder: (_) => const Text('unsent note')),
+        );
+        await tester.pump(const Duration(seconds: 1));
+        tap(NotificationTap.groupPayload);
+        await tester.pump();
+        await tester.pump(const Duration(seconds: 1));
+        expect(tester.takeException(), isNull);
+        expect(find.text('Notifications'), findsOneWidget);
+        expect(notifications.views, [true]);
+        expect(notifications.loads, 1);
+        expect(notifications.filters, [0]);
+        expect(notifications.reads, 1);
+
+        await Navigator.of(context).maybePop();
+        await tester.pump();
+        await tester.pump(const Duration(seconds: 1));
+        expect(find.text('unsent note'), findsOneWidget);
+        expect(notifications.views, [true, false]);
+        await tester.pumpWidget(const SizedBox());
+        await tester.pump(const Duration(seconds: 10));
+      });
+    }
+
+    testWidgets('a second notifications page gives back to the first',
+        (tester) async {
+      await start(tester);
+      for (var i = 0; i < 2; i++) {
+        Navigator.of(context).push(
+          MaterialPageRoute<void>(builder: (_) => const NotificationsPage()),
+        );
+        await tester.pump();
+        await tester.pump(const Duration(seconds: 1));
+      }
+      Navigator.of(context).pop();
+      await tester.pump();
+      await tester.pump(const Duration(seconds: 1));
+      expect(notifications.isNotificationView, isTrue);
+      Navigator.of(context).pop();
+      await tester.pump();
+      await tester.pump(const Duration(seconds: 1));
+      expect(notifications.isNotificationView, isFalse);
+      await tester.pumpWidget(const SizedBox());
+      await tester.pump(const Duration(seconds: 10));
+    });
 
     testWidgets('on activity, digest and news with an event finds the event',
         (tester) async {

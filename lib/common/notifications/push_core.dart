@@ -8,6 +8,7 @@ import 'package:unifiedpush/unifiedpush.dart';
 import '../../utils/utils.dart';
 import 'local_notification_manager.dart';
 import 'notification_tap.dart';
+import 'push_registration.dart';
 import 'up_functions.dart';
 
 /// Handles communication between the native platform and Flutter
@@ -22,9 +23,13 @@ class PushCore {
   bool _isSetup = false;
   int _generation = 0;
 
+  late final PushRegistration registration = PushRegistration(
+    retry: () => unawaited(notificationsCubit.refreshPushConfiguration()),
+  );
+
   /// Initializes push handling depending on the platform.
   Future<void> setup() async {
-    if (_isSetup) {
+    if (_isSetup && !registration.isFailing.value) {
       return;
     }
 
@@ -75,6 +80,7 @@ class PushCore {
         // Continue with platform unregistration after a failed setup attempt.
       }
     }
+    registration.stop();
 
     if (Platform.isAndroid) {
       try {
@@ -98,10 +104,11 @@ class PushCore {
 
   /// Initializes UnifiedPush (FOSS FCM) on Android.
   Future<void> _setupAndroid() async {
+    registration.start();
     await UnifiedPush.initialize(
       onNewEndpoint: LocalNotificationManager.instance.onNewEndpoint,
       onMessage: LocalNotificationManager.instance.onMessage,
-      onRegistrationFailed: UPFunctions.onRegistrationFailed,
+      onRegistrationFailed: (_) => registration.onFailed(),
       onUnregistered: UPFunctions.onUnregistered,
     );
 

@@ -2656,6 +2656,7 @@ class TranslationsTh extends Translations {
 	@override String get notifTopicsTitle => 'คุณอยากได้รับอะไรเพิ่มเติมอีกไหม';
 	@override String get notifTopicsDesc => 'เลือกเฉพาะสิ่งที่คุณต้องการ คุณสามารถเปลี่ยนได้ภายหลังในการตั้งค่าการแจ้งเตือน';
 	@override String get notifTurnOn => 'เปิด';
+	@override String get pushRegistrationFailed => 'การแจ้งเตือนยังส่งมาถึงโทรศัพท์เครื่องนี้ไม่ได้ YakiHonne จะพยายามต่อไป จำเป็นต้องมีบริการ Google Play';
 }
 
 /// The flat map containing all translations for locale <th>.
@@ -5322,6 +5323,7 @@ extension on TranslationsTh {
 			'notifTopicsTitle' => 'คุณอยากได้รับอะไรเพิ่มเติมอีกไหม',
 			'notifTopicsDesc' => 'เลือกเฉพาะสิ่งที่คุณต้องการ คุณสามารถเปลี่ยนได้ภายหลังในการตั้งค่าการแจ้งเตือน',
 			'notifTurnOn' => 'เปิด',
+			'pushRegistrationFailed' => 'การแจ้งเตือนยังส่งมาถึงโทรศัพท์เครื่องนี้ไม่ได้ YakiHonne จะพยายามต่อไป จำเป็นต้องมีบริการ Google Play',
 			_ => null,
 		};
 	}

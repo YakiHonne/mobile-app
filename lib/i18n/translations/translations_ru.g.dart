@@ -2656,6 +2656,7 @@ class TranslationsRu extends Translations {
 	@override String get notifTopicsTitle => 'Что ещё вы хотели бы получать?';
 	@override String get notifTopicsDesc => 'Выберите только то, что вам нужно. Это можно изменить позже в настройках уведомлений.';
 	@override String get notifTurnOn => 'Включить';
+	@override String get pushRegistrationFailed => 'Уведомления пока не могут приходить на этот телефон. YakiHonne продолжит попытки. Нужны сервисы Google Play.';
 }
 
 /// The flat map containing all translations for locale <ru>.
@@ -5322,6 +5323,7 @@ extension on TranslationsRu {
 			'notifTopicsTitle' => 'Что ещё вы хотели бы получать?',
 			'notifTopicsDesc' => 'Выберите только то, что вам нужно. Это можно изменить позже в настройках уведомлений.',
 			'notifTurnOn' => 'Включить',
+			'pushRegistrationFailed' => 'Уведомления пока не могут приходить на этот телефон. YakiHonne продолжит попытки. Нужны сервисы Google Play.',
 			_ => null,
 		};
 	}

@@ -1,6 +1,6 @@
 import 'package:equatable/equatable.dart';
 
-enum NotificationType { event, privateMessage, news }
+enum NotificationType { event, privateMessage, news, group }
 
 class NotificationTap extends Equatable {
   const NotificationTap({
@@ -21,12 +21,16 @@ class NotificationTap extends Equatable {
       type: switch (text('type')) {
         'private_message' => NotificationType.privateMessage,
         'news' => NotificationType.news,
+        _group => NotificationType.group,
         _ => NotificationType.event,
       },
       eventId: eventId.isNotEmpty ? eventId : text('id'),
       screen: text('screen'),
     );
   }
+
+  static const _group = 'notification_group';
+  static const groupPayload = {'type': _group};
 
   static const _keys = ['type', 'event_id', 'screen'];
 
@@ -41,6 +45,7 @@ class NotificationTap extends Equatable {
 
   bool get opensNothing =>
       type != NotificationType.privateMessage &&
+      type != NotificationType.group &&
       eventId.isEmpty &&
       (type != NotificationType.news || screen.isEmpty);
 

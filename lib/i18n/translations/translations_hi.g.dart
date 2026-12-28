@@ -2656,6 +2656,7 @@ class TranslationsHi extends Translations {
 	@override String get notifTopicsTitle => 'आप और क्या पाना चाहेंगे?';
 	@override String get notifTopicsDesc => 'केवल वही चुनें जो आप चाहते हैं। आप इसे बाद में सूचना सेटिंग में बदल सकते हैं।';
 	@override String get notifTurnOn => 'चालू करें';
+	@override String get pushRegistrationFailed => 'सूचनाएँ अभी इस फ़ोन तक नहीं पहुँच सकतीं। YakiHonne कोशिश करता रहेगा। Google Play सेवाएँ ज़रूरी हैं।';
 }
 
 /// The flat map containing all translations for locale <hi>.
@@ -5322,6 +5323,7 @@ extension on TranslationsHi {
 			'notifTopicsTitle' => 'आप और क्या पाना चाहेंगे?',
 			'notifTopicsDesc' => 'केवल वही चुनें जो आप चाहते हैं। आप इसे बाद में सूचना सेटिंग में बदल सकते हैं।',
 			'notifTurnOn' => 'चालू करें',
+			'pushRegistrationFailed' => 'सूचनाएँ अभी इस फ़ोन तक नहीं पहुँच सकतीं। YakiHonne कोशिश करता रहेगा। Google Play सेवाएँ ज़रूरी हैं।',
 			_ => null,
 		};
 	}

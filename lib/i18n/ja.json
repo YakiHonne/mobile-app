@@ -2615,5 +2615,6 @@
   "notifNewsDesc": "YakiHonneのお知らせ、機能の更新情報、Premiumのオファーを受け取ります。いつでもオフにできます。",
   "notifTopicsTitle": "ほかに受け取りたいものはありますか？",
   "notifTopicsDesc": "必要なものだけを選んでください。あとで通知設定から変更できます。",
-  "notifTurnOn": "オンにする"
+  "notifTurnOn": "オンにする",
+  "pushRegistrationFailed": "この端末にはまだ通知が届きません。YakiHonneは引き続き試行します。Google Play開発者サービスが必要です。"
 }

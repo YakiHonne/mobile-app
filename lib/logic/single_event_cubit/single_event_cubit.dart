@@ -20,6 +20,7 @@ import '../../routes/navigator.dart';
 import '../../utils/bot_toast_util.dart';
 import '../../utils/utils.dart';
 import '../../views/dm_view/messages_page.dart';
+import '../../views/notifications_view/notifications_page.dart';
 import '../../views/settings_view/settings_page.dart';
 import '../../views/wallet_cashu_view/widgets/cashu_history.dart';
 import '../../views/widgets/event_page.dart';
@@ -382,6 +383,8 @@ class SingleEventCubit extends Cubit<SingleEventState> with LaterFunction {
 
     if (tap.type == NotificationType.privateMessage) {
       _openMessages();
+    } else if (tap.type == NotificationType.group) {
+      _openNotifications();
     } else if (tap.eventId.isNotEmpty) {
       _openingNotificationTaps.add(tap);
       try {
@@ -406,6 +409,20 @@ class SingleEventCubit extends Cubit<SingleEventState> with LaterFunction {
     } else {
       nostrRepository.mainCubit.updateIndex(MainViews.dms);
     }
+  }
+
+  void _openNotifications() {
+    final context = nostrRepository.currentContext();
+
+    if (YNavigator.canPop(context)) {
+      YNavigator.pushPage(context, (_) => const NotificationsPage());
+    } else {
+      nostrRepository.mainCubit.updateIndex(MainViews.notifications);
+    }
+
+    notificationsCubit
+      ..setIndex(0)
+      ..markRead();
   }
 
   Future<void> _findAndOpenNotificationEvent(String id) async {

@@ -2656,6 +2656,7 @@ class TranslationsJa extends Translations {
 	@override String get notifTopicsTitle => 'ほかに受け取りたいものはありますか？';
 	@override String get notifTopicsDesc => '必要なものだけを選んでください。あとで通知設定から変更できます。';
 	@override String get notifTurnOn => 'オンにする';
+	@override String get pushRegistrationFailed => 'この端末にはまだ通知が届きません。YakiHonneは引き続き試行します。Google Play開発者サービスが必要です。';
 }
 
 /// The flat map containing all translations for locale <ja>.
@@ -5322,6 +5323,7 @@ extension on TranslationsJa {
 			'notifTopicsTitle' => 'ほかに受け取りたいものはありますか？',
 			'notifTopicsDesc' => '必要なものだけを選んでください。あとで通知設定から変更できます。',
 			'notifTurnOn' => 'オンにする',
+			'pushRegistrationFailed' => 'この端末にはまだ通知が届きません。YakiHonneは引き続き試行します。Google Play開発者サービスが必要です。',
 			_ => null,
 		};
 	}
