@@ -10,25 +10,16 @@ import 'package:nostr_core_enhanced/nostr/nostr.dart';
 import 'package:nostr_core_enhanced/utils/utils.dart';
 
 import '../../common/mixins/later_function.dart';
-import '../../models/article_model.dart';
-import '../../models/curation_model.dart';
-import '../../models/detailed_note_model.dart';
 import '../../models/poll_model.dart';
-import '../../models/smart_widgets_components.dart';
 import '../../models/uncensored_notes_models.dart';
-import '../../models/video_model.dart';
 import '../../repositories/http_functions_repository.dart';
 import '../../repositories/missing_event_finder.dart';
 import '../../repositories/nostr_functions_repository.dart';
 import '../../routes/navigator.dart';
 import '../../utils/bot_toast_util.dart';
 import '../../utils/utils.dart';
-import '../../views/article_view/article_view.dart';
-import '../../views/curation_view/curation_view.dart';
-import '../../views/note_view/note_view.dart';
-import '../../views/smart_widgets_view/widgets/smart_widget_checker.dart';
-import '../../views/widgets/media_components/horizontal_video_view.dart';
-import '../../views/widgets/media_components/vertical_video_view.dart';
+import '../../views/wallet_cashu_view/widgets/cashu_history.dart';
+import '../../views/widgets/event_page.dart';
 
 part 'single_event_state.dart';
 
@@ -376,19 +367,72 @@ class SingleEventCubit extends Cubit<SingleEventState> with LaterFunction {
     final event = await findNotificationEvent(
       _finder.reference(id, isAddress: false),
     );
-    final context = nostrRepository.currentContext();
 
     if (event == null) {
-      BotToastUtils.showInformation(context.t.notificationEventNotFound);
+      BotToastUtils.showInformation(
+        nostrRepository.currentContext().t.notificationEventNotFound,
+      );
       return;
     }
 
-    if (event.kind == EventKind.TEXT_NOTE ||
-        event.kind == EventKind.HIGHLIGHT) {
-      _handleNotificationEventView(event: event, context: context);
+    await _openNotificationEvent(event);
+  }
+
+  Future<void> _openNotificationEvent(Event event) async {
+    final page = await notificationPage(event);
+    final context = nostrRepository.currentContext();
+
+    if (page != null) {
+      YNavigator.pushPage(context, (_) => page);
+    } else if (event.kind == EventKind.CASHU_NUTZAP) {
+      showAdaptiveModal(
+        context,
+        dialogHeight: 620,
+        backgroundColor: Colors.transparent,
+        builder: (_) => const CashuHistory(initialIndex: 2),
+      );
     } else {
-      _handleNonNoteActions(event);
+      BotToastUtils.showInformation(context.t.notificationEventNotFound);
     }
+  }
+
+  @visibleForTesting
+  Future<Widget?> notificationPage(Event event) async {
+    final reference = notificationParent(event);
+
+    if (reference != null) {
+      final parent = await findNotificationEvent(reference);
+      final page = parent == null ? null : eventPage(parent);
+
+      if (page != null) {
+        return page;
+      }
+    }
+
+    return eventPage(event);
+  }
+
+  @visibleForTesting
+  static EventReference? notificationParent(Event event) {
+    List<EventReference> references(String name) => EventReference.fromTags([
+          for (final tag in event.tags)
+            if (tag.isNotEmpty && tag.first == name) tag,
+        ]);
+
+    switch (event.kind) {
+      case EventKind.COMMENT:
+      case EventKind.CASHU_NUTZAP:
+        return references('a').lastOrNull ?? references('e').lastOrNull;
+      case EventKind.REACTION:
+      case EventKind.REPOST:
+      case EventKind.ZAP:
+        return EventReference.fromTags([
+          for (final tag in event.tags)
+            if (tag.isNotEmpty && (tag.first == 'a' || tag.first == 'e')) tag,
+        ]).lastOrNull;
+    }
+
+    return null;
   }
 
   @visibleForTesting
@@ -448,88 +492,6 @@ class SingleEventCubit extends Cubit<SingleEventState> with LaterFunction {
     }
 
     return _finder.find(reference, ignorePause: true);
-  }
-
-  Future<void> _handleNonNoteActions(Event event) async {
-    if (event.kind != EventKind.REACTION &&
-        event.kind != EventKind.REPOST &&
-        event.kind != EventKind.ZAP) {
-      return;
-    }
-
-    final parent = EventReference.fromTags([
-      for (final tag in event.tags)
-        if (tag.isNotEmpty && (tag.first == 'a' || tag.first == 'e')) tag,
-    ]).lastOrNull;
-
-    if (parent == null) {
-      return;
-    }
-
-    final e = await findNotificationEvent(parent);
-    final context = nostrRepository.currentContext();
-
-    if (e != null) {
-      _handleNotificationEventView(event: e, context: context);
-    } else {
-      BotToastUtils.showInformation(context.t.notificationEventNotFound);
-    }
-  }
-
-  void _handleNotificationEventView(
-      {required Event event, required BuildContext context}) {
-    switch (event.kind) {
-      case EventKind.TEXT_NOTE:
-      case EventKind.HIGHLIGHT:
-        YNavigator.pushPage(
-          context,
-          (_) => NoteView(
-            note: DetailedNoteModel.fromEvent(event),
-          ),
-        );
-      case EventKind.LONG_FORM:
-        YNavigator.pushPage(
-          context,
-          (_) => ArticleView(
-            article: Article.fromEvent(event),
-          ),
-        );
-      case EventKind.CURATION_ARTICLES:
-        YNavigator.pushPage(
-          context,
-          (_) => CurationView(
-            curation: Curation.fromEvent(event, ''),
-          ),
-        );
-      case EventKind.CURATION_VIDEOS:
-        YNavigator.pushPage(
-          context,
-          (_) => CurationView(
-            curation: Curation.fromEvent(event, ''),
-          ),
-        );
-      case EventKind.VIDEO_VERTICAL:
-        YNavigator.pushPage(
-          context,
-          (_) => VerticalVideoView(
-            video: VideoModel.fromEvent(event),
-          ),
-        );
-      case EventKind.VIDEO_HORIZONTAL:
-        YNavigator.pushPage(
-          context,
-          (_) => HorizontalVideoView(
-            video: VideoModel.fromEvent(event),
-          ),
-        );
-      case EventKind.SMART_WIDGET_ENH:
-        YNavigator.pushPage(
-          context,
-          (_) => SmartWidgetChecker(
-            swm: SmartWidget.fromEvent(event),
-          ),
-        );
-    }
   }
 
   Future<void> _laterSearch() async {

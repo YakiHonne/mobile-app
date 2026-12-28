@@ -1,13 +1,18 @@
 import 'dart:async';
 
+import 'package:flutter/widgets.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:nostr_core_enhanced/core/nostr_core_repository.dart';
 import 'package:nostr_core_enhanced/db/nostr_cache_manager.dart';
 import 'package:nostr_core_enhanced/nostr/nostr.dart';
 import 'package:nostr_core_enhanced/utils/utils.dart';
+import 'package:yakihonne/common/tracker/umami_tracker.dart';
 import 'package:yakihonne/logic/single_event_cubit/single_event_cubit.dart';
 import 'package:yakihonne/repositories/missing_event_finder.dart';
 import 'package:yakihonne/utils/utils.dart';
+import 'package:yakihonne/views/article_view/article_view.dart';
+import 'package:yakihonne/views/note_view/note_view.dart';
+import 'package:yakihonne/views/widgets/media_components/picture_view.dart';
 
 final _id = '1' * 64;
 final _author = 'a' * 64;
@@ -33,12 +38,18 @@ class _Db extends NostrDB {
   Future<void> saveEvents(List<Event> events) async {}
 }
 
+class _Analytics extends Fake implements UmamiAnalytics {
+  @override
+  dynamic noSuchMethod(Invocation invocation) => Future<void>.value();
+}
+
 void main() {
   late _Db db;
   late List<RelayAnswer> answers;
   late List<EventReference> asked;
 
   setUp(() {
+    umamiAnalytics = _Analytics();
     db = _Db();
     nc = NostrCore(db: db, loadRemoteCache: false);
     answers = [];
@@ -190,5 +201,162 @@ void main() {
     expect(asked.single.id, 'part:two');
     expect(asked.single.author, _author);
     expect(asked.single.relays, contains('wss://hint.one'));
+  });
+
+  group('the page behind a notification', () {
+    final parentId = '4' * 64;
+    final address = '${EventKind.LONG_FORM}:$_author:slug';
+    final articleTags = [
+      ['d', 'slug'],
+      ['title', 'Article'],
+    ];
+
+    Future<Widget?> open(
+      WidgetTester tester,
+      int kind,
+      List<List<String>> tags, {
+      Event? parent,
+    }) async {
+      if (parent != null) {
+        answers = [(isReached: true, event: parent)];
+      }
+      Widget? page;
+      var isDone = false;
+      singleEventCubit
+          .notificationPage(_event(kind: kind, tags: tags))
+          .then((value) {
+        page = value;
+        isDone = true;
+      });
+      for (var i = 0; i < 60 && !isDone; i++) {
+        await tester.pump(const Duration(milliseconds: 500));
+      }
+      expect(isDone, isTrue);
+      await tester.pump(const Duration(seconds: 2));
+      return page;
+    }
+
+    String? noteId(Widget? page) => page is NoteView ? page.note.id : null;
+
+    testWidgets('a comment opens the article it is about', (tester) async {
+      final page = await open(
+        tester,
+        EventKind.COMMENT,
+        [
+          ['A', address],
+          ['K', '${EventKind.LONG_FORM}'],
+          ['a', address],
+          ['e', '9' * 64],
+          ['k', '${EventKind.LONG_FORM}'],
+        ],
+        parent: _event(
+          id: parentId,
+          kind: EventKind.LONG_FORM,
+          tags: articleTags,
+        ),
+      );
+      expect(page, isA<ArticleView>());
+      expect(asked.single.isAddress, isTrue);
+    });
+
+    testWidgets('a reply to a comment opens that comment, not the root',
+        (tester) async {
+      final page = await open(
+        tester,
+        EventKind.COMMENT,
+        [
+          ['A', address],
+          ['K', '${EventKind.LONG_FORM}'],
+          ['e', parentId, 'wss://hint.one', _author],
+          ['k', '${EventKind.COMMENT}'],
+        ],
+        parent: _event(id: parentId, kind: EventKind.COMMENT),
+      );
+      expect(noteId(page), parentId);
+      expect(asked.single.author, _author);
+      expect(asked.single.relays, contains('wss://hint.one'));
+    });
+
+    testWidgets('a comment on a picture opens the picture', (tester) async {
+      final page = await open(
+        tester,
+        EventKind.COMMENT,
+        [
+          ['e', parentId],
+        ],
+        parent: _event(id: parentId, kind: EventKind.PICTURE),
+      );
+      expect(page, isA<PictureView>());
+    });
+
+    testWidgets('a comment opens itself when its parent is missing',
+        (tester) async {
+      final page = await open(tester, EventKind.COMMENT, [
+        ['e', parentId],
+      ]);
+      expect(noteId(page), _id);
+    });
+
+    testWidgets('a comment on a website opens itself without a search',
+        (tester) async {
+      final page = await open(tester, EventKind.COMMENT, [
+        ['I', 'https://example.com'],
+        ['i', 'https://example.com'],
+        ['k', 'web'],
+      ]);
+      expect(noteId(page), _id);
+      expect(asked, isEmpty);
+    });
+
+    testWidgets('a nutzap opens the note that received it', (tester) async {
+      final page = await open(
+        tester,
+        EventKind.CASHU_NUTZAP,
+        [
+          ['u', 'https://mint.one'],
+          ['p', _author],
+          ['e', parentId, 'wss://hint.one'],
+        ],
+        parent: _event(id: parentId),
+      );
+      expect(noteId(page), parentId);
+    });
+
+    testWidgets('a nutzap to a profile has no page', (tester) async {
+      final page = await open(tester, EventKind.CASHU_NUTZAP, [
+        ['p', _author],
+      ]);
+      expect(page, isNull);
+      expect(asked, isEmpty);
+    });
+
+    testWidgets('a reaction still opens the last post it names',
+        (tester) async {
+      final page = await open(
+        tester,
+        EventKind.REACTION,
+        [
+          ['e', '9' * 64],
+          ['e', parentId],
+        ],
+        parent: _event(id: parentId),
+      );
+      expect(noteId(page), parentId);
+    });
+
+    testWidgets('a reaction to a missing post has no page', (tester) async {
+      final page = await open(tester, EventKind.REACTION, [
+        ['e', parentId],
+      ]);
+      expect(page, isNull);
+    });
+
+    testWidgets('a note opens itself without a search', (tester) async {
+      final page = await open(tester, EventKind.TEXT_NOTE, [
+        ['e', parentId],
+      ]);
+      expect(noteId(page), _id);
+      expect(asked, isEmpty);
+    });
   });
 }

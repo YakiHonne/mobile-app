@@ -6,27 +6,16 @@ import 'package:nostr_core_enhanced/utils/utils.dart';
 
 import '../../../models/app_models/diverse_functions.dart';
 import '../../../models/app_models/extended_model.dart';
-import '../../../models/article_model.dart';
-import '../../../models/curation_model.dart';
 import '../../../models/detailed_note_model.dart';
 import '../../../models/event_relation.dart';
-import '../../../models/picture_model.dart';
-import '../../../models/smart_widgets_components.dart';
-import '../../../models/video_model.dart';
 import '../../../routes/navigator.dart';
 import '../../../utils/utils.dart';
-import '../../article_view/article_view.dart';
-import '../../curation_view/curation_view.dart';
 import '../../dm_view/widgets/dm_details.dart';
-import '../../note_view/note_view.dart';
-import '../../smart_widgets_view/widgets/smart_widget_checker.dart';
 import '../../wallet_cashu_view/widgets/cashu_history.dart';
 import '../../wallet_view/send_zaps_view/send_zaps_view.dart';
 import '../../widgets/app_icon.dart';
 import '../../widgets/data_providers.dart';
-import '../../widgets/media_components/horizontal_video_view.dart';
-import '../../widgets/media_components/picture_view.dart';
-import '../../widgets/media_components/vertical_video_view.dart';
+import '../../widgets/event_page.dart';
 import '../../widgets/note_stats.dart';
 import '../../write_note_view/write_note_view.dart';
 import 'notification_event_quote.dart';
@@ -256,7 +245,7 @@ class _NotificationGlobalContainerState
     }
 
     if (relatedEvent != null) {
-      final page = getView(
+      final page = eventPage(
         widget.mainEvent.kind == EventKind.REACTION ||
                 widget.mainEvent.kind == EventKind.REPOST ||
                 widget.mainEvent.kind == EventKind.ZAP ||
@@ -269,7 +258,7 @@ class _NotificationGlobalContainerState
         YNavigator.pushPage(context, (context) => page);
       }
     } else {
-      final page = getView(widget.mainEvent);
+      final page = eventPage(widget.mainEvent);
 
       if (page != null) {
         YNavigator.pushPage(
@@ -278,41 +267,6 @@ class _NotificationGlobalContainerState
         );
       }
     }
-  }
-
-  Widget? getView(Event event) {
-    Widget? page;
-
-    switch (event.kind) {
-      case EventKind.LONG_FORM:
-        page = ArticleView(article: Article.fromEvent(event));
-      case EventKind.CURATION_ARTICLES:
-        page = CurationView(curation: Curation.fromEvent(event, ''));
-      case EventKind.CURATION_VIDEOS:
-        page = CurationView(curation: Curation.fromEvent(event, ''));
-      case EventKind.VIDEO_HORIZONTAL:
-        page = HorizontalVideoView(video: VideoModel.fromEvent(event));
-      case EventKind.VIDEO_VERTICAL:
-        page = VerticalVideoView(video: VideoModel.fromEvent(event));
-      case EventKind.LEGACY_VIDEO_HORIZONTAL:
-        page = HorizontalVideoView(video: VideoModel.fromEvent(event));
-      case EventKind.LEGACY_VIDEO_VERTICAL:
-        page = VerticalVideoView(video: VideoModel.fromEvent(event));
-      case EventKind.TEXT_NOTE:
-      case EventKind.HIGHLIGHT:
-      case EventKind.COMMENT:
-        page = NoteView(note: DetailedNoteModel.fromEvent(event));
-      case EventKind.PICTURE:
-        page = PictureView(picture: PictureModel.fromEvent(event));
-      case EventKind.SMART_WIDGET_ENH:
-        final swm = SmartWidget.fromEvent(event);
-        page = SmartWidgetChecker(
-          naddr: swm.getScheme(),
-          swm: swm,
-        );
-    }
-
-    return page;
   }
 
   String getZapContent() {
