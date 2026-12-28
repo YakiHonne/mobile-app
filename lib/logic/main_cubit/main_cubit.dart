@@ -43,7 +43,6 @@ import '../../views/note_view/note_view.dart';
 import '../../views/profile_view/profile_view.dart';
 import '../../views/relay_feed_view/relay_feed_view.dart';
 import '../../views/smart_widgets_view/widgets/smart_widget_checker.dart';
-import '../../views/uncensored_notes_view/widgets/un_flashnews_details.dart';
 // import '../../views/version_news/app_news_popup.dart';
 import '../../views/version_news/new_features_intro.dart';
 import '../../views/widgets/media_components/horizontal_video_view.dart';
@@ -317,7 +316,7 @@ class MainCubit extends Cubit<MainState> {
     } else if (uriString.isNotEmpty) {
       final entity = _extractNostrEntity(uriString);
       if (entity.isNotEmpty) {
-        await handleNostrEntity(nostrUri: entity, uriString: '');
+        await handleNostrEntity(nostrUri: entity);
       } else {
         await forwardView(
           uriString: uriString,
@@ -462,7 +461,6 @@ class MainCubit extends Cubit<MainState> {
     } else {
       await handleNostrEntity(
         nostrUri: nostrUri,
-        uriString: uriString,
         skipDelay: true,
       );
     }
@@ -723,7 +721,6 @@ class MainCubit extends Cubit<MainState> {
 
   Future<void> handleNostrEntity({
     required String nostrUri,
-    required String uriString,
     bool skipDelay = false,
   }) async {
     if (!skipDelay) {
@@ -735,11 +732,9 @@ class MainCubit extends Cubit<MainState> {
     } else if (nostrUri.startsWith('note1')) {
       await _handleNote(nostrUri);
     } else if (nostrUri.startsWith('nevent')) {
-      await _handleEvent(nostrUri, uriString);
+      await _handleEvent(nostrUri);
     } else if (nostrUri.startsWith('naddr')) {
       await _handleAddress(nostrUri);
-    } else if (nostrUri == 'uncensored-notes') {
-      updateIndex(MainViews.uncensoredNotes);
     }
   }
 
@@ -823,7 +818,7 @@ class MainCubit extends Cubit<MainState> {
     }
   }
 
-  Future<void> _handleEvent(String nostrUri, String uriString) async {
+  Future<void> _handleEvent(String nostrUri) async {
     final nostrDecode = Nip19.decodeShareableEntity(nostrUri);
 
     metadataCubit.requestMetadata(nostrDecode['author'] ?? '');
@@ -839,22 +834,7 @@ class MainCubit extends Cubit<MainState> {
       BotToastUtils.showError(context.t.eventNotFound.capitalizeFirst());
     } else if (!isUserMuted(ev.pubkey) && context.mounted) {
       final event = ExtendedEvent.fromEv(ev);
-      if (event.isFlashNews() &&
-          uriString.contains('yakihonne.com/uncensored-notes')) {
-        final unFlashNews =
-            await HttpFunctionsRepository.getUnFlashNews(event.id);
-        if (unFlashNews != null) {
-          YNavigator.pushNamed(
-            context,
-            UnFlashNewsDetails.routeName,
-            arguments: unFlashNews,
-          );
-        } else {
-          BotToastUtils.showError(
-            context.t.verifiedNoteNotFound.capitalizeFirst(),
-          );
-        }
-      } else if (event.kind == EventKind.TEXT_NOTE ||
+      if (event.kind == EventKind.TEXT_NOTE ||
           event.kind == EventKind.COMMENT) {
         final note = DetailedNoteModel.fromEvent(event);
         YNavigator.pushNamed(context, NoteView.routeName, arguments: [note]);

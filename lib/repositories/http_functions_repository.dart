@@ -21,11 +21,9 @@ import '../models/app_models/extended_model.dart';
 import '../models/app_models/pricing_plan_model.dart';
 import '../models/article_model.dart';
 import '../models/creator_subscription_models.dart';
-import '../models/flash_news_model.dart';
 import '../models/points_system_models.dart';
 import '../models/smart_widgets_components.dart';
 import '../models/subscription_models.dart';
-import '../models/uncensored_notes_models.dart';
 import '../utils/utils.dart';
 
 // ==================================================
@@ -921,178 +919,8 @@ class HttpFunctionsRepository {
   }
 
   // ==================================================
-  // FLASH NEWS & CONTENT METHODS
+  // USER SEARCH METHODS
   // ==================================================
-
-  static Future<List<MainFlashNews>> getImportantFlashnews() async {
-    try {
-      final response = await getSpecified('${cacheUrl}mb/flashnews/important');
-
-      if (response != null) {
-        return mainFlashNewsFromJson(response);
-      } else {
-        return <MainFlashNews>[];
-      }
-    } catch (e) {
-      rethrow;
-    }
-  }
-
-  static Future<Map<String, dynamic>> getFlashNews({
-    required DateTime date,
-    required int page,
-  }) async {
-    try {
-      final searchMap = {
-        'from': DateTime(
-          date.year,
-          date.month,
-          date.day,
-        ).toSecondsSinceEpoch(),
-        'to': DateTime(
-          date.year,
-          date.month,
-          date.day,
-          23,
-          59,
-          59,
-        ).toSecondsSinceEpoch(),
-        'elPerPage': 6,
-        'page': page,
-      };
-
-      final response = await getSpecified(
-        '${cacheUrl}mb/flashnews-v2',
-        searchMap,
-      );
-
-      final mains = mainFlashNewsFromJson(response['flashnews']);
-      metadataCubit
-          .fetchMetadata(mains.map((e) => e.flashNews.pubkey).toList());
-
-      return {
-        'total': response['total'],
-        'flashnews': mains,
-      };
-    } catch (e) {
-      lg.i(e);
-      rethrow;
-    }
-  }
-
-  static Future<UnFlashNews?> getUnFlashNews(
-    String id,
-  ) async {
-    try {
-      final response = await getSpecified(
-        '${cacheUrl}flashnews/$id',
-      );
-
-      if (response != null) {
-        return UnFlashNews.fromMap2(response);
-      } else {
-        return null;
-      }
-    } catch (e) {
-      return null;
-    }
-  }
-
-  static Future<List<UnFlashNews>> getNewFlashnews(
-    String extension,
-    int page,
-  ) async {
-    try {
-      final response = await getSpecified(
-        '${cacheUrl}flashnews/$extension',
-        {
-          'page': page,
-          'elPerPage': kElPerPage2,
-        },
-      );
-
-      if (response != null) {
-        return newFNListFromJson(response['flashnews']);
-      } else {
-        return <UnFlashNews>[];
-      }
-    } catch (e) {
-      return [];
-    }
-  }
-
-  // ==================================================
-  // UNCENSORED NOTES METHODS
-  // ==================================================
-
-  static Future<num> getBalance() async {
-    try {
-      final response = await getSpecified('${cacheUrl}balance');
-
-      if (response != null) {
-        return response['balance'];
-      } else {
-        return 0;
-      }
-    } catch (e) {
-      return 0;
-    }
-  }
-
-  static Future<Map<String, num>> getImpacts(String pubkey) async {
-    try {
-      final response = await getSpecified(
-        '${cacheUrl}user-impact',
-        {'pubkey': pubkey},
-      );
-
-      if (response != null) {
-        return {
-          'writing': response['writing_impact']['writing_impact'],
-          'positiveWriting': response['writing_impact']
-              ['positive_writing_impact'],
-          'negativeWriting': response['writing_impact']
-              ['negative_writing_impact'],
-          'ongoingWriting': response['writing_impact']
-              ['ongoing_writing_impact'],
-          'rating': response['rating_impact']['rating_impact'],
-          'positiveRatingH': response['rating_impact']
-              ['positive_rating_impact_h'],
-          'positiveRatingNh': response['rating_impact']
-              ['positive_rating_impact_nh'],
-          'negativeRatingNh': response['rating_impact']
-              ['negative_rating_impact_nh'],
-          'negativeRatingH': response['rating_impact']
-              ['negative_rating_impact_h'],
-          'ongoingRating': response['rating_impact']['ongoing_rating_impact'],
-        };
-      } else {
-        return {
-          'writing': 0,
-          'rating': 0,
-        };
-      }
-    } catch (e) {
-      rethrow;
-    }
-  }
-
-  static Future<List<RewardModel>> getRewards(String pubkey) async {
-    try {
-      final response = await getSpecified(
-        '${cacheUrl}my-rewards',
-        {'pubkey': pubkey},
-      );
-
-      if (response != null) {
-        return rewardFromJson(response);
-      } else {
-        return <RewardModel>[];
-      }
-    } catch (e) {
-      rethrow;
-    }
-  }
 
   static Future<List<Metadata>> getUsers(String search) async {
     try {
@@ -1131,72 +959,6 @@ class HttpFunctionsRepository {
         return <Metadata>[];
       }
     } catch (e) {
-      rethrow;
-    }
-  }
-
-  static Future<Map<String, dynamic>> getUncensoredNotes({
-    required String flashNewsId,
-  }) async {
-    try {
-      final response = await getSpecified('${cacheUrl}flashnews/$flashNewsId');
-
-      if (response == null) {
-        return {
-          'notes': <UncensoredNote>[],
-          'notHelpful': <SealedNote>[],
-        };
-      }
-
-      List<SealedNote> notHelpful = [];
-      final notHelpfulResponse = response['sealed_not_helpful_notes'];
-
-      if (notHelpfulResponse != null) {
-        notHelpful = (notHelpfulResponse as List? ?? <SealedNote>[])
-            .map((e) => SealedNote.fromMap(e))
-            .toList();
-      }
-
-      return {
-        'notes': uncensoredNotesFromJson(
-          notes: response['uncensored_notes'],
-          flashNewsId: flashNewsId,
-        ),
-        'notHelpful': notHelpful.isEmpty ? <SealedNote>[] : notHelpful,
-        if (response['sealed_note'] != null)
-          'sealed': SealedNote.fromMap(response['sealed_note']),
-      };
-    } catch (e) {
-      rethrow;
-    }
-  }
-
-  static Future<Map<String, SealedNote>> getSealedNotesByIds({
-    required List<String> flashNewsIds,
-  }) async {
-    try {
-      final Map<String, SealedNote> sealedNotes = {};
-      final response = await getSpecified(
-        '${cacheUrl}flashnews/mb/bundle',
-        {
-          'flashnews_ids': flashNewsIds,
-        },
-      );
-
-      if (response == null) {
-        return <String, SealedNote>{};
-      }
-
-      for (final flashNews in response) {
-        if (flashNews['sealed_note'] != null) {
-          final sealed = SealedNote.fromMap(flashNews['sealed_note']);
-          sealedNotes[sealed.flashNewsId] = sealed;
-        }
-      }
-
-      return sealedNotes;
-    } catch (e) {
-      lg.i(e);
       rethrow;
     }
   }
@@ -1262,8 +1024,6 @@ class HttpFunctionsRepository {
       } else if (event.kind == EventKind.TEXT_NOTE) {
         if (event.isFlashNews()) {
           action = PointsActions.FLASHNEWS_POST;
-        } else if (event.isUncensoredNote()) {
-          action = PointsActions.UN_WRITE;
         } else if (event.isReply()) {
           action = PointsActions.COMMENT_POST;
         }
@@ -1279,8 +1039,6 @@ class HttpFunctionsRepository {
         action = PointsActions.ARTICLE_DRAFT;
       } else if (event.isCuration()) {
         action = PointsActions.CURATION_POST;
-      } else if (event.isUnRate()) {
-        action = PointsActions.UN_RATE;
       } else if (event.isTopicEvent()) {
         action = PointsActions.TOPICS_SETUP;
       } else if (event.kind == EventKind.REACTION) {
@@ -1344,39 +1102,6 @@ class HttpFunctionsRepository {
     } catch (e, s) {
       lg.i(s);
       return null;
-    }
-  }
-
-  static Future<List<dynamic>> getRewardsPrices() async {
-    try {
-      final response = await getSpecified('${cacheUrl}pricing');
-
-      if (response != null) {
-        return response;
-      } else {
-        return [];
-      }
-    } catch (e) {
-      rethrow;
-    }
-  }
-
-  static Future<bool> claimReward({
-    required String encodedMessage,
-    required String pubkey,
-  }) async {
-    try {
-      final response = await post(
-        '${cacheUrl}reward-claiming',
-        {
-          'pubkey': pubkey,
-          '_data': encodedMessage,
-        },
-      );
-
-      return response != null;
-    } catch (e) {
-      rethrow;
     }
   }
 

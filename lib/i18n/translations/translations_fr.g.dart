@@ -211,7 +211,6 @@ class TranslationsFr extends Translations {
 	@override String get noDescription => 'Pas de description';
 	@override String editedOn({required Object date}) => 'Modifié le : ${date}';
 	@override String publishedOn({required Object date}) => 'Publié le : ${date}';
-	@override String get publishedOnText => 'Publié le';
 	@override String lastUpdatedOn({required Object date}) => 'Dernière mise à jour le : ${date}';
 	@override String joinedOn({required Object date}) => 'Rejoint le : ${date}';
 	@override String get list => 'liste';
@@ -226,7 +225,6 @@ class TranslationsFr extends Translations {
 	@override String get postCuration => 'Publier une curation';
 	@override String get postVideo => 'Publier une vidéo';
 	@override String get postSmartWidget => 'Publier un widget intelligent';
-	@override String get ongoing => 'en cours';
 	@override String componentsSMCount({required Object number}) => '${number} composants dans ce widget';
 	@override String get share => 'partager';
 	@override String get copyNoteId => 'Copier l\'ID de la note';
@@ -346,7 +344,6 @@ class TranslationsFr extends Translations {
 	@override String get createWallet => 'Créer un portefeuille';
 	@override String get youreAllSet => 'Vous êtes prêt';
 	@override String get dashboard => 'tableau de bord';
-	@override String get verifyNotes => 'Vérifier les notes';
 	@override String get settings => 'paramètres';
 	@override String get manageAccounts => 'Gérer les comptes';
 	@override String get login => 'Connexion';
@@ -441,38 +438,11 @@ class TranslationsFr extends Translations {
 	@override String profileRelays({required Object number}) => 'Relais recommandés du profil — ${number}';
 	@override String get noUserRelays => 'Aucun relais de cet utilisateur n\'a été trouvé.';
 	@override String userNoSmartWidgets({required Object name}) => '${name} n\'a pas de widgets intelligents';
-	@override String get un1 => 'Évaluations \'Pas utile\' sur des notes qui ont fini avec l\'état \'Utile\'';
-	@override String get un1Desc => 'Ces évaluations comptent double car elles indiquent souvent un soutien pour des notes que d\'autres ont trouvées utiles.';
-	@override String get un2 => 'Notes avec évaluations en cours';
-	@override String get un2Desc => 'Évaluations sur des notes qui n\'ont actuellement pas l\'état \'Utile\' ou \'Pas utile\'';
-	@override String get unTextW1 => 'Notes qui ont obtenu l\'état \'Utile\'';
-	@override String get unTextW1Desc => 'Ces notes sont maintenant affichées à tous ceux qui voient la publication, ajoutant du contexte et aidant à garder les gens informés.';
-	@override String get unTextR1 => 'Évaluations qui ont aidé une note à obtenir l\'état \'Utile\'';
-	@override String get unTextR1Desc => 'Ces évaluations ont identifié des notes utiles qui sont affichées à tous, ajoutant du contexte et aidant à garder les gens informés.';
-	@override String get unTextW2 => 'Notes qui ont atteint l\'état \'Pas utile\'';
-	@override String get unTextW2Desc => 'Ces notes ont été évaluées \'Pas utile\' par suffisamment de contributeurs, y compris ceux qui diffèrent parfois dans leurs évaluations passées.';
-	@override String get unTextR2 => 'Évaluations qui ont aidé une note à obtenir l\'état \'Pas utile\'';
-	@override String get unTextR2Desc => 'Ces évaluations améliorent les notes vérifiées en donnant du feedback aux écrivains et en permettant aux contributeurs de se concentrer sur les notes les plus prometteuses';
-	@override String get unTextW3 => 'Notes qui ont besoin de plus d\'évaluations';
-	@override String get unTextW3Desc => 'Notes qui n\'ont pas encore l\'état \'Utile\' ou \'Pas utile\'.';
-	@override String get unTextR3 => 'Évaluations \'Pas utile\' sur des notes qui ont fini avec l\'état \'Utile\'';
-	@override String get unTextR3Desc => 'Ne vous inquiétez pas, tout le monde en a ! Ces évaluations sont courantes et peuvent mener à des changements d\'état si suffisamment de personnes s\'accordent sur le fait qu\'une note \'utile\' n\'est pas assez utile.';
 	@override String get refresh => 'rafraîchir';
 	@override String get userImpact => 'Impact de l\'utilisateur';
 	@override String get userRelays => 'Relais de l\'utilisateur';
-	@override String get rewards => 'récompenses';
-	@override String get noRewards => 'Vous n\'avez pas de récompenses, interagissez ou écrivez des notes vérifiées pour en obtenir.';
 	@override String onDate({required Object date}) => 'Le : ${date}';
-	@override String get youHaveRated => 'Vous avez évalué';
-	@override String get theFollowingNote => 'la note suivante :';
-	@override String get youHaveLeftNote => 'Vous avez laissé une note sur cette note payante :';
-	@override String get paidNoteLoading => 'Chargement de la note payante';
-	@override String get yourNoteSealed => 'Votre note suivante vient d\'être scellée :';
-	@override String get ratedNoteSealed => 'Vous avez évalué la note suivante, qui a été scellée :';
-	@override String claimTime({required Object time}) => 'Réclamer dans ${time}';
 	@override String get claim => 'Réclamer';
-	@override String get requestInProgress => 'Demande en cours';
-	@override String get granted => 'Accordé';
 	@override String get interested => 'Intéressé';
 	@override String get notInterested => 'Pas intéressé';
 	@override String get noResKeyword => 'Aucun résultat pour ce mot-clé';
@@ -547,58 +517,14 @@ class TranslationsFr extends Translations {
 	@override String pollClosesAt({required Object date}) => 'Se ferme le : ${date}';
 	@override String pollClosedAt({required Object date}) => 'Fermé le : ${date}';
 	@override String get checkSmartWidget => 'Vérifier le widget intelligent';
-	@override String get emptyVerifiedNote => 'Contenu de note vérifiée vide !';
 	@override String get post => 'Publier';
-	@override String get seeAnything => 'Voyez-vous quelque chose qui peut être amélioré ?';
-	@override String get writeNote => 'Écrivez une note';
 	@override String get whatThinkThis => 'Que pensez-vous de cela ?';
-	@override String get sourceRecommended => 'Source (recommandée)';
-	@override String get findPaidNoteCorrect => 'Vous considérez cette note payante correcte.';
-	@override String get findPaidNoteMisleading => 'Vous considérez cette note payante trompeuse.';
-	@override String get selectOneReason => 'Sélectionnez au moins une raison';
-	@override String get rateHelpful => 'Évaluer comme utile';
-	@override String get rateNotHelpful => 'Évaluer comme non utile';
-	@override String get ratedHelpful => 'Évalué comme utile';
-	@override String get ratedNotHelpful => 'Évalué comme non utile';
-	@override String get youRatedHelpful => 'vous l\'avez évalué comme utile';
-	@override String get youRatedNotHelpful => 'vous l\'avez évalué comme non utile';
-	@override String get findThisHelpful => 'Trouvez-vous cela utile ?';
-	@override String get findThisNotHelpful => 'Trouvez-vous cela non utile ?';
-	@override String get setYourRating => 'Définissez votre évaluation';
-	@override String get whatThinkOfThat => 'Que pensez-vous de cela ?';
-	@override String get changeRatingNote => 'Note : changer votre évaluation sera valide seulement pendant 5 minutes, après cela vous ne pourrez pas la révoquer ou la changer.';
 	@override String get paidNote => 'Note payante';
 	@override String get undo => 'Annuler';
-	@override String get undoRating => 'Annuler l\'évaluation';
-	@override String get undoRatingDesc => 'Vous êtes sur le point d\'annuler votre évaluation, souhaitez-vous continuer ?';
-	@override String get seeAllAttempts => 'Voir toutes les tentatives';
 	@override String get addNote => 'Ajouter une note';
-	@override String get alreadyContributed => 'Vous avez déjà contribué';
-	@override String get notesFromCommunity => 'Notes de la communauté';
-	@override String get noCommunityNotes => 'C\'est calme ici ! Pas encore de notes de la communauté.';
-	@override String get notHelpful => 'Pas utile';
-	@override String get sealed => 'Scellé';
-	@override String get notSealed => 'Non scellé';
-	@override String get notSealedYet => 'Pas encore scellé';
-	@override String get needsMoreRating => 'Besoin de plus d\'évaluations';
 	@override String get source => 'Source';
-	@override String get thisNoteAwaitRating => 'cette note attend l\'évaluation de la communauté.';
-	@override String get yourNoteAwaitRating => 'cette note attend l\'évaluation de la communauté.';
-	@override String get topReasonsSelected => 'Principales raisons sélectionnées par les évaluateurs :';
-	@override String get noReasonsSpecified => 'Aucune raison spécifiée !';
-	@override String postedOn({required Object date}) => 'Posté le ${date}';
 	@override String get explanation => 'Explication';
-	@override String get readAboutVerifyingNotes => 'Lire sur la vérification des notes';
-	@override String get readAboutVerifyingNotesDesc => 'Nous avons écrit un article pour vous aider à comprendre notre objectif';
-	@override String get readArticle => 'Lire l\'article';
-	@override String get whyVerifyingNotes => 'Pourquoi vérifier les notes ?';
-	@override String get contributeUnderstanding => 'Contribuez à construire la compréhension';
-	@override String get actGoodFaith => 'Agissez de bonne foi';
-	@override String get beHelpful => 'Soyez utile, même pour ceux qui ne sont pas d\'accord';
-	@override String get readMore => 'Lire plus';
 	@override String get newKey => 'Nouveau';
-	@override String get needsYourHelp => 'Besoin de votre aide';
-	@override String get communityWallet => 'Portefeuille de la communauté';
 	@override String get noPaidNotesCanBeFound => 'Aucune note payante n\'a été trouvée.';
 	@override String get updatesNews => 'Nouvelles des mises à jour';
 	@override String get updates => 'Mises à jour';
@@ -732,7 +658,6 @@ class TranslationsFr extends Translations {
 	@override String bio({required Object content}) => 'Bio : ${content}';
 	@override String get earnSats => 'Gagner des sats';
 	@override String get earnSatsDesc => 'Aidez-nous à fournir plus de données décentralisées pour vérifier cette note payante.';
-	@override String get verifyingNote => 'Vérification de la note';
 	@override String get pickYourImage => 'Choisissez votre image';
 	@override String get uploadPasteUrl => 'Vous pouvez téléverser ou coller une URL pour l\'image préférée';
 	@override String get back => 'retour';
@@ -835,7 +760,6 @@ class TranslationsFr extends Translations {
 	@override String get fetchingNote => 'Récupération de la note';
 	@override String get noteNotFound => 'Note non trouvée';
 	@override String get eventNotFound => 'Événement non trouvé';
-	@override String get verifiedNoteNotFound => 'Note vérifiée non trouvée';
 	@override String get eventNotRecognized => 'Événement non reconnu';
 	@override String get fetchingEventUserRelays => 'Récupération de l\'événement des relais de l\'utilisateur';
 	@override String get fetchingProfile => 'Récupération du profil';
@@ -851,17 +775,10 @@ class TranslationsFr extends Translations {
 	@override String get relaysListUpdated => 'Liste des relais mise à jour';
 	@override String get couldNotUpdateRelaysList => 'Impossible de mettre à jour la liste des relais';
 	@override String get errorUpdatingRelaysList => 'Erreur lors de la mise à jour de la liste des relais';
-	@override String get errorClaimingReward => 'Erreur lors de la réclamation de la récompense';
 	@override String get errorDecodingData => 'Erreur lors du décodage des données';
 	@override String get loggingIn => 'Connexion...';
 	@override String get loggingOut => 'Déconnexion...';
 	@override String get disconnecting => 'Déconnexion...';
-	@override String get ratingSubmittedCheckReward => 'Votre évaluation a été envoyée, vérifiez la page des récompenses pour réclamer votre récompense pour l\'évaluation';
-	@override String get errorSubmittingRating => 'Erreur lors de l\'envoi de l\'évaluation';
-	@override String get verifiedNoteAdded => 'Votre note vérifiée a été ajoutée, vérifiez la page des récompenses pour réclamer votre récompense pour l\'écriture';
-	@override String get errorAddingVerifiedNote => 'Erreur lors de l\'ajout de la note vérifiée';
-	@override String get ratingDeleted => 'Votre évaluation a été supprimée';
-	@override String get errorDeletingRating => 'Erreur lors de la suppression de l\'évaluation';
 	@override String get autoSavedArticleDeleted => 'Article auto-enregistré supprimé';
 	@override String get articlePublished => 'Votre article a été publié !';
 	@override String get errorAddingArticle => 'Une erreur s\'est produite lors de l\'ajout de l\'article';
@@ -978,13 +895,10 @@ class TranslationsFr extends Translations {
 	@override String userQuotedNoteYouIn({required Object name}) => '${name} a cité une note où vous êtes mentionné';
 	@override String userQuotedPaidNoteYouIn({required Object name}) => '${name} a cité une note payante où vous êtes mentionné';
 	@override String reactedWith({required Object name, required Object reaction}) => '${name} a réagi avec ${reaction}';
-	@override String get verifiedNoteSealed => 'Votre note vérifiée a été scellée.';
-	@override String get verifiedNoteRateSealed => 'La note vérifiée que vous avez évaluée a été scellée.';
 	@override String userNewVideo({required Object name}) => 'Vidéo de ${name}';
 	@override String titleData({required Object description}) => 'Titre : ${description}';
 	@override String get checkoutVideo => 'regardez ma vidéo';
 	@override String get yakihonneNotification => 'Notification YakiHonne';
-	@override String get unknownVerifiedNote => 'Note vérifiée d\'Inconnu';
 	@override String userReply({required Object name}) => 'Réponse de ${name}';
 	@override String userPaidNote({required Object name}) => 'Nouvelle note payante de ${name}';
 	@override String contentData({required Object description}) => 'Contenu : ${description}';
@@ -1179,7 +1093,6 @@ class TranslationsFr extends Translations {
 	@override String get widgetSearchDesc => 'rechercher des widgets intelligents publiés et ce que les gens ont créé';
 	@override String get getInspired => 'Inspirez-vous';
 	@override String get getInspirtedDesc => 'demandez à notre IA de vous aider à créer votre widget intelligent';
-	@override String get trySearch => 'Essayez différentes façons de rechercher';
 	@override String get typeForCommands => 'Tapez / pour les commandes';
 	@override String get loadMore => 'Charger plus';
 	@override String searchingFor({required Object name}) => 'Recherche de : ${name}';
@@ -2670,8 +2583,7 @@ extension on TranslationsFr {
 			?? _flatMapFunction$1(path)
 			?? _flatMapFunction$2(path)
 			?? _flatMapFunction$3(path)
-			?? _flatMapFunction$4(path)
-			?? _flatMapFunction$5(path);
+			?? _flatMapFunction$4(path);
 	}
 
 	dynamic _flatMapFunction$0(String path) {
@@ -2848,7 +2760,6 @@ extension on TranslationsFr {
 			'noDescription' => 'Pas de description',
 			'editedOn' => ({required Object date}) => 'Modifié le : ${date}',
 			'publishedOn' => ({required Object date}) => 'Publié le : ${date}',
-			'publishedOnText' => 'Publié le',
 			'lastUpdatedOn' => ({required Object date}) => 'Dernière mise à jour le : ${date}',
 			'joinedOn' => ({required Object date}) => 'Rejoint le : ${date}',
 			'list' => 'liste',
@@ -2863,7 +2774,6 @@ extension on TranslationsFr {
 			'postCuration' => 'Publier une curation',
 			'postVideo' => 'Publier une vidéo',
 			'postSmartWidget' => 'Publier un widget intelligent',
-			'ongoing' => 'en cours',
 			'componentsSMCount' => ({required Object number}) => '${number} composants dans ce widget',
 			'share' => 'partager',
 			'copyNoteId' => 'Copier l\'ID de la note',
@@ -2983,7 +2893,6 @@ extension on TranslationsFr {
 			'createWallet' => 'Créer un portefeuille',
 			'youreAllSet' => 'Vous êtes prêt',
 			'dashboard' => 'tableau de bord',
-			'verifyNotes' => 'Vérifier les notes',
 			'settings' => 'paramètres',
 			'manageAccounts' => 'Gérer les comptes',
 			'login' => 'Connexion',
@@ -3078,38 +2987,11 @@ extension on TranslationsFr {
 			'profileRelays' => ({required Object number}) => 'Relais recommandés du profil — ${number}',
 			'noUserRelays' => 'Aucun relais de cet utilisateur n\'a été trouvé.',
 			'userNoSmartWidgets' => ({required Object name}) => '${name} n\'a pas de widgets intelligents',
-			'un1' => 'Évaluations \'Pas utile\' sur des notes qui ont fini avec l\'état \'Utile\'',
-			'un1Desc' => 'Ces évaluations comptent double car elles indiquent souvent un soutien pour des notes que d\'autres ont trouvées utiles.',
-			'un2' => 'Notes avec évaluations en cours',
-			'un2Desc' => 'Évaluations sur des notes qui n\'ont actuellement pas l\'état \'Utile\' ou \'Pas utile\'',
-			'unTextW1' => 'Notes qui ont obtenu l\'état \'Utile\'',
-			'unTextW1Desc' => 'Ces notes sont maintenant affichées à tous ceux qui voient la publication, ajoutant du contexte et aidant à garder les gens informés.',
-			'unTextR1' => 'Évaluations qui ont aidé une note à obtenir l\'état \'Utile\'',
-			'unTextR1Desc' => 'Ces évaluations ont identifié des notes utiles qui sont affichées à tous, ajoutant du contexte et aidant à garder les gens informés.',
-			'unTextW2' => 'Notes qui ont atteint l\'état \'Pas utile\'',
-			'unTextW2Desc' => 'Ces notes ont été évaluées \'Pas utile\' par suffisamment de contributeurs, y compris ceux qui diffèrent parfois dans leurs évaluations passées.',
-			'unTextR2' => 'Évaluations qui ont aidé une note à obtenir l\'état \'Pas utile\'',
-			'unTextR2Desc' => 'Ces évaluations améliorent les notes vérifiées en donnant du feedback aux écrivains et en permettant aux contributeurs de se concentrer sur les notes les plus prometteuses',
-			'unTextW3' => 'Notes qui ont besoin de plus d\'évaluations',
-			'unTextW3Desc' => 'Notes qui n\'ont pas encore l\'état \'Utile\' ou \'Pas utile\'.',
-			'unTextR3' => 'Évaluations \'Pas utile\' sur des notes qui ont fini avec l\'état \'Utile\'',
-			'unTextR3Desc' => 'Ne vous inquiétez pas, tout le monde en a ! Ces évaluations sont courantes et peuvent mener à des changements d\'état si suffisamment de personnes s\'accordent sur le fait qu\'une note \'utile\' n\'est pas assez utile.',
 			'refresh' => 'rafraîchir',
 			'userImpact' => 'Impact de l\'utilisateur',
 			'userRelays' => 'Relais de l\'utilisateur',
-			'rewards' => 'récompenses',
-			'noRewards' => 'Vous n\'avez pas de récompenses, interagissez ou écrivez des notes vérifiées pour en obtenir.',
 			'onDate' => ({required Object date}) => 'Le : ${date}',
-			'youHaveRated' => 'Vous avez évalué',
-			'theFollowingNote' => 'la note suivante :',
-			'youHaveLeftNote' => 'Vous avez laissé une note sur cette note payante :',
-			'paidNoteLoading' => 'Chargement de la note payante',
-			'yourNoteSealed' => 'Votre note suivante vient d\'être scellée :',
-			'ratedNoteSealed' => 'Vous avez évalué la note suivante, qui a été scellée :',
-			'claimTime' => ({required Object time}) => 'Réclamer dans ${time}',
 			'claim' => 'Réclamer',
-			'requestInProgress' => 'Demande en cours',
-			'granted' => 'Accordé',
 			'interested' => 'Intéressé',
 			'notInterested' => 'Pas intéressé',
 			'noResKeyword' => 'Aucun résultat pour ce mot-clé',
@@ -3184,64 +3066,14 @@ extension on TranslationsFr {
 			'pollClosesAt' => ({required Object date}) => 'Se ferme le : ${date}',
 			'pollClosedAt' => ({required Object date}) => 'Fermé le : ${date}',
 			'checkSmartWidget' => 'Vérifier le widget intelligent',
-			'emptyVerifiedNote' => 'Contenu de note vérifiée vide !',
 			'post' => 'Publier',
-			'seeAnything' => 'Voyez-vous quelque chose qui peut être amélioré ?',
-			'writeNote' => 'Écrivez une note',
-			_ => null,
-		};
-	}
-
-	dynamic _flatMapFunction$1(String path) {
-		return switch (path) {
 			'whatThinkThis' => 'Que pensez-vous de cela ?',
-			'sourceRecommended' => 'Source (recommandée)',
-			'findPaidNoteCorrect' => 'Vous considérez cette note payante correcte.',
-			'findPaidNoteMisleading' => 'Vous considérez cette note payante trompeuse.',
-			'selectOneReason' => 'Sélectionnez au moins une raison',
-			'rateHelpful' => 'Évaluer comme utile',
-			'rateNotHelpful' => 'Évaluer comme non utile',
-			'ratedHelpful' => 'Évalué comme utile',
-			'ratedNotHelpful' => 'Évalué comme non utile',
-			'youRatedHelpful' => 'vous l\'avez évalué comme utile',
-			'youRatedNotHelpful' => 'vous l\'avez évalué comme non utile',
-			'findThisHelpful' => 'Trouvez-vous cela utile ?',
-			'findThisNotHelpful' => 'Trouvez-vous cela non utile ?',
-			'setYourRating' => 'Définissez votre évaluation',
-			'whatThinkOfThat' => 'Que pensez-vous de cela ?',
-			'changeRatingNote' => 'Note : changer votre évaluation sera valide seulement pendant 5 minutes, après cela vous ne pourrez pas la révoquer ou la changer.',
 			'paidNote' => 'Note payante',
 			'undo' => 'Annuler',
-			'undoRating' => 'Annuler l\'évaluation',
-			'undoRatingDesc' => 'Vous êtes sur le point d\'annuler votre évaluation, souhaitez-vous continuer ?',
-			'seeAllAttempts' => 'Voir toutes les tentatives',
 			'addNote' => 'Ajouter une note',
-			'alreadyContributed' => 'Vous avez déjà contribué',
-			'notesFromCommunity' => 'Notes de la communauté',
-			'noCommunityNotes' => 'C\'est calme ici ! Pas encore de notes de la communauté.',
-			'notHelpful' => 'Pas utile',
-			'sealed' => 'Scellé',
-			'notSealed' => 'Non scellé',
-			'notSealedYet' => 'Pas encore scellé',
-			'needsMoreRating' => 'Besoin de plus d\'évaluations',
 			'source' => 'Source',
-			'thisNoteAwaitRating' => 'cette note attend l\'évaluation de la communauté.',
-			'yourNoteAwaitRating' => 'cette note attend l\'évaluation de la communauté.',
-			'topReasonsSelected' => 'Principales raisons sélectionnées par les évaluateurs :',
-			'noReasonsSpecified' => 'Aucune raison spécifiée !',
-			'postedOn' => ({required Object date}) => 'Posté le ${date}',
 			'explanation' => 'Explication',
-			'readAboutVerifyingNotes' => 'Lire sur la vérification des notes',
-			'readAboutVerifyingNotesDesc' => 'Nous avons écrit un article pour vous aider à comprendre notre objectif',
-			'readArticle' => 'Lire l\'article',
-			'whyVerifyingNotes' => 'Pourquoi vérifier les notes ?',
-			'contributeUnderstanding' => 'Contribuez à construire la compréhension',
-			'actGoodFaith' => 'Agissez de bonne foi',
-			'beHelpful' => 'Soyez utile, même pour ceux qui ne sont pas d\'accord',
-			'readMore' => 'Lire plus',
 			'newKey' => 'Nouveau',
-			'needsYourHelp' => 'Besoin de votre aide',
-			'communityWallet' => 'Portefeuille de la communauté',
 			'noPaidNotesCanBeFound' => 'Aucune note payante n\'a été trouvée.',
 			'updatesNews' => 'Nouvelles des mises à jour',
 			'updates' => 'Mises à jour',
@@ -3268,6 +3100,12 @@ extension on TranslationsFr {
 			'noUserCanBeFound' => 'Aucun utilisateur n\'a été trouvé.',
 			'balance' => 'Solde',
 			'noLnInNwc' => 'Impossible d\'obtenir votre adresse à partir du secret NWC, vérifiez votre fournisseur d\'adresse Lightning, copiez l\'adresse ou mettez à jour le profil en conséquence.',
+			_ => null,
+		};
+	}
+
+	dynamic _flatMapFunction$1(String path) {
+		return switch (path) {
 			'copyLn' => 'Copier l\'adresse Lightning',
 			'receive' => 'Recevoir',
 			'clickBelowToConnect' => 'Cliquez ci-dessous pour connecter',
@@ -3375,7 +3213,6 @@ extension on TranslationsFr {
 			'bio' => ({required Object content}) => 'Bio : ${content}',
 			'earnSats' => 'Gagner des sats',
 			'earnSatsDesc' => 'Aidez-nous à fournir plus de données décentralisées pour vérifier cette note payante.',
-			'verifyingNote' => 'Vérification de la note',
 			'pickYourImage' => 'Choisissez votre image',
 			'uploadPasteUrl' => 'Vous pouvez téléverser ou coller une URL pour l\'image préférée',
 			'back' => 'retour',
@@ -3478,7 +3315,6 @@ extension on TranslationsFr {
 			'fetchingNote' => 'Récupération de la note',
 			'noteNotFound' => 'Note non trouvée',
 			'eventNotFound' => 'Événement non trouvé',
-			'verifiedNoteNotFound' => 'Note vérifiée non trouvée',
 			'eventNotRecognized' => 'Événement non reconnu',
 			'fetchingEventUserRelays' => 'Récupération de l\'événement des relais de l\'utilisateur',
 			'fetchingProfile' => 'Récupération du profil',
@@ -3494,17 +3330,10 @@ extension on TranslationsFr {
 			'relaysListUpdated' => 'Liste des relais mise à jour',
 			'couldNotUpdateRelaysList' => 'Impossible de mettre à jour la liste des relais',
 			'errorUpdatingRelaysList' => 'Erreur lors de la mise à jour de la liste des relais',
-			'errorClaimingReward' => 'Erreur lors de la réclamation de la récompense',
 			'errorDecodingData' => 'Erreur lors du décodage des données',
 			'loggingIn' => 'Connexion...',
 			'loggingOut' => 'Déconnexion...',
 			'disconnecting' => 'Déconnexion...',
-			'ratingSubmittedCheckReward' => 'Votre évaluation a été envoyée, vérifiez la page des récompenses pour réclamer votre récompense pour l\'évaluation',
-			'errorSubmittingRating' => 'Erreur lors de l\'envoi de l\'évaluation',
-			'verifiedNoteAdded' => 'Votre note vérifiée a été ajoutée, vérifiez la page des récompenses pour réclamer votre récompense pour l\'écriture',
-			'errorAddingVerifiedNote' => 'Erreur lors de l\'ajout de la note vérifiée',
-			'ratingDeleted' => 'Votre évaluation a été supprimée',
-			'errorDeletingRating' => 'Erreur lors de la suppression de l\'évaluation',
 			'autoSavedArticleDeleted' => 'Article auto-enregistré supprimé',
 			'articlePublished' => 'Votre article a été publié !',
 			'errorAddingArticle' => 'Une erreur s\'est produite lors de l\'ajout de l\'article',
@@ -3621,13 +3450,10 @@ extension on TranslationsFr {
 			'userQuotedNoteYouIn' => ({required Object name}) => '${name} a cité une note où vous êtes mentionné',
 			'userQuotedPaidNoteYouIn' => ({required Object name}) => '${name} a cité une note payante où vous êtes mentionné',
 			'reactedWith' => ({required Object name, required Object reaction}) => '${name} a réagi avec ${reaction}',
-			'verifiedNoteSealed' => 'Votre note vérifiée a été scellée.',
-			'verifiedNoteRateSealed' => 'La note vérifiée que vous avez évaluée a été scellée.',
 			'userNewVideo' => ({required Object name}) => 'Vidéo de ${name}',
 			'titleData' => ({required Object description}) => 'Titre : ${description}',
 			'checkoutVideo' => 'regardez ma vidéo',
 			'yakihonneNotification' => 'Notification YakiHonne',
-			'unknownVerifiedNote' => 'Note vérifiée d\'Inconnu',
 			'userReply' => ({required Object name}) => 'Réponse de ${name}',
 			'userPaidNote' => ({required Object name}) => 'Nouvelle note payante de ${name}',
 			'contentData' => ({required Object description}) => 'Contenu : ${description}',
@@ -3706,12 +3532,6 @@ extension on TranslationsFr {
 			'contractAddress' => 'Adresse de contrat',
 			'blockHeight' => 'Hauteur de bloc',
 			'atContractCreation' => ({required Object number}) => '${number} (à la création du contrat)',
-			_ => null,
-		};
-	}
-
-	dynamic _flatMapFunction$2(String path) {
-		return switch (path) {
 			'zkProofs' => 'Preuves ZK',
 			'downloadZkProofs' => 'Télécharger les preuves',
 			'walletConnectionString' => 'Chaîne de connexion de portefeuille',
@@ -3798,6 +3618,12 @@ extension on TranslationsFr {
 			'sixMonths' => '6 mois',
 			'oneYear' => '1 an',
 			'defaultZapAmount' => 'Montant zap par défaut',
+			_ => null,
+		};
+	}
+
+	dynamic _flatMapFunction$2(String path) {
+		return switch (path) {
 			'oneTapZap' => 'Activer zap d\'un tap',
 			'verify' => 'Vérifier',
 			'reset' => 'réinitialiser',
@@ -3828,7 +3654,6 @@ extension on TranslationsFr {
 			'widgetSearchDesc' => 'rechercher des widgets intelligents publiés et ce que les gens ont créé',
 			'getInspired' => 'Inspirez-vous',
 			'getInspirtedDesc' => 'demandez à notre IA de vous aider à créer votre widget intelligent',
-			'trySearch' => 'Essayez différentes façons de rechercher',
 			'typeForCommands' => 'Tapez / pour les commandes',
 			'loadMore' => 'Charger plus',
 			'searchingFor' => ({required Object name}) => 'Recherche de : ${name}',
@@ -4224,12 +4049,6 @@ extension on TranslationsFr {
 			'invalidToken' => 'Jeton invalide',
 			'tokenRedeemed' => 'Jeton échangé avec succès',
 			'noMintsAvailable' => 'Aucun mint disponible',
-			_ => null,
-		};
-	}
-
-	dynamic _flatMapFunction$3(String path) {
-		return switch (path) {
 			'currencies' => 'Devises',
 			'nuts' => 'NUTs',
 			'errorUpdatingMint' => 'Erreur lors de la mise à jour de la liste des mints',
@@ -4317,6 +4136,12 @@ extension on TranslationsFr {
 			'updatePack' => 'Mettre à jour le pack',
 			'peopleCount' => ({required Object number}) => 'Personnes (${number})',
 			'peopleCountDesc' => 'Nombre de personnes dans ce pack',
+			_ => null,
+		};
+	}
+
+	dynamic _flatMapFunction$3(String path) {
+		return switch (path) {
 			'packDeleted' => 'Pack supprimé avec succès',
 			'errorDeletingEvent' => 'Une erreur s\'est produite lors de la suppression de l\'événement',
 			'packUpdated' => 'Pack mis à jour avec succès',
@@ -4742,12 +4567,6 @@ extension on TranslationsFr {
 			'pomRecoverTitle' => 'Récupérer la clé privée',
 			'pomRecoverDesc' => ({required Object threshold, required Object total}) => 'Connectez-vous aux serveurs des opérateurs pour récupérer votre clé privée. Il vous faut ${threshold} fragments sur ${total}.',
 			'pomRecoverShard' => 'Récupérer le fragment',
-			_ => null,
-		};
-	}
-
-	dynamic _flatMapFunction$4(String path) {
-		return switch (path) {
 			'pomShardCollected' => 'Fragment collecté',
 			'pomShardsProgress' => ({required Object collected, required Object threshold}) => '${collected}/${threshold} fragments collectés',
 			'pomRecoverSuccess' => 'Clé privée récupérée',
@@ -4835,6 +4654,12 @@ extension on TranslationsFr {
 			'points_request_limit' => 'Vous avez atteint la limite de création de codes de rachat pour le moment',
 			'points_redeem_codes' => 'Codes de rachat',
 			'points_request_code' => 'Demander un code',
+			_ => null,
+		};
+	}
+
+	dynamic _flatMapFunction$4(String path) {
+		return switch (path) {
 			'points_no_codes' => 'Aucun code pour le moment',
 			'points_code_redeemed' => 'Utilisé',
 			'points_code_pending' => 'En attente',
@@ -5260,12 +5085,6 @@ extension on TranslationsFr {
 			'rsBrowse' => 'Parcourir les relais en ligne',
 			'rsBrowseSearch' => 'Parcourir les relais de recherche',
 			'rsWaiting' => 'En attente d\'enregistrement',
-			_ => null,
-		};
-	}
-
-	dynamic _flatMapFunction$5(String path) {
-		return switch (path) {
 			'rsNotConnected' => 'Non connecté',
 			'rsChecking' => 'Vérification',
 			'rsReadAndWrite' => 'Lecture et écriture',

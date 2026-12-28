@@ -21,7 +21,6 @@ import '../models/app_view_config.dart';
 import '../models/bookmark_list_model.dart';
 import '../models/chat_message.dart';
 import '../models/filter_status.dart';
-import '../models/flash_news_model.dart';
 import '../models/media_manager_data.dart';
 import '../models/mute_model.dart';
 import '../models/smart_widgets_components.dart';
@@ -76,7 +75,6 @@ class NostrDataRepository {
   List<String> userTopics = [];
   List<ChatMessage> gptMessages = [];
   List<CashuEncodedToken> cashuEncodedTokens = [];
-  List<PendingFlashNews> pendingFlashNews = [];
 
   // Sets
   Set<String> unsentEvents = {};
@@ -104,12 +102,6 @@ class NostrDataRepository {
 
   // Wallet and pricing configuration
   String paidNoteWallet = 'paid_notes@getalby.com';
-  num initNotePrice = 21;
-  num initRatingPrice = 10;
-  num sealedNotePrice = 100;
-  num sealedRatingPrice = 90;
-  num flashNewsPrice = 800;
-  num importantTagPrice = 210;
 
   // Stream controllers
   final currentSignerController = StreamController<EventSigner?>.broadcast();
@@ -410,7 +402,6 @@ class NostrDataRepository {
   // =============================================================================
 
   Future<void> routingInitData() async {
-    getPricing();
     getTopics();
     loadDmsDrafts();
 
@@ -1008,31 +999,6 @@ class NostrDataRepository {
   }
 
   // =============================================================================
-  // PRICING
-  // =============================================================================
-
-  Future<void> getPricing() async {
-    try {
-      final result = await HttpFunctionsRepository.getRewardsPrices();
-
-      for (final item in result) {
-        if (item['kind'] == EventKind.REACTION) {
-          initRatingPrice = item['amount'];
-        } else if (item['kind'] == EventKind.TEXT_NOTE) {
-          initNotePrice = item['uncensored_notes']['amount'];
-          flashNewsPrice = item['flash_news']['amount'];
-          importantTagPrice = item['flash_news_important_flag']['amount'];
-        } else {
-          sealedRatingPrice = item['is_rater']['amount'];
-          sealedNotePrice = item['is_author']['amount'];
-        }
-      }
-    } catch (e) {
-      lg.i(e);
-    }
-  }
-
-  // =============================================================================
   // CRASHLYTICS
   // =============================================================================
 
@@ -1240,7 +1206,6 @@ class NostrDataRepository {
     subscriptionCubit.reset();
     creatorSubscriptionsCubit.clear();
     isUsingExternalSigner = false;
-    pendingFlashNews.clear();
     userTopics.clear();
     gptMessages.clear();
     cashuEncodedTokens.clear();

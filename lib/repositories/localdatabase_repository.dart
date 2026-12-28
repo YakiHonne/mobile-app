@@ -1265,16 +1265,6 @@ class LocalDatabaseRepository {
   }
 
   /// Flash News Management
-  List<String> getPendingFlashNews() {
-    return _getPrefsData<List<String>>(_pendingFlashNews,
-            defaultValue: <String>[]) ??
-        <String>[];
-  }
-
-  Future<void> setPendingFlashNews(List<String> pendingFlashNews) async {
-    await _setPrefsData(_pendingFlashNews, pendingFlashNews);
-  }
-
   Future<void> clearPendingFlashNews() async {
     await prefs.remove(_pendingFlashNews);
   }

@@ -132,7 +132,6 @@ const kGlassNoirCard = Color(0xff0D0D0D);
 const kGlassNoirOutline = Color(0x26FFFFFF);
 
 const kElPerPage = 20;
-const kElPerPage2 = 10;
 
 const suggestionLeadingSeparatorCount = 10;
 const suggestionDiscoverSeparatorCount = 15;
@@ -419,10 +418,6 @@ const nostrHighlights =
     '9a500dccc084a138330a1d1b2be0d5e86394624325d25084d3eca164e7ea698a';
 
 const timerTicks = 10;
-const FN_MAX_LENGTH = 1000;
-const INIT_RATING_REWARD = 21;
-const INIT_UN_REWARD = 21;
-const FINAL_SEALED_REWARD = 100;
 
 const lorem =
     'Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum.';
@@ -474,26 +469,6 @@ const supportedPaths = [
   'smart-widget',
   'discover',
   'note',
-];
-
-const helpfulRatingPoints = [
-  'Cites high-quality sources',
-  'Easy to understand',
-  "Directly addresses the post's claim",
-  'Provides important context',
-  'Other',
-];
-
-const notHelpfulRatingPoints = [
-  'Sources not included or unreliable',
-  'Sources do not support note',
-  'Incorrect information',
-  'Opinion or speculation',
-  'Typos or unclear language',
-  'Misses key points or irrelevant',
-  'Argumentative or biased language',
-  'Harassment or abuse',
-  'Other',
 ];
 
 const bookmarksTypes = [

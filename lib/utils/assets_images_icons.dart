@@ -151,11 +151,7 @@ class FeatureIcons {
   static const IconData flame = LucideIcons.flame;
   static const IconData globe = LucideIcons.globe;
   static const IconData reward = LucideIcons.award;
-  static const IconData like = LucideIcons.thumbsUp;
-  static const IconData tag = LucideIcons.tag;
-  static const IconData dislike = LucideIcons.thumbsDown;
   static const IconData filter = LucideIcons.listFilter;
-  static const IconData uncensoredNote = LucideIcons.shieldAlert;
   static const IconData reply = LucideIcons.reply;
   static const IconData unStats = LucideIcons.chartColumn;
   static const IconData addUncensoredNote = LucideIcons.shieldPlus;
@@ -205,7 +201,6 @@ class FeatureIcons {
   static const IconData curationsFilled = LucideIcons.library;
   static const IconData articleFilled = LucideIcons.fileText;
   static const IconData buzzFeedFilled = LucideIcons.rss;
-  static const IconData uncensoredNoteFilled = LucideIcons.shieldAlert;
   static const IconData noteFilled = LucideIcons.stickyNote;
   static const IconData settingsFilled = LucideIcons.settings;
   static const IconData mediaFilled = LucideIcons.image;
@@ -254,7 +249,6 @@ class FeatureIcons {
   static const IconData nReposts = LucideIcons.repeat;
   static const IconData nSmartWidgetsBulk = LucideIcons.layoutGrid;
   static const IconData nSmartWidgets = LucideIcons.layoutGrid;
-  static const IconData nUncensoredNotes = LucideIcons.shieldAlert;
   static const IconData nVideos = LucideIcons.video;
   static const IconData nZaps = LucideIcons.zap;
   static const IconData dashboard2 = LucideIcons.lineChart;

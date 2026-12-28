@@ -211,7 +211,6 @@ class TranslationsTh extends Translations {
 	@override String get noDescription => 'ไม่มีคำอธิบาย';
 	@override String editedOn({required Object date}) => 'แก้ไขเมื่อ: ${date}';
 	@override String publishedOn({required Object date}) => 'เผยแพร่เมื่อ: ${date}';
-	@override String get publishedOnText => 'เผยแพร่เมื่อ';
 	@override String lastUpdatedOn({required Object date}) => 'อัปเดตล่าสุดเมื่อ: ${date}';
 	@override String joinedOn({required Object date}) => 'เข้าร่วมเมื่อ: ${date}';
 	@override String get list => 'รายการ';
@@ -226,7 +225,6 @@ class TranslationsTh extends Translations {
 	@override String get postCuration => 'โพสต์การคัดสรร';
 	@override String get postVideo => 'โพสต์วิดีโอ';
 	@override String get postSmartWidget => 'โพสต์วิดเจ็ตอัจฉริยะ';
-	@override String get ongoing => 'กำลังดำเนินการ';
 	@override String componentsSMCount({required Object number}) => '${number} องค์ประกอบในวิดเจ็ตนี้';
 	@override String get share => 'แชร์';
 	@override String get copyNoteId => 'คัดลอก ID โน้ต';
@@ -346,7 +344,6 @@ class TranslationsTh extends Translations {
 	@override String get createWallet => 'สร้างกระเป๋า';
 	@override String get youreAllSet => 'คุณพร้อมแล้ว';
 	@override String get dashboard => 'แดชบอร์ด';
-	@override String get verifyNotes => 'ตรวจสอบโน้ต';
 	@override String get settings => 'การตั้งค่า';
 	@override String get manageAccounts => 'จัดการบัญชี';
 	@override String get login => 'เข้าสู่ระบบ';
@@ -441,38 +438,11 @@ class TranslationsTh extends Translations {
 	@override String profileRelays({required Object number}) => 'รีเลย์แนะนำโปรไฟล์ — ${number}';
 	@override String get noUserRelays => 'ไม่พบรีเลย์ของผู้ใช้นี้';
 	@override String userNoSmartWidgets({required Object name}) => '${name} ไม่มีวิดเจ็ตอัจฉริยะ';
-	@override String get un1 => 'คะแนน \'ไม่เป็นประโยชน์\' บนโน้ตที่จบด้วยสถานะ \'เป็นประโยชน์\'';
-	@override String get un1Desc => 'คะแนนเหล่านี้ถูกนับสองเท่าเพราะมักบ่งชี้ถึงการสนับสนุนโน้ตที่คนอื่นเห็นว่ามีประโยชน์';
-	@override String get un2 => 'โน้ตที่มีคะแนนกำลังดำเนินการ';
-	@override String get un2Desc => 'คะแนนบนโน้ตที่ปัจจุบันไม่มีสถานะ \'เป็นประโยชน์\' หรือ \'ไม่เป็นประโยชน์\'';
-	@override String get unTextW1 => 'โน้ตที่ได้รับสถานะ \'เป็นประโยชน์\'';
-	@override String get unTextW1Desc => 'โน้ตเหล่านี้ตอนนี้แสดงให้ทุกคนที่เห็นโพสต์ โดยเพิ่มบริบทและช่วยให้คนทราบข้อมูล';
-	@override String get unTextR1 => 'คะแนนที่ช่วยให้โน้ตได้รับสถานะ \'เป็นประโยชน์\'';
-	@override String get unTextR1Desc => 'คะแนนเหล่านี้ระบุโน้ตที่มีประโยชน์ซึ่งแสดงให้ทุกคน โดยเพิ่มบริบทและช่วยให้คนทราบข้อมูล';
-	@override String get unTextW2 => 'โน้ตที่ถึงสถานะ \'ไม่เป็นประโยชน์\'';
-	@override String get unTextW2Desc => 'โน้ตเหล่านี้ถูกคะแนน \'ไม่เป็นประโยชน์\' โดยผู้มีส่วนร่วมพอสมควร รวมถึงคนที่บางครั้งไม่เห็นด้วยในคะแนนที่ผ่านมา';
-	@override String get unTextR2 => 'คะแนนที่ช่วยให้โน้ตได้รับสถานะ \'ไม่เป็นประโยชน์\'';
-	@override String get unTextR2Desc => 'คะแนนเหล่านี้ปรับปรุงโน้ตที่ได้รับการตรวจสอบโดยให้ข้อเสนอแนะแก่ผู้เขียนและอนุญาตให้ผู้มีส่วนร่วมมุ่งเน้นที่โน้ตที่มีแนวโน้มมากที่สุด';
-	@override String get unTextW3 => 'โน้ตที่ต้องการคะแนนมากขึ้น';
-	@override String get unTextW3Desc => 'โน้ตที่ยังไม่มีสถานะ \'เป็นประโยชน์\' หรือ \'ไม่เป็นประโยชน์\'';
-	@override String get unTextR3 => 'คะแนน \'ไม่เป็นประโยชน์\' บนโน้ตที่จบด้วยสถานะ \'เป็นประโยชน์\'';
-	@override String get unTextR3Desc => 'ไม่ต้องกังวล ทุกคนมีบ้าง! คะแนนเหล่านี้เป็นเรื่องปกติและอาจนำไปสู่การเปลี่ยนสถานะหากคนพอสมควรเห็นด้วยว่าโน้ต \'เป็นประโยชน์\' ไม่มีประโยชน์พอ';
 	@override String get refresh => 'รีเฟรช';
 	@override String get userImpact => 'ผลกระทบผู้ใช้';
 	@override String get userRelays => 'รีเลย์ผู้ใช้';
-	@override String get rewards => 'รางวัล';
-	@override String get noRewards => 'คุณไม่มีรางวัล มีปฏิสัมพันธ์หรือเขียนโน้ตที่ได้รับการตรวจสอบเพื่อรับ';
 	@override String onDate({required Object date}) => 'วันที่: ${date}';
-	@override String get youHaveRated => 'คุณให้คะแนน';
-	@override String get theFollowingNote => 'โน้ตต่อไปนี้:';
-	@override String get youHaveLeftNote => 'คุณฝากโน้ตในโน้ตที่ชำระเงินนี้:';
-	@override String get paidNoteLoading => 'กำลังโหลดโน้ตที่ชำระเงิน';
-	@override String get yourNoteSealed => 'โน้ตต่อไปของคุณเพิ่งถูกปิดผนึก:';
-	@override String get ratedNoteSealed => 'คุณให้คะแนนโน้ตต่อไปนี้ที่ถูกปิดผนึก:';
-	@override String claimTime({required Object time}) => 'อ้างสิทธิ์ใน ${time}';
 	@override String get claim => 'อ้างสิทธิ์';
-	@override String get requestInProgress => 'คำขออยู่ในระหว่างดำเนินการ';
-	@override String get granted => 'ได้รับ';
 	@override String get interested => 'สนใจ';
 	@override String get notInterested => 'ไม่สนใจ';
 	@override String get noResKeyword => 'ไม่มีผลลัพธ์สำหรับคำหลักนี้';
@@ -547,58 +517,14 @@ class TranslationsTh extends Translations {
 	@override String pollClosesAt({required Object date}) => 'ปิด: ${date}';
 	@override String pollClosedAt({required Object date}) => 'ปิด: ${date}';
 	@override String get checkSmartWidget => 'ตรวจวิดเจ็ตอัจฉริยะ';
-	@override String get emptyVerifiedNote => 'เนื้อหาโน้ตที่ตรวจสอบแล้วว่างเปล่า!';
 	@override String get post => 'โพสต์';
-	@override String get seeAnything => 'เห็นอะไรที่สามารถปรับปรุงได้ไหม?';
-	@override String get writeNote => 'เขียนโน้ต';
 	@override String get whatThinkThis => 'คุณคิดอย่างไรเกี่ยวกับเรื่องนี้?';
-	@override String get sourceRecommended => 'แหล่งที่มา (แนะนำ)';
-	@override String get findPaidNoteCorrect => 'คุณคิดว่าโน้ตที่ชำระเงินนี้ถูกต้อง';
-	@override String get findPaidNoteMisleading => 'คุณคิดว่าโน้ตที่ชำระเงินนี้ทำให้เข้าใจผิด';
-	@override String get selectOneReason => 'เลือกอย่างน้อยหนึ่งเหตุผล';
-	@override String get rateHelpful => 'ให้คะแนนเป็นประโยชน์';
-	@override String get rateNotHelpful => 'ให้คะแนนไม่เป็นประโยชน์';
-	@override String get ratedHelpful => 'ให้คะแนนเป็นประโยชน์';
-	@override String get ratedNotHelpful => 'ให้คะแนนไม่เป็นประโยชน์';
-	@override String get youRatedHelpful => 'คุณให้คะแนนว่ามีประโยชน์';
-	@override String get youRatedNotHelpful => 'คุณให้คะแนนว่าไม่เป็นประโยชน์';
-	@override String get findThisHelpful => 'คุณคิดว่านี่มีประโยชน์ไหม?';
-	@override String get findThisNotHelpful => 'คุณคิดว่านี่ไม่เป็นประโยชน์ไหม?';
-	@override String get setYourRating => 'ตั้งค่าคะแนนของคุณ';
-	@override String get whatThinkOfThat => 'คุณคิดอย่างไรเกี่ยวกับเรื่องนั้น?';
-	@override String get changeRatingNote => 'หมายเหตุ: การเปลี่ยนคะแนนของคุณจะมีผลเพียง 5 นาที หลังจากนั้นคุณจะไม่สามารถยกเลิกหรือเปลี่ยนแปลงได้';
 	@override String get paidNote => 'โน้ตที่ชำระเงิน';
 	@override String get undo => 'ยกเลิก';
-	@override String get undoRating => 'ยกเลิกคะแนน';
-	@override String get undoRatingDesc => 'คุณกำลังจะยกเลิกคะแนนของคุณ คุณต้องการดำเนินการต่อหรือไม่?';
-	@override String get seeAllAttempts => 'ดูการพยายามทั้งหมด';
 	@override String get addNote => 'เพิ่มโน้ต';
-	@override String get alreadyContributed => 'คุณมีส่วนร่วมแล้ว';
-	@override String get notesFromCommunity => 'โน้ตจากชุมชน';
-	@override String get noCommunityNotes => 'ที่นี่เงียบ! ยังไม่มีโน้ตจากชุมชน';
-	@override String get notHelpful => 'ไม่เป็นประโยชน์';
-	@override String get sealed => 'ปิดผนึก';
-	@override String get notSealed => 'ไม่ปิดผนึก';
-	@override String get notSealedYet => 'ยังไม่ปิดผนึก';
-	@override String get needsMoreRating => 'ต้องการคะแนนเพิ่มเติม';
 	@override String get source => 'แหล่งที่มา';
-	@override String get thisNoteAwaitRating => 'โน้ตนี้รอคะแนนชุมชน';
-	@override String get yourNoteAwaitRating => 'โน้ตนี้รอคะแนนชุมชน';
-	@override String get topReasonsSelected => 'เหตุผลหลักที่เลือกโดยผู้ให้คะแนน:';
-	@override String get noReasonsSpecified => 'ไม่มีเหตุผลที่ระบุ!';
-	@override String postedOn({required Object date}) => 'โพสต์เมื่อ ${date}';
 	@override String get explanation => 'คำอธิบาย';
-	@override String get readAboutVerifyingNotes => 'อ่านเกี่ยวกับการตรวจสอบโน้ต';
-	@override String get readAboutVerifyingNotesDesc => 'เราเขียนบทความเพื่อช่วยคุณเข้าใจเป้าหมายของเรา';
-	@override String get readArticle => 'อ่านบทความ';
-	@override String get whyVerifyingNotes => 'ทำไมตรวจสอบโน้ต?';
-	@override String get contributeUnderstanding => 'มีส่วนร่วมในการสร้างความเข้าใจ';
-	@override String get actGoodFaith => 'กระทำด้วยความสุจริต';
-	@override String get beHelpful => 'เป็นประโยชน์ แม้กับคนที่ไม่เห็นด้วย';
-	@override String get readMore => 'อ่านเพิ่มเติม';
 	@override String get newKey => 'ใหม่';
-	@override String get needsYourHelp => 'ต้องการความช่วยเหลือของคุณ';
-	@override String get communityWallet => 'กระเป๋าเงินชุมชน';
 	@override String get noPaidNotesCanBeFound => 'ไม่พบโน้ตที่ชำระเงิน';
 	@override String get updatesNews => 'ข่าวอัปเดต';
 	@override String get updates => 'อัปเดต';
@@ -732,7 +658,6 @@ class TranslationsTh extends Translations {
 	@override String bio({required Object content}) => 'ไบโอ: ${content}';
 	@override String get earnSats => 'รับ sats';
 	@override String get earnSatsDesc => 'ช่วยเราจัดหาข้อมูลกระจายศูนย์มากขึ้นเพื่อตรวจสอบโน้ตที่ชำระเงินนี้';
-	@override String get verifyingNote => 'กำลังตรวจสอบโน้ต';
 	@override String get pickYourImage => 'เลือกภาพของคุณ';
 	@override String get uploadPasteUrl => 'คุณสามารถอัปโหลดหรือวาง URL สำหรับภาพที่ต้องการ';
 	@override String get back => 'กลับ';
@@ -835,7 +760,6 @@ class TranslationsTh extends Translations {
 	@override String get fetchingNote => 'กำลังดึงโน้ต';
 	@override String get noteNotFound => 'ไม่พบโน้ต';
 	@override String get eventNotFound => 'ไม่พบเหตุการณ์';
-	@override String get verifiedNoteNotFound => 'ไม่พบโน้ตที่ตรวจสอบแล้ว';
 	@override String get eventNotRecognized => 'เหตุการณ์ไม่ได้รับการยอมรับ';
 	@override String get fetchingEventUserRelays => 'กำลังดึงเหตุการณ์จากรีเลย์ผู้ใช้';
 	@override String get fetchingProfile => 'กำลังดึงโปรไฟล์';
@@ -851,17 +775,10 @@ class TranslationsTh extends Translations {
 	@override String get relaysListUpdated => 'อัปเดตรายการรีเลย์';
 	@override String get couldNotUpdateRelaysList => 'ไม่สามารถอัปเดตรายการรีเลย์';
 	@override String get errorUpdatingRelaysList => 'เกิดข้อผิดพลาดขณะอัปเดตรายการรีเลย์';
-	@override String get errorClaimingReward => 'เกิดข้อผิดพลาดขณะอ้างสิทธิ์รางวัล';
 	@override String get errorDecodingData => 'เกิดข้อผิดพลาดขณะถอดรหัสข้อมูล';
 	@override String get loggingIn => 'กำลังเข้าสู่ระบบ...';
 	@override String get loggingOut => 'กำลังออกจากระบบ...';
 	@override String get disconnecting => 'กำลังตัดการเชื่อมต่อ...';
-	@override String get ratingSubmittedCheckReward => 'คะแนนของคุณถูกส่งแล้ว ตรวจสอบหน้ารางวัลเพื่ออ้างสิทธิ์รางวัลสำหรับการให้คะแนน';
-	@override String get errorSubmittingRating => 'เกิดข้อผิดพลาดขณะส่งคะแนน';
-	@override String get verifiedNoteAdded => 'โน้ตที่ตรวจสอบแล้วของคุณถูกเพิ่ม ตรวจสอบหน้ารางวัลเพื่ออ้างสิทธิ์รางวัลสำหรับการเขียน';
-	@override String get errorAddingVerifiedNote => 'เกิดข้อผิดพลาดขณะเพิ่มโน้ตที่ตรวจสอบแล้ว';
-	@override String get ratingDeleted => 'คะแนนของคุณถูกลบ';
-	@override String get errorDeletingRating => 'เกิดข้อผิดพลาดขณะลบคะแนน';
 	@override String get autoSavedArticleDeleted => 'บทความที่บันทึกอัตโนมัติถูกลบ';
 	@override String get articlePublished => 'บทความของคุณถูกเผยแพร่!';
 	@override String get errorAddingArticle => 'เกิดข้อผิดพลาดขณะเพิ่มบทความ';
@@ -978,13 +895,10 @@ class TranslationsTh extends Translations {
 	@override String userQuotedNoteYouIn({required Object name}) => '${name} อ้างโน้ตที่คุณถูกกล่าวถึง';
 	@override String userQuotedPaidNoteYouIn({required Object name}) => '${name} อ้างโน้ตที่ชำระเงินที่คุณถูกกล่าวถึง';
 	@override String reactedWith({required Object name, required Object reaction}) => '${name} 反应ด้วย ${reaction}';
-	@override String get verifiedNoteSealed => 'โน้ตที่ตรวจสอบแล้วของคุณถูกปิดผนึก';
-	@override String get verifiedNoteRateSealed => 'โน้ตที่ตรวจสอบแล้วที่คุณให้คะแนนถูกปิดผนึก';
 	@override String userNewVideo({required Object name}) => 'วิดีโอ ${name}';
 	@override String titleData({required Object description}) => 'ชื่อเรื่อง: ${description}';
 	@override String get checkoutVideo => 'ดูวิดีโอของฉัน';
 	@override String get yakihonneNotification => 'การแจ้งเตือน YakiHonne';
-	@override String get unknownVerifiedNote => 'โน้ตที่ตรวจสอบแล้วจากไม่ทราบ';
 	@override String userReply({required Object name}) => 'ตอบกลับจาก ${name}';
 	@override String userPaidNote({required Object name}) => 'โน้ตที่ชำระเงินใหม่จาก ${name}';
 	@override String contentData({required Object description}) => 'เนื้อหา: ${description}';
@@ -1179,7 +1093,6 @@ class TranslationsTh extends Translations {
 	@override String get widgetSearchDesc => 'ค้นหาวิดเจ็ตอัจฉริยะที่เผยแพร่และสิ่งที่คนสร้าง';
 	@override String get getInspired => 'รับแรงบันดาลใจ';
 	@override String get getInspirtedDesc => 'ขอให้ IA ของเราช่วยคุณสร้างวิดเจ็ตอัจฉริยะของคุณ';
-	@override String get trySearch => 'ลองวิธีค้นหาต่างๆ';
 	@override String get typeForCommands => 'พิมพ์ / สำหรับคำสั่ง';
 	@override String get loadMore => 'โหลดเพิ่มเติม';
 	@override String searchingFor({required Object name}) => 'กำลังค้นหา: ${name}';
@@ -2670,8 +2583,7 @@ extension on TranslationsTh {
 			?? _flatMapFunction$1(path)
 			?? _flatMapFunction$2(path)
 			?? _flatMapFunction$3(path)
-			?? _flatMapFunction$4(path)
-			?? _flatMapFunction$5(path);
+			?? _flatMapFunction$4(path);
 	}
 
 	dynamic _flatMapFunction$0(String path) {
@@ -2848,7 +2760,6 @@ extension on TranslationsTh {
 			'noDescription' => 'ไม่มีคำอธิบาย',
 			'editedOn' => ({required Object date}) => 'แก้ไขเมื่อ: ${date}',
 			'publishedOn' => ({required Object date}) => 'เผยแพร่เมื่อ: ${date}',
-			'publishedOnText' => 'เผยแพร่เมื่อ',
 			'lastUpdatedOn' => ({required Object date}) => 'อัปเดตล่าสุดเมื่อ: ${date}',
 			'joinedOn' => ({required Object date}) => 'เข้าร่วมเมื่อ: ${date}',
 			'list' => 'รายการ',
@@ -2863,7 +2774,6 @@ extension on TranslationsTh {
 			'postCuration' => 'โพสต์การคัดสรร',
 			'postVideo' => 'โพสต์วิดีโอ',
 			'postSmartWidget' => 'โพสต์วิดเจ็ตอัจฉริยะ',
-			'ongoing' => 'กำลังดำเนินการ',
 			'componentsSMCount' => ({required Object number}) => '${number} องค์ประกอบในวิดเจ็ตนี้',
 			'share' => 'แชร์',
 			'copyNoteId' => 'คัดลอก ID โน้ต',
@@ -2983,7 +2893,6 @@ extension on TranslationsTh {
 			'createWallet' => 'สร้างกระเป๋า',
 			'youreAllSet' => 'คุณพร้อมแล้ว',
 			'dashboard' => 'แดชบอร์ด',
-			'verifyNotes' => 'ตรวจสอบโน้ต',
 			'settings' => 'การตั้งค่า',
 			'manageAccounts' => 'จัดการบัญชี',
 			'login' => 'เข้าสู่ระบบ',
@@ -3078,38 +2987,11 @@ extension on TranslationsTh {
 			'profileRelays' => ({required Object number}) => 'รีเลย์แนะนำโปรไฟล์ — ${number}',
 			'noUserRelays' => 'ไม่พบรีเลย์ของผู้ใช้นี้',
 			'userNoSmartWidgets' => ({required Object name}) => '${name} ไม่มีวิดเจ็ตอัจฉริยะ',
-			'un1' => 'คะแนน \'ไม่เป็นประโยชน์\' บนโน้ตที่จบด้วยสถานะ \'เป็นประโยชน์\'',
-			'un1Desc' => 'คะแนนเหล่านี้ถูกนับสองเท่าเพราะมักบ่งชี้ถึงการสนับสนุนโน้ตที่คนอื่นเห็นว่ามีประโยชน์',
-			'un2' => 'โน้ตที่มีคะแนนกำลังดำเนินการ',
-			'un2Desc' => 'คะแนนบนโน้ตที่ปัจจุบันไม่มีสถานะ \'เป็นประโยชน์\' หรือ \'ไม่เป็นประโยชน์\'',
-			'unTextW1' => 'โน้ตที่ได้รับสถานะ \'เป็นประโยชน์\'',
-			'unTextW1Desc' => 'โน้ตเหล่านี้ตอนนี้แสดงให้ทุกคนที่เห็นโพสต์ โดยเพิ่มบริบทและช่วยให้คนทราบข้อมูล',
-			'unTextR1' => 'คะแนนที่ช่วยให้โน้ตได้รับสถานะ \'เป็นประโยชน์\'',
-			'unTextR1Desc' => 'คะแนนเหล่านี้ระบุโน้ตที่มีประโยชน์ซึ่งแสดงให้ทุกคน โดยเพิ่มบริบทและช่วยให้คนทราบข้อมูล',
-			'unTextW2' => 'โน้ตที่ถึงสถานะ \'ไม่เป็นประโยชน์\'',
-			'unTextW2Desc' => 'โน้ตเหล่านี้ถูกคะแนน \'ไม่เป็นประโยชน์\' โดยผู้มีส่วนร่วมพอสมควร รวมถึงคนที่บางครั้งไม่เห็นด้วยในคะแนนที่ผ่านมา',
-			'unTextR2' => 'คะแนนที่ช่วยให้โน้ตได้รับสถานะ \'ไม่เป็นประโยชน์\'',
-			'unTextR2Desc' => 'คะแนนเหล่านี้ปรับปรุงโน้ตที่ได้รับการตรวจสอบโดยให้ข้อเสนอแนะแก่ผู้เขียนและอนุญาตให้ผู้มีส่วนร่วมมุ่งเน้นที่โน้ตที่มีแนวโน้มมากที่สุด',
-			'unTextW3' => 'โน้ตที่ต้องการคะแนนมากขึ้น',
-			'unTextW3Desc' => 'โน้ตที่ยังไม่มีสถานะ \'เป็นประโยชน์\' หรือ \'ไม่เป็นประโยชน์\'',
-			'unTextR3' => 'คะแนน \'ไม่เป็นประโยชน์\' บนโน้ตที่จบด้วยสถานะ \'เป็นประโยชน์\'',
-			'unTextR3Desc' => 'ไม่ต้องกังวล ทุกคนมีบ้าง! คะแนนเหล่านี้เป็นเรื่องปกติและอาจนำไปสู่การเปลี่ยนสถานะหากคนพอสมควรเห็นด้วยว่าโน้ต \'เป็นประโยชน์\' ไม่มีประโยชน์พอ',
 			'refresh' => 'รีเฟรช',
 			'userImpact' => 'ผลกระทบผู้ใช้',
 			'userRelays' => 'รีเลย์ผู้ใช้',
-			'rewards' => 'รางวัล',
-			'noRewards' => 'คุณไม่มีรางวัล มีปฏิสัมพันธ์หรือเขียนโน้ตที่ได้รับการตรวจสอบเพื่อรับ',
 			'onDate' => ({required Object date}) => 'วันที่: ${date}',
-			'youHaveRated' => 'คุณให้คะแนน',
-			'theFollowingNote' => 'โน้ตต่อไปนี้:',
-			'youHaveLeftNote' => 'คุณฝากโน้ตในโน้ตที่ชำระเงินนี้:',
-			'paidNoteLoading' => 'กำลังโหลดโน้ตที่ชำระเงิน',
-			'yourNoteSealed' => 'โน้ตต่อไปของคุณเพิ่งถูกปิดผนึก:',
-			'ratedNoteSealed' => 'คุณให้คะแนนโน้ตต่อไปนี้ที่ถูกปิดผนึก:',
-			'claimTime' => ({required Object time}) => 'อ้างสิทธิ์ใน ${time}',
 			'claim' => 'อ้างสิทธิ์',
-			'requestInProgress' => 'คำขออยู่ในระหว่างดำเนินการ',
-			'granted' => 'ได้รับ',
 			'interested' => 'สนใจ',
 			'notInterested' => 'ไม่สนใจ',
 			'noResKeyword' => 'ไม่มีผลลัพธ์สำหรับคำหลักนี้',
@@ -3184,64 +3066,14 @@ extension on TranslationsTh {
 			'pollClosesAt' => ({required Object date}) => 'ปิด: ${date}',
 			'pollClosedAt' => ({required Object date}) => 'ปิด: ${date}',
 			'checkSmartWidget' => 'ตรวจวิดเจ็ตอัจฉริยะ',
-			'emptyVerifiedNote' => 'เนื้อหาโน้ตที่ตรวจสอบแล้วว่างเปล่า!',
 			'post' => 'โพสต์',
-			'seeAnything' => 'เห็นอะไรที่สามารถปรับปรุงได้ไหม?',
-			'writeNote' => 'เขียนโน้ต',
-			_ => null,
-		};
-	}
-
-	dynamic _flatMapFunction$1(String path) {
-		return switch (path) {
 			'whatThinkThis' => 'คุณคิดอย่างไรเกี่ยวกับเรื่องนี้?',
-			'sourceRecommended' => 'แหล่งที่มา (แนะนำ)',
-			'findPaidNoteCorrect' => 'คุณคิดว่าโน้ตที่ชำระเงินนี้ถูกต้อง',
-			'findPaidNoteMisleading' => 'คุณคิดว่าโน้ตที่ชำระเงินนี้ทำให้เข้าใจผิด',
-			'selectOneReason' => 'เลือกอย่างน้อยหนึ่งเหตุผล',
-			'rateHelpful' => 'ให้คะแนนเป็นประโยชน์',
-			'rateNotHelpful' => 'ให้คะแนนไม่เป็นประโยชน์',
-			'ratedHelpful' => 'ให้คะแนนเป็นประโยชน์',
-			'ratedNotHelpful' => 'ให้คะแนนไม่เป็นประโยชน์',
-			'youRatedHelpful' => 'คุณให้คะแนนว่ามีประโยชน์',
-			'youRatedNotHelpful' => 'คุณให้คะแนนว่าไม่เป็นประโยชน์',
-			'findThisHelpful' => 'คุณคิดว่านี่มีประโยชน์ไหม?',
-			'findThisNotHelpful' => 'คุณคิดว่านี่ไม่เป็นประโยชน์ไหม?',
-			'setYourRating' => 'ตั้งค่าคะแนนของคุณ',
-			'whatThinkOfThat' => 'คุณคิดอย่างไรเกี่ยวกับเรื่องนั้น?',
-			'changeRatingNote' => 'หมายเหตุ: การเปลี่ยนคะแนนของคุณจะมีผลเพียง 5 นาที หลังจากนั้นคุณจะไม่สามารถยกเลิกหรือเปลี่ยนแปลงได้',
 			'paidNote' => 'โน้ตที่ชำระเงิน',
 			'undo' => 'ยกเลิก',
-			'undoRating' => 'ยกเลิกคะแนน',
-			'undoRatingDesc' => 'คุณกำลังจะยกเลิกคะแนนของคุณ คุณต้องการดำเนินการต่อหรือไม่?',
-			'seeAllAttempts' => 'ดูการพยายามทั้งหมด',
 			'addNote' => 'เพิ่มโน้ต',
-			'alreadyContributed' => 'คุณมีส่วนร่วมแล้ว',
-			'notesFromCommunity' => 'โน้ตจากชุมชน',
-			'noCommunityNotes' => 'ที่นี่เงียบ! ยังไม่มีโน้ตจากชุมชน',
-			'notHelpful' => 'ไม่เป็นประโยชน์',
-			'sealed' => 'ปิดผนึก',
-			'notSealed' => 'ไม่ปิดผนึก',
-			'notSealedYet' => 'ยังไม่ปิดผนึก',
-			'needsMoreRating' => 'ต้องการคะแนนเพิ่มเติม',
 			'source' => 'แหล่งที่มา',
-			'thisNoteAwaitRating' => 'โน้ตนี้รอคะแนนชุมชน',
-			'yourNoteAwaitRating' => 'โน้ตนี้รอคะแนนชุมชน',
-			'topReasonsSelected' => 'เหตุผลหลักที่เลือกโดยผู้ให้คะแนน:',
-			'noReasonsSpecified' => 'ไม่มีเหตุผลที่ระบุ!',
-			'postedOn' => ({required Object date}) => 'โพสต์เมื่อ ${date}',
 			'explanation' => 'คำอธิบาย',
-			'readAboutVerifyingNotes' => 'อ่านเกี่ยวกับการตรวจสอบโน้ต',
-			'readAboutVerifyingNotesDesc' => 'เราเขียนบทความเพื่อช่วยคุณเข้าใจเป้าหมายของเรา',
-			'readArticle' => 'อ่านบทความ',
-			'whyVerifyingNotes' => 'ทำไมตรวจสอบโน้ต?',
-			'contributeUnderstanding' => 'มีส่วนร่วมในการสร้างความเข้าใจ',
-			'actGoodFaith' => 'กระทำด้วยความสุจริต',
-			'beHelpful' => 'เป็นประโยชน์ แม้กับคนที่ไม่เห็นด้วย',
-			'readMore' => 'อ่านเพิ่มเติม',
 			'newKey' => 'ใหม่',
-			'needsYourHelp' => 'ต้องการความช่วยเหลือของคุณ',
-			'communityWallet' => 'กระเป๋าเงินชุมชน',
 			'noPaidNotesCanBeFound' => 'ไม่พบโน้ตที่ชำระเงิน',
 			'updatesNews' => 'ข่าวอัปเดต',
 			'updates' => 'อัปเดต',
@@ -3268,6 +3100,12 @@ extension on TranslationsTh {
 			'noUserCanBeFound' => 'ไม่พบผู้ใช้',
 			'balance' => 'ยอดคงเหลือ',
 			'noLnInNwc' => 'ไม่สามารถรับที่อยู่ของคุณจากความลับ NWC ได้ ตรวจสอบผู้ให้บริการที่อยู่ Lightning ของคุณ คัดลอกที่อยู่หรืออัปเดตโปรไฟล์ตามนั้น',
+			_ => null,
+		};
+	}
+
+	dynamic _flatMapFunction$1(String path) {
+		return switch (path) {
 			'copyLn' => 'คัดลอกที่อยู่ Lightning',
 			'receive' => 'รับ',
 			'clickBelowToConnect' => 'คลิกด้านล่างเพื่อเชื่อมต่อ',
@@ -3375,7 +3213,6 @@ extension on TranslationsTh {
 			'bio' => ({required Object content}) => 'ไบโอ: ${content}',
 			'earnSats' => 'รับ sats',
 			'earnSatsDesc' => 'ช่วยเราจัดหาข้อมูลกระจายศูนย์มากขึ้นเพื่อตรวจสอบโน้ตที่ชำระเงินนี้',
-			'verifyingNote' => 'กำลังตรวจสอบโน้ต',
 			'pickYourImage' => 'เลือกภาพของคุณ',
 			'uploadPasteUrl' => 'คุณสามารถอัปโหลดหรือวาง URL สำหรับภาพที่ต้องการ',
 			'back' => 'กลับ',
@@ -3478,7 +3315,6 @@ extension on TranslationsTh {
 			'fetchingNote' => 'กำลังดึงโน้ต',
 			'noteNotFound' => 'ไม่พบโน้ต',
 			'eventNotFound' => 'ไม่พบเหตุการณ์',
-			'verifiedNoteNotFound' => 'ไม่พบโน้ตที่ตรวจสอบแล้ว',
 			'eventNotRecognized' => 'เหตุการณ์ไม่ได้รับการยอมรับ',
 			'fetchingEventUserRelays' => 'กำลังดึงเหตุการณ์จากรีเลย์ผู้ใช้',
 			'fetchingProfile' => 'กำลังดึงโปรไฟล์',
@@ -3494,17 +3330,10 @@ extension on TranslationsTh {
 			'relaysListUpdated' => 'อัปเดตรายการรีเลย์',
 			'couldNotUpdateRelaysList' => 'ไม่สามารถอัปเดตรายการรีเลย์',
 			'errorUpdatingRelaysList' => 'เกิดข้อผิดพลาดขณะอัปเดตรายการรีเลย์',
-			'errorClaimingReward' => 'เกิดข้อผิดพลาดขณะอ้างสิทธิ์รางวัล',
 			'errorDecodingData' => 'เกิดข้อผิดพลาดขณะถอดรหัสข้อมูล',
 			'loggingIn' => 'กำลังเข้าสู่ระบบ...',
 			'loggingOut' => 'กำลังออกจากระบบ...',
 			'disconnecting' => 'กำลังตัดการเชื่อมต่อ...',
-			'ratingSubmittedCheckReward' => 'คะแนนของคุณถูกส่งแล้ว ตรวจสอบหน้ารางวัลเพื่ออ้างสิทธิ์รางวัลสำหรับการให้คะแนน',
-			'errorSubmittingRating' => 'เกิดข้อผิดพลาดขณะส่งคะแนน',
-			'verifiedNoteAdded' => 'โน้ตที่ตรวจสอบแล้วของคุณถูกเพิ่ม ตรวจสอบหน้ารางวัลเพื่ออ้างสิทธิ์รางวัลสำหรับการเขียน',
-			'errorAddingVerifiedNote' => 'เกิดข้อผิดพลาดขณะเพิ่มโน้ตที่ตรวจสอบแล้ว',
-			'ratingDeleted' => 'คะแนนของคุณถูกลบ',
-			'errorDeletingRating' => 'เกิดข้อผิดพลาดขณะลบคะแนน',
 			'autoSavedArticleDeleted' => 'บทความที่บันทึกอัตโนมัติถูกลบ',
 			'articlePublished' => 'บทความของคุณถูกเผยแพร่!',
 			'errorAddingArticle' => 'เกิดข้อผิดพลาดขณะเพิ่มบทความ',
@@ -3621,13 +3450,10 @@ extension on TranslationsTh {
 			'userQuotedNoteYouIn' => ({required Object name}) => '${name} อ้างโน้ตที่คุณถูกกล่าวถึง',
 			'userQuotedPaidNoteYouIn' => ({required Object name}) => '${name} อ้างโน้ตที่ชำระเงินที่คุณถูกกล่าวถึง',
 			'reactedWith' => ({required Object name, required Object reaction}) => '${name} 反应ด้วย ${reaction}',
-			'verifiedNoteSealed' => 'โน้ตที่ตรวจสอบแล้วของคุณถูกปิดผนึก',
-			'verifiedNoteRateSealed' => 'โน้ตที่ตรวจสอบแล้วที่คุณให้คะแนนถูกปิดผนึก',
 			'userNewVideo' => ({required Object name}) => 'วิดีโอ ${name}',
 			'titleData' => ({required Object description}) => 'ชื่อเรื่อง: ${description}',
 			'checkoutVideo' => 'ดูวิดีโอของฉัน',
 			'yakihonneNotification' => 'การแจ้งเตือน YakiHonne',
-			'unknownVerifiedNote' => 'โน้ตที่ตรวจสอบแล้วจากไม่ทราบ',
 			'userReply' => ({required Object name}) => 'ตอบกลับจาก ${name}',
 			'userPaidNote' => ({required Object name}) => 'โน้ตที่ชำระเงินใหม่จาก ${name}',
 			'contentData' => ({required Object description}) => 'เนื้อหา: ${description}',
@@ -3706,12 +3532,6 @@ extension on TranslationsTh {
 			'contractAddress' => 'ที่อยู่สัญญา',
 			'blockHeight' => 'ความสูงบล็อก',
 			'atContractCreation' => ({required Object number}) => '${number} (ที่การสร้างสัญญา)',
-			_ => null,
-		};
-	}
-
-	dynamic _flatMapFunction$2(String path) {
-		return switch (path) {
 			'zkProofs' => 'หลักฐาน ZK',
 			'downloadZkProofs' => 'ดาวน์โหลดหลักฐาน',
 			'walletConnectionString' => 'สตริงการเชื่อมต่อกระเป๋าเงิน',
@@ -3798,6 +3618,12 @@ extension on TranslationsTh {
 			'sixMonths' => '6 เดือน',
 			'oneYear' => '1 ปี',
 			'defaultZapAmount' => 'จำนวน Zap เริ่มต้น',
+			_ => null,
+		};
+	}
+
+	dynamic _flatMapFunction$2(String path) {
+		return switch (path) {
 			'oneTapZap' => 'เปิดใช้งาน Zap ด้วยการแตะหนึ่งครั้ง',
 			'verify' => 'ตรวจสอบ',
 			'reset' => 'รีเซ็ต',
@@ -3828,7 +3654,6 @@ extension on TranslationsTh {
 			'widgetSearchDesc' => 'ค้นหาวิดเจ็ตอัจฉริยะที่เผยแพร่และสิ่งที่คนสร้าง',
 			'getInspired' => 'รับแรงบันดาลใจ',
 			'getInspirtedDesc' => 'ขอให้ IA ของเราช่วยคุณสร้างวิดเจ็ตอัจฉริยะของคุณ',
-			'trySearch' => 'ลองวิธีค้นหาต่างๆ',
 			'typeForCommands' => 'พิมพ์ / สำหรับคำสั่ง',
 			'loadMore' => 'โหลดเพิ่มเติม',
 			'searchingFor' => ({required Object name}) => 'กำลังค้นหา: ${name}',
@@ -4224,12 +4049,6 @@ extension on TranslationsTh {
 			'invalidToken' => 'โทเค็นไม่ถูกต้อง',
 			'tokenRedeemed' => 'แลกโทเค็นสำเร็จ',
 			'noMintsAvailable' => 'ไม่มี Mints ที่ใช้ได้',
-			_ => null,
-		};
-	}
-
-	dynamic _flatMapFunction$3(String path) {
-		return switch (path) {
 			'currencies' => 'สกุลเงิน',
 			'nuts' => 'NUTs',
 			'errorUpdatingMint' => 'เกิดข้อผิดพลาดขณะอัปเดตรายการ Mints',
@@ -4317,6 +4136,12 @@ extension on TranslationsTh {
 			'updatePack' => 'อัปเดตแพ็ก',
 			'peopleCount' => ({required Object number}) => 'บุคคล (${number})',
 			'peopleCountDesc' => 'จำนวนคนในแพ็ก',
+			_ => null,
+		};
+	}
+
+	dynamic _flatMapFunction$3(String path) {
+		return switch (path) {
 			'packDeleted' => 'ลบแพ็กสำเร็จ',
 			'errorDeletingEvent' => 'เกิดข้อผิดพลาดในการลบเหตุการณ์',
 			'packUpdated' => 'อัปเดตแพ็กสำเร็จ',
@@ -4742,12 +4567,6 @@ extension on TranslationsTh {
 			'pomRecoverTitle' => 'กู้คืนคีย์ส่วนตัว',
 			'pomRecoverDesc' => ({required Object threshold, required Object total}) => 'เชื่อมต่อกับเซิร์ฟเวอร์ของผู้ให้บริการเพื่อกู้คืนคีย์ส่วนตัวของคุณ คุณต้องมี ${threshold} จาก ${total} ชิ้นส่วน',
 			'pomRecoverShard' => 'กู้คืนชิ้นส่วน',
-			_ => null,
-		};
-	}
-
-	dynamic _flatMapFunction$4(String path) {
-		return switch (path) {
 			'pomShardCollected' => 'เก็บชิ้นส่วนแล้ว',
 			'pomShardsProgress' => ({required Object collected, required Object threshold}) => 'เก็บชิ้นส่วนแล้ว ${collected}/${threshold}',
 			'pomRecoverSuccess' => 'กู้คืนคีย์ส่วนตัวแล้ว',
@@ -4835,6 +4654,12 @@ extension on TranslationsTh {
 			'points_request_limit' => 'ขณะนี้คุณสร้างรหัสแลกรับถึงขีดจำกัดแล้ว',
 			'points_redeem_codes' => 'รหัสแลกรับ',
 			'points_request_code' => 'ขอรหัส',
+			_ => null,
+		};
+	}
+
+	dynamic _flatMapFunction$4(String path) {
+		return switch (path) {
 			'points_no_codes' => 'ยังไม่มีรหัส',
 			'points_code_redeemed' => 'แลกแล้ว',
 			'points_code_pending' => 'รอดำเนินการ',
@@ -5260,12 +5085,6 @@ extension on TranslationsTh {
 			'rsBrowse' => 'ดูรีเลย์ที่ออนไลน์',
 			'rsBrowseSearch' => 'ดูรีเลย์สำหรับค้นหา',
 			'rsWaiting' => 'รอการบันทึก',
-			_ => null,
-		};
-	}
-
-	dynamic _flatMapFunction$5(String path) {
-		return switch (path) {
 			'rsNotConnected' => 'ไม่ได้เชื่อมต่อ',
 			'rsChecking' => 'กำลังตรวจสอบ',
 			'rsReadAndWrite' => 'อ่านและเขียน',

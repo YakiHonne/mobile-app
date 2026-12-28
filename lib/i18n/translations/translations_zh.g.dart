@@ -211,7 +211,6 @@ class TranslationsZh extends Translations {
 	@override String get noDescription => '无描述';
 	@override String editedOn({required Object date}) => '编辑于: ${date}';
 	@override String publishedOn({required Object date}) => '发布于: ${date}';
-	@override String get publishedOnText => '发布于';
 	@override String lastUpdatedOn({required Object date}) => '最后更新于: ${date}';
 	@override String joinedOn({required Object date}) => '加入于: ${date}';
 	@override String get list => '列表';
@@ -226,7 +225,6 @@ class TranslationsZh extends Translations {
 	@override String get postCuration => '发布策展';
 	@override String get postVideo => '发布视频';
 	@override String get postSmartWidget => '发布智能部件';
-	@override String get ongoing => '进行中';
 	@override String componentsSMCount({required Object number}) => '此部件中有 ${number} 组件';
 	@override String get share => '分享';
 	@override String get copyNoteId => '复制笔记ID';
@@ -346,7 +344,6 @@ class TranslationsZh extends Translations {
 	@override String get createWallet => '创建钱包';
 	@override String get youreAllSet => '您已准备好';
 	@override String get dashboard => '仪表板';
-	@override String get verifyNotes => '验证笔记';
 	@override String get settings => '设置';
 	@override String get manageAccounts => '管理账户';
 	@override String get login => '登录';
@@ -441,38 +438,11 @@ class TranslationsZh extends Translations {
 	@override String profileRelays({required Object number}) => '配置文件推荐中继 — ${number}';
 	@override String get noUserRelays => '未找到此用户的中继。';
 	@override String userNoSmartWidgets({required Object name}) => '${name} 没有智能部件';
-	@override String get un1 => '笔记上“不有用”评级结束为“有用”状态';
-	@override String get un1Desc => '这些评级计为双倍，因为它们经常表示支持其他人认为有用的笔记。';
-	@override String get un2 => '进行中评级的笔记';
-	@override String get un2Desc => '当前没有“有用”或“不有用”状态的笔记上的评级';
-	@override String get unTextW1 => '获得“有用”状态的笔记';
-	@override String get unTextW1Desc => '这些笔记现在显示给所有查看帖子的人，添加上下文并帮助人们保持信息通。';
-	@override String get unTextR1 => '帮助笔记获得“有用”状态的评级';
-	@override String get unTextR1Desc => '这些评级识别了显示给所有人的有用笔记，添加上下文并帮助人们保持信息通。';
-	@override String get unTextW2 => '达到“不有用”状态的笔记';
-	@override String get unTextW2Desc => '这些笔记被足够贡献者评为“不有用”，包括那些在过去评级中有时不同的人。';
-	@override String get unTextR2 => '帮助笔记获得“不有用”状态的评级';
-	@override String get unTextR2Desc => '这些评级通过给作家反馈并允许贡献者专注于最有前景的笔记来改善验证笔记';
-	@override String get unTextW3 => '需要更多评级的笔记';
-	@override String get unTextW3Desc => '尚未有“有用”或“不有用”状态的笔记。';
-	@override String get unTextR3 => '笔记上“不有用”评级结束为“有用”状态';
-	@override String get unTextR3Desc => '别担心，每个人都有！这些评级很常见，如果足够人同意“有用”笔记不够有用，可能导致状态变化。';
 	@override String get refresh => '刷新';
 	@override String get userImpact => '用户影响';
 	@override String get userRelays => '用户中继';
-	@override String get rewards => '奖励';
-	@override String get noRewards => '您没有奖励，互动或写验证笔记来获取。';
 	@override String onDate({required Object date}) => '于: ${date}';
-	@override String get youHaveRated => '您已评级';
-	@override String get theFollowingNote => '以下笔记:';
-	@override String get youHaveLeftNote => '您在此付费笔记上留下了笔记:';
-	@override String get paidNoteLoading => '加载付费笔记';
-	@override String get yourNoteSealed => '您的下一个笔记刚刚被密封:';
-	@override String get ratedNoteSealed => '您评级的以下笔记已被密封:';
-	@override String claimTime({required Object time}) => '在${time}索赔';
 	@override String get claim => '索赔';
-	@override String get requestInProgress => '请求进行中';
-	@override String get granted => '授予';
 	@override String get interested => '感兴趣';
 	@override String get notInterested => '不感兴趣';
 	@override String get noResKeyword => '此关键词无结果';
@@ -547,58 +517,14 @@ class TranslationsZh extends Translations {
 	@override String pollClosesAt({required Object date}) => '关闭于: ${date}';
 	@override String pollClosedAt({required Object date}) => '关闭于: ${date}';
 	@override String get checkSmartWidget => '检查智能部件';
-	@override String get emptyVerifiedNote => '验证笔记内容为空！';
 	@override String get post => '发布';
-	@override String get seeAnything => '看到可以改进的东西吗？';
-	@override String get writeNote => '写笔记';
 	@override String get whatThinkThis => '您对此怎么想？';
-	@override String get sourceRecommended => '来源（推荐）';
-	@override String get findPaidNoteCorrect => '您认为此付费笔记正确。';
-	@override String get findPaidNoteMisleading => '您认为此付费笔记误导。';
-	@override String get selectOneReason => '至少选择一个原因';
-	@override String get rateHelpful => '评为有用';
-	@override String get rateNotHelpful => '评为无用';
-	@override String get ratedHelpful => '评为有用';
-	@override String get ratedNotHelpful => '评为无用';
-	@override String get youRatedHelpful => '您评为有用';
-	@override String get youRatedNotHelpful => '您评为无用';
-	@override String get findThisHelpful => '您认为这有用吗？';
-	@override String get findThisNotHelpful => '您认为这无用吗？';
-	@override String get setYourRating => '设置您的评级';
-	@override String get whatThinkOfThat => '您对此怎么想？';
-	@override String get changeRatingNote => '注意：更改您的评级仅有效5分钟，此后您无法撤销或更改。';
 	@override String get paidNote => '付费笔记';
 	@override String get undo => '撤销';
-	@override String get undoRating => '撤销评级';
-	@override String get undoRatingDesc => '您即将撤销您的评级，是否继续？';
-	@override String get seeAllAttempts => '查看所有尝试';
 	@override String get addNote => '添加笔记';
-	@override String get alreadyContributed => '您已贡献';
-	@override String get notesFromCommunity => '社区笔记';
-	@override String get noCommunityNotes => '这里安静！社区还没有笔记。';
-	@override String get notHelpful => '无用';
-	@override String get sealed => '密封';
-	@override String get notSealed => '未密封';
-	@override String get notSealedYet => '尚未密封';
-	@override String get needsMoreRating => '需要更多评级';
 	@override String get source => '来源';
-	@override String get thisNoteAwaitRating => '此笔记等待社区评级。';
-	@override String get yourNoteAwaitRating => '此笔记等待社区评级。';
-	@override String get topReasonsSelected => '评级者选择的首要原因：';
-	@override String get noReasonsSpecified => '未指定原因！';
-	@override String postedOn({required Object date}) => '发布于 ${date}';
 	@override String get explanation => '解释';
-	@override String get readAboutVerifyingNotes => '阅读验证笔记';
-	@override String get readAboutVerifyingNotesDesc => '我们写了一篇文章来帮助您理解我们的目标';
-	@override String get readArticle => '阅读文章';
-	@override String get whyVerifyingNotes => '为什么验证笔记？';
-	@override String get contributeUnderstanding => '贡献于构建理解';
-	@override String get actGoodFaith => '善意行事';
-	@override String get beHelpful => '有用，即使对不同意者';
-	@override String get readMore => '阅读更多';
 	@override String get newKey => '新';
-	@override String get needsYourHelp => '需要您的帮助';
-	@override String get communityWallet => '社区钱包';
 	@override String get noPaidNotesCanBeFound => '未找到付费笔记。';
 	@override String get updatesNews => '更新新闻';
 	@override String get updates => '更新';
@@ -732,7 +658,6 @@ class TranslationsZh extends Translations {
 	@override String bio({required Object content}) => 'Bio: ${content}';
 	@override String get earnSats => '赚取sats';
 	@override String get earnSatsDesc => '帮助我们提供更多去中心化数据来验证此付费笔记。';
-	@override String get verifyingNote => '验证笔记';
 	@override String get pickYourImage => '选择您的图像';
 	@override String get uploadPasteUrl => '您可以上传或粘贴首选图像的URL';
 	@override String get back => '返回';
@@ -835,7 +760,6 @@ class TranslationsZh extends Translations {
 	@override String get fetchingNote => '获取笔记';
 	@override String get noteNotFound => '笔记未找到';
 	@override String get eventNotFound => '事件未找到';
-	@override String get verifiedNoteNotFound => '验证笔记未找到';
 	@override String get eventNotRecognized => '事件未识别';
 	@override String get fetchingEventUserRelays => '从中继获取事件用户';
 	@override String get fetchingProfile => '获取配置文件';
@@ -851,17 +775,10 @@ class TranslationsZh extends Translations {
 	@override String get relaysListUpdated => '中继列表更新';
 	@override String get couldNotUpdateRelaysList => '无法更新中继列表';
 	@override String get errorUpdatingRelaysList => '更新中继列表错误';
-	@override String get errorClaimingReward => '索赔奖励错误';
 	@override String get errorDecodingData => '解码数据错误';
 	@override String get loggingIn => '登录中...';
 	@override String get loggingOut => '注销中...';
 	@override String get disconnecting => '断开中...';
-	@override String get ratingSubmittedCheckReward => '您的评级已提交，请检查奖励页面以索赔您的评级奖励';
-	@override String get errorSubmittingRating => '提交评级错误';
-	@override String get verifiedNoteAdded => '您的验证笔记已添加，请检查奖励页面以索赔您的写作奖励';
-	@override String get errorAddingVerifiedNote => '添加验证笔记错误';
-	@override String get ratingDeleted => '您的评级已删除';
-	@override String get errorDeletingRating => '删除评级错误';
 	@override String get autoSavedArticleDeleted => '自动保存文章已删除';
 	@override String get articlePublished => '您的文章已发布！';
 	@override String get errorAddingArticle => '添加文章时发生错误';
@@ -978,13 +895,10 @@ class TranslationsZh extends Translations {
 	@override String userQuotedNoteYouIn({required Object name}) => '${name} 引用提及您的笔记';
 	@override String userQuotedPaidNoteYouIn({required Object name}) => '${name} 引用提及您的付费笔记';
 	@override String reactedWith({required Object name, required Object reaction}) => '${name} 反应以 ${reaction}';
-	@override String get verifiedNoteSealed => '您的验证笔记已被密封。';
-	@override String get verifiedNoteRateSealed => '您评级的验证笔记已被密封。';
 	@override String userNewVideo({required Object name}) => '${name} 的视频';
 	@override String titleData({required Object description}) => '标题: ${description}';
 	@override String get checkoutVideo => '查看我的视频';
 	@override String get yakihonneNotification => 'YakiHonne通知';
-	@override String get unknownVerifiedNote => '未知验证笔记';
 	@override String userReply({required Object name}) => '${name} 的回复';
 	@override String userPaidNote({required Object name}) => '${name} 的新付费笔记';
 	@override String contentData({required Object description}) => '内容: ${description}';
@@ -1179,7 +1093,6 @@ class TranslationsZh extends Translations {
 	@override String get widgetSearchDesc => '搜索发布的智能部件和人们创建的内容';
 	@override String get getInspired => '获得灵感';
 	@override String get getInspirtedDesc => '请求我们的AI帮助您创建智能部件';
-	@override String get trySearch => '尝试不同搜索方式';
 	@override String get typeForCommands => '键入 / 以命令';
 	@override String get loadMore => '加载更多';
 	@override String searchingFor({required Object name}) => '搜索: ${name}';
@@ -2670,8 +2583,7 @@ extension on TranslationsZh {
 			?? _flatMapFunction$1(path)
 			?? _flatMapFunction$2(path)
 			?? _flatMapFunction$3(path)
-			?? _flatMapFunction$4(path)
-			?? _flatMapFunction$5(path);
+			?? _flatMapFunction$4(path);
 	}
 
 	dynamic _flatMapFunction$0(String path) {
@@ -2848,7 +2760,6 @@ extension on TranslationsZh {
 			'noDescription' => '无描述',
 			'editedOn' => ({required Object date}) => '编辑于: ${date}',
 			'publishedOn' => ({required Object date}) => '发布于: ${date}',
-			'publishedOnText' => '发布于',
 			'lastUpdatedOn' => ({required Object date}) => '最后更新于: ${date}',
 			'joinedOn' => ({required Object date}) => '加入于: ${date}',
 			'list' => '列表',
@@ -2863,7 +2774,6 @@ extension on TranslationsZh {
 			'postCuration' => '发布策展',
 			'postVideo' => '发布视频',
 			'postSmartWidget' => '发布智能部件',
-			'ongoing' => '进行中',
 			'componentsSMCount' => ({required Object number}) => '此部件中有 ${number} 组件',
 			'share' => '分享',
 			'copyNoteId' => '复制笔记ID',
@@ -2983,7 +2893,6 @@ extension on TranslationsZh {
 			'createWallet' => '创建钱包',
 			'youreAllSet' => '您已准备好',
 			'dashboard' => '仪表板',
-			'verifyNotes' => '验证笔记',
 			'settings' => '设置',
 			'manageAccounts' => '管理账户',
 			'login' => '登录',
@@ -3078,38 +2987,11 @@ extension on TranslationsZh {
 			'profileRelays' => ({required Object number}) => '配置文件推荐中继 — ${number}',
 			'noUserRelays' => '未找到此用户的中继。',
 			'userNoSmartWidgets' => ({required Object name}) => '${name} 没有智能部件',
-			'un1' => '笔记上“不有用”评级结束为“有用”状态',
-			'un1Desc' => '这些评级计为双倍，因为它们经常表示支持其他人认为有用的笔记。',
-			'un2' => '进行中评级的笔记',
-			'un2Desc' => '当前没有“有用”或“不有用”状态的笔记上的评级',
-			'unTextW1' => '获得“有用”状态的笔记',
-			'unTextW1Desc' => '这些笔记现在显示给所有查看帖子的人，添加上下文并帮助人们保持信息通。',
-			'unTextR1' => '帮助笔记获得“有用”状态的评级',
-			'unTextR1Desc' => '这些评级识别了显示给所有人的有用笔记，添加上下文并帮助人们保持信息通。',
-			'unTextW2' => '达到“不有用”状态的笔记',
-			'unTextW2Desc' => '这些笔记被足够贡献者评为“不有用”，包括那些在过去评级中有时不同的人。',
-			'unTextR2' => '帮助笔记获得“不有用”状态的评级',
-			'unTextR2Desc' => '这些评级通过给作家反馈并允许贡献者专注于最有前景的笔记来改善验证笔记',
-			'unTextW3' => '需要更多评级的笔记',
-			'unTextW3Desc' => '尚未有“有用”或“不有用”状态的笔记。',
-			'unTextR3' => '笔记上“不有用”评级结束为“有用”状态',
-			'unTextR3Desc' => '别担心，每个人都有！这些评级很常见，如果足够人同意“有用”笔记不够有用，可能导致状态变化。',
 			'refresh' => '刷新',
 			'userImpact' => '用户影响',
 			'userRelays' => '用户中继',
-			'rewards' => '奖励',
-			'noRewards' => '您没有奖励，互动或写验证笔记来获取。',
 			'onDate' => ({required Object date}) => '于: ${date}',
-			'youHaveRated' => '您已评级',
-			'theFollowingNote' => '以下笔记:',
-			'youHaveLeftNote' => '您在此付费笔记上留下了笔记:',
-			'paidNoteLoading' => '加载付费笔记',
-			'yourNoteSealed' => '您的下一个笔记刚刚被密封:',
-			'ratedNoteSealed' => '您评级的以下笔记已被密封:',
-			'claimTime' => ({required Object time}) => '在${time}索赔',
 			'claim' => '索赔',
-			'requestInProgress' => '请求进行中',
-			'granted' => '授予',
 			'interested' => '感兴趣',
 			'notInterested' => '不感兴趣',
 			'noResKeyword' => '此关键词无结果',
@@ -3184,64 +3066,14 @@ extension on TranslationsZh {
 			'pollClosesAt' => ({required Object date}) => '关闭于: ${date}',
 			'pollClosedAt' => ({required Object date}) => '关闭于: ${date}',
 			'checkSmartWidget' => '检查智能部件',
-			'emptyVerifiedNote' => '验证笔记内容为空！',
 			'post' => '发布',
-			'seeAnything' => '看到可以改进的东西吗？',
-			'writeNote' => '写笔记',
-			_ => null,
-		};
-	}
-
-	dynamic _flatMapFunction$1(String path) {
-		return switch (path) {
 			'whatThinkThis' => '您对此怎么想？',
-			'sourceRecommended' => '来源（推荐）',
-			'findPaidNoteCorrect' => '您认为此付费笔记正确。',
-			'findPaidNoteMisleading' => '您认为此付费笔记误导。',
-			'selectOneReason' => '至少选择一个原因',
-			'rateHelpful' => '评为有用',
-			'rateNotHelpful' => '评为无用',
-			'ratedHelpful' => '评为有用',
-			'ratedNotHelpful' => '评为无用',
-			'youRatedHelpful' => '您评为有用',
-			'youRatedNotHelpful' => '您评为无用',
-			'findThisHelpful' => '您认为这有用吗？',
-			'findThisNotHelpful' => '您认为这无用吗？',
-			'setYourRating' => '设置您的评级',
-			'whatThinkOfThat' => '您对此怎么想？',
-			'changeRatingNote' => '注意：更改您的评级仅有效5分钟，此后您无法撤销或更改。',
 			'paidNote' => '付费笔记',
 			'undo' => '撤销',
-			'undoRating' => '撤销评级',
-			'undoRatingDesc' => '您即将撤销您的评级，是否继续？',
-			'seeAllAttempts' => '查看所有尝试',
 			'addNote' => '添加笔记',
-			'alreadyContributed' => '您已贡献',
-			'notesFromCommunity' => '社区笔记',
-			'noCommunityNotes' => '这里安静！社区还没有笔记。',
-			'notHelpful' => '无用',
-			'sealed' => '密封',
-			'notSealed' => '未密封',
-			'notSealedYet' => '尚未密封',
-			'needsMoreRating' => '需要更多评级',
 			'source' => '来源',
-			'thisNoteAwaitRating' => '此笔记等待社区评级。',
-			'yourNoteAwaitRating' => '此笔记等待社区评级。',
-			'topReasonsSelected' => '评级者选择的首要原因：',
-			'noReasonsSpecified' => '未指定原因！',
-			'postedOn' => ({required Object date}) => '发布于 ${date}',
 			'explanation' => '解释',
-			'readAboutVerifyingNotes' => '阅读验证笔记',
-			'readAboutVerifyingNotesDesc' => '我们写了一篇文章来帮助您理解我们的目标',
-			'readArticle' => '阅读文章',
-			'whyVerifyingNotes' => '为什么验证笔记？',
-			'contributeUnderstanding' => '贡献于构建理解',
-			'actGoodFaith' => '善意行事',
-			'beHelpful' => '有用，即使对不同意者',
-			'readMore' => '阅读更多',
 			'newKey' => '新',
-			'needsYourHelp' => '需要您的帮助',
-			'communityWallet' => '社区钱包',
 			'noPaidNotesCanBeFound' => '未找到付费笔记。',
 			'updatesNews' => '更新新闻',
 			'updates' => '更新',
@@ -3268,6 +3100,12 @@ extension on TranslationsZh {
 			'noUserCanBeFound' => '未找到用户。',
 			'balance' => '余额',
 			'noLnInNwc' => '无法从NWC秘密获取您的地址，请检查您的Lightning地址提供商，复制地址或相应更新配置文件。',
+			_ => null,
+		};
+	}
+
+	dynamic _flatMapFunction$1(String path) {
+		return switch (path) {
 			'copyLn' => '复制Lightning地址',
 			'receive' => '接收',
 			'clickBelowToConnect' => '点击下方连接',
@@ -3375,7 +3213,6 @@ extension on TranslationsZh {
 			'bio' => ({required Object content}) => 'Bio: ${content}',
 			'earnSats' => '赚取sats',
 			'earnSatsDesc' => '帮助我们提供更多去中心化数据来验证此付费笔记。',
-			'verifyingNote' => '验证笔记',
 			'pickYourImage' => '选择您的图像',
 			'uploadPasteUrl' => '您可以上传或粘贴首选图像的URL',
 			'back' => '返回',
@@ -3478,7 +3315,6 @@ extension on TranslationsZh {
 			'fetchingNote' => '获取笔记',
 			'noteNotFound' => '笔记未找到',
 			'eventNotFound' => '事件未找到',
-			'verifiedNoteNotFound' => '验证笔记未找到',
 			'eventNotRecognized' => '事件未识别',
 			'fetchingEventUserRelays' => '从中继获取事件用户',
 			'fetchingProfile' => '获取配置文件',
@@ -3494,17 +3330,10 @@ extension on TranslationsZh {
 			'relaysListUpdated' => '中继列表更新',
 			'couldNotUpdateRelaysList' => '无法更新中继列表',
 			'errorUpdatingRelaysList' => '更新中继列表错误',
-			'errorClaimingReward' => '索赔奖励错误',
 			'errorDecodingData' => '解码数据错误',
 			'loggingIn' => '登录中...',
 			'loggingOut' => '注销中...',
 			'disconnecting' => '断开中...',
-			'ratingSubmittedCheckReward' => '您的评级已提交，请检查奖励页面以索赔您的评级奖励',
-			'errorSubmittingRating' => '提交评级错误',
-			'verifiedNoteAdded' => '您的验证笔记已添加，请检查奖励页面以索赔您的写作奖励',
-			'errorAddingVerifiedNote' => '添加验证笔记错误',
-			'ratingDeleted' => '您的评级已删除',
-			'errorDeletingRating' => '删除评级错误',
 			'autoSavedArticleDeleted' => '自动保存文章已删除',
 			'articlePublished' => '您的文章已发布！',
 			'errorAddingArticle' => '添加文章时发生错误',
@@ -3621,13 +3450,10 @@ extension on TranslationsZh {
 			'userQuotedNoteYouIn' => ({required Object name}) => '${name} 引用提及您的笔记',
 			'userQuotedPaidNoteYouIn' => ({required Object name}) => '${name} 引用提及您的付费笔记',
 			'reactedWith' => ({required Object name, required Object reaction}) => '${name} 反应以 ${reaction}',
-			'verifiedNoteSealed' => '您的验证笔记已被密封。',
-			'verifiedNoteRateSealed' => '您评级的验证笔记已被密封。',
 			'userNewVideo' => ({required Object name}) => '${name} 的视频',
 			'titleData' => ({required Object description}) => '标题: ${description}',
 			'checkoutVideo' => '查看我的视频',
 			'yakihonneNotification' => 'YakiHonne通知',
-			'unknownVerifiedNote' => '未知验证笔记',
 			'userReply' => ({required Object name}) => '${name} 的回复',
 			'userPaidNote' => ({required Object name}) => '${name} 的新付费笔记',
 			'contentData' => ({required Object description}) => '内容: ${description}',
@@ -3706,12 +3532,6 @@ extension on TranslationsZh {
 			'contractAddress' => '合同地址',
 			'blockHeight' => '块高度',
 			'atContractCreation' => ({required Object number}) => '${number} （合同创建时）',
-			_ => null,
-		};
-	}
-
-	dynamic _flatMapFunction$2(String path) {
-		return switch (path) {
 			'zkProofs' => 'ZK证明',
 			'downloadZkProofs' => '下载证明',
 			'walletConnectionString' => '钱包连接字符串',
@@ -3798,6 +3618,12 @@ extension on TranslationsZh {
 			'sixMonths' => '6个月',
 			'oneYear' => '1年',
 			'defaultZapAmount' => '默认Zap金额',
+			_ => null,
+		};
+	}
+
+	dynamic _flatMapFunction$2(String path) {
+		return switch (path) {
 			'oneTapZap' => '启用一触Zap',
 			'verify' => '验证',
 			'reset' => '重置',
@@ -3828,7 +3654,6 @@ extension on TranslationsZh {
 			'widgetSearchDesc' => '搜索发布的智能部件和人们创建的内容',
 			'getInspired' => '获得灵感',
 			'getInspirtedDesc' => '请求我们的AI帮助您创建智能部件',
-			'trySearch' => '尝试不同搜索方式',
 			'typeForCommands' => '键入 / 以命令',
 			'loadMore' => '加载更多',
 			'searchingFor' => ({required Object name}) => '搜索: ${name}',
@@ -4224,12 +4049,6 @@ extension on TranslationsZh {
 			'invalidToken' => '无效代币',
 			'tokenRedeemed' => '代币兑换成功',
 			'noMintsAvailable' => '没有可用的 Mints',
-			_ => null,
-		};
-	}
-
-	dynamic _flatMapFunction$3(String path) {
-		return switch (path) {
 			'currencies' => '货币',
 			'nuts' => 'NUTs',
 			'errorUpdatingMint' => '更新 Mints 列表时出错',
@@ -4317,6 +4136,12 @@ extension on TranslationsZh {
 			'updatePack' => '更新包',
 			'peopleCount' => ({required Object number}) => '人 (${number})',
 			'peopleCountDesc' => '此包中的人数',
+			_ => null,
+		};
+	}
+
+	dynamic _flatMapFunction$3(String path) {
+		return switch (path) {
 			'packDeleted' => '包删除成功',
 			'errorDeletingEvent' => '删除事件时出错',
 			'packUpdated' => '包更新成功',
@@ -4742,12 +4567,6 @@ extension on TranslationsZh {
 			'pomRecoverTitle' => '恢复私钥',
 			'pomRecoverDesc' => ({required Object total, required Object threshold}) => '连接到运营方服务器以恢复你的私钥。你需要 ${total} 个分片中的 ${threshold} 个。',
 			'pomRecoverShard' => '恢复分片',
-			_ => null,
-		};
-	}
-
-	dynamic _flatMapFunction$4(String path) {
-		return switch (path) {
 			'pomShardCollected' => '已获取分片',
 			'pomShardsProgress' => ({required Object collected, required Object threshold}) => '已获取 ${collected}/${threshold} 个分片',
 			'pomRecoverSuccess' => '私钥已恢复',
@@ -4835,6 +4654,12 @@ extension on TranslationsZh {
 			'points_request_limit' => '你已达到当前创建兑换码的上限',
 			'points_redeem_codes' => '兑换码',
 			'points_request_code' => '申请兑换码',
+			_ => null,
+		};
+	}
+
+	dynamic _flatMapFunction$4(String path) {
+		return switch (path) {
 			'points_no_codes' => '暂无兑换码',
 			'points_code_redeemed' => '已兑换',
 			'points_code_pending' => '处理中',
@@ -5260,12 +5085,6 @@ extension on TranslationsZh {
 			'rsBrowse' => '浏览在线中继',
 			'rsBrowseSearch' => '浏览搜索中继',
 			'rsWaiting' => '等待保存',
-			_ => null,
-		};
-	}
-
-	dynamic _flatMapFunction$5(String path) {
-		return switch (path) {
 			'rsNotConnected' => '未连接',
 			'rsChecking' => '正在检查',
 			'rsReadAndWrite' => '读写',

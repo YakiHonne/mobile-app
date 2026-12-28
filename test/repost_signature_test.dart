@@ -89,7 +89,6 @@ class _SingleEventCubit extends Cubit<SingleEventState>
   _SingleEventCubit()
       : super(const SingleEventState(
           refresh: false,
-          sealedNotes: {},
           pollStats: {},
           events: {},
         ));

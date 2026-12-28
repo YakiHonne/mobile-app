@@ -211,7 +211,6 @@ class TranslationsHi extends Translations {
 	@override String get noDescription => 'कोई विवरण नहीं';
 	@override String editedOn({required Object date}) => 'संपादित: ${date}';
 	@override String publishedOn({required Object date}) => 'प्रकाशित: ${date}';
-	@override String get publishedOnText => 'प्रकाशित';
 	@override String lastUpdatedOn({required Object date}) => 'अंतिम अपडेट: ${date}';
 	@override String joinedOn({required Object date}) => 'शामिल: ${date}';
 	@override String get list => 'सूची';
@@ -226,7 +225,6 @@ class TranslationsHi extends Translations {
 	@override String get postCuration => 'क्यूरेशन पोस्ट करें';
 	@override String get postVideo => 'वीडियो पोस्ट करें';
 	@override String get postSmartWidget => 'स्मार्ट विजेट पोस्ट करें';
-	@override String get ongoing => 'चल रहा है';
 	@override String componentsSMCount({required Object number}) => 'इस विजेट में ${number} कंपोनेंट';
 	@override String get share => 'शेयर';
 	@override String get copyNoteId => 'नोट ID कॉपी करें';
@@ -346,7 +344,6 @@ class TranslationsHi extends Translations {
 	@override String get createWallet => 'वॉलेट बनाएँ';
 	@override String get youreAllSet => 'आप पूरी तरह तैयार हैं';
 	@override String get dashboard => 'डैशबोर्ड';
-	@override String get verifyNotes => 'नोट्स सत्यापित करें';
 	@override String get settings => 'सेटिंग्स';
 	@override String get manageAccounts => 'खाते प्रबंधित करें';
 	@override String get login => 'लॉगिन';
@@ -441,38 +438,11 @@ class TranslationsHi extends Translations {
 	@override String profileRelays({required Object number}) => 'प्रोफाइल सुझाए गए रिले — ${number}';
 	@override String get noUserRelays => 'इस उपयोगकर्ता के रिले नहीं मिले.';
 	@override String userNoSmartWidgets({required Object name}) => '${name} के पास कोई स्मार्ट विजेट नहीं है';
-	@override String get un1 => '\'नॉट हेल्पफुल\' रेटिंग्स उन नोट्स पर जो \'हेल्पफुल\' स्थिति के साथ समाप्त हुए';
-	@override String get un1Desc => 'ये रेटिंग्स दोगुनी गिनी जाती हैं क्योंकि वे अक्सर उन नोट्स का समर्थन इंगित करती हैं जिन्हें अन्य उपयोगी माना.';
-	@override String get un2 => 'चालू रेटिंग्स वाले नोट्स';
-	@override String get un2Desc => 'ऐसे नोट्स पर रेटिंग्स जो वर्तमान में \'हेल्पफुल\' या \'नॉट हेल्पफुल\' स्थिति नहीं रखते';
-	@override String get unTextW1 => 'नोट्स जो \'हेल्पफुल\' स्थिति प्राप्त कर चुके हैं';
-	@override String get unTextW1Desc => 'ये नोट्स अब पोस्ट देखने वाले सभी को दिखाए जाते हैं, संदर्भ जोड़ते हैं और लोगों को सूचित रखने में मदद करते हैं.';
-	@override String get unTextR1 => 'रेटिंग्स जो एक नोट को \'हेल्पफुल\' स्थिति प्राप्त करने में मदद की';
-	@override String get unTextR1Desc => 'ये रेटिंग्स उपयोगी नोट्स की पहचान की, जो सभी को दिखाए जाते हैं, संदर्भ जोड़ते हैं और लोगों को सूचित रखने में मदद करते हैं.';
-	@override String get unTextW2 => 'नोट्स जो \'नॉट हेल्पफुल\' स्थिति तक पहुँचे';
-	@override String get unTextW2Desc => 'ये नोट्स पर्याप्त योगदानकर्ताओं द्वारा \'नॉट हेल्पफुल\' रेट किए गए, जिनमें वे शामिल हैं जो पिछली रेटिंग्स में कभी-कभी असहमत होते हैं.';
-	@override String get unTextR2 => 'रेटिंग्स जो एक नोट को \'नॉट हेल्पफुल\' स्थिति प्राप्त करने में मदद की';
-	@override String get unTextR2Desc => 'ये रेटिंग्स वेरिफाइड नोट्स को बेहतर बनाती हैं लेखकों को फीडबैक देकर और योगदानकर्ताओं को सबसे आशाजनक नोट्स पर फोकस करने की अनुमति देकर';
-	@override String get unTextW3 => 'नोट्स जिन्हें अधिक रेटिंग्स की आवश्यकता है';
-	@override String get unTextW3Desc => 'नोट्स जिनके पास अभी \'हेल्पफुल\' या \'नॉट हेल्पफुल\' स्थिति नहीं है.';
-	@override String get unTextR3 => '\'नॉट हेल्पफुल\' रेटिंग्स उन नोट्स पर जो \'हेल्पफुल\' स्थिति के साथ समाप्त हुए';
-	@override String get unTextR3Desc => 'चिंता न करें, सबके पास कुछ ऐसे होते हैं! ये रेटिंग्स सामान्य हैं और स्थिति में बदलाव ला सकती हैं अगर पर्याप्त लोग सहमत हों कि \'हेल्पफुल\' नोट पर्याप्त उपयोगी नहीं है.';
 	@override String get refresh => 'रिफ्रेश';
 	@override String get userImpact => 'उपयोगकर्ता प्रभाव';
 	@override String get userRelays => 'उपयोगकर्ता रिले';
-	@override String get rewards => 'पुरस्कार';
-	@override String get noRewards => 'आपके पास कोई पुरस्कार नहीं है, इंटरैक्ट करें या वेरिफाइड नोट्स लिखें उन्हें प्राप्त करने के लिए.';
 	@override String onDate({required Object date}) => 'पर: ${date}';
-	@override String get youHaveRated => 'आपने रेट किया है';
-	@override String get theFollowingNote => 'निम्नलिखित नोट:';
-	@override String get youHaveLeftNote => 'आपने इस पेड नोट पर एक नोट छोड़ा है:';
-	@override String get paidNoteLoading => 'पेड नोट लोड कर रहा है';
-	@override String get yourNoteSealed => 'आपका अगला नोट अभी सील किया गया है:';
-	@override String get ratedNoteSealed => 'आपने निम्नलिखित नोट रेट किया है जो सील किया गया है:';
-	@override String claimTime({required Object time}) => '${time} में क्लेम करें';
 	@override String get claim => 'क्लेम';
-	@override String get requestInProgress => 'अनुरोध प्रगति में';
-	@override String get granted => 'दिया गया';
 	@override String get interested => 'रुचि रखते हैं';
 	@override String get notInterested => 'रुचि नहीं';
 	@override String get noResKeyword => 'इस कीवर्ड के लिए कोई परिणाम नहीं';
@@ -547,58 +517,14 @@ class TranslationsHi extends Translations {
 	@override String pollClosesAt({required Object date}) => 'बंद होता है: ${date}';
 	@override String pollClosedAt({required Object date}) => 'बंद हुआ: ${date}';
 	@override String get checkSmartWidget => 'स्मार्ट विजेट जांचें';
-	@override String get emptyVerifiedNote => 'वेरिफाइड नोट की सामग्री खाली!';
 	@override String get post => 'पोस्ट';
-	@override String get seeAnything => 'कुछ ऐसा देखते हैं जो बेहतर किया जा सकता है?';
-	@override String get writeNote => 'एक नोट लिखें';
 	@override String get whatThinkThis => 'इसके बारे में क्या सोचते हैं?';
-	@override String get sourceRecommended => 'स्रोत (सिफारिश की गई)';
-	@override String get findPaidNoteCorrect => 'आप इस पेड नोट को सही मानते हैं.';
-	@override String get findPaidNoteMisleading => 'आप इस पेड नोट को भ्रामक मानते हैं.';
-	@override String get selectOneReason => 'कम से कम एक कारण चुनें';
-	@override String get rateHelpful => 'हेल्पफुल के रूप में रेट करें';
-	@override String get rateNotHelpful => 'नॉट हेल्पफुल के रूप में रेट करें';
-	@override String get ratedHelpful => 'हेल्पफुल रेट किया गया';
-	@override String get ratedNotHelpful => 'नॉट हेल्पफुल रेट किया गया';
-	@override String get youRatedHelpful => 'आपने इसे हेल्पफुल के रूप में रेट किया';
-	@override String get youRatedNotHelpful => 'आपने इसे नॉट हेल्पफुल के रूप में रेट किया';
-	@override String get findThisHelpful => 'क्या आपको यह हेल्पफुल लगता है?';
-	@override String get findThisNotHelpful => 'क्या आपको यह नॉट हेल्पफुल लगता है?';
-	@override String get setYourRating => 'अपनी रेटिंग सेट करें';
-	@override String get whatThinkOfThat => 'उसके बारे में क्या सोचते हैं?';
-	@override String get changeRatingNote => 'नोट: अपनी रेटिंग बदलना केवल 5 मिनट के लिए वैध होगा, उसके बाद आप इसे रिवोक या बदल नहीं सकेंगे.';
 	@override String get paidNote => 'पेड नोट';
 	@override String get undo => 'अंडू';
-	@override String get undoRating => 'रेटिंग अंडू करें';
-	@override String get undoRatingDesc => 'आप अपनी रेटिंग अंडू करने वाले हैं, क्या आप आगे बढ़ना चाहते हैं?';
-	@override String get seeAllAttempts => 'सभी प्रयास देखें';
 	@override String get addNote => 'नोट जोड़ें';
-	@override String get alreadyContributed => 'आप पहले ही योगदान दे चुके हैं';
-	@override String get notesFromCommunity => 'समुदाय से नोट्स';
-	@override String get noCommunityNotes => 'यहाँ शांत है! अभी तक समुदाय से कोई नोट्स नहीं.';
-	@override String get notHelpful => 'नॉट हेल्पफुल';
-	@override String get sealed => 'सील किया गया';
-	@override String get notSealed => 'नॉट सील किया गया';
-	@override String get notSealedYet => 'अभी तक सील नहीं किया गया';
-	@override String get needsMoreRating => 'अधिक रेटिंग्स की आवश्यकता है';
 	@override String get source => 'स्रोत';
-	@override String get thisNoteAwaitRating => 'यह नोट समुदाय रेटिंग की प्रतीक्षा कर रहा है.';
-	@override String get yourNoteAwaitRating => 'यह नोट समुदाय रेटिंग की प्रतीक्षा कर रहा है.';
-	@override String get topReasonsSelected => 'रेटर्स द्वारा चुने गए मुख्य कारण:';
-	@override String get noReasonsSpecified => 'कोई कारण निर्दिष्ट नहीं!';
-	@override String postedOn({required Object date}) => '${date} पर पोस्ट किया गया';
 	@override String get explanation => 'व्याख्या';
-	@override String get readAboutVerifyingNotes => 'नोट्स वेरिफाई करने के बारे में पढ़ें';
-	@override String get readAboutVerifyingNotesDesc => 'हमने एक लेख लिखा है जो आपको हमारे उद्देश्य को समझने में मदद करेगा';
-	@override String get readArticle => 'लेख पढ़ें';
-	@override String get whyVerifyingNotes => 'नोट्स वेरिफाई क्यों करें?';
-	@override String get contributeUnderstanding => 'समझ बनाने में योगदान दें';
-	@override String get actGoodFaith => 'सद्भावना से कार्य करें';
-	@override String get beHelpful => 'हेल्पफुल बनें, यहां तक कि उनसे जो सहमत नहीं हैं';
-	@override String get readMore => 'और पढ़ें';
 	@override String get newKey => 'नया';
-	@override String get needsYourHelp => 'आपकी मदद की आवश्यकता है';
-	@override String get communityWallet => 'समुदाय वॉलेट';
 	@override String get noPaidNotesCanBeFound => 'कोई पेड नोट्स नहीं मिले.';
 	@override String get updatesNews => 'अपडेट समाचार';
 	@override String get updates => 'अपडेट्स';
@@ -732,7 +658,6 @@ class TranslationsHi extends Translations {
 	@override String bio({required Object content}) => 'बायो: ${content}';
 	@override String get earnSats => 'सैट्स कमाएं';
 	@override String get earnSatsDesc => 'इस पेड नोट को वेरिफाई करने के लिए अधिक विकेंद्रीकृत डेटा प्रदान करने में हमारी मदद करें.';
-	@override String get verifyingNote => 'नोट वेरिफाई कर रहा है';
 	@override String get pickYourImage => 'अपनी छवि चुनें';
 	@override String get uploadPasteUrl => 'आप अपनी पसंदीदा छवि के लिए अपलोड या URL पेस्ट कर सकते हैं';
 	@override String get back => 'पीछे';
@@ -835,7 +760,6 @@ class TranslationsHi extends Translations {
 	@override String get fetchingNote => 'नोट प्राप्त कर रहा है';
 	@override String get noteNotFound => 'नोट नहीं मिला';
 	@override String get eventNotFound => 'इवेंट नहीं मिला';
-	@override String get verifiedNoteNotFound => 'वेरिफाइड नोट नहीं मिला';
 	@override String get eventNotRecognized => 'इवेंट पहचाना नहीं गया';
 	@override String get fetchingEventUserRelays => 'उपयोगकर्ता रिले से इवेंट प्राप्त कर रहा है';
 	@override String get fetchingProfile => 'प्रोफाइल प्राप्त कर रहा है';
@@ -851,17 +775,10 @@ class TranslationsHi extends Translations {
 	@override String get relaysListUpdated => 'रिले सूची अपडेट की गई';
 	@override String get couldNotUpdateRelaysList => 'रिले सूची अपडेट नहीं की जा सकी';
 	@override String get errorUpdatingRelaysList => 'रिले सूची अपडेट करने में त्रुटि';
-	@override String get errorClaimingReward => 'रिवॉर्ड क्लेम करने में त्रुटि';
 	@override String get errorDecodingData => 'डेटा डिकोड करने में त्रुटि';
 	@override String get loggingIn => 'लॉग इन कर रहा है...';
 	@override String get loggingOut => 'लॉग आउट कर रहा है...';
 	@override String get disconnecting => 'डिस्कनेक्ट कर रहा है...';
-	@override String get ratingSubmittedCheckReward => 'आपकी रेटिंग सबमिट की गई है, रिवॉर्ड पेज जांचें रेटिंग के लिए अपना रिवॉर्ड क्लेम करने के लिए';
-	@override String get errorSubmittingRating => 'रेटिंग सबमिट करने में त्रुटि';
-	@override String get verifiedNoteAdded => 'आपकी वेरिफाइड नोट जोड़ी गई है, रिवॉर्ड पेज जांचें लेखन के लिए अपना रिवॉर्ड क्लेम करने के लिए';
-	@override String get errorAddingVerifiedNote => 'वेरिफाइड नोट जोड़ने में त्रुटि';
-	@override String get ratingDeleted => 'आपकी रेटिंग हटा दी गई है';
-	@override String get errorDeletingRating => 'रेटिंग हटाने में त्रुटि';
 	@override String get autoSavedArticleDeleted => 'ऑटो सेव्ड लेख हटाया गया';
 	@override String get articlePublished => 'आपका लेख प्रकाशित हो गया है!';
 	@override String get errorAddingArticle => 'लेख जोड़ने में त्रुटि हुई';
@@ -978,13 +895,10 @@ class TranslationsHi extends Translations {
 	@override String userQuotedNoteYouIn({required Object name}) => '${name} ने नोट उद्धृत किया जहाँ आप मेंशन हैं';
 	@override String userQuotedPaidNoteYouIn({required Object name}) => '${name} ने पेड नोट उद्धृत किया जहाँ आप मेंशन हैं';
 	@override String reactedWith({required Object name, required Object reaction}) => '${name} ने ${reaction} के साथ प्रतिक्रिया दी';
-	@override String get verifiedNoteSealed => 'आपकी वेरिफाइड नोट सील की गई है.';
-	@override String get verifiedNoteRateSealed => 'जिस वेरिफाइड नोट को आपने रेट किया वह सील की गई है.';
 	@override String userNewVideo({required Object name}) => '${name} का वीडियो';
 	@override String titleData({required Object description}) => 'शीर्षक: ${description}';
 	@override String get checkoutVideo => 'मेरा वीडियो देखें';
 	@override String get yakihonneNotification => 'YakiHonne सूचना';
-	@override String get unknownVerifiedNote => 'अज्ञात से वेरिफाइड नोट';
 	@override String userReply({required Object name}) => '${name} से उत्तर';
 	@override String userPaidNote({required Object name}) => '${name} से नया पेड नोट';
 	@override String contentData({required Object description}) => 'सामग्री: ${description}';
@@ -1179,7 +1093,6 @@ class TranslationsHi extends Translations {
 	@override String get widgetSearchDesc => 'प्रकाशित स्मार्ट विजेट और लोगों द्वारा बनाए गए को खोजें';
 	@override String get getInspired => 'प्रेरणा प्राप्त करें';
 	@override String get getInspirtedDesc => 'अपना स्मार्ट विजेट बनाने में मदद के लिए हमारी IA से पूछें';
-	@override String get trySearch => 'विभिन्न खोज तरीके आजमाएँ';
 	@override String get typeForCommands => 'कमांड्स के लिए / टाइप करें';
 	@override String get loadMore => 'और लोड करें';
 	@override String searchingFor({required Object name}) => 'खोज रहा है: ${name}';
@@ -2670,8 +2583,7 @@ extension on TranslationsHi {
 			?? _flatMapFunction$1(path)
 			?? _flatMapFunction$2(path)
 			?? _flatMapFunction$3(path)
-			?? _flatMapFunction$4(path)
-			?? _flatMapFunction$5(path);
+			?? _flatMapFunction$4(path);
 	}
 
 	dynamic _flatMapFunction$0(String path) {
@@ -2848,7 +2760,6 @@ extension on TranslationsHi {
 			'noDescription' => 'कोई विवरण नहीं',
 			'editedOn' => ({required Object date}) => 'संपादित: ${date}',
 			'publishedOn' => ({required Object date}) => 'प्रकाशित: ${date}',
-			'publishedOnText' => 'प्रकाशित',
 			'lastUpdatedOn' => ({required Object date}) => 'अंतिम अपडेट: ${date}',
 			'joinedOn' => ({required Object date}) => 'शामिल: ${date}',
 			'list' => 'सूची',
@@ -2863,7 +2774,6 @@ extension on TranslationsHi {
 			'postCuration' => 'क्यूरेशन पोस्ट करें',
 			'postVideo' => 'वीडियो पोस्ट करें',
 			'postSmartWidget' => 'स्मार्ट विजेट पोस्ट करें',
-			'ongoing' => 'चल रहा है',
 			'componentsSMCount' => ({required Object number}) => 'इस विजेट में ${number} कंपोनेंट',
 			'share' => 'शेयर',
 			'copyNoteId' => 'नोट ID कॉपी करें',
@@ -2983,7 +2893,6 @@ extension on TranslationsHi {
 			'createWallet' => 'वॉलेट बनाएँ',
 			'youreAllSet' => 'आप पूरी तरह तैयार हैं',
 			'dashboard' => 'डैशबोर्ड',
-			'verifyNotes' => 'नोट्स सत्यापित करें',
 			'settings' => 'सेटिंग्स',
 			'manageAccounts' => 'खाते प्रबंधित करें',
 			'login' => 'लॉगिन',
@@ -3078,38 +2987,11 @@ extension on TranslationsHi {
 			'profileRelays' => ({required Object number}) => 'प्रोफाइल सुझाए गए रिले — ${number}',
 			'noUserRelays' => 'इस उपयोगकर्ता के रिले नहीं मिले.',
 			'userNoSmartWidgets' => ({required Object name}) => '${name} के पास कोई स्मार्ट विजेट नहीं है',
-			'un1' => '\'नॉट हेल्पफुल\' रेटिंग्स उन नोट्स पर जो \'हेल्पफुल\' स्थिति के साथ समाप्त हुए',
-			'un1Desc' => 'ये रेटिंग्स दोगुनी गिनी जाती हैं क्योंकि वे अक्सर उन नोट्स का समर्थन इंगित करती हैं जिन्हें अन्य उपयोगी माना.',
-			'un2' => 'चालू रेटिंग्स वाले नोट्स',
-			'un2Desc' => 'ऐसे नोट्स पर रेटिंग्स जो वर्तमान में \'हेल्पफुल\' या \'नॉट हेल्पफुल\' स्थिति नहीं रखते',
-			'unTextW1' => 'नोट्स जो \'हेल्पफुल\' स्थिति प्राप्त कर चुके हैं',
-			'unTextW1Desc' => 'ये नोट्स अब पोस्ट देखने वाले सभी को दिखाए जाते हैं, संदर्भ जोड़ते हैं और लोगों को सूचित रखने में मदद करते हैं.',
-			'unTextR1' => 'रेटिंग्स जो एक नोट को \'हेल्पफुल\' स्थिति प्राप्त करने में मदद की',
-			'unTextR1Desc' => 'ये रेटिंग्स उपयोगी नोट्स की पहचान की, जो सभी को दिखाए जाते हैं, संदर्भ जोड़ते हैं और लोगों को सूचित रखने में मदद करते हैं.',
-			'unTextW2' => 'नोट्स जो \'नॉट हेल्पफुल\' स्थिति तक पहुँचे',
-			'unTextW2Desc' => 'ये नोट्स पर्याप्त योगदानकर्ताओं द्वारा \'नॉट हेल्पफुल\' रेट किए गए, जिनमें वे शामिल हैं जो पिछली रेटिंग्स में कभी-कभी असहमत होते हैं.',
-			'unTextR2' => 'रेटिंग्स जो एक नोट को \'नॉट हेल्पफुल\' स्थिति प्राप्त करने में मदद की',
-			'unTextR2Desc' => 'ये रेटिंग्स वेरिफाइड नोट्स को बेहतर बनाती हैं लेखकों को फीडबैक देकर और योगदानकर्ताओं को सबसे आशाजनक नोट्स पर फोकस करने की अनुमति देकर',
-			'unTextW3' => 'नोट्स जिन्हें अधिक रेटिंग्स की आवश्यकता है',
-			'unTextW3Desc' => 'नोट्स जिनके पास अभी \'हेल्पफुल\' या \'नॉट हेल्पफुल\' स्थिति नहीं है.',
-			'unTextR3' => '\'नॉट हेल्पफुल\' रेटिंग्स उन नोट्स पर जो \'हेल्पफुल\' स्थिति के साथ समाप्त हुए',
-			'unTextR3Desc' => 'चिंता न करें, सबके पास कुछ ऐसे होते हैं! ये रेटिंग्स सामान्य हैं और स्थिति में बदलाव ला सकती हैं अगर पर्याप्त लोग सहमत हों कि \'हेल्पफुल\' नोट पर्याप्त उपयोगी नहीं है.',
 			'refresh' => 'रिफ्रेश',
 			'userImpact' => 'उपयोगकर्ता प्रभाव',
 			'userRelays' => 'उपयोगकर्ता रिले',
-			'rewards' => 'पुरस्कार',
-			'noRewards' => 'आपके पास कोई पुरस्कार नहीं है, इंटरैक्ट करें या वेरिफाइड नोट्स लिखें उन्हें प्राप्त करने के लिए.',
 			'onDate' => ({required Object date}) => 'पर: ${date}',
-			'youHaveRated' => 'आपने रेट किया है',
-			'theFollowingNote' => 'निम्नलिखित नोट:',
-			'youHaveLeftNote' => 'आपने इस पेड नोट पर एक नोट छोड़ा है:',
-			'paidNoteLoading' => 'पेड नोट लोड कर रहा है',
-			'yourNoteSealed' => 'आपका अगला नोट अभी सील किया गया है:',
-			'ratedNoteSealed' => 'आपने निम्नलिखित नोट रेट किया है जो सील किया गया है:',
-			'claimTime' => ({required Object time}) => '${time} में क्लेम करें',
 			'claim' => 'क्लेम',
-			'requestInProgress' => 'अनुरोध प्रगति में',
-			'granted' => 'दिया गया',
 			'interested' => 'रुचि रखते हैं',
 			'notInterested' => 'रुचि नहीं',
 			'noResKeyword' => 'इस कीवर्ड के लिए कोई परिणाम नहीं',
@@ -3184,64 +3066,14 @@ extension on TranslationsHi {
 			'pollClosesAt' => ({required Object date}) => 'बंद होता है: ${date}',
 			'pollClosedAt' => ({required Object date}) => 'बंद हुआ: ${date}',
 			'checkSmartWidget' => 'स्मार्ट विजेट जांचें',
-			'emptyVerifiedNote' => 'वेरिफाइड नोट की सामग्री खाली!',
 			'post' => 'पोस्ट',
-			'seeAnything' => 'कुछ ऐसा देखते हैं जो बेहतर किया जा सकता है?',
-			'writeNote' => 'एक नोट लिखें',
-			_ => null,
-		};
-	}
-
-	dynamic _flatMapFunction$1(String path) {
-		return switch (path) {
 			'whatThinkThis' => 'इसके बारे में क्या सोचते हैं?',
-			'sourceRecommended' => 'स्रोत (सिफारिश की गई)',
-			'findPaidNoteCorrect' => 'आप इस पेड नोट को सही मानते हैं.',
-			'findPaidNoteMisleading' => 'आप इस पेड नोट को भ्रामक मानते हैं.',
-			'selectOneReason' => 'कम से कम एक कारण चुनें',
-			'rateHelpful' => 'हेल्पफुल के रूप में रेट करें',
-			'rateNotHelpful' => 'नॉट हेल्पफुल के रूप में रेट करें',
-			'ratedHelpful' => 'हेल्पफुल रेट किया गया',
-			'ratedNotHelpful' => 'नॉट हेल्पफुल रेट किया गया',
-			'youRatedHelpful' => 'आपने इसे हेल्पफुल के रूप में रेट किया',
-			'youRatedNotHelpful' => 'आपने इसे नॉट हेल्पफुल के रूप में रेट किया',
-			'findThisHelpful' => 'क्या आपको यह हेल्पफुल लगता है?',
-			'findThisNotHelpful' => 'क्या आपको यह नॉट हेल्पफुल लगता है?',
-			'setYourRating' => 'अपनी रेटिंग सेट करें',
-			'whatThinkOfThat' => 'उसके बारे में क्या सोचते हैं?',
-			'changeRatingNote' => 'नोट: अपनी रेटिंग बदलना केवल 5 मिनट के लिए वैध होगा, उसके बाद आप इसे रिवोक या बदल नहीं सकेंगे.',
 			'paidNote' => 'पेड नोट',
 			'undo' => 'अंडू',
-			'undoRating' => 'रेटिंग अंडू करें',
-			'undoRatingDesc' => 'आप अपनी रेटिंग अंडू करने वाले हैं, क्या आप आगे बढ़ना चाहते हैं?',
-			'seeAllAttempts' => 'सभी प्रयास देखें',
 			'addNote' => 'नोट जोड़ें',
-			'alreadyContributed' => 'आप पहले ही योगदान दे चुके हैं',
-			'notesFromCommunity' => 'समुदाय से नोट्स',
-			'noCommunityNotes' => 'यहाँ शांत है! अभी तक समुदाय से कोई नोट्स नहीं.',
-			'notHelpful' => 'नॉट हेल्पफुल',
-			'sealed' => 'सील किया गया',
-			'notSealed' => 'नॉट सील किया गया',
-			'notSealedYet' => 'अभी तक सील नहीं किया गया',
-			'needsMoreRating' => 'अधिक रेटिंग्स की आवश्यकता है',
 			'source' => 'स्रोत',
-			'thisNoteAwaitRating' => 'यह नोट समुदाय रेटिंग की प्रतीक्षा कर रहा है.',
-			'yourNoteAwaitRating' => 'यह नोट समुदाय रेटिंग की प्रतीक्षा कर रहा है.',
-			'topReasonsSelected' => 'रेटर्स द्वारा चुने गए मुख्य कारण:',
-			'noReasonsSpecified' => 'कोई कारण निर्दिष्ट नहीं!',
-			'postedOn' => ({required Object date}) => '${date} पर पोस्ट किया गया',
 			'explanation' => 'व्याख्या',
-			'readAboutVerifyingNotes' => 'नोट्स वेरिफाई करने के बारे में पढ़ें',
-			'readAboutVerifyingNotesDesc' => 'हमने एक लेख लिखा है जो आपको हमारे उद्देश्य को समझने में मदद करेगा',
-			'readArticle' => 'लेख पढ़ें',
-			'whyVerifyingNotes' => 'नोट्स वेरिफाई क्यों करें?',
-			'contributeUnderstanding' => 'समझ बनाने में योगदान दें',
-			'actGoodFaith' => 'सद्भावना से कार्य करें',
-			'beHelpful' => 'हेल्पफुल बनें, यहां तक कि उनसे जो सहमत नहीं हैं',
-			'readMore' => 'और पढ़ें',
 			'newKey' => 'नया',
-			'needsYourHelp' => 'आपकी मदद की आवश्यकता है',
-			'communityWallet' => 'समुदाय वॉलेट',
 			'noPaidNotesCanBeFound' => 'कोई पेड नोट्स नहीं मिले.',
 			'updatesNews' => 'अपडेट समाचार',
 			'updates' => 'अपडेट्स',
@@ -3268,6 +3100,12 @@ extension on TranslationsHi {
 			'noUserCanBeFound' => 'कोई उपयोगकर्ता नहीं मिला.',
 			'balance' => 'बैलेंस',
 			'noLnInNwc' => 'NWC सीक्रेट से आपका पता प्राप्त करने में असमर्थ, अपना लाइटनिंग पता प्रदाता जांचें, पता कॉपी करें या तदनुसार प्रोफाइल अपडेट करें.',
+			_ => null,
+		};
+	}
+
+	dynamic _flatMapFunction$1(String path) {
+		return switch (path) {
 			'copyLn' => 'लाइटनिंग पता कॉपी करें',
 			'receive' => 'प्राप्त करें',
 			'clickBelowToConnect' => 'कनेक्ट करने के लिए नीचे क्लिक करें',
@@ -3375,7 +3213,6 @@ extension on TranslationsHi {
 			'bio' => ({required Object content}) => 'बायो: ${content}',
 			'earnSats' => 'सैट्स कमाएं',
 			'earnSatsDesc' => 'इस पेड नोट को वेरिफाई करने के लिए अधिक विकेंद्रीकृत डेटा प्रदान करने में हमारी मदद करें.',
-			'verifyingNote' => 'नोट वेरिफाई कर रहा है',
 			'pickYourImage' => 'अपनी छवि चुनें',
 			'uploadPasteUrl' => 'आप अपनी पसंदीदा छवि के लिए अपलोड या URL पेस्ट कर सकते हैं',
 			'back' => 'पीछे',
@@ -3478,7 +3315,6 @@ extension on TranslationsHi {
 			'fetchingNote' => 'नोट प्राप्त कर रहा है',
 			'noteNotFound' => 'नोट नहीं मिला',
 			'eventNotFound' => 'इवेंट नहीं मिला',
-			'verifiedNoteNotFound' => 'वेरिफाइड नोट नहीं मिला',
 			'eventNotRecognized' => 'इवेंट पहचाना नहीं गया',
 			'fetchingEventUserRelays' => 'उपयोगकर्ता रिले से इवेंट प्राप्त कर रहा है',
 			'fetchingProfile' => 'प्रोफाइल प्राप्त कर रहा है',
@@ -3494,17 +3330,10 @@ extension on TranslationsHi {
 			'relaysListUpdated' => 'रिले सूची अपडेट की गई',
 			'couldNotUpdateRelaysList' => 'रिले सूची अपडेट नहीं की जा सकी',
 			'errorUpdatingRelaysList' => 'रिले सूची अपडेट करने में त्रुटि',
-			'errorClaimingReward' => 'रिवॉर्ड क्लेम करने में त्रुटि',
 			'errorDecodingData' => 'डेटा डिकोड करने में त्रुटि',
 			'loggingIn' => 'लॉग इन कर रहा है...',
 			'loggingOut' => 'लॉग आउट कर रहा है...',
 			'disconnecting' => 'डिस्कनेक्ट कर रहा है...',
-			'ratingSubmittedCheckReward' => 'आपकी रेटिंग सबमिट की गई है, रिवॉर्ड पेज जांचें रेटिंग के लिए अपना रिवॉर्ड क्लेम करने के लिए',
-			'errorSubmittingRating' => 'रेटिंग सबमिट करने में त्रुटि',
-			'verifiedNoteAdded' => 'आपकी वेरिफाइड नोट जोड़ी गई है, रिवॉर्ड पेज जांचें लेखन के लिए अपना रिवॉर्ड क्लेम करने के लिए',
-			'errorAddingVerifiedNote' => 'वेरिफाइड नोट जोड़ने में त्रुटि',
-			'ratingDeleted' => 'आपकी रेटिंग हटा दी गई है',
-			'errorDeletingRating' => 'रेटिंग हटाने में त्रुटि',
 			'autoSavedArticleDeleted' => 'ऑटो सेव्ड लेख हटाया गया',
 			'articlePublished' => 'आपका लेख प्रकाशित हो गया है!',
 			'errorAddingArticle' => 'लेख जोड़ने में त्रुटि हुई',
@@ -3621,13 +3450,10 @@ extension on TranslationsHi {
 			'userQuotedNoteYouIn' => ({required Object name}) => '${name} ने नोट उद्धृत किया जहाँ आप मेंशन हैं',
 			'userQuotedPaidNoteYouIn' => ({required Object name}) => '${name} ने पेड नोट उद्धृत किया जहाँ आप मेंशन हैं',
 			'reactedWith' => ({required Object name, required Object reaction}) => '${name} ने ${reaction} के साथ प्रतिक्रिया दी',
-			'verifiedNoteSealed' => 'आपकी वेरिफाइड नोट सील की गई है.',
-			'verifiedNoteRateSealed' => 'जिस वेरिफाइड नोट को आपने रेट किया वह सील की गई है.',
 			'userNewVideo' => ({required Object name}) => '${name} का वीडियो',
 			'titleData' => ({required Object description}) => 'शीर्षक: ${description}',
 			'checkoutVideo' => 'मेरा वीडियो देखें',
 			'yakihonneNotification' => 'YakiHonne सूचना',
-			'unknownVerifiedNote' => 'अज्ञात से वेरिफाइड नोट',
 			'userReply' => ({required Object name}) => '${name} से उत्तर',
 			'userPaidNote' => ({required Object name}) => '${name} से नया पेड नोट',
 			'contentData' => ({required Object description}) => 'सामग्री: ${description}',
@@ -3706,12 +3532,6 @@ extension on TranslationsHi {
 			'contractAddress' => 'कॉन्ट्रैक्ट पता',
 			'blockHeight' => 'ब्लॉक हाइट',
 			'atContractCreation' => ({required Object number}) => '${number} (कॉन्ट्रैक्ट क्रिएशन पर)',
-			_ => null,
-		};
-	}
-
-	dynamic _flatMapFunction$2(String path) {
-		return switch (path) {
 			'zkProofs' => 'ZK प्रूफ्स',
 			'downloadZkProofs' => 'प्रूफ्स डाउनलोड करें',
 			'walletConnectionString' => 'वॉलेट कनेक्शन स्ट्रिंग',
@@ -3798,6 +3618,12 @@ extension on TranslationsHi {
 			'sixMonths' => '6 महीने',
 			'oneYear' => '1 साल',
 			'defaultZapAmount' => 'डिफॉल्ट Zap राशि',
+			_ => null,
+		};
+	}
+
+	dynamic _flatMapFunction$2(String path) {
+		return switch (path) {
 			'oneTapZap' => 'वन टैप Zap सक्षम करें',
 			'verify' => 'सत्यापित करें',
 			'reset' => 'रीसेट',
@@ -3828,7 +3654,6 @@ extension on TranslationsHi {
 			'widgetSearchDesc' => 'प्रकाशित स्मार्ट विजेट और लोगों द्वारा बनाए गए को खोजें',
 			'getInspired' => 'प्रेरणा प्राप्त करें',
 			'getInspirtedDesc' => 'अपना स्मार्ट विजेट बनाने में मदद के लिए हमारी IA से पूछें',
-			'trySearch' => 'विभिन्न खोज तरीके आजमाएँ',
 			'typeForCommands' => 'कमांड्स के लिए / टाइप करें',
 			'loadMore' => 'और लोड करें',
 			'searchingFor' => ({required Object name}) => 'खोज रहा है: ${name}',
@@ -4224,12 +4049,6 @@ extension on TranslationsHi {
 			'invalidToken' => 'अमान्य टोकन',
 			'tokenRedeemed' => 'टोकन सफलतापूर्वक रिडीम किया गया',
 			'noMintsAvailable' => 'कोई मिंट उपलब्ध नहीं है',
-			_ => null,
-		};
-	}
-
-	dynamic _flatMapFunction$3(String path) {
-		return switch (path) {
 			'currencies' => 'मुद्राएं',
 			'nuts' => 'NUTs',
 			'errorUpdatingMint' => 'मिंट सूची अपडेट करते समय त्रुटि हुई',
@@ -4317,6 +4136,12 @@ extension on TranslationsHi {
 			'updatePack' => 'पैक अपडेट करें',
 			'peopleCount' => ({required Object number}) => 'लोग (${number})',
 			'peopleCountDesc' => 'इस पैक में लोगों की संख्या',
+			_ => null,
+		};
+	}
+
+	dynamic _flatMapFunction$3(String path) {
+		return switch (path) {
 			'packDeleted' => 'पैक सफलतापूर्वक हटा दिया गया',
 			'errorDeletingEvent' => 'घटना हटाते समय त्रुटि हुई',
 			'packUpdated' => 'पैक सफलतापूर्वक अपडेट किया गया',
@@ -4742,12 +4567,6 @@ extension on TranslationsHi {
 			'pomRecoverTitle' => 'निजी कुंजी पुनर्प्राप्त करें',
 			'pomRecoverDesc' => ({required Object total, required Object threshold}) => 'अपनी निजी कुंजी पुनर्प्राप्त करने के लिए ऑपरेटर सर्वरों से कनेक्ट करें। आपको ${total} में से ${threshold} शार्ड चाहिए।',
 			'pomRecoverShard' => 'शार्ड पुनर्प्राप्त करें',
-			_ => null,
-		};
-	}
-
-	dynamic _flatMapFunction$4(String path) {
-		return switch (path) {
 			'pomShardCollected' => 'शार्ड प्राप्त हुआ',
 			'pomShardsProgress' => ({required Object collected, required Object threshold}) => '${collected}/${threshold} शार्ड प्राप्त हुए',
 			'pomRecoverSuccess' => 'निजी कुंजी पुनर्प्राप्त हो गई',
@@ -4835,6 +4654,12 @@ extension on TranslationsHi {
 			'points_request_limit' => 'अभी आप रिडीम कोड बनाने की सीमा तक पहुँच चुके हैं',
 			'points_redeem_codes' => 'रिडीम कोड',
 			'points_request_code' => 'कोड का अनुरोध करें',
+			_ => null,
+		};
+	}
+
+	dynamic _flatMapFunction$4(String path) {
+		return switch (path) {
 			'points_no_codes' => 'अभी तक कोई कोड नहीं',
 			'points_code_redeemed' => 'भुनाया गया',
 			'points_code_pending' => 'लंबित',
@@ -5260,12 +5085,6 @@ extension on TranslationsHi {
 			'rsBrowse' => 'ऑनलाइन रिले देखें',
 			'rsBrowseSearch' => 'खोज रिले देखें',
 			'rsWaiting' => 'सेव होना बाकी है',
-			_ => null,
-		};
-	}
-
-	dynamic _flatMapFunction$5(String path) {
-		return switch (path) {
 			'rsNotConnected' => 'कनेक्टेड नहीं',
 			'rsChecking' => 'जाँच हो रही है',
 			'rsReadAndWrite' => 'पढ़ें और लिखें',

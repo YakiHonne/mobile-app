@@ -9,14 +9,12 @@ import '../views/dm_view/widgets/dm_user_search.dart';
 import '../views/note_view/note_view.dart';
 import '../views/points_management_view/points_management_view.dart';
 import '../views/profile_view/profile_view.dart';
-import '../views/rewards_view/rewards_view.dart';
 import '../views/routing_view/routing_view.dart';
 import '../views/settings_view/widgets/keys_view.dart';
 import '../views/settings_view/widgets/mute_list_view.dart';
 import '../views/settings_view/widgets/relay_info_view.dart';
 import '../views/settings_view/widgets/relays_update.dart';
 import '../views/smart_widgets_view/widgets/smart_widget_checker.dart';
-import '../views/uncensored_notes_view/widgets/un_flashnews_details.dart';
 import '../views/widgets/media_components/horizontal_video_view.dart';
 import '../views/widgets/media_components/vertical_video_view.dart';
 
@@ -40,12 +38,8 @@ Route onGenerateRoute(RouteSettings settings) {
       return BookmarksListDetails.route(settings);
     case MuteListView.routeName:
       return MuteListView.route();
-    case UnFlashNewsDetails.routeName:
-      return UnFlashNewsDetails.route(settings);
     case NoteView.routeName:
       return NoteView.route(settings);
-    case RewardsView.routeName:
-      return RewardsView.route(settings);
     case DmDetails.routeName:
       return DmDetails.route(settings);
     case DmUserSearch.routeName:

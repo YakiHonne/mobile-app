@@ -5,7 +5,6 @@ import 'package:nostr_core_enhanced/utils/utils.dart';
 
 import '../../utils/utils.dart';
 import '../flash_news_model.dart';
-import '../uncensored_notes_models.dart';
 
 class ExtendedEvent extends Event {
   ExtendedEvent({
@@ -130,52 +129,16 @@ class ExtendedEvent extends Event {
 
   @override
   bool isUncensoredNote() {
-    final createdAtDate = DateTime.fromMillisecondsSinceEpoch(
-      createdAt * 1000,
+    return tags.any(
+      (tag) =>
+          tag.length >= 2 &&
+          tag[0] == FN_SEARCH_KEY &&
+          (tag[1] == UN_SEARCH_VALUE || tag[1] == UN_SEALED_SEARCH_VALUE),
     );
-
-    String encryption = '';
-    bool isUncensoredNote = false;
-
-    for (final tag in tags) {
-      final tagLength = tag.length;
-
-      if (tagLength >= 2 &&
-          tag[0] == FN_SEARCH_KEY &&
-          tag[1] == UN_SEARCH_VALUE) {
-        isUncensoredNote = true;
-      }
-
-      if (tag.first == FN_ENCRYPTION && tag.length > 1) {
-        encryption = tag[1];
-      }
-    }
-
-    if (!isUncensoredNote || encryption.isEmpty) {
-      return false;
-    }
-
-    return checkAuthenticity(encryption, createdAtDate);
-  }
-
-  bool isSealedNote() {
-    bool isSealed = false;
-
-    for (final tag in tags) {
-      final tagLength = tag.length;
-
-      if (tagLength >= 2 &&
-          tag[0] == FN_SEARCH_KEY &&
-          tag[1] == 'SEALED UNCENSORED NOTE') {
-        isSealed = true;
-      }
-    }
-
-    return pubkey == yakihonneHex && isSealed;
   }
 
   bool isSimpleNote() {
-    return !isUncensoredNote() && !isSealedNote() && !isFlashNews();
+    return !isUncensoredNote() && !isFlashNews();
   }
 
   bool isReply({String? noteId}) {

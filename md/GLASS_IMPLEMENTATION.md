@@ -486,10 +486,8 @@ Update this as views are completed. "Done" means both the bottom inset AND any f
 | `write_zap_poll_view` | ❌ pending | |
 | `explore_packs_view` | ❌ pending | |
 | `explore_relays_view` | ❌ pending | |
-| `rewards_view` | ❌ pending | |
 | `points_management_view` | ✅ done | Transparent `SliverAppBar`, `FluidCardContainer` for XP/Points/OneTime/Repeated reward cards, glass pill buttons |
 | `relay_feed_view` | ✅ done | Floating `TabBar` pill (bottom), `FluidCardContainer` for reviews + nip43 sections, FAB lifted above tab bar |
-| `uncensored_notes_view` | ❌ pending | |
 | `gallery_view` | ❌ pending | |
 | `giphy_view` | ❌ pending | |
 

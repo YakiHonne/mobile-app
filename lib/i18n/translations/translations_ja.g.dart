@@ -211,7 +211,6 @@ class TranslationsJa extends Translations {
 	@override String get noDescription => '説明なし';
 	@override String editedOn({required Object date}) => '編集日: ${date}';
 	@override String publishedOn({required Object date}) => '公開日: ${date}';
-	@override String get publishedOnText => '公開日';
 	@override String lastUpdatedOn({required Object date}) => '最終更新日: ${date}';
 	@override String joinedOn({required Object date}) => '参加日: ${date}';
 	@override String get list => 'リスト';
@@ -226,7 +225,6 @@ class TranslationsJa extends Translations {
 	@override String get postCuration => 'キュレーションを投稿';
 	@override String get postVideo => '動画を投稿';
 	@override String get postSmartWidget => 'スマートウィジェットを投稿';
-	@override String get ongoing => '進行中';
 	@override String componentsSMCount({required Object number}) => 'このウィジェットの${number}コンポーネント';
 	@override String get share => '共有';
 	@override String get copyNoteId => 'ノートIDをコピー';
@@ -346,7 +344,6 @@ class TranslationsJa extends Translations {
 	@override String get createWallet => 'ウォレットを作成';
 	@override String get youreAllSet => '準備完了';
 	@override String get dashboard => 'ダッシュボード';
-	@override String get verifyNotes => 'ノートを検証';
 	@override String get settings => '設定';
 	@override String get manageAccounts => 'アカウント管理';
 	@override String get login => 'ログイン';
@@ -441,38 +438,11 @@ class TranslationsJa extends Translations {
 	@override String profileRelays({required Object number}) => 'プロフィール推奨リレー — ${number}';
 	@override String get noUserRelays => 'このユーザーのリレーが見つかりません。';
 	@override String userNoSmartWidgets({required Object name}) => '${name} にスマートウィジェットはありません';
-	@override String get un1 => '\'役に立たない\'評価が\'役立つ\'状態で終わったノート上';
-	@override String get un1Desc => 'これらの評価は他の人が役立つと考えたノートをサポートすることを示すため、二倍にカウントされます。';
-	@override String get un2 => '進行中の評価を持つノート';
-	@override String get un2Desc => '現在\'役立つ\'または\'役に立たない\'状態を持たないノート上の評価';
-	@override String get unTextW1 => '\'役立つ\'状態を得たノート';
-	@override String get unTextW1Desc => 'これらのノートは今、投稿を見ているすべての人に表示され、文脈を追加し、人々を情報通に保つ。';
-	@override String get unTextR1 => 'ノートが\'役立つ\'状態を得るのを助けた評価';
-	@override String get unTextR1Desc => 'これらの評価はすべての人に表示される役立つノートを特定し、文脈を追加し、人々を情報通に保つ。';
-	@override String get unTextW2 => '\'役に立たない\'状態に達したノート';
-	@override String get unTextW2Desc => 'これらのノートは過去の評価で時々異なる人々を含む十分な貢献者から\'役に立たない\'と評価されました。';
-	@override String get unTextR2 => 'ノートが\'役に立たない\'状態を得るのを助けた評価';
-	@override String get unTextR2Desc => 'これらの評価は作家にフィードバックを与え、貢献者が最も有望なノートに焦点を当てることで検証されたノートを改善します';
-	@override String get unTextW3 => 'より多くの評価が必要なノート';
-	@override String get unTextW3Desc => 'まだ\'役立つ\'または\'役に立たない\'状態を持たないノート。';
-	@override String get unTextR3 => '\'役に立たない\'評価が\'役立つ\'状態で終わったノート上';
-	@override String get unTextR3Desc => '心配しないで、みんな持っています！これらの評価は一般的で、十分な人が\'役立つ\'ノートが十分役立たないことに同意すれば状態変更を引き起こす可能性があります。';
 	@override String get refresh => '更新';
 	@override String get userImpact => 'ユーザー影響';
 	@override String get userRelays => 'ユーザーリレー';
-	@override String get rewards => '報酬';
-	@override String get noRewards => '報酬がありません、インタラクトまたは検証ノートを書いて入手してください。';
 	@override String onDate({required Object date}) => '日: ${date}';
-	@override String get youHaveRated => 'あなたは評価しました';
-	@override String get theFollowingNote => '次のノート:';
-	@override String get youHaveLeftNote => 'この有料ノートにノートを残しました:';
-	@override String get paidNoteLoading => '有料ノートロード中';
-	@override String get yourNoteSealed => 'あなたの次のノートがちょうどシールされました:';
-	@override String get ratedNoteSealed => 'あなたが評価した次のノートがシールされました:';
-	@override String claimTime({required Object time}) => '${time}で請求';
 	@override String get claim => '請求';
-	@override String get requestInProgress => 'リクエスト進行中';
-	@override String get granted => '付与';
 	@override String get interested => '興味あり';
 	@override String get notInterested => '興味なし';
 	@override String get noResKeyword => 'このキーワードの結果なし';
@@ -547,58 +517,14 @@ class TranslationsJa extends Translations {
 	@override String pollClosesAt({required Object date}) => '閉鎖: ${date}';
 	@override String pollClosedAt({required Object date}) => '閉鎖: ${date}';
 	@override String get checkSmartWidget => 'スマートウィジェットをチェック';
-	@override String get emptyVerifiedNote => '検証済みノートの内容が空です！';
 	@override String get post => '投稿';
-	@override String get seeAnything => '改善できるものが見えますか？';
-	@override String get writeNote => 'ノートを書く';
 	@override String get whatThinkThis => 'これについてどう思いますか？';
-	@override String get sourceRecommended => 'ソース (推奨)';
-	@override String get findPaidNoteCorrect => 'この有料ノートを正しいと思います。';
-	@override String get findPaidNoteMisleading => 'この有料ノートを誤解を招くと思います。';
-	@override String get selectOneReason => '少なくとも1つの理由を選択';
-	@override String get rateHelpful => '役立つと評価';
-	@override String get rateNotHelpful => '役に立たないと評価';
-	@override String get ratedHelpful => '役立つと評価';
-	@override String get ratedNotHelpful => '役に立たないと評価';
-	@override String get youRatedHelpful => '役立つと評価しました';
-	@override String get youRatedNotHelpful => '役に立たないと評価しました';
-	@override String get findThisHelpful => 'これを役立つと思いますか？';
-	@override String get findThisNotHelpful => 'これを役に立たないと思いますか？';
-	@override String get setYourRating => '評価を設定';
-	@override String get whatThinkOfThat => 'それについてどう思いますか？';
-	@override String get changeRatingNote => '注: 評価の変更は5分間のみ有効です、その後取り消しや変更はできません。';
 	@override String get paidNote => '有料ノート';
 	@override String get undo => '元に戻す';
-	@override String get undoRating => '評価を元に戻す';
-	@override String get undoRatingDesc => '評価を元に戻そうとしています、続行しますか？';
-	@override String get seeAllAttempts => 'すべての試行を見る';
 	@override String get addNote => 'ノートを追加';
-	@override String get alreadyContributed => '既に貢献済みです';
-	@override String get notesFromCommunity => 'コミュニティからのノート';
-	@override String get noCommunityNotes => 'ここは静かです！まだコミュニティからのノートはありません。';
-	@override String get notHelpful => '役に立たない';
-	@override String get sealed => 'シール済み';
-	@override String get notSealed => '未シール';
-	@override String get notSealedYet => 'まだシールされていません';
-	@override String get needsMoreRating => 'より多くの評価が必要です';
 	@override String get source => 'ソース';
-	@override String get thisNoteAwaitRating => 'このノートはコミュニティ評価を待っています。';
-	@override String get yourNoteAwaitRating => 'このノートはコミュニティ評価を待っています。';
-	@override String get topReasonsSelected => '評価者によって選択された主な理由:';
-	@override String get noReasonsSpecified => '理由が指定されていません！';
-	@override String postedOn({required Object date}) => '${date}に投稿';
 	@override String get explanation => '説明';
-	@override String get readAboutVerifyingNotes => 'ノート検証について読む';
-	@override String get readAboutVerifyingNotesDesc => '目標を理解するための記事を書きました';
-	@override String get readArticle => '記事を読む';
-	@override String get whyVerifyingNotes => 'なぜノートを検証する？';
-	@override String get contributeUnderstanding => '理解構築に貢献';
-	@override String get actGoodFaith => '善意で行動';
-	@override String get beHelpful => '役立つ、同意しない人にも';
-	@override String get readMore => 'もっと読む';
 	@override String get newKey => '新規';
-	@override String get needsYourHelp => 'あなたの助けが必要';
-	@override String get communityWallet => 'コミュニティウォレット';
 	@override String get noPaidNotesCanBeFound => '有料ノートが見つかりません。';
 	@override String get updatesNews => '更新ニュース';
 	@override String get updates => '更新';
@@ -732,7 +658,6 @@ class TranslationsJa extends Translations {
 	@override String bio({required Object content}) => 'バイオ: ${content}';
 	@override String get earnSats => 'satsを稼ぐ';
 	@override String get earnSatsDesc => 'この有料ノートの検証のためにより分散化されたデータを提供するのを手伝ってください。';
-	@override String get verifyingNote => 'ノート検証中';
 	@override String get pickYourImage => '画像を選択';
 	@override String get uploadPasteUrl => '好みの画像のためにアップロードまたはURLを貼り付け';
 	@override String get back => '戻る';
@@ -835,7 +760,6 @@ class TranslationsJa extends Translations {
 	@override String get fetchingNote => 'ノート取得';
 	@override String get noteNotFound => 'ノート見つかりません';
 	@override String get eventNotFound => 'イベント見つかりません';
-	@override String get verifiedNoteNotFound => '検証済みノート見つかりません';
 	@override String get eventNotRecognized => 'イベント認識されません';
 	@override String get fetchingEventUserRelays => 'ユーザーリレーからイベント取得';
 	@override String get fetchingProfile => 'プロフィール取得';
@@ -851,17 +775,10 @@ class TranslationsJa extends Translations {
 	@override String get relaysListUpdated => 'リレーリスト更新';
 	@override String get couldNotUpdateRelaysList => 'リレーリスト更新不可';
 	@override String get errorUpdatingRelaysList => 'リレーリスト更新エラー';
-	@override String get errorClaimingReward => '報酬請求エラー';
 	@override String get errorDecodingData => 'データデコードエラー';
 	@override String get loggingIn => 'ログイン中...';
 	@override String get loggingOut => 'ログアウト中...';
 	@override String get disconnecting => '切断中...';
-	@override String get ratingSubmittedCheckReward => '評価送信済み、評価報酬を請求するため報酬ページを確認';
-	@override String get errorSubmittingRating => '評価送信エラー';
-	@override String get verifiedNoteAdded => '検証済みノート追加済み、執筆報酬を請求するため報酬ページを確認';
-	@override String get errorAddingVerifiedNote => '検証済みノート追加エラー';
-	@override String get ratingDeleted => '評価削除';
-	@override String get errorDeletingRating => '評価削除エラー';
 	@override String get autoSavedArticleDeleted => '自動保存記事削除';
 	@override String get articlePublished => '記事公開！';
 	@override String get errorAddingArticle => '記事追加エラー発生';
@@ -978,13 +895,10 @@ class TranslationsJa extends Translations {
 	@override String userQuotedNoteYouIn({required Object name}) => '${name} があなたがメンションされたノートを引用';
 	@override String userQuotedPaidNoteYouIn({required Object name}) => '${name} があなたがメンションされた有料ノートを引用';
 	@override String reactedWith({required Object name, required Object reaction}) => '${name} が ${reaction} で反応';
-	@override String get verifiedNoteSealed => 'あなたの検証済みノートがシールされました。';
-	@override String get verifiedNoteRateSealed => 'あなたが評価した検証済みノートがシールされました。';
 	@override String userNewVideo({required Object name}) => '${name} の動画';
 	@override String titleData({required Object description}) => 'タイトル: ${description}';
 	@override String get checkoutVideo => '私の動画を見て';
 	@override String get yakihonneNotification => 'YakiHonne通知';
-	@override String get unknownVerifiedNote => '不明からの検証済みノート';
 	@override String userReply({required Object name}) => '${name} からの返信';
 	@override String userPaidNote({required Object name}) => '${name} からの新有料ノート';
 	@override String contentData({required Object description}) => 'コンテンツ: ${description}';
@@ -1179,7 +1093,6 @@ class TranslationsJa extends Translations {
 	@override String get widgetSearchDesc => '公開スマートウィジェットと人々が作成したものを検索';
 	@override String get getInspired => 'インスピレーションを得る';
 	@override String get getInspirtedDesc => 'スマートウィジェット作成支援のため私たちのAIに依頼';
-	@override String get trySearch => '異なる検索方法試す';
 	@override String get typeForCommands => 'コマンドのため / タイプ';
 	@override String get loadMore => 'もっとロード';
 	@override String searchingFor({required Object name}) => '検索中: ${name}';
@@ -2670,8 +2583,7 @@ extension on TranslationsJa {
 			?? _flatMapFunction$1(path)
 			?? _flatMapFunction$2(path)
 			?? _flatMapFunction$3(path)
-			?? _flatMapFunction$4(path)
-			?? _flatMapFunction$5(path);
+			?? _flatMapFunction$4(path);
 	}
 
 	dynamic _flatMapFunction$0(String path) {
@@ -2848,7 +2760,6 @@ extension on TranslationsJa {
 			'noDescription' => '説明なし',
 			'editedOn' => ({required Object date}) => '編集日: ${date}',
 			'publishedOn' => ({required Object date}) => '公開日: ${date}',
-			'publishedOnText' => '公開日',
 			'lastUpdatedOn' => ({required Object date}) => '最終更新日: ${date}',
 			'joinedOn' => ({required Object date}) => '参加日: ${date}',
 			'list' => 'リスト',
@@ -2863,7 +2774,6 @@ extension on TranslationsJa {
 			'postCuration' => 'キュレーションを投稿',
 			'postVideo' => '動画を投稿',
 			'postSmartWidget' => 'スマートウィジェットを投稿',
-			'ongoing' => '進行中',
 			'componentsSMCount' => ({required Object number}) => 'このウィジェットの${number}コンポーネント',
 			'share' => '共有',
 			'copyNoteId' => 'ノートIDをコピー',
@@ -2983,7 +2893,6 @@ extension on TranslationsJa {
 			'createWallet' => 'ウォレットを作成',
 			'youreAllSet' => '準備完了',
 			'dashboard' => 'ダッシュボード',
-			'verifyNotes' => 'ノートを検証',
 			'settings' => '設定',
 			'manageAccounts' => 'アカウント管理',
 			'login' => 'ログイン',
@@ -3078,38 +2987,11 @@ extension on TranslationsJa {
 			'profileRelays' => ({required Object number}) => 'プロフィール推奨リレー — ${number}',
 			'noUserRelays' => 'このユーザーのリレーが見つかりません。',
 			'userNoSmartWidgets' => ({required Object name}) => '${name} にスマートウィジェットはありません',
-			'un1' => '\'役に立たない\'評価が\'役立つ\'状態で終わったノート上',
-			'un1Desc' => 'これらの評価は他の人が役立つと考えたノートをサポートすることを示すため、二倍にカウントされます。',
-			'un2' => '進行中の評価を持つノート',
-			'un2Desc' => '現在\'役立つ\'または\'役に立たない\'状態を持たないノート上の評価',
-			'unTextW1' => '\'役立つ\'状態を得たノート',
-			'unTextW1Desc' => 'これらのノートは今、投稿を見ているすべての人に表示され、文脈を追加し、人々を情報通に保つ。',
-			'unTextR1' => 'ノートが\'役立つ\'状態を得るのを助けた評価',
-			'unTextR1Desc' => 'これらの評価はすべての人に表示される役立つノートを特定し、文脈を追加し、人々を情報通に保つ。',
-			'unTextW2' => '\'役に立たない\'状態に達したノート',
-			'unTextW2Desc' => 'これらのノートは過去の評価で時々異なる人々を含む十分な貢献者から\'役に立たない\'と評価されました。',
-			'unTextR2' => 'ノートが\'役に立たない\'状態を得るのを助けた評価',
-			'unTextR2Desc' => 'これらの評価は作家にフィードバックを与え、貢献者が最も有望なノートに焦点を当てることで検証されたノートを改善します',
-			'unTextW3' => 'より多くの評価が必要なノート',
-			'unTextW3Desc' => 'まだ\'役立つ\'または\'役に立たない\'状態を持たないノート。',
-			'unTextR3' => '\'役に立たない\'評価が\'役立つ\'状態で終わったノート上',
-			'unTextR3Desc' => '心配しないで、みんな持っています！これらの評価は一般的で、十分な人が\'役立つ\'ノートが十分役立たないことに同意すれば状態変更を引き起こす可能性があります。',
 			'refresh' => '更新',
 			'userImpact' => 'ユーザー影響',
 			'userRelays' => 'ユーザーリレー',
-			'rewards' => '報酬',
-			'noRewards' => '報酬がありません、インタラクトまたは検証ノートを書いて入手してください。',
 			'onDate' => ({required Object date}) => '日: ${date}',
-			'youHaveRated' => 'あなたは評価しました',
-			'theFollowingNote' => '次のノート:',
-			'youHaveLeftNote' => 'この有料ノートにノートを残しました:',
-			'paidNoteLoading' => '有料ノートロード中',
-			'yourNoteSealed' => 'あなたの次のノートがちょうどシールされました:',
-			'ratedNoteSealed' => 'あなたが評価した次のノートがシールされました:',
-			'claimTime' => ({required Object time}) => '${time}で請求',
 			'claim' => '請求',
-			'requestInProgress' => 'リクエスト進行中',
-			'granted' => '付与',
 			'interested' => '興味あり',
 			'notInterested' => '興味なし',
 			'noResKeyword' => 'このキーワードの結果なし',
@@ -3184,64 +3066,14 @@ extension on TranslationsJa {
 			'pollClosesAt' => ({required Object date}) => '閉鎖: ${date}',
 			'pollClosedAt' => ({required Object date}) => '閉鎖: ${date}',
 			'checkSmartWidget' => 'スマートウィジェットをチェック',
-			'emptyVerifiedNote' => '検証済みノートの内容が空です！',
 			'post' => '投稿',
-			'seeAnything' => '改善できるものが見えますか？',
-			'writeNote' => 'ノートを書く',
-			_ => null,
-		};
-	}
-
-	dynamic _flatMapFunction$1(String path) {
-		return switch (path) {
 			'whatThinkThis' => 'これについてどう思いますか？',
-			'sourceRecommended' => 'ソース (推奨)',
-			'findPaidNoteCorrect' => 'この有料ノートを正しいと思います。',
-			'findPaidNoteMisleading' => 'この有料ノートを誤解を招くと思います。',
-			'selectOneReason' => '少なくとも1つの理由を選択',
-			'rateHelpful' => '役立つと評価',
-			'rateNotHelpful' => '役に立たないと評価',
-			'ratedHelpful' => '役立つと評価',
-			'ratedNotHelpful' => '役に立たないと評価',
-			'youRatedHelpful' => '役立つと評価しました',
-			'youRatedNotHelpful' => '役に立たないと評価しました',
-			'findThisHelpful' => 'これを役立つと思いますか？',
-			'findThisNotHelpful' => 'これを役に立たないと思いますか？',
-			'setYourRating' => '評価を設定',
-			'whatThinkOfThat' => 'それについてどう思いますか？',
-			'changeRatingNote' => '注: 評価の変更は5分間のみ有効です、その後取り消しや変更はできません。',
 			'paidNote' => '有料ノート',
 			'undo' => '元に戻す',
-			'undoRating' => '評価を元に戻す',
-			'undoRatingDesc' => '評価を元に戻そうとしています、続行しますか？',
-			'seeAllAttempts' => 'すべての試行を見る',
 			'addNote' => 'ノートを追加',
-			'alreadyContributed' => '既に貢献済みです',
-			'notesFromCommunity' => 'コミュニティからのノート',
-			'noCommunityNotes' => 'ここは静かです！まだコミュニティからのノートはありません。',
-			'notHelpful' => '役に立たない',
-			'sealed' => 'シール済み',
-			'notSealed' => '未シール',
-			'notSealedYet' => 'まだシールされていません',
-			'needsMoreRating' => 'より多くの評価が必要です',
 			'source' => 'ソース',
-			'thisNoteAwaitRating' => 'このノートはコミュニティ評価を待っています。',
-			'yourNoteAwaitRating' => 'このノートはコミュニティ評価を待っています。',
-			'topReasonsSelected' => '評価者によって選択された主な理由:',
-			'noReasonsSpecified' => '理由が指定されていません！',
-			'postedOn' => ({required Object date}) => '${date}に投稿',
 			'explanation' => '説明',
-			'readAboutVerifyingNotes' => 'ノート検証について読む',
-			'readAboutVerifyingNotesDesc' => '目標を理解するための記事を書きました',
-			'readArticle' => '記事を読む',
-			'whyVerifyingNotes' => 'なぜノートを検証する？',
-			'contributeUnderstanding' => '理解構築に貢献',
-			'actGoodFaith' => '善意で行動',
-			'beHelpful' => '役立つ、同意しない人にも',
-			'readMore' => 'もっと読む',
 			'newKey' => '新規',
-			'needsYourHelp' => 'あなたの助けが必要',
-			'communityWallet' => 'コミュニティウォレット',
 			'noPaidNotesCanBeFound' => '有料ノートが見つかりません。',
 			'updatesNews' => '更新ニュース',
 			'updates' => '更新',
@@ -3268,6 +3100,12 @@ extension on TranslationsJa {
 			'noUserCanBeFound' => 'ユーザーが見つかりません。',
 			'balance' => '残高',
 			'noLnInNwc' => 'NWC秘密からアドレスを取得できませんでした、Lightningアドレスプロバイダーを確認、コピー、またはプロフィールを更新してください。',
+			_ => null,
+		};
+	}
+
+	dynamic _flatMapFunction$1(String path) {
+		return switch (path) {
 			'copyLn' => 'Lightningアドレスをコピー',
 			'receive' => '受信',
 			'clickBelowToConnect' => '下をクリックして接続',
@@ -3375,7 +3213,6 @@ extension on TranslationsJa {
 			'bio' => ({required Object content}) => 'バイオ: ${content}',
 			'earnSats' => 'satsを稼ぐ',
 			'earnSatsDesc' => 'この有料ノートの検証のためにより分散化されたデータを提供するのを手伝ってください。',
-			'verifyingNote' => 'ノート検証中',
 			'pickYourImage' => '画像を選択',
 			'uploadPasteUrl' => '好みの画像のためにアップロードまたはURLを貼り付け',
 			'back' => '戻る',
@@ -3478,7 +3315,6 @@ extension on TranslationsJa {
 			'fetchingNote' => 'ノート取得',
 			'noteNotFound' => 'ノート見つかりません',
 			'eventNotFound' => 'イベント見つかりません',
-			'verifiedNoteNotFound' => '検証済みノート見つかりません',
 			'eventNotRecognized' => 'イベント認識されません',
 			'fetchingEventUserRelays' => 'ユーザーリレーからイベント取得',
 			'fetchingProfile' => 'プロフィール取得',
@@ -3494,17 +3330,10 @@ extension on TranslationsJa {
 			'relaysListUpdated' => 'リレーリスト更新',
 			'couldNotUpdateRelaysList' => 'リレーリスト更新不可',
 			'errorUpdatingRelaysList' => 'リレーリスト更新エラー',
-			'errorClaimingReward' => '報酬請求エラー',
 			'errorDecodingData' => 'データデコードエラー',
 			'loggingIn' => 'ログイン中...',
 			'loggingOut' => 'ログアウト中...',
 			'disconnecting' => '切断中...',
-			'ratingSubmittedCheckReward' => '評価送信済み、評価報酬を請求するため報酬ページを確認',
-			'errorSubmittingRating' => '評価送信エラー',
-			'verifiedNoteAdded' => '検証済みノート追加済み、執筆報酬を請求するため報酬ページを確認',
-			'errorAddingVerifiedNote' => '検証済みノート追加エラー',
-			'ratingDeleted' => '評価削除',
-			'errorDeletingRating' => '評価削除エラー',
 			'autoSavedArticleDeleted' => '自動保存記事削除',
 			'articlePublished' => '記事公開！',
 			'errorAddingArticle' => '記事追加エラー発生',
@@ -3621,13 +3450,10 @@ extension on TranslationsJa {
 			'userQuotedNoteYouIn' => ({required Object name}) => '${name} があなたがメンションされたノートを引用',
 			'userQuotedPaidNoteYouIn' => ({required Object name}) => '${name} があなたがメンションされた有料ノートを引用',
 			'reactedWith' => ({required Object name, required Object reaction}) => '${name} が ${reaction} で反応',
-			'verifiedNoteSealed' => 'あなたの検証済みノートがシールされました。',
-			'verifiedNoteRateSealed' => 'あなたが評価した検証済みノートがシールされました。',
 			'userNewVideo' => ({required Object name}) => '${name} の動画',
 			'titleData' => ({required Object description}) => 'タイトル: ${description}',
 			'checkoutVideo' => '私の動画を見て',
 			'yakihonneNotification' => 'YakiHonne通知',
-			'unknownVerifiedNote' => '不明からの検証済みノート',
 			'userReply' => ({required Object name}) => '${name} からの返信',
 			'userPaidNote' => ({required Object name}) => '${name} からの新有料ノート',
 			'contentData' => ({required Object description}) => 'コンテンツ: ${description}',
@@ -3706,12 +3532,6 @@ extension on TranslationsJa {
 			'contractAddress' => 'コントラクトアドレス',
 			'blockHeight' => 'ブロック高さ',
 			'atContractCreation' => ({required Object number}) => '${number} (コントラクト作成時)',
-			_ => null,
-		};
-	}
-
-	dynamic _flatMapFunction$2(String path) {
-		return switch (path) {
 			'zkProofs' => 'ZK証明',
 			'downloadZkProofs' => '証明ダウンロード',
 			'walletConnectionString' => 'ウォレット接続文字列',
@@ -3798,6 +3618,12 @@ extension on TranslationsJa {
 			'sixMonths' => '6ヶ月',
 			'oneYear' => '1年',
 			'defaultZapAmount' => 'デフォルトZap額',
+			_ => null,
+		};
+	}
+
+	dynamic _flatMapFunction$2(String path) {
+		return switch (path) {
 			'oneTapZap' => 'ワンタップZap有効',
 			'verify' => '検証',
 			'reset' => 'リセット',
@@ -3828,7 +3654,6 @@ extension on TranslationsJa {
 			'widgetSearchDesc' => '公開スマートウィジェットと人々が作成したものを検索',
 			'getInspired' => 'インスピレーションを得る',
 			'getInspirtedDesc' => 'スマートウィジェット作成支援のため私たちのAIに依頼',
-			'trySearch' => '異なる検索方法試す',
 			'typeForCommands' => 'コマンドのため / タイプ',
 			'loadMore' => 'もっとロード',
 			'searchingFor' => ({required Object name}) => '検索中: ${name}',
@@ -4224,12 +4049,6 @@ extension on TranslationsJa {
 			'invalidToken' => '無効なトークン',
 			'tokenRedeemed' => 'トークンが正常に換金されました',
 			'noMintsAvailable' => '利用可能なMintがありません',
-			_ => null,
-		};
-	}
-
-	dynamic _flatMapFunction$3(String path) {
-		return switch (path) {
 			'currencies' => '通貨',
 			'nuts' => 'NUTs',
 			'errorUpdatingMint' => 'Mintリストの更新中にエラーが発生しました',
@@ -4317,6 +4136,12 @@ extension on TranslationsJa {
 			'updatePack' => 'パックを更新',
 			'peopleCount' => ({required Object number}) => 'ユーザー (${number})',
 			'peopleCountDesc' => 'このパックの人数',
+			_ => null,
+		};
+	}
+
+	dynamic _flatMapFunction$3(String path) {
+		return switch (path) {
 			'packDeleted' => 'パックを削除しました',
 			'errorDeletingEvent' => 'イベントの削除中にエラーが発生しました',
 			'packUpdated' => 'パックを更新しました',
@@ -4742,12 +4567,6 @@ extension on TranslationsJa {
 			'pomRecoverTitle' => '秘密鍵を復元',
 			'pomRecoverDesc' => ({required Object total, required Object threshold}) => 'オペレーターのサーバーに接続して秘密鍵を復元します。${total}個中${threshold}個のシャードが必要です。',
 			'pomRecoverShard' => 'シャードを復元',
-			_ => null,
-		};
-	}
-
-	dynamic _flatMapFunction$4(String path) {
-		return switch (path) {
 			'pomShardCollected' => 'シャードを取得しました',
 			'pomShardsProgress' => ({required Object collected, required Object threshold}) => '${collected}/${threshold} 個のシャードを取得',
 			'pomRecoverSuccess' => '秘密鍵を復元しました',
@@ -4835,6 +4654,12 @@ extension on TranslationsJa {
 			'points_request_limit' => '現在、引き換えコードの作成上限に達しています',
 			'points_redeem_codes' => '引き換えコード',
 			'points_request_code' => 'コードをリクエスト',
+			_ => null,
+		};
+	}
+
+	dynamic _flatMapFunction$4(String path) {
+		return switch (path) {
 			'points_no_codes' => 'まだコードがありません',
 			'points_code_redeemed' => '引き換え済み',
 			'points_code_pending' => '保留中',
@@ -5260,12 +5085,6 @@ extension on TranslationsJa {
 			'rsBrowse' => 'オンラインのリレーを探す',
 			'rsBrowseSearch' => '検索リレーを探す',
 			'rsWaiting' => '保存待ち',
-			_ => null,
-		};
-	}
-
-	dynamic _flatMapFunction$5(String path) {
-		return switch (path) {
 			'rsNotConnected' => '未接続',
 			'rsChecking' => '確認中',
 			'rsReadAndWrite' => '読み書き',

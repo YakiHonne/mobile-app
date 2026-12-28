@@ -211,7 +211,6 @@ class TranslationsAr extends Translations {
 	@override String get noDescription => 'لا وصف';
 	@override String editedOn({required Object date}) => 'تم التعديل في: ${date}';
 	@override String publishedOn({required Object date}) => 'نشر في: ${date}';
-	@override String get publishedOnText => 'نشر في';
 	@override String lastUpdatedOn({required Object date}) => 'آخر تحديث في: ${date}';
 	@override String joinedOn({required Object date}) => 'انضم في: ${date}';
 	@override String get list => 'قائمة';
@@ -226,7 +225,6 @@ class TranslationsAr extends Translations {
 	@override String get postCuration => 'نشر تنسيق';
 	@override String get postVideo => 'نشر فيديو';
 	@override String get postSmartWidget => 'نشر ودجيت ذكي';
-	@override String get ongoing => 'جاري';
 	@override String componentsSMCount({required Object number}) => '${number} مكونات في هذا الودجيت';
 	@override String get share => 'مشاركة';
 	@override String get copyNoteId => 'نسخ معرف الملاحظة';
@@ -346,7 +344,6 @@ class TranslationsAr extends Translations {
 	@override String get createWallet => 'إنشاء محفظة';
 	@override String get youreAllSet => 'أنت جاهز تمامًا';
 	@override String get dashboard => 'لوحة التحكم';
-	@override String get verifyNotes => 'التحقق من الملاحظات';
 	@override String get settings => 'الإعدادات';
 	@override String get manageAccounts => 'إدارة الحسابات';
 	@override String get login => 'تسجيل الدخول';
@@ -441,38 +438,11 @@ class TranslationsAr extends Translations {
 	@override String profileRelays({required Object number}) => 'الترحيلات الموصى بها للملف الشخصي - ${number}';
 	@override String get noUserRelays => 'لم يتم العثور على ترحيلات لهذا المستخدم.';
 	@override String userNoSmartWidgets({required Object name}) => '${name} ليس لديه ودجيتات ذكية';
-	@override String get un1 => 'تقييمات \'غير مفيد\' على ملاحظات انتهت بحالة \'مفيد\'';
-	@override String get un1Desc => 'يتم احتساب هذه التقييمات مرتين لأنها غالبًا ما تشير إلى دعم ملاحظات اعتبرها الآخرون مفيدة.';
-	@override String get un2 => 'ملاحظات مع تقييمات جارية';
-	@override String get un2Desc => 'تقييمات على ملاحظات لا تمتلك حاليًا حالة \'مفيد\' أو \'غير مفيد\'';
-	@override String get unTextW1 => 'ملاحظات حصلت على حالة \'مفيد\'';
-	@override String get unTextW1Desc => 'هذه الملاحظات تظهر الآن لكل من يرى المنشور، مضيفة سياقًا ومساعدة في الحفاظ على اطلاع الناس.';
-	@override String get unTextR1 => 'تقييمات ساعدت ملاحظة على الحصول على حالة \'مفيد\'';
-	@override String get unTextR1Desc => 'هذه التقييمات حددت ملاحظات مفيدة تظهر للجميع، مضيفة سياقًا ومساعدة في الحفاظ على اطلاع الناس.';
-	@override String get unTextW2 => 'ملاحظات وصلت إلى حالة \'غير مفيد\'';
-	@override String get unTextW2Desc => 'تم تقييم هذه الملاحظات \'غير مفيد\' من قبل عدد كافٍ من المساهمين، بما في ذلك الذين يختلفون أحيانًا في تقييماتهم السابقة.';
-	@override String get unTextR2 => 'تقييمات ساعدت ملاحظة على الحصول على حالة \'غير مفيد\'';
-	@override String get unTextR2Desc => 'هذه التقييمات تحسن الملاحظات الموثقة من خلال تقديم ردود فعل لكتاب الملاحظات، وتمكين المساهمين من التركيز على الملاحظات الأكثر وعدًا';
-	@override String get unTextW3 => 'ملاحظات تحتاج إلى تقييمات أكثر';
-	@override String get unTextW3Desc => 'ملاحظات ليس لديها بعد حالة \'مفيد\' أو \'غير مفيد\'.';
-	@override String get unTextR3 => 'تقييمات \'غير مفيد\' على ملاحظات انتهت بحالة \'مفيد\'';
-	@override String get unTextR3Desc => 'لا تقلق، الجميع يحصل على بعض هذه! هذه التقييمات شائعة ويمكن أن تؤدي إلى تغييرات في الحالة إذا اتفق عدد كافٍ من الناس على أن ملاحظة \'مفيد\' ليست مفيدة بما فيه الكفاية.';
 	@override String get refresh => 'تحديث';
 	@override String get userImpact => 'تأثير المستخدم';
 	@override String get userRelays => 'ترحيلات المستخدم';
-	@override String get rewards => 'المكافآت';
-	@override String get noRewards => 'ليس لديك مكافآت، تفاعل مع أو اكتب ملاحظات موثقة للحصول عليها.';
 	@override String onDate({required Object date}) => 'في ${date}';
-	@override String get youHaveRated => 'لقد قيمت';
-	@override String get theFollowingNote => 'الملاحظة التالية:';
-	@override String get youHaveLeftNote => 'لقد تركت ملاحظة على هذه الملاحظة المدفوعة:';
-	@override String get paidNoteLoading => 'تحميل الملاحظة المدفوعة';
-	@override String get yourNoteSealed => 'ملاحظتك التالية تم ختمها للتو:';
-	@override String get ratedNoteSealed => 'لقد قيمت الملاحظة التالية التي تم ختمها:';
-	@override String claimTime({required Object time}) => 'المطالبة في ${time}';
 	@override String get claim => 'المطالبة';
-	@override String get requestInProgress => 'الطلب جاري';
-	@override String get granted => 'تم منحها';
 	@override String get interested => 'مهتم';
 	@override String get notInterested => 'غير مهتم';
 	@override String get noResKeyword => 'لا نتيجة لهذا الكلمة المفتاحية';
@@ -547,58 +517,14 @@ class TranslationsAr extends Translations {
 	@override String pollClosesAt({required Object date}) => 'يغلق في: ${date}';
 	@override String pollClosedAt({required Object date}) => 'أغلق في: ${date}';
 	@override String get checkSmartWidget => 'التحقق من ودجيت ذكي';
-	@override String get emptyVerifiedNote => 'محتوى ملاحظة موثقة فارغ!';
 	@override String get post => 'نشر';
-	@override String get seeAnything => 'ترى أي شيء تريد تحسينه؟';
-	@override String get writeNote => 'اكتب ملاحظة';
 	@override String get whatThinkThis => 'ما رأيك في هذا؟';
-	@override String get sourceRecommended => 'المصدر (موصى به)';
-	@override String get findPaidNoteCorrect => 'ترى هذه الملاحظة المدفوعة صحيحة.';
-	@override String get findPaidNoteMisleading => 'ترى هذه الملاحظة المدفوعة مضللة.';
-	@override String get selectOneReason => 'اختر سببًا واحدًا على الأقل';
-	@override String get rateHelpful => 'تقييم مفيد';
-	@override String get rateNotHelpful => 'تقييم غير مفيد';
-	@override String get ratedHelpful => 'تم التقييم مفيد';
-	@override String get ratedNotHelpful => 'تم التقييم غير مفيد';
-	@override String get youRatedHelpful => 'قيمت هذا كمفيد';
-	@override String get youRatedNotHelpful => 'قيمت هذا كغير مفيد';
-	@override String get findThisHelpful => 'هل ترى هذا مفيدًا؟';
-	@override String get findThisNotHelpful => 'هل ترى هذا غير مفيد؟';
-	@override String get setYourRating => 'حدد تقييمك';
-	@override String get whatThinkOfThat => 'ما رأيك في ذلك؟';
-	@override String get changeRatingNote => 'ملاحظة: تغيير تقييمك سيكون صالحًا لمدة 5 دقائق فقط، بعد ذلك لن تتمكن من التراجع أو تغييره.';
 	@override String get paidNote => 'ملاحظة مدفوعة';
 	@override String get undo => 'تراجع';
-	@override String get undoRating => 'تراجع عن التقييم';
-	@override String get undoRatingDesc => 'أنت على وشك التراجع عن تقييمك، هل ترغب في المتابعة؟';
-	@override String get seeAllAttempts => 'عرض جميع المحاولات';
 	@override String get addNote => 'إضافة ملاحظة';
-	@override String get alreadyContributed => 'لقد ساهمت بالفعل';
-	@override String get notesFromCommunity => 'ملاحظات من المجتمع';
-	@override String get noCommunityNotes => 'هادئ هنا! لا ملاحظات من المجتمع بعد.';
-	@override String get notHelpful => 'غير مفيد';
-	@override String get sealed => 'مختوم';
-	@override String get notSealed => 'غير مختوم';
-	@override String get notSealedYet => 'غير مختوم بعد';
-	@override String get needsMoreRating => 'يحتاج إلى تقييمات أكثر';
 	@override String get source => 'المصدر';
-	@override String get thisNoteAwaitRating => 'هذه الملاحظة تنتظر تقييم المجتمع.';
-	@override String get yourNoteAwaitRating => 'هذه الملاحظة تنتظر تقييم المجتمع.';
-	@override String get topReasonsSelected => 'الأسباب الرئيسية المختارة من قبل المقيمين:';
-	@override String get noReasonsSpecified => 'لم يتم تحديد أسباب!';
-	@override String postedOn({required Object date}) => 'نشر في ${date}';
 	@override String get explanation => 'التفسير';
-	@override String get readAboutVerifyingNotes => 'اقرأ عن التحقق من الملاحظات';
-	@override String get readAboutVerifyingNotesDesc => 'كتبنا مقالة لمساعدتك على فهم هدفنا';
-	@override String get readArticle => 'قراءة المقالة';
-	@override String get whyVerifyingNotes => 'لماذا نتحقق من الملاحظات؟';
-	@override String get contributeUnderstanding => 'ساهم في بناء الفهم';
-	@override String get actGoodFaith => 'تصرف بحسن نية';
-	@override String get beHelpful => 'كن مفيدًا، حتى لمن لا يوافقون';
-	@override String get readMore => 'اقرأ المزيد';
 	@override String get newKey => 'جديد';
-	@override String get needsYourHelp => 'يحتاج مساعدتك';
-	@override String get communityWallet => 'محفظة المجتمع';
 	@override String get noPaidNotesCanBeFound => 'لم يتم العثور على ملاحظات مدفوعة.';
 	@override String get updatesNews => 'أخبار التحديثات';
 	@override String get updates => 'التحديثات';
@@ -732,7 +658,6 @@ class TranslationsAr extends Translations {
 	@override String bio({required Object content}) => 'السيرة: ${content}';
 	@override String get earnSats => 'كسب ساتوشي';
 	@override String get earnSatsDesc => 'ساعدنا في تقديم المزيد من البيانات اللامركزية للتحقق من هذه الملاحظة المدفوعة.';
-	@override String get verifyingNote => 'التحقق من الملاحظة';
 	@override String get pickYourImage => 'اختر صورك';
 	@override String get uploadPasteUrl => 'يمكنك رفع أو لصق URL للصورة المفضلة';
 	@override String get back => 'عودة';
@@ -835,7 +760,6 @@ class TranslationsAr extends Translations {
 	@override String get fetchingNote => 'جلب الملاحظة';
 	@override String get noteNotFound => 'الملاحظة غير موجودة';
 	@override String get eventNotFound => 'الحدث غير موجود';
-	@override String get verifiedNoteNotFound => 'الملاحظة الموثقة غير موجودة';
 	@override String get eventNotRecognized => 'الحدث غير معترف به';
 	@override String get fetchingEventUserRelays => 'جلب الحدث من ترحيلات المستخدم';
 	@override String get fetchingProfile => 'جلب الملف الشخصي';
@@ -851,17 +775,10 @@ class TranslationsAr extends Translations {
 	@override String get relaysListUpdated => 'تم تحديث قائمة الترحيلات';
 	@override String get couldNotUpdateRelaysList => 'تعذر تحديث قائمة الترحيلات';
 	@override String get errorUpdatingRelaysList => 'خطأ في تحديث قائمة الترحيلات';
-	@override String get errorClaimingReward => 'خطأ في المطالبة بالمكافأة';
 	@override String get errorDecodingData => 'خطأ في فك تشفير البيانات';
 	@override String get loggingIn => 'تسجيل الدخول...';
 	@override String get loggingOut => 'تسجيل الخروج...';
 	@override String get disconnecting => 'قطع الاتصال...';
-	@override String get ratingSubmittedCheckReward => 'تم إرسال تقييمك، تحقق من صفحة المكافآت للحصول على مكافأة التقييم';
-	@override String get errorSubmittingRating => 'خطأ في إرسال التقييم';
-	@override String get verifiedNoteAdded => 'تم إضافة ملاحظتك الموثقة، تحقق من صفحة المكافآت للحصول على مكافأة الكتابة';
-	@override String get errorAddingVerifiedNote => 'خطأ في إضافة الملاحظة الموثقة';
-	@override String get ratingDeleted => 'تم حذف تقييمك';
-	@override String get errorDeletingRating => 'خطأ في حذف التقييم';
 	@override String get autoSavedArticleDeleted => 'تم حذف المقالة المحفوظة تلقائيًا';
 	@override String get articlePublished => 'تم نشر مقالتك!';
 	@override String get errorAddingArticle => 'حدث خطأ أثناء إضافة المقالة';
@@ -978,13 +895,10 @@ class TranslationsAr extends Translations {
 	@override String userQuotedNoteYouIn({required Object name}) => '${name} اقتبس ملاحظة ذكرتك';
 	@override String userQuotedPaidNoteYouIn({required Object name}) => '${name} اقتبس ملاحظة مدفوعة ذكرتك';
 	@override String reactedWith({required Object name, required Object reaction}) => '${name} تفاعل مع ${reaction}';
-	@override String get verifiedNoteSealed => 'ملاحظتك الموثقة تم ختمها.';
-	@override String get verifiedNoteRateSealed => 'الملاحظة الموثقة التي قيمتها تم ختمها.';
 	@override String userNewVideo({required Object name}) => 'فيديو ${name}';
 	@override String titleData({required Object description}) => 'العنوان: ${description}';
 	@override String get checkoutVideo => 'شاهد فيديوي';
 	@override String get yakihonneNotification => 'إشعار YakiHonne';
-	@override String get unknownVerifiedNote => 'ملاحظة موثقة من غير معروف';
 	@override String userReply({required Object name}) => 'رد من ${name}';
 	@override String userPaidNote({required Object name}) => 'ملاحظة مدفوعة جديدة من ${name}';
 	@override String contentData({required Object description}) => 'المحتوى: ${description}';
@@ -1179,7 +1093,6 @@ class TranslationsAr extends Translations {
 	@override String get widgetSearchDesc => 'البحث عن ودجيتات ذكية منشورة وما صنعه الناس';
 	@override String get getInspired => 'احصل على إلهام';
 	@override String get getInspirtedDesc => 'اطلب من إي آي الخاص بنا مساعدتك في بناء ودجيتك الذكي';
-	@override String get trySearch => 'جرب طرق بحث مختلفة';
 	@override String get typeForCommands => 'اكتب / للأوامر';
 	@override String get loadMore => 'تحميل المزيد';
 	@override String searchingFor({required Object name}) => 'البحث عن: ${name}';
@@ -2670,8 +2583,7 @@ extension on TranslationsAr {
 			?? _flatMapFunction$1(path)
 			?? _flatMapFunction$2(path)
 			?? _flatMapFunction$3(path)
-			?? _flatMapFunction$4(path)
-			?? _flatMapFunction$5(path);
+			?? _flatMapFunction$4(path);
 	}
 
 	dynamic _flatMapFunction$0(String path) {
@@ -2848,7 +2760,6 @@ extension on TranslationsAr {
 			'noDescription' => 'لا وصف',
 			'editedOn' => ({required Object date}) => 'تم التعديل في: ${date}',
 			'publishedOn' => ({required Object date}) => 'نشر في: ${date}',
-			'publishedOnText' => 'نشر في',
 			'lastUpdatedOn' => ({required Object date}) => 'آخر تحديث في: ${date}',
 			'joinedOn' => ({required Object date}) => 'انضم في: ${date}',
 			'list' => 'قائمة',
@@ -2863,7 +2774,6 @@ extension on TranslationsAr {
 			'postCuration' => 'نشر تنسيق',
 			'postVideo' => 'نشر فيديو',
 			'postSmartWidget' => 'نشر ودجيت ذكي',
-			'ongoing' => 'جاري',
 			'componentsSMCount' => ({required Object number}) => '${number} مكونات في هذا الودجيت',
 			'share' => 'مشاركة',
 			'copyNoteId' => 'نسخ معرف الملاحظة',
@@ -2983,7 +2893,6 @@ extension on TranslationsAr {
 			'createWallet' => 'إنشاء محفظة',
 			'youreAllSet' => 'أنت جاهز تمامًا',
 			'dashboard' => 'لوحة التحكم',
-			'verifyNotes' => 'التحقق من الملاحظات',
 			'settings' => 'الإعدادات',
 			'manageAccounts' => 'إدارة الحسابات',
 			'login' => 'تسجيل الدخول',
@@ -3078,38 +2987,11 @@ extension on TranslationsAr {
 			'profileRelays' => ({required Object number}) => 'الترحيلات الموصى بها للملف الشخصي - ${number}',
 			'noUserRelays' => 'لم يتم العثور على ترحيلات لهذا المستخدم.',
 			'userNoSmartWidgets' => ({required Object name}) => '${name} ليس لديه ودجيتات ذكية',
-			'un1' => 'تقييمات \'غير مفيد\' على ملاحظات انتهت بحالة \'مفيد\'',
-			'un1Desc' => 'يتم احتساب هذه التقييمات مرتين لأنها غالبًا ما تشير إلى دعم ملاحظات اعتبرها الآخرون مفيدة.',
-			'un2' => 'ملاحظات مع تقييمات جارية',
-			'un2Desc' => 'تقييمات على ملاحظات لا تمتلك حاليًا حالة \'مفيد\' أو \'غير مفيد\'',
-			'unTextW1' => 'ملاحظات حصلت على حالة \'مفيد\'',
-			'unTextW1Desc' => 'هذه الملاحظات تظهر الآن لكل من يرى المنشور، مضيفة سياقًا ومساعدة في الحفاظ على اطلاع الناس.',
-			'unTextR1' => 'تقييمات ساعدت ملاحظة على الحصول على حالة \'مفيد\'',
-			'unTextR1Desc' => 'هذه التقييمات حددت ملاحظات مفيدة تظهر للجميع، مضيفة سياقًا ومساعدة في الحفاظ على اطلاع الناس.',
-			'unTextW2' => 'ملاحظات وصلت إلى حالة \'غير مفيد\'',
-			'unTextW2Desc' => 'تم تقييم هذه الملاحظات \'غير مفيد\' من قبل عدد كافٍ من المساهمين، بما في ذلك الذين يختلفون أحيانًا في تقييماتهم السابقة.',
-			'unTextR2' => 'تقييمات ساعدت ملاحظة على الحصول على حالة \'غير مفيد\'',
-			'unTextR2Desc' => 'هذه التقييمات تحسن الملاحظات الموثقة من خلال تقديم ردود فعل لكتاب الملاحظات، وتمكين المساهمين من التركيز على الملاحظات الأكثر وعدًا',
-			'unTextW3' => 'ملاحظات تحتاج إلى تقييمات أكثر',
-			'unTextW3Desc' => 'ملاحظات ليس لديها بعد حالة \'مفيد\' أو \'غير مفيد\'.',
-			'unTextR3' => 'تقييمات \'غير مفيد\' على ملاحظات انتهت بحالة \'مفيد\'',
-			'unTextR3Desc' => 'لا تقلق، الجميع يحصل على بعض هذه! هذه التقييمات شائعة ويمكن أن تؤدي إلى تغييرات في الحالة إذا اتفق عدد كافٍ من الناس على أن ملاحظة \'مفيد\' ليست مفيدة بما فيه الكفاية.',
 			'refresh' => 'تحديث',
 			'userImpact' => 'تأثير المستخدم',
 			'userRelays' => 'ترحيلات المستخدم',
-			'rewards' => 'المكافآت',
-			'noRewards' => 'ليس لديك مكافآت، تفاعل مع أو اكتب ملاحظات موثقة للحصول عليها.',
 			'onDate' => ({required Object date}) => 'في ${date}',
-			'youHaveRated' => 'لقد قيمت',
-			'theFollowingNote' => 'الملاحظة التالية:',
-			'youHaveLeftNote' => 'لقد تركت ملاحظة على هذه الملاحظة المدفوعة:',
-			'paidNoteLoading' => 'تحميل الملاحظة المدفوعة',
-			'yourNoteSealed' => 'ملاحظتك التالية تم ختمها للتو:',
-			'ratedNoteSealed' => 'لقد قيمت الملاحظة التالية التي تم ختمها:',
-			'claimTime' => ({required Object time}) => 'المطالبة في ${time}',
 			'claim' => 'المطالبة',
-			'requestInProgress' => 'الطلب جاري',
-			'granted' => 'تم منحها',
 			'interested' => 'مهتم',
 			'notInterested' => 'غير مهتم',
 			'noResKeyword' => 'لا نتيجة لهذا الكلمة المفتاحية',
@@ -3184,64 +3066,14 @@ extension on TranslationsAr {
 			'pollClosesAt' => ({required Object date}) => 'يغلق في: ${date}',
 			'pollClosedAt' => ({required Object date}) => 'أغلق في: ${date}',
 			'checkSmartWidget' => 'التحقق من ودجيت ذكي',
-			'emptyVerifiedNote' => 'محتوى ملاحظة موثقة فارغ!',
 			'post' => 'نشر',
-			'seeAnything' => 'ترى أي شيء تريد تحسينه؟',
-			'writeNote' => 'اكتب ملاحظة',
-			_ => null,
-		};
-	}
-
-	dynamic _flatMapFunction$1(String path) {
-		return switch (path) {
 			'whatThinkThis' => 'ما رأيك في هذا؟',
-			'sourceRecommended' => 'المصدر (موصى به)',
-			'findPaidNoteCorrect' => 'ترى هذه الملاحظة المدفوعة صحيحة.',
-			'findPaidNoteMisleading' => 'ترى هذه الملاحظة المدفوعة مضللة.',
-			'selectOneReason' => 'اختر سببًا واحدًا على الأقل',
-			'rateHelpful' => 'تقييم مفيد',
-			'rateNotHelpful' => 'تقييم غير مفيد',
-			'ratedHelpful' => 'تم التقييم مفيد',
-			'ratedNotHelpful' => 'تم التقييم غير مفيد',
-			'youRatedHelpful' => 'قيمت هذا كمفيد',
-			'youRatedNotHelpful' => 'قيمت هذا كغير مفيد',
-			'findThisHelpful' => 'هل ترى هذا مفيدًا؟',
-			'findThisNotHelpful' => 'هل ترى هذا غير مفيد؟',
-			'setYourRating' => 'حدد تقييمك',
-			'whatThinkOfThat' => 'ما رأيك في ذلك؟',
-			'changeRatingNote' => 'ملاحظة: تغيير تقييمك سيكون صالحًا لمدة 5 دقائق فقط، بعد ذلك لن تتمكن من التراجع أو تغييره.',
 			'paidNote' => 'ملاحظة مدفوعة',
 			'undo' => 'تراجع',
-			'undoRating' => 'تراجع عن التقييم',
-			'undoRatingDesc' => 'أنت على وشك التراجع عن تقييمك، هل ترغب في المتابعة؟',
-			'seeAllAttempts' => 'عرض جميع المحاولات',
 			'addNote' => 'إضافة ملاحظة',
-			'alreadyContributed' => 'لقد ساهمت بالفعل',
-			'notesFromCommunity' => 'ملاحظات من المجتمع',
-			'noCommunityNotes' => 'هادئ هنا! لا ملاحظات من المجتمع بعد.',
-			'notHelpful' => 'غير مفيد',
-			'sealed' => 'مختوم',
-			'notSealed' => 'غير مختوم',
-			'notSealedYet' => 'غير مختوم بعد',
-			'needsMoreRating' => 'يحتاج إلى تقييمات أكثر',
 			'source' => 'المصدر',
-			'thisNoteAwaitRating' => 'هذه الملاحظة تنتظر تقييم المجتمع.',
-			'yourNoteAwaitRating' => 'هذه الملاحظة تنتظر تقييم المجتمع.',
-			'topReasonsSelected' => 'الأسباب الرئيسية المختارة من قبل المقيمين:',
-			'noReasonsSpecified' => 'لم يتم تحديد أسباب!',
-			'postedOn' => ({required Object date}) => 'نشر في ${date}',
 			'explanation' => 'التفسير',
-			'readAboutVerifyingNotes' => 'اقرأ عن التحقق من الملاحظات',
-			'readAboutVerifyingNotesDesc' => 'كتبنا مقالة لمساعدتك على فهم هدفنا',
-			'readArticle' => 'قراءة المقالة',
-			'whyVerifyingNotes' => 'لماذا نتحقق من الملاحظات؟',
-			'contributeUnderstanding' => 'ساهم في بناء الفهم',
-			'actGoodFaith' => 'تصرف بحسن نية',
-			'beHelpful' => 'كن مفيدًا، حتى لمن لا يوافقون',
-			'readMore' => 'اقرأ المزيد',
 			'newKey' => 'جديد',
-			'needsYourHelp' => 'يحتاج مساعدتك',
-			'communityWallet' => 'محفظة المجتمع',
 			'noPaidNotesCanBeFound' => 'لم يتم العثور على ملاحظات مدفوعة.',
 			'updatesNews' => 'أخبار التحديثات',
 			'updates' => 'التحديثات',
@@ -3268,6 +3100,12 @@ extension on TranslationsAr {
 			'noUserCanBeFound' => 'لم يتم العثور على مستخدمين.',
 			'balance' => 'الرصيد',
 			'noLnInNwc' => 'تعذر الحصول على عنوانك من سر NWC، تحقق من مزود عنوان Lightning الخاص بك، انسخ العنوان أو قم بتحديث الملف الشخصي وفقًا لذلك.',
+			_ => null,
+		};
+	}
+
+	dynamic _flatMapFunction$1(String path) {
+		return switch (path) {
 			'copyLn' => 'نسخ عنوان Lightning',
 			'receive' => 'استلام',
 			'clickBelowToConnect' => 'انقر أدناه للاتصال',
@@ -3375,7 +3213,6 @@ extension on TranslationsAr {
 			'bio' => ({required Object content}) => 'السيرة: ${content}',
 			'earnSats' => 'كسب ساتوشي',
 			'earnSatsDesc' => 'ساعدنا في تقديم المزيد من البيانات اللامركزية للتحقق من هذه الملاحظة المدفوعة.',
-			'verifyingNote' => 'التحقق من الملاحظة',
 			'pickYourImage' => 'اختر صورك',
 			'uploadPasteUrl' => 'يمكنك رفع أو لصق URL للصورة المفضلة',
 			'back' => 'عودة',
@@ -3478,7 +3315,6 @@ extension on TranslationsAr {
 			'fetchingNote' => 'جلب الملاحظة',
 			'noteNotFound' => 'الملاحظة غير موجودة',
 			'eventNotFound' => 'الحدث غير موجود',
-			'verifiedNoteNotFound' => 'الملاحظة الموثقة غير موجودة',
 			'eventNotRecognized' => 'الحدث غير معترف به',
 			'fetchingEventUserRelays' => 'جلب الحدث من ترحيلات المستخدم',
 			'fetchingProfile' => 'جلب الملف الشخصي',
@@ -3494,17 +3330,10 @@ extension on TranslationsAr {
 			'relaysListUpdated' => 'تم تحديث قائمة الترحيلات',
 			'couldNotUpdateRelaysList' => 'تعذر تحديث قائمة الترحيلات',
 			'errorUpdatingRelaysList' => 'خطأ في تحديث قائمة الترحيلات',
-			'errorClaimingReward' => 'خطأ في المطالبة بالمكافأة',
 			'errorDecodingData' => 'خطأ في فك تشفير البيانات',
 			'loggingIn' => 'تسجيل الدخول...',
 			'loggingOut' => 'تسجيل الخروج...',
 			'disconnecting' => 'قطع الاتصال...',
-			'ratingSubmittedCheckReward' => 'تم إرسال تقييمك، تحقق من صفحة المكافآت للحصول على مكافأة التقييم',
-			'errorSubmittingRating' => 'خطأ في إرسال التقييم',
-			'verifiedNoteAdded' => 'تم إضافة ملاحظتك الموثقة، تحقق من صفحة المكافآت للحصول على مكافأة الكتابة',
-			'errorAddingVerifiedNote' => 'خطأ في إضافة الملاحظة الموثقة',
-			'ratingDeleted' => 'تم حذف تقييمك',
-			'errorDeletingRating' => 'خطأ في حذف التقييم',
 			'autoSavedArticleDeleted' => 'تم حذف المقالة المحفوظة تلقائيًا',
 			'articlePublished' => 'تم نشر مقالتك!',
 			'errorAddingArticle' => 'حدث خطأ أثناء إضافة المقالة',
@@ -3621,13 +3450,10 @@ extension on TranslationsAr {
 			'userQuotedNoteYouIn' => ({required Object name}) => '${name} اقتبس ملاحظة ذكرتك',
 			'userQuotedPaidNoteYouIn' => ({required Object name}) => '${name} اقتبس ملاحظة مدفوعة ذكرتك',
 			'reactedWith' => ({required Object name, required Object reaction}) => '${name} تفاعل مع ${reaction}',
-			'verifiedNoteSealed' => 'ملاحظتك الموثقة تم ختمها.',
-			'verifiedNoteRateSealed' => 'الملاحظة الموثقة التي قيمتها تم ختمها.',
 			'userNewVideo' => ({required Object name}) => 'فيديو ${name}',
 			'titleData' => ({required Object description}) => 'العنوان: ${description}',
 			'checkoutVideo' => 'شاهد فيديوي',
 			'yakihonneNotification' => 'إشعار YakiHonne',
-			'unknownVerifiedNote' => 'ملاحظة موثقة من غير معروف',
 			'userReply' => ({required Object name}) => 'رد من ${name}',
 			'userPaidNote' => ({required Object name}) => 'ملاحظة مدفوعة جديدة من ${name}',
 			'contentData' => ({required Object description}) => 'المحتوى: ${description}',
@@ -3706,12 +3532,6 @@ extension on TranslationsAr {
 			'contractAddress' => 'عنوان العقد',
 			'blockHeight' => 'ارتفاع الكتلة',
 			'atContractCreation' => ({required Object number}) => '${number} (عند إنشاء العقد)',
-			_ => null,
-		};
-	}
-
-	dynamic _flatMapFunction$2(String path) {
-		return switch (path) {
 			'zkProofs' => 'إثباتات ZK',
 			'downloadZkProofs' => 'تنزيل الإثباتات',
 			'walletConnectionString' => 'سلسلة اتصال المحفظة',
@@ -3798,6 +3618,12 @@ extension on TranslationsAr {
 			'sixMonths' => '6 أشهر',
 			'oneYear' => 'سنة واحدة',
 			'defaultZapAmount' => 'مبلغ الزاب الافتراضي',
+			_ => null,
+		};
+	}
+
+	dynamic _flatMapFunction$2(String path) {
+		return switch (path) {
 			'oneTapZap' => 'تمكين زاب بنقرة واحدة',
 			'verify' => 'التحقق',
 			'reset' => 'إعادة تعيين',
@@ -3828,7 +3654,6 @@ extension on TranslationsAr {
 			'widgetSearchDesc' => 'البحث عن ودجيتات ذكية منشورة وما صنعه الناس',
 			'getInspired' => 'احصل على إلهام',
 			'getInspirtedDesc' => 'اطلب من إي آي الخاص بنا مساعدتك في بناء ودجيتك الذكي',
-			'trySearch' => 'جرب طرق بحث مختلفة',
 			'typeForCommands' => 'اكتب / للأوامر',
 			'loadMore' => 'تحميل المزيد',
 			'searchingFor' => ({required Object name}) => 'البحث عن: ${name}',
@@ -4224,12 +4049,6 @@ extension on TranslationsAr {
 			'invalidToken' => 'رمز غير صالح',
 			'tokenRedeemed' => 'تم استرداد الرمز بنجاح',
 			'noMintsAvailable' => 'لا توجد Mints متاحة',
-			_ => null,
-		};
-	}
-
-	dynamic _flatMapFunction$3(String path) {
-		return switch (path) {
 			'currencies' => 'عملات',
 			'nuts' => 'NUTs',
 			'errorUpdatingMint' => 'حدث خطأ أثناء تحديث قائمة Mints',
@@ -4317,6 +4136,12 @@ extension on TranslationsAr {
 			'updatePack' => 'تحديث الحزمة',
 			'peopleCount' => ({required Object number}) => 'الأشخاص (${number})',
 			'peopleCountDesc' => 'عدد الأشخاص في هذه الحزمة',
+			_ => null,
+		};
+	}
+
+	dynamic _flatMapFunction$3(String path) {
+		return switch (path) {
 			'packDeleted' => 'تم حذف الحزمة بنجاح',
 			'errorDeletingEvent' => 'حدث خطأ أثناء حذف الحدث',
 			'packUpdated' => 'تم تحديث الحزمة بنجاح',
@@ -4742,12 +4567,6 @@ extension on TranslationsAr {
 			'pomRecoverTitle' => 'استعادة المفتاح الخاص',
 			'pomRecoverDesc' => ({required Object threshold, required Object total}) => 'اتصل بخوادم المشغّلين لاستعادة مفتاحك الخاص. تحتاج إلى ${threshold} من أصل ${total} أجزاء.',
 			'pomRecoverShard' => 'استعادة الجزء',
-			_ => null,
-		};
-	}
-
-	dynamic _flatMapFunction$4(String path) {
-		return switch (path) {
 			'pomShardCollected' => 'تم جمع الجزء',
 			'pomShardsProgress' => ({required Object collected, required Object threshold}) => '${collected}/${threshold} أجزاء تم جمعها',
 			'pomRecoverSuccess' => 'تمت استعادة المفتاح الخاص',
@@ -4835,6 +4654,12 @@ extension on TranslationsAr {
 			'points_request_limit' => 'لقد وصلت إلى حد إنشاء رموز الاستبدال في الوقت الحالي',
 			'points_redeem_codes' => 'رموز الاستبدال',
 			'points_request_code' => 'طلب رمز',
+			_ => null,
+		};
+	}
+
+	dynamic _flatMapFunction$4(String path) {
+		return switch (path) {
 			'points_no_codes' => 'لا توجد رموز بعد',
 			'points_code_redeemed' => 'تم استبداله',
 			'points_code_pending' => 'قيد الانتظار',
@@ -5260,12 +5085,6 @@ extension on TranslationsAr {
 			'rsBrowse' => 'تصفح الترحيلات المتصلة',
 			'rsBrowseSearch' => 'تصفح ترحيلات البحث',
 			'rsWaiting' => 'في انتظار الحفظ',
-			_ => null,
-		};
-	}
-
-	dynamic _flatMapFunction$5(String path) {
-		return switch (path) {
 			'rsNotConnected' => 'غير متصل',
 			'rsChecking' => 'جارٍ التحقق',
 			'rsReadAndWrite' => 'قراءة وكتابة',

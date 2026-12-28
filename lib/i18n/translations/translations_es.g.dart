@@ -211,7 +211,6 @@ class TranslationsEs extends Translations {
 	@override String get noDescription => 'Sin descripción';
 	@override String editedOn({required Object date}) => 'Editado en: ${date}';
 	@override String publishedOn({required Object date}) => 'Publicado en: ${date}';
-	@override String get publishedOnText => 'Publicado en';
 	@override String lastUpdatedOn({required Object date}) => 'Última actualización en: ${date}';
 	@override String joinedOn({required Object date}) => 'Unido en: ${date}';
 	@override String get list => 'lista';
@@ -226,7 +225,6 @@ class TranslationsEs extends Translations {
 	@override String get postCuration => 'Publicar curación';
 	@override String get postVideo => 'Publicar video';
 	@override String get postSmartWidget => 'Publicar widget inteligente';
-	@override String get ongoing => 'en curso';
 	@override String componentsSMCount({required Object number}) => '${number} componentes en este widget';
 	@override String get share => 'compartir';
 	@override String get copyNoteId => 'Copiar ID de nota';
@@ -346,7 +344,6 @@ class TranslationsEs extends Translations {
 	@override String get createWallet => 'Crear billetera';
 	@override String get youreAllSet => 'Estás listo';
 	@override String get dashboard => 'panel';
-	@override String get verifyNotes => 'Verificar notas';
 	@override String get settings => 'ajustes';
 	@override String get manageAccounts => 'Gestionar cuentas';
 	@override String get login => 'Iniciar sesión';
@@ -441,38 +438,11 @@ class TranslationsEs extends Translations {
 	@override String profileRelays({required Object number}) => 'Relays recomendados del perfil — ${number}';
 	@override String get noUserRelays => 'No se encontraron relays de este usuario.';
 	@override String userNoSmartWidgets({required Object name}) => '${name} no tiene widgets inteligentes';
-	@override String get un1 => 'Calificaciones \'No útil\' en notas que terminaron con estado \'Útil\'';
-	@override String get un1Desc => 'Estas calificaciones se cuentan doble porque a menudo indican apoyo a notas que otros consideraron útiles.';
-	@override String get un2 => 'Notas con calificaciones en curso';
-	@override String get un2Desc => 'Calificaciones en notas que actualmente no tienen estado \'Útil\' o \'No útil\'';
-	@override String get unTextW1 => 'Notas que obtuvieron estado \'Útil\'';
-	@override String get unTextW1Desc => 'Estas notas ahora se muestran a todos los que ven la publicación, agregando contexto y ayudando a mantener a la gente informada.';
-	@override String get unTextR1 => 'Calificaciones que ayudaron a una nota a obtener estado \'Útil\'';
-	@override String get unTextR1Desc => 'Estas calificaciones identificaron notas útiles que se muestran a todos, agregando contexto y ayudando a mantener a la gente informada.';
-	@override String get unTextW2 => 'Notas que alcanzaron estado \'No útil\'';
-	@override String get unTextW2Desc => 'Estas notas fueron calificadas como \'No útil\' por suficientes contribuyentes, incluyendo aquellos que a veces difieren en calificaciones pasadas.';
-	@override String get unTextR2 => 'Calificaciones que ayudaron a una nota a obtener estado \'No útil\'';
-	@override String get unTextR2Desc => 'Estas calificaciones mejoran las notas verificadas al dar feedback a los escritores y permitir que los contribuyentes se enfoquen en las notas más prometedoras';
-	@override String get unTextW3 => 'Notas que necesitan más calificaciones';
-	@override String get unTextW3Desc => 'Notas que aún no tienen estado \'Útil\' o \'No útil\'.';
-	@override String get unTextR3 => 'Calificaciones \'No útil\' en notas que terminaron con estado \'Útil\'';
-	@override String get unTextR3Desc => 'No te preocupes, ¡todos tienen algunos de estos! Estas calificaciones son comunes y pueden llevar a cambios de estado si suficientes personas acuerdan que una nota \'útil\' no es lo suficientemente útil.';
 	@override String get refresh => 'actualizar';
 	@override String get userImpact => 'Impacto del usuario';
 	@override String get userRelays => 'Relays del usuario';
-	@override String get rewards => 'recompensas';
-	@override String get noRewards => 'No tienes recompensas, interactúa o escribe notas verificadas para obtenerlas.';
 	@override String onDate({required Object date}) => 'En: ${date}';
-	@override String get youHaveRated => 'Has calificado';
-	@override String get theFollowingNote => 'la siguiente nota:';
-	@override String get youHaveLeftNote => 'Has dejado una nota en esta nota pagada:';
-	@override String get paidNoteLoading => 'Cargando nota pagada';
-	@override String get yourNoteSealed => 'Tu siguiente nota acaba de ser sellada:';
-	@override String get ratedNoteSealed => 'Has calificado la siguiente nota, que ha sido sellada:';
-	@override String claimTime({required Object time}) => 'Reclamar en ${time}';
 	@override String get claim => 'Reclamar';
-	@override String get requestInProgress => 'Solicitud en progreso';
-	@override String get granted => 'Concedido';
 	@override String get interested => 'Interesado';
 	@override String get notInterested => 'No interesado';
 	@override String get noResKeyword => 'No hay resultados para esta palabra clave';
@@ -547,58 +517,14 @@ class TranslationsEs extends Translations {
 	@override String pollClosesAt({required Object date}) => 'Cierra en: ${date}';
 	@override String pollClosedAt({required Object date}) => 'Cerrado en: ${date}';
 	@override String get checkSmartWidget => 'Verificar widget inteligente';
-	@override String get emptyVerifiedNote => '¡Contenido de nota verificada vacío!';
 	@override String get post => 'Publicar';
-	@override String get seeAnything => '¿Ves algo que se pueda mejorar?';
-	@override String get writeNote => 'Escribe una nota';
 	@override String get whatThinkThis => '¿Qué piensas de esto?';
-	@override String get sourceRecommended => 'Fuente (recomendada)';
-	@override String get findPaidNoteCorrect => 'Consideras esta nota pagada correcta.';
-	@override String get findPaidNoteMisleading => 'Consideras esta nota pagada engañosa.';
-	@override String get selectOneReason => 'Selecciona al menos una razón';
-	@override String get rateHelpful => 'Calificar como útil';
-	@override String get rateNotHelpful => 'Calificar como no útil';
-	@override String get ratedHelpful => 'Calificado como útil';
-	@override String get ratedNotHelpful => 'Calificado como no útil';
-	@override String get youRatedHelpful => 'lo calificaste como útil';
-	@override String get youRatedNotHelpful => 'lo calificaste como no útil';
-	@override String get findThisHelpful => '¿Consideras esto útil?';
-	@override String get findThisNotHelpful => '¿Consideras esto no útil?';
-	@override String get setYourRating => 'Establece tu calificación';
-	@override String get whatThinkOfThat => '¿Qué piensas de eso?';
-	@override String get changeRatingNote => 'Nota: cambiar tu calificación será válido solo por 5 minutos, después no podrás revertir o cambiarla.';
 	@override String get paidNote => 'Nota pagada';
 	@override String get undo => 'Deshacer';
-	@override String get undoRating => 'Deshacer calificación';
-	@override String get undoRatingDesc => 'Estás a punto de deshacer tu calificación, ¿deseas proceder?';
-	@override String get seeAllAttempts => 'Ver todos los intentos';
 	@override String get addNote => 'Agregar nota';
-	@override String get alreadyContributed => 'Ya has contribuido';
-	@override String get notesFromCommunity => 'Notas de la comunidad';
-	@override String get noCommunityNotes => '¡Aquí está tranquilo! Aún no hay notas de la comunidad.';
-	@override String get notHelpful => 'No útil';
-	@override String get sealed => 'Sellado';
-	@override String get notSealed => 'No sellado';
-	@override String get notSealedYet => 'Aún no sellado';
-	@override String get needsMoreRating => 'Necesita más calificaciones';
 	@override String get source => 'Fuente';
-	@override String get thisNoteAwaitRating => 'esta nota espera calificación de la comunidad.';
-	@override String get yourNoteAwaitRating => 'esta nota espera calificación de la comunidad.';
-	@override String get topReasonsSelected => 'Principales razones seleccionadas por los calificadores:';
-	@override String get noReasonsSpecified => '¡No se especificaron razones!';
-	@override String postedOn({required Object date}) => 'Publicado en ${date}';
 	@override String get explanation => 'Explicación';
-	@override String get readAboutVerifyingNotes => 'Lee sobre verificar notas';
-	@override String get readAboutVerifyingNotesDesc => 'Escribimos un artículo para ayudarte a entender nuestro objetivo';
-	@override String get readArticle => 'Leer artículo';
-	@override String get whyVerifyingNotes => '¿Por qué verificar notas?';
-	@override String get contributeUnderstanding => 'Contribuye a construir comprensión';
-	@override String get actGoodFaith => 'Actúa de buena fe';
-	@override String get beHelpful => 'Sé útil, incluso para quienes no están de acuerdo';
-	@override String get readMore => 'Leer más';
 	@override String get newKey => 'Nuevo';
-	@override String get needsYourHelp => 'Necesita tu ayuda';
-	@override String get communityWallet => 'Billetera de la comunidad';
 	@override String get noPaidNotesCanBeFound => 'No se encontraron notas pagadas.';
 	@override String get updatesNews => 'Noticias de actualizaciones';
 	@override String get updates => 'Actualizaciones';
@@ -732,7 +658,6 @@ class TranslationsEs extends Translations {
 	@override String bio({required Object content}) => 'Bio: ${content}';
 	@override String get earnSats => 'Ganar sats';
 	@override String get earnSatsDesc => 'Ayúdanos a proporcionar más datos descentralizados para verificar esta nota pagada.';
-	@override String get verifyingNote => 'Verificando nota';
 	@override String get pickYourImage => 'Elige tu imagen';
 	@override String get uploadPasteUrl => 'Puedes subir o pegar una URL para la imagen preferida';
 	@override String get back => 'atrás';
@@ -835,7 +760,6 @@ class TranslationsEs extends Translations {
 	@override String get fetchingNote => 'Obteniendo nota';
 	@override String get noteNotFound => 'Nota no encontrada';
 	@override String get eventNotFound => 'Evento no encontrado';
-	@override String get verifiedNoteNotFound => 'Nota verificada no encontrada';
 	@override String get eventNotRecognized => 'Evento no reconocido';
 	@override String get fetchingEventUserRelays => 'Obteniendo evento de relays de usuario';
 	@override String get fetchingProfile => 'Obteniendo perfil';
@@ -851,17 +775,10 @@ class TranslationsEs extends Translations {
 	@override String get relaysListUpdated => 'Lista de relays actualizada';
 	@override String get couldNotUpdateRelaysList => 'No se pudo actualizar lista de relays';
 	@override String get errorUpdatingRelaysList => 'Error al actualizar lista de relays';
-	@override String get errorClaimingReward => 'Error al reclamar recompensa';
 	@override String get errorDecodingData => 'Error al decodificar datos';
 	@override String get loggingIn => 'Iniciando sesión...';
 	@override String get loggingOut => 'Cerrando sesión...';
 	@override String get disconnecting => 'Desconectando...';
-	@override String get ratingSubmittedCheckReward => 'Tu calificación ha sido enviada, verifica la página de recompensas para reclamar tu recompensa por calificar';
-	@override String get errorSubmittingRating => 'Error al enviar calificación';
-	@override String get verifiedNoteAdded => 'Tu nota verificada ha sido agregada, verifica la página de recompensas para reclamar tu recompensa por escribir';
-	@override String get errorAddingVerifiedNote => 'Error al agregar nota verificada';
-	@override String get ratingDeleted => 'Tu calificación ha sido eliminada';
-	@override String get errorDeletingRating => 'Error al eliminar calificación';
 	@override String get autoSavedArticleDeleted => 'Artículo autosaved eliminado';
 	@override String get articlePublished => '¡Tu artículo ha sido publicado!';
 	@override String get errorAddingArticle => 'Ocurrió un error al agregar el artículo';
@@ -978,13 +895,10 @@ class TranslationsEs extends Translations {
 	@override String userQuotedNoteYouIn({required Object name}) => '${name} citó nota donde estás mencionado';
 	@override String userQuotedPaidNoteYouIn({required Object name}) => '${name} citó nota pagada donde estás mencionado';
 	@override String reactedWith({required Object name, required Object reaction}) => '${name} reaccionó con ${reaction}';
-	@override String get verifiedNoteSealed => 'Tu nota verificada ha sido sellada.';
-	@override String get verifiedNoteRateSealed => 'La nota verificada que calificaste ha sido sellada.';
 	@override String userNewVideo({required Object name}) => 'Video de ${name}';
 	@override String titleData({required Object description}) => 'Título: ${description}';
 	@override String get checkoutVideo => 'mira mi video';
 	@override String get yakihonneNotification => 'Notificación de YakiHonne';
-	@override String get unknownVerifiedNote => 'Nota verificada de Unknown';
 	@override String userReply({required Object name}) => 'Respuesta de ${name}';
 	@override String userPaidNote({required Object name}) => 'Nueva nota pagada de ${name}';
 	@override String contentData({required Object description}) => 'Contenido: ${description}';
@@ -1179,7 +1093,6 @@ class TranslationsEs extends Translations {
 	@override String get widgetSearchDesc => 'busca widgets inteligentes publicados y lo que la gente ha creado';
 	@override String get getInspired => 'Inspírate';
 	@override String get getInspirtedDesc => 'pide a nuestra IA que te ayude a crear tu widget inteligente';
-	@override String get trySearch => 'Prueba diferentes formas de búsqueda';
 	@override String get typeForCommands => 'Escribe / para comandos';
 	@override String get loadMore => 'Cargar más';
 	@override String searchingFor({required Object name}) => 'Buscando: ${name}';
@@ -2670,8 +2583,7 @@ extension on TranslationsEs {
 			?? _flatMapFunction$1(path)
 			?? _flatMapFunction$2(path)
 			?? _flatMapFunction$3(path)
-			?? _flatMapFunction$4(path)
-			?? _flatMapFunction$5(path);
+			?? _flatMapFunction$4(path);
 	}
 
 	dynamic _flatMapFunction$0(String path) {
@@ -2848,7 +2760,6 @@ extension on TranslationsEs {
 			'noDescription' => 'Sin descripción',
 			'editedOn' => ({required Object date}) => 'Editado en: ${date}',
 			'publishedOn' => ({required Object date}) => 'Publicado en: ${date}',
-			'publishedOnText' => 'Publicado en',
 			'lastUpdatedOn' => ({required Object date}) => 'Última actualización en: ${date}',
 			'joinedOn' => ({required Object date}) => 'Unido en: ${date}',
 			'list' => 'lista',
@@ -2863,7 +2774,6 @@ extension on TranslationsEs {
 			'postCuration' => 'Publicar curación',
 			'postVideo' => 'Publicar video',
 			'postSmartWidget' => 'Publicar widget inteligente',
-			'ongoing' => 'en curso',
 			'componentsSMCount' => ({required Object number}) => '${number} componentes en este widget',
 			'share' => 'compartir',
 			'copyNoteId' => 'Copiar ID de nota',
@@ -2983,7 +2893,6 @@ extension on TranslationsEs {
 			'createWallet' => 'Crear billetera',
 			'youreAllSet' => 'Estás listo',
 			'dashboard' => 'panel',
-			'verifyNotes' => 'Verificar notas',
 			'settings' => 'ajustes',
 			'manageAccounts' => 'Gestionar cuentas',
 			'login' => 'Iniciar sesión',
@@ -3078,38 +2987,11 @@ extension on TranslationsEs {
 			'profileRelays' => ({required Object number}) => 'Relays recomendados del perfil — ${number}',
 			'noUserRelays' => 'No se encontraron relays de este usuario.',
 			'userNoSmartWidgets' => ({required Object name}) => '${name} no tiene widgets inteligentes',
-			'un1' => 'Calificaciones \'No útil\' en notas que terminaron con estado \'Útil\'',
-			'un1Desc' => 'Estas calificaciones se cuentan doble porque a menudo indican apoyo a notas que otros consideraron útiles.',
-			'un2' => 'Notas con calificaciones en curso',
-			'un2Desc' => 'Calificaciones en notas que actualmente no tienen estado \'Útil\' o \'No útil\'',
-			'unTextW1' => 'Notas que obtuvieron estado \'Útil\'',
-			'unTextW1Desc' => 'Estas notas ahora se muestran a todos los que ven la publicación, agregando contexto y ayudando a mantener a la gente informada.',
-			'unTextR1' => 'Calificaciones que ayudaron a una nota a obtener estado \'Útil\'',
-			'unTextR1Desc' => 'Estas calificaciones identificaron notas útiles que se muestran a todos, agregando contexto y ayudando a mantener a la gente informada.',
-			'unTextW2' => 'Notas que alcanzaron estado \'No útil\'',
-			'unTextW2Desc' => 'Estas notas fueron calificadas como \'No útil\' por suficientes contribuyentes, incluyendo aquellos que a veces difieren en calificaciones pasadas.',
-			'unTextR2' => 'Calificaciones que ayudaron a una nota a obtener estado \'No útil\'',
-			'unTextR2Desc' => 'Estas calificaciones mejoran las notas verificadas al dar feedback a los escritores y permitir que los contribuyentes se enfoquen en las notas más prometedoras',
-			'unTextW3' => 'Notas que necesitan más calificaciones',
-			'unTextW3Desc' => 'Notas que aún no tienen estado \'Útil\' o \'No útil\'.',
-			'unTextR3' => 'Calificaciones \'No útil\' en notas que terminaron con estado \'Útil\'',
-			'unTextR3Desc' => 'No te preocupes, ¡todos tienen algunos de estos! Estas calificaciones son comunes y pueden llevar a cambios de estado si suficientes personas acuerdan que una nota \'útil\' no es lo suficientemente útil.',
 			'refresh' => 'actualizar',
 			'userImpact' => 'Impacto del usuario',
 			'userRelays' => 'Relays del usuario',
-			'rewards' => 'recompensas',
-			'noRewards' => 'No tienes recompensas, interactúa o escribe notas verificadas para obtenerlas.',
 			'onDate' => ({required Object date}) => 'En: ${date}',
-			'youHaveRated' => 'Has calificado',
-			'theFollowingNote' => 'la siguiente nota:',
-			'youHaveLeftNote' => 'Has dejado una nota en esta nota pagada:',
-			'paidNoteLoading' => 'Cargando nota pagada',
-			'yourNoteSealed' => 'Tu siguiente nota acaba de ser sellada:',
-			'ratedNoteSealed' => 'Has calificado la siguiente nota, que ha sido sellada:',
-			'claimTime' => ({required Object time}) => 'Reclamar en ${time}',
 			'claim' => 'Reclamar',
-			'requestInProgress' => 'Solicitud en progreso',
-			'granted' => 'Concedido',
 			'interested' => 'Interesado',
 			'notInterested' => 'No interesado',
 			'noResKeyword' => 'No hay resultados para esta palabra clave',
@@ -3184,64 +3066,14 @@ extension on TranslationsEs {
 			'pollClosesAt' => ({required Object date}) => 'Cierra en: ${date}',
 			'pollClosedAt' => ({required Object date}) => 'Cerrado en: ${date}',
 			'checkSmartWidget' => 'Verificar widget inteligente',
-			'emptyVerifiedNote' => '¡Contenido de nota verificada vacío!',
 			'post' => 'Publicar',
-			'seeAnything' => '¿Ves algo que se pueda mejorar?',
-			'writeNote' => 'Escribe una nota',
-			_ => null,
-		};
-	}
-
-	dynamic _flatMapFunction$1(String path) {
-		return switch (path) {
 			'whatThinkThis' => '¿Qué piensas de esto?',
-			'sourceRecommended' => 'Fuente (recomendada)',
-			'findPaidNoteCorrect' => 'Consideras esta nota pagada correcta.',
-			'findPaidNoteMisleading' => 'Consideras esta nota pagada engañosa.',
-			'selectOneReason' => 'Selecciona al menos una razón',
-			'rateHelpful' => 'Calificar como útil',
-			'rateNotHelpful' => 'Calificar como no útil',
-			'ratedHelpful' => 'Calificado como útil',
-			'ratedNotHelpful' => 'Calificado como no útil',
-			'youRatedHelpful' => 'lo calificaste como útil',
-			'youRatedNotHelpful' => 'lo calificaste como no útil',
-			'findThisHelpful' => '¿Consideras esto útil?',
-			'findThisNotHelpful' => '¿Consideras esto no útil?',
-			'setYourRating' => 'Establece tu calificación',
-			'whatThinkOfThat' => '¿Qué piensas de eso?',
-			'changeRatingNote' => 'Nota: cambiar tu calificación será válido solo por 5 minutos, después no podrás revertir o cambiarla.',
 			'paidNote' => 'Nota pagada',
 			'undo' => 'Deshacer',
-			'undoRating' => 'Deshacer calificación',
-			'undoRatingDesc' => 'Estás a punto de deshacer tu calificación, ¿deseas proceder?',
-			'seeAllAttempts' => 'Ver todos los intentos',
 			'addNote' => 'Agregar nota',
-			'alreadyContributed' => 'Ya has contribuido',
-			'notesFromCommunity' => 'Notas de la comunidad',
-			'noCommunityNotes' => '¡Aquí está tranquilo! Aún no hay notas de la comunidad.',
-			'notHelpful' => 'No útil',
-			'sealed' => 'Sellado',
-			'notSealed' => 'No sellado',
-			'notSealedYet' => 'Aún no sellado',
-			'needsMoreRating' => 'Necesita más calificaciones',
 			'source' => 'Fuente',
-			'thisNoteAwaitRating' => 'esta nota espera calificación de la comunidad.',
-			'yourNoteAwaitRating' => 'esta nota espera calificación de la comunidad.',
-			'topReasonsSelected' => 'Principales razones seleccionadas por los calificadores:',
-			'noReasonsSpecified' => '¡No se especificaron razones!',
-			'postedOn' => ({required Object date}) => 'Publicado en ${date}',
 			'explanation' => 'Explicación',
-			'readAboutVerifyingNotes' => 'Lee sobre verificar notas',
-			'readAboutVerifyingNotesDesc' => 'Escribimos un artículo para ayudarte a entender nuestro objetivo',
-			'readArticle' => 'Leer artículo',
-			'whyVerifyingNotes' => '¿Por qué verificar notas?',
-			'contributeUnderstanding' => 'Contribuye a construir comprensión',
-			'actGoodFaith' => 'Actúa de buena fe',
-			'beHelpful' => 'Sé útil, incluso para quienes no están de acuerdo',
-			'readMore' => 'Leer más',
 			'newKey' => 'Nuevo',
-			'needsYourHelp' => 'Necesita tu ayuda',
-			'communityWallet' => 'Billetera de la comunidad',
 			'noPaidNotesCanBeFound' => 'No se encontraron notas pagadas.',
 			'updatesNews' => 'Noticias de actualizaciones',
 			'updates' => 'Actualizaciones',
@@ -3268,6 +3100,12 @@ extension on TranslationsEs {
 			'noUserCanBeFound' => 'No se encontraron usuarios.',
 			'balance' => 'Saldo',
 			'noLnInNwc' => 'No se pudo obtener tu dirección de la secreta NWC, verifica tu proveedor de dirección Lightning, copia la dirección o actualiza el perfil en consecuencia.',
+			_ => null,
+		};
+	}
+
+	dynamic _flatMapFunction$1(String path) {
+		return switch (path) {
 			'copyLn' => 'Copiar dirección Lightning',
 			'receive' => 'Recibir',
 			'clickBelowToConnect' => 'Haz clic abajo para conectar',
@@ -3375,7 +3213,6 @@ extension on TranslationsEs {
 			'bio' => ({required Object content}) => 'Bio: ${content}',
 			'earnSats' => 'Ganar sats',
 			'earnSatsDesc' => 'Ayúdanos a proporcionar más datos descentralizados para verificar esta nota pagada.',
-			'verifyingNote' => 'Verificando nota',
 			'pickYourImage' => 'Elige tu imagen',
 			'uploadPasteUrl' => 'Puedes subir o pegar una URL para la imagen preferida',
 			'back' => 'atrás',
@@ -3478,7 +3315,6 @@ extension on TranslationsEs {
 			'fetchingNote' => 'Obteniendo nota',
 			'noteNotFound' => 'Nota no encontrada',
 			'eventNotFound' => 'Evento no encontrado',
-			'verifiedNoteNotFound' => 'Nota verificada no encontrada',
 			'eventNotRecognized' => 'Evento no reconocido',
 			'fetchingEventUserRelays' => 'Obteniendo evento de relays de usuario',
 			'fetchingProfile' => 'Obteniendo perfil',
@@ -3494,17 +3330,10 @@ extension on TranslationsEs {
 			'relaysListUpdated' => 'Lista de relays actualizada',
 			'couldNotUpdateRelaysList' => 'No se pudo actualizar lista de relays',
 			'errorUpdatingRelaysList' => 'Error al actualizar lista de relays',
-			'errorClaimingReward' => 'Error al reclamar recompensa',
 			'errorDecodingData' => 'Error al decodificar datos',
 			'loggingIn' => 'Iniciando sesión...',
 			'loggingOut' => 'Cerrando sesión...',
 			'disconnecting' => 'Desconectando...',
-			'ratingSubmittedCheckReward' => 'Tu calificación ha sido enviada, verifica la página de recompensas para reclamar tu recompensa por calificar',
-			'errorSubmittingRating' => 'Error al enviar calificación',
-			'verifiedNoteAdded' => 'Tu nota verificada ha sido agregada, verifica la página de recompensas para reclamar tu recompensa por escribir',
-			'errorAddingVerifiedNote' => 'Error al agregar nota verificada',
-			'ratingDeleted' => 'Tu calificación ha sido eliminada',
-			'errorDeletingRating' => 'Error al eliminar calificación',
 			'autoSavedArticleDeleted' => 'Artículo autosaved eliminado',
 			'articlePublished' => '¡Tu artículo ha sido publicado!',
 			'errorAddingArticle' => 'Ocurrió un error al agregar el artículo',
@@ -3621,13 +3450,10 @@ extension on TranslationsEs {
 			'userQuotedNoteYouIn' => ({required Object name}) => '${name} citó nota donde estás mencionado',
 			'userQuotedPaidNoteYouIn' => ({required Object name}) => '${name} citó nota pagada donde estás mencionado',
 			'reactedWith' => ({required Object name, required Object reaction}) => '${name} reaccionó con ${reaction}',
-			'verifiedNoteSealed' => 'Tu nota verificada ha sido sellada.',
-			'verifiedNoteRateSealed' => 'La nota verificada que calificaste ha sido sellada.',
 			'userNewVideo' => ({required Object name}) => 'Video de ${name}',
 			'titleData' => ({required Object description}) => 'Título: ${description}',
 			'checkoutVideo' => 'mira mi video',
 			'yakihonneNotification' => 'Notificación de YakiHonne',
-			'unknownVerifiedNote' => 'Nota verificada de Unknown',
 			'userReply' => ({required Object name}) => 'Respuesta de ${name}',
 			'userPaidNote' => ({required Object name}) => 'Nueva nota pagada de ${name}',
 			'contentData' => ({required Object description}) => 'Contenido: ${description}',
@@ -3706,12 +3532,6 @@ extension on TranslationsEs {
 			'contractAddress' => 'Dirección de contrato',
 			'blockHeight' => 'Altura de bloque',
 			'atContractCreation' => ({required Object number}) => '${number} (al crear contrato)',
-			_ => null,
-		};
-	}
-
-	dynamic _flatMapFunction$2(String path) {
-		return switch (path) {
 			'zkProofs' => 'Pruebas ZK',
 			'downloadZkProofs' => 'Descargar pruebas',
 			'walletConnectionString' => 'Cadena de conexión de billetera',
@@ -3798,6 +3618,12 @@ extension on TranslationsEs {
 			'sixMonths' => '6 meses',
 			'oneYear' => '1 año',
 			'defaultZapAmount' => 'Cantidad zap predeterminada',
+			_ => null,
+		};
+	}
+
+	dynamic _flatMapFunction$2(String path) {
+		return switch (path) {
 			'oneTapZap' => 'Habilitar zap de un toque',
 			'verify' => 'Verificar',
 			'reset' => 'reiniciar',
@@ -3828,7 +3654,6 @@ extension on TranslationsEs {
 			'widgetSearchDesc' => 'busca widgets inteligentes publicados y lo que la gente ha creado',
 			'getInspired' => 'Inspírate',
 			'getInspirtedDesc' => 'pide a nuestra IA que te ayude a crear tu widget inteligente',
-			'trySearch' => 'Prueba diferentes formas de búsqueda',
 			'typeForCommands' => 'Escribe / para comandos',
 			'loadMore' => 'Cargar más',
 			'searchingFor' => ({required Object name}) => 'Buscando: ${name}',
@@ -4224,12 +4049,6 @@ extension on TranslationsEs {
 			'invalidToken' => 'Token inválido',
 			'tokenRedeemed' => 'Token canjeado exitosamente',
 			'noMintsAvailable' => 'No hay mints disponibles',
-			_ => null,
-		};
-	}
-
-	dynamic _flatMapFunction$3(String path) {
-		return switch (path) {
 			'currencies' => 'Monedas',
 			'nuts' => 'NUTs',
 			'errorUpdatingMint' => 'Error al actualizar la lista de mints',
@@ -4317,6 +4136,12 @@ extension on TranslationsEs {
 			'updatePack' => 'Actualizar paquete',
 			'peopleCount' => ({required Object number}) => 'Personas (${number})',
 			'peopleCountDesc' => 'Número de personas en este paquete',
+			_ => null,
+		};
+	}
+
+	dynamic _flatMapFunction$3(String path) {
+		return switch (path) {
 			'packDeleted' => 'Paquete eliminado con éxito',
 			'errorDeletingEvent' => 'Se produjo un error al eliminar el evento',
 			'packUpdated' => 'Paquete actualizado con éxito',
@@ -4742,12 +4567,6 @@ extension on TranslationsEs {
 			'pomRecoverTitle' => 'Recuperar clave privada',
 			'pomRecoverDesc' => ({required Object threshold, required Object total}) => 'Conéctate a los servidores de los operadores para recuperar tu clave privada. Necesitas ${threshold} de ${total} fragmentos.',
 			'pomRecoverShard' => 'Recuperar fragmento',
-			_ => null,
-		};
-	}
-
-	dynamic _flatMapFunction$4(String path) {
-		return switch (path) {
 			'pomShardCollected' => 'Fragmento recuperado',
 			'pomShardsProgress' => ({required Object collected, required Object threshold}) => '${collected}/${threshold} fragmentos recuperados',
 			'pomRecoverSuccess' => 'Clave privada recuperada',
@@ -4835,6 +4654,12 @@ extension on TranslationsEs {
 			'points_request_limit' => 'Has alcanzado el límite de creación de códigos de canje por ahora',
 			'points_redeem_codes' => 'Códigos de canje',
 			'points_request_code' => 'Solicitar código',
+			_ => null,
+		};
+	}
+
+	dynamic _flatMapFunction$4(String path) {
+		return switch (path) {
 			'points_no_codes' => 'Aún no hay códigos',
 			'points_code_redeemed' => 'Canjeado',
 			'points_code_pending' => 'Pendiente',
@@ -5260,12 +5085,6 @@ extension on TranslationsEs {
 			'rsBrowse' => 'Explorar relays en línea',
 			'rsBrowseSearch' => 'Explorar relays de búsqueda',
 			'rsWaiting' => 'Pendiente de guardar',
-			_ => null,
-		};
-	}
-
-	dynamic _flatMapFunction$5(String path) {
-		return switch (path) {
 			'rsNotConnected' => 'Sin conexión',
 			'rsChecking' => 'Comprobando',
 			'rsReadAndWrite' => 'Lectura y escritura',

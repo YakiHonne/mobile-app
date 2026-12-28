@@ -260,7 +260,6 @@ SpinKitCircle(color: theme.primaryColorDark, size: 20)              // inline / 
 | -------------------- | ----------------------------------- | -------------------------- |
 | `ArticleContainer`   | `widgets/article_container.dart`    | Article feed card          |
 | `CurationContainer`  | `widgets/curation_container.dart`   | Curation feed card         |
-| `FlashNewsContainer` | `widgets/flash_news_container.dart` | Flash news card            |
 | `CommonThumbnail`    | `widgets/common_thumbnail.dart`     | Image thumbnail            |
 | `ContentStats`       | `widgets/content_stats.dart`        | Reactions/zaps/replies row |
 | `MarkDownWidget`     | `widgets/mark_down_widget.dart`     | Rendered markdown          |

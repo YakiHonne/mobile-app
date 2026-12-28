@@ -211,7 +211,6 @@ class TranslationsRu extends Translations {
 	@override String get noDescription => 'Без описания';
 	@override String editedOn({required Object date}) => 'Отредактировано: ${date}';
 	@override String publishedOn({required Object date}) => 'Опубликовано: ${date}';
-	@override String get publishedOnText => 'Опубликовано';
 	@override String lastUpdatedOn({required Object date}) => 'Последнее обновление: ${date}';
 	@override String joinedOn({required Object date}) => 'Присоединился: ${date}';
 	@override String get list => 'список';
@@ -226,7 +225,6 @@ class TranslationsRu extends Translations {
 	@override String get postCuration => 'Опубликовать подборку';
 	@override String get postVideo => 'Опубликовать видео';
 	@override String get postSmartWidget => 'Опубликовать смарт-виджет';
-	@override String get ongoing => 'идёт';
 	@override String componentsSMCount({required Object number}) => '${number} компонентов в этом виджете';
 	@override String get share => 'поделиться';
 	@override String get copyNoteId => 'Скопировать ID заметки';
@@ -346,7 +344,6 @@ class TranslationsRu extends Translations {
 	@override String get createWallet => 'Создать кошелёк';
 	@override String get youreAllSet => 'Всё готово';
 	@override String get dashboard => 'панель управления';
-	@override String get verifyNotes => 'Проверять заметки';
 	@override String get settings => 'настройки';
 	@override String get manageAccounts => 'Управление аккаунтами';
 	@override String get login => 'Вход';
@@ -441,38 +438,11 @@ class TranslationsRu extends Translations {
 	@override String profileRelays({required Object number}) => 'Рекомендуемые релеи профиля — ${number}';
 	@override String get noUserRelays => 'Релеи этого пользователя не найдены.';
 	@override String userNoSmartWidgets({required Object name}) => 'У ${name} нет смарт-виджетов';
-	@override String get un1 => 'Оценки «Не полезно» для заметок, которые в итоге получили статус «Полезно»';
-	@override String get un1Desc => 'Эти оценки считаются вдвое, потому что часто указывают на поддержку заметок, которые другие сочли полезными.';
-	@override String get un2 => 'Заметки с продолжающимися оценками';
-	@override String get un2Desc => 'Оценки заметок, которые в настоящее время не имеют статуса «Полезно» или «Не полезно»';
-	@override String get unTextW1 => 'Заметки, получившие статус «Полезно»';
-	@override String get unTextW1Desc => 'Эти заметки теперь показываются всем, кто видит пост, добавляя контекст и помогая оставаться в курсе.';
-	@override String get unTextR1 => 'Оценки, которые помогли заметке получить статус «Полезно»';
-	@override String get unTextR1Desc => 'Эти оценки определили полезные заметки, которые показываются всем, добавляя контекст и помогая оставаться в курсе.';
-	@override String get unTextW2 => 'Заметки, достигшие статуса «Не полезно»';
-	@override String get unTextW2Desc => 'Эти заметки были оценены как «Не полезно» достаточным количеством участников, включая тех, кто иногда расходится во мнениях в прошлых оценках.';
-	@override String get unTextR2 => 'Оценки, которые помогли заметке получить статус «Не полезно»';
-	@override String get unTextR2Desc => 'Эти оценки улучшают проверенные заметки, давая обратную связь авторам и позволяя участникам сосредоточиться на самых перспективных заметках';
-	@override String get unTextW3 => 'Заметки, требующие больше оценок';
-	@override String get unTextW3Desc => 'Заметки, у которых пока нет статуса «Полезно» или «Не полезно».';
-	@override String get unTextR3 => 'Оценки «Не полезно» для заметок, которые в итоге получили статус «Полезно»';
-	@override String get unTextR3Desc => 'Не волнуйтесь, у всех бывают такие! Эти оценки обычны и могут привести к изменению статуса, если достаточно людей согласится, что «полезная» заметка недостаточно полезна.';
 	@override String get refresh => 'обновить';
 	@override String get userImpact => 'Влияние пользователя';
 	@override String get userRelays => 'Релеи пользователя';
-	@override String get rewards => 'награды';
-	@override String get noRewards => 'У вас нет наград, взаимодействуйте или пишите проверенные заметки, чтобы их получить.';
 	@override String onDate({required Object date}) => 'Дата: ${date}';
-	@override String get youHaveRated => 'Вы оценили';
-	@override String get theFollowingNote => 'следующую заметку:';
-	@override String get youHaveLeftNote => 'Вы оставили заметку на этой платной заметке:';
-	@override String get paidNoteLoading => 'Загрузка платной заметки';
-	@override String get yourNoteSealed => 'Ваша следующая заметка только что запечатана:';
-	@override String get ratedNoteSealed => 'Вы оценили следующую заметку, которая была запечатана:';
-	@override String claimTime({required Object time}) => 'Забрать через ${time}';
 	@override String get claim => 'Забрать';
-	@override String get requestInProgress => 'Запрос выполняется';
-	@override String get granted => 'Получено';
 	@override String get interested => 'Интересует';
 	@override String get notInterested => 'Не интересно';
 	@override String get noResKeyword => 'Нет результатов по этому ключевому слову';
@@ -547,58 +517,14 @@ class TranslationsRu extends Translations {
 	@override String pollClosesAt({required Object date}) => 'Закрывается: ${date}';
 	@override String pollClosedAt({required Object date}) => 'Закрыт: ${date}';
 	@override String get checkSmartWidget => 'Проверить смарт-виджет';
-	@override String get emptyVerifiedNote => 'Пустой контент проверенной заметки!';
 	@override String get post => 'Опубликовать';
-	@override String get seeAnything => 'Видите что-то, что можно улучшить?';
-	@override String get writeNote => 'Написать заметку';
 	@override String get whatThinkThis => 'Что думаете об этом?';
-	@override String get sourceRecommended => 'Источник (рекомендуется)';
-	@override String get findPaidNoteCorrect => 'Вы считаете эту платную заметку корректной.';
-	@override String get findPaidNoteMisleading => 'Вы считаете эту платную заметку вводящей в заблуждение.';
-	@override String get selectOneReason => 'Выберите хотя бы одну причину';
-	@override String get rateHelpful => 'Оценить как полезно';
-	@override String get rateNotHelpful => 'Оценить как не полезно';
-	@override String get ratedHelpful => 'Оценено как полезно';
-	@override String get ratedNotHelpful => 'Оценено как не полезно';
-	@override String get youRatedHelpful => 'вы оценили это как полезно';
-	@override String get youRatedNotHelpful => 'вы оценили это как не полезно';
-	@override String get findThisHelpful => 'Считаете это полезным?';
-	@override String get findThisNotHelpful => 'Считаете это не полезным?';
-	@override String get setYourRating => 'Установите свою оценку';
-	@override String get whatThinkOfThat => 'Что думаете об этом?';
-	@override String get changeRatingNote => 'Примечание: изменение оценки будет действительно только 5 минут, после этого вы больше не сможете отменить или изменить её.';
 	@override String get paidNote => 'Платная заметка';
 	@override String get undo => 'Отменить';
-	@override String get undoRating => 'Отменить оценку';
-	@override String get undoRatingDesc => 'Вы собираетесь отменить свою оценку, продолжить?';
-	@override String get seeAllAttempts => 'Посмотреть все попытки';
 	@override String get addNote => 'Добавить заметку';
-	@override String get alreadyContributed => 'Вы уже внесли вклад';
-	@override String get notesFromCommunity => 'Заметки от сообщества';
-	@override String get noCommunityNotes => 'Тут тихо! Пока нет заметок от сообщества.';
-	@override String get notHelpful => 'Не полезно';
-	@override String get sealed => 'Запечатано';
-	@override String get notSealed => 'Не запечатано';
-	@override String get notSealedYet => 'Ещё не запечатано';
-	@override String get needsMoreRating => 'Требуется больше оценок';
 	@override String get source => 'Источник';
-	@override String get thisNoteAwaitRating => 'эта заметка ждёт оценки сообщества.';
-	@override String get yourNoteAwaitRating => 'эта заметка ждёт оценки сообщества.';
-	@override String get topReasonsSelected => 'Главные причины, выбранные оценивающими:';
-	@override String get noReasonsSpecified => 'Причины не указаны!';
-	@override String postedOn({required Object date}) => 'Опубликовано ${date}';
 	@override String get explanation => 'Объяснение';
-	@override String get readAboutVerifyingNotes => 'Узнайте о проверке заметок';
-	@override String get readAboutVerifyingNotesDesc => 'Мы написали статью, чтобы помочь вам понять нашу цель';
-	@override String get readArticle => 'Читать статью';
-	@override String get whyVerifyingNotes => 'Зачем проверять заметки?';
-	@override String get contributeUnderstanding => 'Вносите вклад в построение понимания';
-	@override String get actGoodFaith => 'Действуйте добросовестно';
-	@override String get beHelpful => 'Будьте полезны, даже тем, кто не согласен';
-	@override String get readMore => 'Читать далее';
 	@override String get newKey => 'Новый';
-	@override String get needsYourHelp => 'Нужна ваша помощь';
-	@override String get communityWallet => 'Кошелёк сообщества';
 	@override String get noPaidNotesCanBeFound => 'Платные заметки не найдены.';
 	@override String get updatesNews => 'Новости обновлений';
 	@override String get updates => 'Обновления';
@@ -732,7 +658,6 @@ class TranslationsRu extends Translations {
 	@override String bio({required Object content}) => 'Био: ${content}';
 	@override String get earnSats => 'Заработать сатоши';
 	@override String get earnSatsDesc => 'Помогите нам предоставить больше децентрализованных данных для проверки этой платной заметки.';
-	@override String get verifyingNote => 'Проверка заметки';
 	@override String get pickYourImage => 'Выберите изображение';
 	@override String get uploadPasteUrl => 'Вы можете загрузить или вставить URL для предпочитаемого изображения';
 	@override String get back => 'назад';
@@ -835,7 +760,6 @@ class TranslationsRu extends Translations {
 	@override String get fetchingNote => 'Загрузка заметки';
 	@override String get noteNotFound => 'Заметка не найдена';
 	@override String get eventNotFound => 'Событие не найдено';
-	@override String get verifiedNoteNotFound => 'Проверенная заметка не найдена';
 	@override String get eventNotRecognized => 'Событие не распознано';
 	@override String get fetchingEventUserRelays => 'Загрузка события из релеев пользователя';
 	@override String get fetchingProfile => 'Загрузка профиля';
@@ -851,17 +775,10 @@ class TranslationsRu extends Translations {
 	@override String get relaysListUpdated => 'Список релеев обновлён';
 	@override String get couldNotUpdateRelaysList => 'Не удалось обновить список релеев';
 	@override String get errorUpdatingRelaysList => 'Ошибка при обновлении списка релеев';
-	@override String get errorClaimingReward => 'Ошибка при получении награды';
 	@override String get errorDecodingData => 'Ошибка при декодировании данных';
 	@override String get loggingIn => 'Вход...';
 	@override String get loggingOut => 'Выход...';
 	@override String get disconnecting => 'Отключение...';
-	@override String get ratingSubmittedCheckReward => 'Ваша оценка отправлена, проверьте страницу наград, чтобы получить награду за оценку';
-	@override String get errorSubmittingRating => 'Ошибка при отправке оценки';
-	@override String get verifiedNoteAdded => 'Ваша проверенная заметка добавлена, проверьте страницу наград, чтобы получить награду за написание';
-	@override String get errorAddingVerifiedNote => 'Ошибка при добавлении проверенной заметки';
-	@override String get ratingDeleted => 'Ваша оценка удалена';
-	@override String get errorDeletingRating => 'Ошибка при удалении оценки';
 	@override String get autoSavedArticleDeleted => 'Автосохранённая статья удалена';
 	@override String get articlePublished => 'Ваша статья опубликована!';
 	@override String get errorAddingArticle => 'Произошла ошибка при добавлении статьи';
@@ -978,13 +895,10 @@ class TranslationsRu extends Translations {
 	@override String userQuotedNoteYouIn({required Object name}) => '${name} процитировал заметку, в которой вы упомянуты';
 	@override String userQuotedPaidNoteYouIn({required Object name}) => '${name} процитировал платную заметку, в которой вы упомянуты';
 	@override String reactedWith({required Object name, required Object reaction}) => '${name} отреагировал с ${reaction}';
-	@override String get verifiedNoteSealed => 'Ваша проверенная заметка запечатана.';
-	@override String get verifiedNoteRateSealed => 'Проверенная заметка, которую вы оценили, запечатана.';
 	@override String userNewVideo({required Object name}) => 'Видео ${name}';
 	@override String titleData({required Object description}) => 'Заголовок: ${description}';
 	@override String get checkoutVideo => 'посмотрите моё видео';
 	@override String get yakihonneNotification => 'Уведомление YakiHonne';
-	@override String get unknownVerifiedNote => 'Проверенная заметка от Unknown';
 	@override String userReply({required Object name}) => 'Ответ от ${name}';
 	@override String userPaidNote({required Object name}) => 'Новая платная заметка от ${name}';
 	@override String contentData({required Object description}) => 'Содержание: ${description}';
@@ -1179,7 +1093,6 @@ class TranslationsRu extends Translations {
 	@override String get widgetSearchDesc => 'поиск опубликованных смарт-виджетов и того, что сделали люди';
 	@override String get getInspired => 'Вдохновиться';
 	@override String get getInspirtedDesc => 'попросите наш ИИ помочь вам собрать смарт-виджет';
-	@override String get trySearch => 'Попробуйте разные способы поиска';
 	@override String get typeForCommands => 'Введите / для команд';
 	@override String get loadMore => 'Загрузить ещё';
 	@override String searchingFor({required Object name}) => 'Поиск: ${name}';
@@ -2670,8 +2583,7 @@ extension on TranslationsRu {
 			?? _flatMapFunction$1(path)
 			?? _flatMapFunction$2(path)
 			?? _flatMapFunction$3(path)
-			?? _flatMapFunction$4(path)
-			?? _flatMapFunction$5(path);
+			?? _flatMapFunction$4(path);
 	}
 
 	dynamic _flatMapFunction$0(String path) {
@@ -2848,7 +2760,6 @@ extension on TranslationsRu {
 			'noDescription' => 'Без описания',
 			'editedOn' => ({required Object date}) => 'Отредактировано: ${date}',
 			'publishedOn' => ({required Object date}) => 'Опубликовано: ${date}',
-			'publishedOnText' => 'Опубликовано',
 			'lastUpdatedOn' => ({required Object date}) => 'Последнее обновление: ${date}',
 			'joinedOn' => ({required Object date}) => 'Присоединился: ${date}',
 			'list' => 'список',
@@ -2863,7 +2774,6 @@ extension on TranslationsRu {
 			'postCuration' => 'Опубликовать подборку',
 			'postVideo' => 'Опубликовать видео',
 			'postSmartWidget' => 'Опубликовать смарт-виджет',
-			'ongoing' => 'идёт',
 			'componentsSMCount' => ({required Object number}) => '${number} компонентов в этом виджете',
 			'share' => 'поделиться',
 			'copyNoteId' => 'Скопировать ID заметки',
@@ -2983,7 +2893,6 @@ extension on TranslationsRu {
 			'createWallet' => 'Создать кошелёк',
 			'youreAllSet' => 'Всё готово',
 			'dashboard' => 'панель управления',
-			'verifyNotes' => 'Проверять заметки',
 			'settings' => 'настройки',
 			'manageAccounts' => 'Управление аккаунтами',
 			'login' => 'Вход',
@@ -3078,38 +2987,11 @@ extension on TranslationsRu {
 			'profileRelays' => ({required Object number}) => 'Рекомендуемые релеи профиля — ${number}',
 			'noUserRelays' => 'Релеи этого пользователя не найдены.',
 			'userNoSmartWidgets' => ({required Object name}) => 'У ${name} нет смарт-виджетов',
-			'un1' => 'Оценки «Не полезно» для заметок, которые в итоге получили статус «Полезно»',
-			'un1Desc' => 'Эти оценки считаются вдвое, потому что часто указывают на поддержку заметок, которые другие сочли полезными.',
-			'un2' => 'Заметки с продолжающимися оценками',
-			'un2Desc' => 'Оценки заметок, которые в настоящее время не имеют статуса «Полезно» или «Не полезно»',
-			'unTextW1' => 'Заметки, получившие статус «Полезно»',
-			'unTextW1Desc' => 'Эти заметки теперь показываются всем, кто видит пост, добавляя контекст и помогая оставаться в курсе.',
-			'unTextR1' => 'Оценки, которые помогли заметке получить статус «Полезно»',
-			'unTextR1Desc' => 'Эти оценки определили полезные заметки, которые показываются всем, добавляя контекст и помогая оставаться в курсе.',
-			'unTextW2' => 'Заметки, достигшие статуса «Не полезно»',
-			'unTextW2Desc' => 'Эти заметки были оценены как «Не полезно» достаточным количеством участников, включая тех, кто иногда расходится во мнениях в прошлых оценках.',
-			'unTextR2' => 'Оценки, которые помогли заметке получить статус «Не полезно»',
-			'unTextR2Desc' => 'Эти оценки улучшают проверенные заметки, давая обратную связь авторам и позволяя участникам сосредоточиться на самых перспективных заметках',
-			'unTextW3' => 'Заметки, требующие больше оценок',
-			'unTextW3Desc' => 'Заметки, у которых пока нет статуса «Полезно» или «Не полезно».',
-			'unTextR3' => 'Оценки «Не полезно» для заметок, которые в итоге получили статус «Полезно»',
-			'unTextR3Desc' => 'Не волнуйтесь, у всех бывают такие! Эти оценки обычны и могут привести к изменению статуса, если достаточно людей согласится, что «полезная» заметка недостаточно полезна.',
 			'refresh' => 'обновить',
 			'userImpact' => 'Влияние пользователя',
 			'userRelays' => 'Релеи пользователя',
-			'rewards' => 'награды',
-			'noRewards' => 'У вас нет наград, взаимодействуйте или пишите проверенные заметки, чтобы их получить.',
 			'onDate' => ({required Object date}) => 'Дата: ${date}',
-			'youHaveRated' => 'Вы оценили',
-			'theFollowingNote' => 'следующую заметку:',
-			'youHaveLeftNote' => 'Вы оставили заметку на этой платной заметке:',
-			'paidNoteLoading' => 'Загрузка платной заметки',
-			'yourNoteSealed' => 'Ваша следующая заметка только что запечатана:',
-			'ratedNoteSealed' => 'Вы оценили следующую заметку, которая была запечатана:',
-			'claimTime' => ({required Object time}) => 'Забрать через ${time}',
 			'claim' => 'Забрать',
-			'requestInProgress' => 'Запрос выполняется',
-			'granted' => 'Получено',
 			'interested' => 'Интересует',
 			'notInterested' => 'Не интересно',
 			'noResKeyword' => 'Нет результатов по этому ключевому слову',
@@ -3184,64 +3066,14 @@ extension on TranslationsRu {
 			'pollClosesAt' => ({required Object date}) => 'Закрывается: ${date}',
 			'pollClosedAt' => ({required Object date}) => 'Закрыт: ${date}',
 			'checkSmartWidget' => 'Проверить смарт-виджет',
-			'emptyVerifiedNote' => 'Пустой контент проверенной заметки!',
 			'post' => 'Опубликовать',
-			'seeAnything' => 'Видите что-то, что можно улучшить?',
-			'writeNote' => 'Написать заметку',
-			_ => null,
-		};
-	}
-
-	dynamic _flatMapFunction$1(String path) {
-		return switch (path) {
 			'whatThinkThis' => 'Что думаете об этом?',
-			'sourceRecommended' => 'Источник (рекомендуется)',
-			'findPaidNoteCorrect' => 'Вы считаете эту платную заметку корректной.',
-			'findPaidNoteMisleading' => 'Вы считаете эту платную заметку вводящей в заблуждение.',
-			'selectOneReason' => 'Выберите хотя бы одну причину',
-			'rateHelpful' => 'Оценить как полезно',
-			'rateNotHelpful' => 'Оценить как не полезно',
-			'ratedHelpful' => 'Оценено как полезно',
-			'ratedNotHelpful' => 'Оценено как не полезно',
-			'youRatedHelpful' => 'вы оценили это как полезно',
-			'youRatedNotHelpful' => 'вы оценили это как не полезно',
-			'findThisHelpful' => 'Считаете это полезным?',
-			'findThisNotHelpful' => 'Считаете это не полезным?',
-			'setYourRating' => 'Установите свою оценку',
-			'whatThinkOfThat' => 'Что думаете об этом?',
-			'changeRatingNote' => 'Примечание: изменение оценки будет действительно только 5 минут, после этого вы больше не сможете отменить или изменить её.',
 			'paidNote' => 'Платная заметка',
 			'undo' => 'Отменить',
-			'undoRating' => 'Отменить оценку',
-			'undoRatingDesc' => 'Вы собираетесь отменить свою оценку, продолжить?',
-			'seeAllAttempts' => 'Посмотреть все попытки',
 			'addNote' => 'Добавить заметку',
-			'alreadyContributed' => 'Вы уже внесли вклад',
-			'notesFromCommunity' => 'Заметки от сообщества',
-			'noCommunityNotes' => 'Тут тихо! Пока нет заметок от сообщества.',
-			'notHelpful' => 'Не полезно',
-			'sealed' => 'Запечатано',
-			'notSealed' => 'Не запечатано',
-			'notSealedYet' => 'Ещё не запечатано',
-			'needsMoreRating' => 'Требуется больше оценок',
 			'source' => 'Источник',
-			'thisNoteAwaitRating' => 'эта заметка ждёт оценки сообщества.',
-			'yourNoteAwaitRating' => 'эта заметка ждёт оценки сообщества.',
-			'topReasonsSelected' => 'Главные причины, выбранные оценивающими:',
-			'noReasonsSpecified' => 'Причины не указаны!',
-			'postedOn' => ({required Object date}) => 'Опубликовано ${date}',
 			'explanation' => 'Объяснение',
-			'readAboutVerifyingNotes' => 'Узнайте о проверке заметок',
-			'readAboutVerifyingNotesDesc' => 'Мы написали статью, чтобы помочь вам понять нашу цель',
-			'readArticle' => 'Читать статью',
-			'whyVerifyingNotes' => 'Зачем проверять заметки?',
-			'contributeUnderstanding' => 'Вносите вклад в построение понимания',
-			'actGoodFaith' => 'Действуйте добросовестно',
-			'beHelpful' => 'Будьте полезны, даже тем, кто не согласен',
-			'readMore' => 'Читать далее',
 			'newKey' => 'Новый',
-			'needsYourHelp' => 'Нужна ваша помощь',
-			'communityWallet' => 'Кошелёк сообщества',
 			'noPaidNotesCanBeFound' => 'Платные заметки не найдены.',
 			'updatesNews' => 'Новости обновлений',
 			'updates' => 'Обновления',
@@ -3268,6 +3100,12 @@ extension on TranslationsRu {
 			'noUserCanBeFound' => 'Пользователи не найдены.',
 			'balance' => 'Баланс',
 			'noLnInNwc' => 'Не удалось получить ваш адрес из секретной фразы NWC, проверьте вашего провайдера Lightning-адреса, скопируйте адрес или обновите профиль соответственно.',
+			_ => null,
+		};
+	}
+
+	dynamic _flatMapFunction$1(String path) {
+		return switch (path) {
 			'copyLn' => 'Скопировать Lightning-адрес',
 			'receive' => 'Получить',
 			'clickBelowToConnect' => 'Нажмите ниже для подключения',
@@ -3375,7 +3213,6 @@ extension on TranslationsRu {
 			'bio' => ({required Object content}) => 'Био: ${content}',
 			'earnSats' => 'Заработать сатоши',
 			'earnSatsDesc' => 'Помогите нам предоставить больше децентрализованных данных для проверки этой платной заметки.',
-			'verifyingNote' => 'Проверка заметки',
 			'pickYourImage' => 'Выберите изображение',
 			'uploadPasteUrl' => 'Вы можете загрузить или вставить URL для предпочитаемого изображения',
 			'back' => 'назад',
@@ -3478,7 +3315,6 @@ extension on TranslationsRu {
 			'fetchingNote' => 'Загрузка заметки',
 			'noteNotFound' => 'Заметка не найдена',
 			'eventNotFound' => 'Событие не найдено',
-			'verifiedNoteNotFound' => 'Проверенная заметка не найдена',
 			'eventNotRecognized' => 'Событие не распознано',
 			'fetchingEventUserRelays' => 'Загрузка события из релеев пользователя',
 			'fetchingProfile' => 'Загрузка профиля',
@@ -3494,17 +3330,10 @@ extension on TranslationsRu {
 			'relaysListUpdated' => 'Список релеев обновлён',
 			'couldNotUpdateRelaysList' => 'Не удалось обновить список релеев',
 			'errorUpdatingRelaysList' => 'Ошибка при обновлении списка релеев',
-			'errorClaimingReward' => 'Ошибка при получении награды',
 			'errorDecodingData' => 'Ошибка при декодировании данных',
 			'loggingIn' => 'Вход...',
 			'loggingOut' => 'Выход...',
 			'disconnecting' => 'Отключение...',
-			'ratingSubmittedCheckReward' => 'Ваша оценка отправлена, проверьте страницу наград, чтобы получить награду за оценку',
-			'errorSubmittingRating' => 'Ошибка при отправке оценки',
-			'verifiedNoteAdded' => 'Ваша проверенная заметка добавлена, проверьте страницу наград, чтобы получить награду за написание',
-			'errorAddingVerifiedNote' => 'Ошибка при добавлении проверенной заметки',
-			'ratingDeleted' => 'Ваша оценка удалена',
-			'errorDeletingRating' => 'Ошибка при удалении оценки',
 			'autoSavedArticleDeleted' => 'Автосохранённая статья удалена',
 			'articlePublished' => 'Ваша статья опубликована!',
 			'errorAddingArticle' => 'Произошла ошибка при добавлении статьи',
@@ -3621,13 +3450,10 @@ extension on TranslationsRu {
 			'userQuotedNoteYouIn' => ({required Object name}) => '${name} процитировал заметку, в которой вы упомянуты',
 			'userQuotedPaidNoteYouIn' => ({required Object name}) => '${name} процитировал платную заметку, в которой вы упомянуты',
 			'reactedWith' => ({required Object name, required Object reaction}) => '${name} отреагировал с ${reaction}',
-			'verifiedNoteSealed' => 'Ваша проверенная заметка запечатана.',
-			'verifiedNoteRateSealed' => 'Проверенная заметка, которую вы оценили, запечатана.',
 			'userNewVideo' => ({required Object name}) => 'Видео ${name}',
 			'titleData' => ({required Object description}) => 'Заголовок: ${description}',
 			'checkoutVideo' => 'посмотрите моё видео',
 			'yakihonneNotification' => 'Уведомление YakiHonne',
-			'unknownVerifiedNote' => 'Проверенная заметка от Unknown',
 			'userReply' => ({required Object name}) => 'Ответ от ${name}',
 			'userPaidNote' => ({required Object name}) => 'Новая платная заметка от ${name}',
 			'contentData' => ({required Object description}) => 'Содержание: ${description}',
@@ -3706,12 +3532,6 @@ extension on TranslationsRu {
 			'contractAddress' => 'Адрес контракта',
 			'blockHeight' => 'Высота блока',
 			'atContractCreation' => ({required Object number}) => '${number} (при создании контракта)',
-			_ => null,
-		};
-	}
-
-	dynamic _flatMapFunction$2(String path) {
-		return switch (path) {
 			'zkProofs' => 'ZK-доказательства',
 			'downloadZkProofs' => 'Скачать доказательства',
 			'walletConnectionString' => 'Строка подключения кошелька',
@@ -3798,6 +3618,12 @@ extension on TranslationsRu {
 			'sixMonths' => '6 месяцев',
 			'oneYear' => '1 год',
 			'defaultZapAmount' => 'Сумма запа по умолчанию',
+			_ => null,
+		};
+	}
+
+	dynamic _flatMapFunction$2(String path) {
+		return switch (path) {
 			'oneTapZap' => 'Включить зап одним нажатием',
 			'verify' => 'Проверить',
 			'reset' => 'сбросить',
@@ -3828,7 +3654,6 @@ extension on TranslationsRu {
 			'widgetSearchDesc' => 'поиск опубликованных смарт-виджетов и того, что сделали люди',
 			'getInspired' => 'Вдохновиться',
 			'getInspirtedDesc' => 'попросите наш ИИ помочь вам собрать смарт-виджет',
-			'trySearch' => 'Попробуйте разные способы поиска',
 			'typeForCommands' => 'Введите / для команд',
 			'loadMore' => 'Загрузить ещё',
 			'searchingFor' => ({required Object name}) => 'Поиск: ${name}',
@@ -4224,12 +4049,6 @@ extension on TranslationsRu {
 			'invalidToken' => 'Неверный токен',
 			'tokenRedeemed' => 'Токен успешно погашен',
 			'noMintsAvailable' => 'Нет доступных mints',
-			_ => null,
-		};
-	}
-
-	dynamic _flatMapFunction$3(String path) {
-		return switch (path) {
 			'currencies' => 'Валюты',
 			'nuts' => 'NUTs',
 			'errorUpdatingMint' => 'Ошибка при обновлении списка mints',
@@ -4317,6 +4136,12 @@ extension on TranslationsRu {
 			'updatePack' => 'Обновить пакет',
 			'peopleCount' => ({required Object number}) => 'Люди (${number})',
 			'peopleCountDesc' => 'Количество людей в этом пакете',
+			_ => null,
+		};
+	}
+
+	dynamic _flatMapFunction$3(String path) {
+		return switch (path) {
 			'packDeleted' => 'Пакет успешно удален',
 			'errorDeletingEvent' => 'Произошла ошибка при удалении события',
 			'packUpdated' => 'Пакет успешно обновлен',
@@ -4742,12 +4567,6 @@ extension on TranslationsRu {
 			'pomRecoverTitle' => 'Восстановить приватный ключ',
 			'pomRecoverDesc' => ({required Object threshold, required Object total}) => 'Подключитесь к серверам операторов, чтобы восстановить приватный ключ. Нужно ${threshold} из ${total} фрагментов.',
 			'pomRecoverShard' => 'Восстановить фрагмент',
-			_ => null,
-		};
-	}
-
-	dynamic _flatMapFunction$4(String path) {
-		return switch (path) {
 			'pomShardCollected' => 'Фрагмент получен',
 			'pomShardsProgress' => ({required Object collected, required Object threshold}) => 'Получено фрагментов: ${collected}/${threshold}',
 			'pomRecoverSuccess' => 'Приватный ключ восстановлен',
@@ -4835,6 +4654,12 @@ extension on TranslationsRu {
 			'points_request_limit' => 'Вы достигли лимита создания кодов на вывод на данный момент',
 			'points_redeem_codes' => 'Коды на вывод',
 			'points_request_code' => 'Запросить код',
+			_ => null,
+		};
+	}
+
+	dynamic _flatMapFunction$4(String path) {
+		return switch (path) {
 			'points_no_codes' => 'Кодов пока нет',
 			'points_code_redeemed' => 'Использован',
 			'points_code_pending' => 'Ожидает',
@@ -5260,12 +5085,6 @@ extension on TranslationsRu {
 			'rsBrowse' => 'Релеи в сети',
 			'rsBrowseSearch' => 'Поисковые релеи',
 			'rsWaiting' => 'Ожидают сохранения',
-			_ => null,
-		};
-	}
-
-	dynamic _flatMapFunction$5(String path) {
-		return switch (path) {
 			'rsNotConnected' => 'Не подключено',
 			'rsChecking' => 'Проверка',
 			'rsReadAndWrite' => 'Чтение и запись',

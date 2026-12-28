@@ -356,8 +356,6 @@ mixin _AppBarHelpers on StatelessWidget {
   String _getTitle(MainViews mainView, BuildContext context) {
     if (mainView == MainViews.notifications) {
       return context.t.notifications.capitalizeFirst();
-    } else if (mainView == MainViews.uncensoredNotes) {
-      return context.t.verifyNotes.capitalizeFirst();
     } else if (mainView == MainViews.dms) {
       return context.t.inbox.capitalizeFirst();
     } else if (mainView == MainViews.leading) {
@@ -625,8 +623,7 @@ class MainViewAppBar extends StatelessWidget
       );
 
   bool _isNotElevated(MainState state) {
-    return state.mainView == MainViews.uncensoredNotes ||
-        state.mainView == MainViews.dms ||
+    return state.mainView == MainViews.dms ||
         state.mainView == MainViews.notifications ||
         state.mainView == MainViews.communities ||
         state.mainView == MainViews.smartWidgets;

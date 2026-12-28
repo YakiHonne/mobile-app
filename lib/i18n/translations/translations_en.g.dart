@@ -563,9 +563,6 @@ class Translations implements BaseTranslations<AppLocale, Translations> {
 	/// en: 'Published on: {{date}}'
 	String publishedOn({required Object date}) => 'Published on: ${date}';
 
-	/// en: 'Published on'
-	String get publishedOnText => 'Published on';
-
 	/// en: 'Last updated on: {{date}}'
 	String lastUpdatedOn({required Object date}) => 'Last updated on: ${date}';
 
@@ -607,9 +604,6 @@ class Translations implements BaseTranslations<AppLocale, Translations> {
 
 	/// en: 'Post smart widget'
 	String get postSmartWidget => 'Post smart widget';
-
-	/// en: 'ongoing'
-	String get ongoing => 'ongoing';
 
 	/// en: '{{number}} components in this widget'
 	String componentsSMCount({required Object number}) => '${number} components in this widget';
@@ -971,9 +965,6 @@ class Translations implements BaseTranslations<AppLocale, Translations> {
 	/// en: 'dashboard'
 	String get dashboard => 'dashboard';
 
-	/// en: 'Verify notes'
-	String get verifyNotes => 'Verify notes';
-
 	/// en: 'settings'
 	String get settings => 'settings';
 
@@ -1259,54 +1250,6 @@ class Translations implements BaseTranslations<AppLocale, Translations> {
 	/// en: '{{name}} has no smart widgets'
 	String userNoSmartWidgets({required Object name}) => '${name} has no smart widgets';
 
-	/// en: 'Ratings of Not Helpful on notes that ended up with a status of Helpful'
-	String get un1 => 'Ratings of Not Helpful on notes that ended up with a status of Helpful';
-
-	/// en: 'These ratings are counted twice because they often indicate support for notes that others deemed helpful.'
-	String get un1Desc => 'These ratings are counted twice because they often indicate support for notes that others deemed helpful.';
-
-	/// en: 'Notes with ongoing ratings'
-	String get un2 => 'Notes with ongoing ratings';
-
-	/// en: 'Ratings on notes that don't currently have a status of Helpful or Not Helpful'
-	String get un2Desc => 'Ratings on notes that don\'t currently have a status of Helpful or Not Helpful';
-
-	/// en: 'Notes that earned the status of Helpful'
-	String get unTextW1 => 'Notes that earned the status of Helpful';
-
-	/// en: 'These notes are now showing to everyone who sees the post, adding context and helping keep people informed.'
-	String get unTextW1Desc => 'These notes are now showing to everyone who sees the post, adding context and helping keep people informed.';
-
-	/// en: 'Ratings that helped a note earn the status of Helpful'
-	String get unTextR1 => 'Ratings that helped a note earn the status of Helpful';
-
-	/// en: 'These ratings identified Helpful notes that gets shown to everyone, adding context and helping keep people informed.'
-	String get unTextR1Desc => 'These ratings identified Helpful notes that gets shown to everyone, adding context and helping keep people informed.';
-
-	/// en: 'Notes that reached the status of Not Helpful'
-	String get unTextW2 => 'Notes that reached the status of Not Helpful';
-
-	/// en: 'These notes have been rated Not Helpful by enough contributors, including those who sometimes disagree in their past ratings.'
-	String get unTextW2Desc => 'These notes have been rated Not Helpful by enough contributors, including those who sometimes disagree in their past ratings.';
-
-	/// en: 'Ratings that helped a note earn the status of Not Helpful'
-	String get unTextR2 => 'Ratings that helped a note earn the status of Not Helpful';
-
-	/// en: 'These ratings improve Verified Notes by giving feedback to note authors, and allowing contributors to focus on the most promising notes'
-	String get unTextR2Desc => 'These ratings improve Verified Notes by giving feedback to note authors, and allowing contributors to focus on the most promising notes';
-
-	/// en: 'Notes that need more ratings'
-	String get unTextW3 => 'Notes that need more ratings';
-
-	/// en: 'Notes that don't yet have a status of Helpful or Not Helpful.'
-	String get unTextW3Desc => 'Notes that don\'t yet have a status of Helpful or Not Helpful.';
-
-	/// en: 'Ratings of Not Helpful on notes that ended up with a status of Helpful'
-	String get unTextR3 => 'Ratings of Not Helpful on notes that ended up with a status of Helpful';
-
-	/// en: 'Don't worry, everyone gets some of these! These ratings are common and can lead to status changes if enough people agree that a 'Helpful' note isn't sufficiently helpful.'
-	String get unTextR3Desc => 'Don\'t worry, everyone gets some of these! These ratings are common and can lead to status changes if enough people agree that a \'Helpful\' note isn\'t sufficiently helpful.';
-
 	/// en: 'refresh'
 	String get refresh => 'refresh';
 
@@ -1316,44 +1259,11 @@ class Translations implements BaseTranslations<AppLocale, Translations> {
 	/// en: 'User's relays'
 	String get userRelays => 'User\'s relays';
 
-	/// en: 'rewards'
-	String get rewards => 'rewards';
-
-	/// en: 'You have no rewards, interact with or write verified notes in order to obtain them.'
-	String get noRewards => 'You have no rewards, interact with or write verified notes in order to obtain them.';
-
 	/// en: 'On {{date}}'
 	String onDate({required Object date}) => 'On ${date}';
 
-	/// en: 'You have rated'
-	String get youHaveRated => 'You have rated';
-
-	/// en: 'the following note:'
-	String get theFollowingNote => 'the following note:';
-
-	/// en: 'You have left a note on this paid note:'
-	String get youHaveLeftNote => 'You have left a note on this paid note:';
-
-	/// en: 'Paid note loading'
-	String get paidNoteLoading => 'Paid note loading';
-
-	/// en: 'Your following note just got sealed:'
-	String get yourNoteSealed => 'Your following note just got sealed:';
-
-	/// en: 'You have rated the following note which got sealed:'
-	String get ratedNoteSealed => 'You have rated the following note which got sealed:';
-
-	/// en: 'Claim in {{time}}'
-	String claimTime({required Object time}) => 'Claim in ${time}';
-
 	/// en: 'Claim'
 	String get claim => 'Claim';
-
-	/// en: 'Request in progress'
-	String get requestInProgress => 'Request in progress';
-
-	/// en: 'Granted'
-	String get granted => 'Granted';
 
 	/// en: 'Interested'
 	String get interested => 'Interested';
@@ -1577,65 +1487,11 @@ class Translations implements BaseTranslations<AppLocale, Translations> {
 	/// en: 'Check a smart widget'
 	String get checkSmartWidget => 'Check a smart widget';
 
-	/// en: 'Empty verified note content!'
-	String get emptyVerifiedNote => 'Empty verified note content!';
-
 	/// en: 'Post'
 	String get post => 'Post';
 
-	/// en: 'See anything you want to improve?'
-	String get seeAnything => 'See anything you want to improve?';
-
-	/// en: 'Write a note'
-	String get writeNote => 'Write a note';
-
 	/// en: 'What do you think about this ?'
 	String get whatThinkThis => 'What do you think about this ?';
-
-	/// en: 'Source (recommended)'
-	String get sourceRecommended => 'Source (recommended)';
-
-	/// en: 'You find this paid note correct.'
-	String get findPaidNoteCorrect => 'You find this paid note correct.';
-
-	/// en: 'You find this paid note misleading.'
-	String get findPaidNoteMisleading => 'You find this paid note misleading.';
-
-	/// en: 'Select at least one reason'
-	String get selectOneReason => 'Select at least one reason';
-
-	/// en: 'Rate helpful'
-	String get rateHelpful => 'Rate helpful';
-
-	/// en: 'Rate not helpful'
-	String get rateNotHelpful => 'Rate not helpful';
-
-	/// en: 'Rated helpful'
-	String get ratedHelpful => 'Rated helpful';
-
-	/// en: 'Rated not helpful'
-	String get ratedNotHelpful => 'Rated not helpful';
-
-	/// en: 'you rated this as helpful'
-	String get youRatedHelpful => 'you rated this as helpful';
-
-	/// en: 'you rated this as not helpful'
-	String get youRatedNotHelpful => 'you rated this as not helpful';
-
-	/// en: 'Do you find this helpful?'
-	String get findThisHelpful => 'Do you find this helpful?';
-
-	/// en: 'Do you find this not helpful?'
-	String get findThisNotHelpful => 'Do you find this not helpful?';
-
-	/// en: 'Set your rating'
-	String get setYourRating => 'Set your rating';
-
-	/// en: 'What do you think of that?'
-	String get whatThinkOfThat => 'What do you think of that?';
-
-	/// en: 'Note: changing your rating will only be valid for 5 minutes, after that you will no longer have the option to undo or change it.'
-	String get changeRatingNote => 'Note: changing your rating will only be valid for 5 minutes, after that you will no longer have the option to undo or change it.';
 
 	/// en: 'Paid note'
 	String get paidNote => 'Paid note';
@@ -1643,95 +1499,17 @@ class Translations implements BaseTranslations<AppLocale, Translations> {
 	/// en: 'Undo'
 	String get undo => 'Undo';
 
-	/// en: 'Undo rating'
-	String get undoRating => 'Undo rating';
-
-	/// en: 'You are about to undo your rating, do you wish to proceed?'
-	String get undoRatingDesc => 'You are about to undo your rating, do you wish to proceed?';
-
-	/// en: 'See all attempts'
-	String get seeAllAttempts => 'See all attempts';
-
 	/// en: 'Add note'
 	String get addNote => 'Add note';
-
-	/// en: 'You have already contributed'
-	String get alreadyContributed => 'You have already contributed';
-
-	/// en: 'Notes from the community'
-	String get notesFromCommunity => 'Notes from the community';
-
-	/// en: 'It's quiet here! No community notes yet.'
-	String get noCommunityNotes => 'It\'s quiet here! No community notes yet.';
-
-	/// en: 'Not helpful'
-	String get notHelpful => 'Not helpful';
-
-	/// en: 'Sealed'
-	String get sealed => 'Sealed';
-
-	/// en: 'Not sealed'
-	String get notSealed => 'Not sealed';
-
-	/// en: 'Not sealed yet'
-	String get notSealedYet => 'Not sealed yet';
-
-	/// en: 'Needs more rating'
-	String get needsMoreRating => 'Needs more rating';
 
 	/// en: 'Source'
 	String get source => 'Source';
 
-	/// en: 'this note is awaiting community rating.'
-	String get thisNoteAwaitRating => 'this note is awaiting community rating.';
-
-	/// en: 'this note is awaiting community rating.'
-	String get yourNoteAwaitRating => 'this note is awaiting community rating.';
-
-	/// en: 'Top reasons selected by raters:'
-	String get topReasonsSelected => 'Top reasons selected by raters:';
-
-	/// en: 'No reasons are specified!'
-	String get noReasonsSpecified => 'No reasons are specified!';
-
-	/// en: 'Posted on {{date}}'
-	String postedOn({required Object date}) => 'Posted on ${date}';
-
 	/// en: 'Explanation'
 	String get explanation => 'Explanation';
 
-	/// en: 'Read about verifying notes'
-	String get readAboutVerifyingNotes => 'Read about verifying notes';
-
-	/// en: 'We've made an article for you to help you understand our purpose'
-	String get readAboutVerifyingNotesDesc => 'We\'ve made an article for you to help you understand our purpose';
-
-	/// en: 'Read article'
-	String get readArticle => 'Read article';
-
-	/// en: 'Why the verifying notes?'
-	String get whyVerifyingNotes => 'Why the verifying notes?';
-
-	/// en: 'Contribute to build understanding'
-	String get contributeUnderstanding => 'Contribute to build understanding';
-
-	/// en: 'Act in good faith'
-	String get actGoodFaith => 'Act in good faith';
-
-	/// en: 'Be helpful, even to those who disagree'
-	String get beHelpful => 'Be helpful, even to those who disagree';
-
-	/// en: 'Read more'
-	String get readMore => 'Read more';
-
 	/// en: 'New'
 	String get newKey => 'New';
-
-	/// en: 'Needs your helpful'
-	String get needsYourHelp => 'Needs your helpful';
-
-	/// en: 'Community wallet'
-	String get communityWallet => 'Community wallet';
 
 	/// en: 'No paid notes can be found.'
 	String get noPaidNotesCanBeFound => 'No paid notes can be found.';
@@ -2132,9 +1910,6 @@ class Translations implements BaseTranslations<AppLocale, Translations> {
 	/// en: 'Help us provide more decentralized insights to review this paid note.'
 	String get earnSatsDesc => 'Help us provide more decentralized insights to review this paid note.';
 
-	/// en: 'Verifying note'
-	String get verifyingNote => 'Verifying note';
-
 	/// en: 'Pick your image'
 	String get pickYourImage => 'Pick your image';
 
@@ -2441,9 +2216,6 @@ class Translations implements BaseTranslations<AppLocale, Translations> {
 	/// en: 'Event could not be found'
 	String get eventNotFound => 'Event could not be found';
 
-	/// en: 'Verified note could not be found'
-	String get verifiedNoteNotFound => 'Verified note could not be found';
-
 	/// en: 'Event could not be recognized'
 	String get eventNotRecognized => 'Event could not be recognized';
 
@@ -2489,9 +2261,6 @@ class Translations implements BaseTranslations<AppLocale, Translations> {
 	/// en: 'Error occured while updating relays list'
 	String get errorUpdatingRelaysList => 'Error occured while updating relays list';
 
-	/// en: 'Error occured while claimaing a reward'
-	String get errorClaimingReward => 'Error occured while claimaing a reward';
-
 	/// en: 'Error occured while decoding data'
 	String get errorDecodingData => 'Error occured while decoding data';
 
@@ -2503,24 +2272,6 @@ class Translations implements BaseTranslations<AppLocale, Translations> {
 
 	/// en: 'Disconnecting...'
 	String get disconnecting => 'Disconnecting...';
-
-	/// en: 'Your rating has been submitted, check your rewards page to claim your rating reward'
-	String get ratingSubmittedCheckReward => 'Your rating has been submitted, check your rewards page to claim your rating reward';
-
-	/// en: 'Error occured while submitting your rating'
-	String get errorSubmittingRating => 'Error occured while submitting your rating';
-
-	/// en: 'Your verified note has been added, check your rewards page to claim your writing reward'
-	String get verifiedNoteAdded => 'Your verified note has been added, check your rewards page to claim your writing reward';
-
-	/// en: 'Error occured while adding your verified note'
-	String get errorAddingVerifiedNote => 'Error occured while adding your verified note';
-
-	/// en: 'Your rating has been deleted'
-	String get ratingDeleted => 'Your rating has been deleted';
-
-	/// en: 'Error occured while deleting your rating'
-	String get errorDeletingRating => 'Error occured while deleting your rating';
 
 	/// en: 'Auto-saved article has been deleted'
 	String get autoSavedArticleDeleted => 'Auto-saved article has been deleted';
@@ -2870,12 +2621,6 @@ class Translations implements BaseTranslations<AppLocale, Translations> {
 	/// en: '{{name}} reacted with {{reaction}}'
 	String reactedWith({required Object name, required Object reaction}) => '${name} reacted with ${reaction}';
 
-	/// en: 'Your verified note has been sealed.'
-	String get verifiedNoteSealed => 'Your verified note has been sealed.';
-
-	/// en: 'An verified note you have rated has been sealed.'
-	String get verifiedNoteRateSealed => 'An verified note you have rated has been sealed.';
-
 	/// en: '{{name}}'s video'
 	String userNewVideo({required Object name}) => '${name}\'s video';
 
@@ -2887,9 +2632,6 @@ class Translations implements BaseTranslations<AppLocale, Translations> {
 
 	/// en: 'YakiHonne's notification'
 	String get yakihonneNotification => 'YakiHonne\'s notification';
-
-	/// en: 'Unknown's verified note'
-	String get unknownVerifiedNote => 'Unknown\'s verified note';
 
 	/// en: '{{name}}'s replied'
 	String userReply({required Object name}) => '${name}\'s replied';
@@ -3472,9 +3214,6 @@ class Translations implements BaseTranslations<AppLocale, Translations> {
 
 	/// en: 'ask our AI to help you build your smart widget'
 	String get getInspirtedDesc => 'ask our AI to help you build your smart widget';
-
-	/// en: 'Try out different methods of searching'
-	String get trySearch => 'Try out different methods of searching';
 
 	/// en: 'Type / for commands'
 	String get typeForCommands => 'Type / for commands';
@@ -7907,8 +7646,7 @@ extension on Translations {
 			?? _flatMapFunction$1(path)
 			?? _flatMapFunction$2(path)
 			?? _flatMapFunction$3(path)
-			?? _flatMapFunction$4(path)
-			?? _flatMapFunction$5(path);
+			?? _flatMapFunction$4(path);
 	}
 
 	dynamic _flatMapFunction$0(String path) {
@@ -8087,7 +7825,6 @@ extension on Translations {
 			'noDescription' => 'No description',
 			'editedOn' => ({required Object date}) => 'Edited on: ${date}',
 			'publishedOn' => ({required Object date}) => 'Published on: ${date}',
-			'publishedOnText' => 'Published on',
 			'lastUpdatedOn' => ({required Object date}) => 'Last updated on: ${date}',
 			'joinedOn' => ({required Object date}) => 'Joined on: ${date}',
 			'list' => 'list',
@@ -8102,7 +7839,6 @@ extension on Translations {
 			'postCuration' => 'Post curation',
 			'postVideo' => 'Post video',
 			'postSmartWidget' => 'Post smart widget',
-			'ongoing' => 'ongoing',
 			'componentsSMCount' => ({required Object number}) => '${number} components in this widget',
 			'share' => 'share',
 			'copyNoteId' => 'Copy note ID',
@@ -8223,7 +7959,6 @@ extension on Translations {
 			'createWallet' => 'Create wallet',
 			'youreAllSet' => 'You\'re all set',
 			'dashboard' => 'dashboard',
-			'verifyNotes' => 'Verify notes',
 			'settings' => 'settings',
 			'manageAccounts' => 'Manage accounts',
 			'login' => 'Login',
@@ -8319,38 +8054,11 @@ extension on Translations {
 			'profileRelays' => ({required Object number}) => 'Profile recommended relays - ${number}',
 			'noUserRelays' => 'No relays for this user were found.',
 			'userNoSmartWidgets' => ({required Object name}) => '${name} has no smart widgets',
-			'un1' => 'Ratings of Not Helpful on notes that ended up with a status of Helpful',
-			'un1Desc' => 'These ratings are counted twice because they often indicate support for notes that others deemed helpful.',
-			'un2' => 'Notes with ongoing ratings',
-			'un2Desc' => 'Ratings on notes that don\'t currently have a status of Helpful or Not Helpful',
-			'unTextW1' => 'Notes that earned the status of Helpful',
-			'unTextW1Desc' => 'These notes are now showing to everyone who sees the post, adding context and helping keep people informed.',
-			'unTextR1' => 'Ratings that helped a note earn the status of Helpful',
-			'unTextR1Desc' => 'These ratings identified Helpful notes that gets shown to everyone, adding context and helping keep people informed.',
-			'unTextW2' => 'Notes that reached the status of Not Helpful',
-			'unTextW2Desc' => 'These notes have been rated Not Helpful by enough contributors, including those who sometimes disagree in their past ratings.',
-			'unTextR2' => 'Ratings that helped a note earn the status of Not Helpful',
-			'unTextR2Desc' => 'These ratings improve Verified Notes by giving feedback to note authors, and allowing contributors to focus on the most promising notes',
-			'unTextW3' => 'Notes that need more ratings',
-			'unTextW3Desc' => 'Notes that don\'t yet have a status of Helpful or Not Helpful.',
-			'unTextR3' => 'Ratings of Not Helpful on notes that ended up with a status of Helpful',
-			'unTextR3Desc' => 'Don\'t worry, everyone gets some of these! These ratings are common and can lead to status changes if enough people agree that a \'Helpful\' note isn\'t sufficiently helpful.',
 			'refresh' => 'refresh',
 			'userImpact' => 'User\'s impact',
 			'userRelays' => 'User\'s relays',
-			'rewards' => 'rewards',
-			'noRewards' => 'You have no rewards, interact with or write verified notes in order to obtain them.',
 			'onDate' => ({required Object date}) => 'On ${date}',
-			'youHaveRated' => 'You have rated',
-			'theFollowingNote' => 'the following note:',
-			'youHaveLeftNote' => 'You have left a note on this paid note:',
-			'paidNoteLoading' => 'Paid note loading',
-			'yourNoteSealed' => 'Your following note just got sealed:',
-			'ratedNoteSealed' => 'You have rated the following note which got sealed:',
-			'claimTime' => ({required Object time}) => 'Claim in ${time}',
 			'claim' => 'Claim',
-			'requestInProgress' => 'Request in progress',
-			'granted' => 'Granted',
 			'interested' => 'Interested',
 			'notInterested' => 'Not interested',
 			'noResKeyword' => 'No result for this keyword',
@@ -8425,64 +8133,14 @@ extension on Translations {
 			'pollClosesAt' => ({required Object date}) => 'Closes at: ${date}',
 			'pollClosedAt' => ({required Object date}) => 'Closed at: ${date}',
 			'checkSmartWidget' => 'Check a smart widget',
-			_ => null,
-		};
-	}
-
-	dynamic _flatMapFunction$1(String path) {
-		return switch (path) {
-			'emptyVerifiedNote' => 'Empty verified note content!',
 			'post' => 'Post',
-			'seeAnything' => 'See anything you want to improve?',
-			'writeNote' => 'Write a note',
 			'whatThinkThis' => 'What do you think about this ?',
-			'sourceRecommended' => 'Source (recommended)',
-			'findPaidNoteCorrect' => 'You find this paid note correct.',
-			'findPaidNoteMisleading' => 'You find this paid note misleading.',
-			'selectOneReason' => 'Select at least one reason',
-			'rateHelpful' => 'Rate helpful',
-			'rateNotHelpful' => 'Rate not helpful',
-			'ratedHelpful' => 'Rated helpful',
-			'ratedNotHelpful' => 'Rated not helpful',
-			'youRatedHelpful' => 'you rated this as helpful',
-			'youRatedNotHelpful' => 'you rated this as not helpful',
-			'findThisHelpful' => 'Do you find this helpful?',
-			'findThisNotHelpful' => 'Do you find this not helpful?',
-			'setYourRating' => 'Set your rating',
-			'whatThinkOfThat' => 'What do you think of that?',
-			'changeRatingNote' => 'Note: changing your rating will only be valid for 5 minutes, after that you will no longer have the option to undo or change it.',
 			'paidNote' => 'Paid note',
 			'undo' => 'Undo',
-			'undoRating' => 'Undo rating',
-			'undoRatingDesc' => 'You are about to undo your rating, do you wish to proceed?',
-			'seeAllAttempts' => 'See all attempts',
 			'addNote' => 'Add note',
-			'alreadyContributed' => 'You have already contributed',
-			'notesFromCommunity' => 'Notes from the community',
-			'noCommunityNotes' => 'It\'s quiet here! No community notes yet.',
-			'notHelpful' => 'Not helpful',
-			'sealed' => 'Sealed',
-			'notSealed' => 'Not sealed',
-			'notSealedYet' => 'Not sealed yet',
-			'needsMoreRating' => 'Needs more rating',
 			'source' => 'Source',
-			'thisNoteAwaitRating' => 'this note is awaiting community rating.',
-			'yourNoteAwaitRating' => 'this note is awaiting community rating.',
-			'topReasonsSelected' => 'Top reasons selected by raters:',
-			'noReasonsSpecified' => 'No reasons are specified!',
-			'postedOn' => ({required Object date}) => 'Posted on ${date}',
 			'explanation' => 'Explanation',
-			'readAboutVerifyingNotes' => 'Read about verifying notes',
-			'readAboutVerifyingNotesDesc' => 'We\'ve made an article for you to help you understand our purpose',
-			'readArticle' => 'Read article',
-			'whyVerifyingNotes' => 'Why the verifying notes?',
-			'contributeUnderstanding' => 'Contribute to build understanding',
-			'actGoodFaith' => 'Act in good faith',
-			'beHelpful' => 'Be helpful, even to those who disagree',
-			'readMore' => 'Read more',
 			'newKey' => 'New',
-			'needsYourHelp' => 'Needs your helpful',
-			'communityWallet' => 'Community wallet',
 			'noPaidNotesCanBeFound' => 'No paid notes can be found.',
 			'updatesNews' => 'Updates news',
 			'updates' => 'Updates',
@@ -8505,6 +8163,12 @@ extension on Translations {
 			'send' => 'Send',
 			'recentTransactions' => 'Recent transactions',
 			'noTransactionCanBeFound' => 'No transactions can be found',
+			_ => null,
+		};
+	}
+
+	dynamic _flatMapFunction$1(String path) {
+		return switch (path) {
 			'selectWalletTransactions' => 'Select a wallet to obtain latest transactions.',
 			'noUserCanBeFound' => 'No users can be found.',
 			'balance' => 'Balance',
@@ -8616,7 +8280,6 @@ extension on Translations {
 			'bio' => ({required Object content}) => 'Bio: ${content}',
 			'earnSats' => 'Earn SATs',
 			'earnSatsDesc' => 'Help us provide more decentralized insights to review this paid note.',
-			'verifyingNote' => 'Verifying note',
 			'pickYourImage' => 'Pick your image',
 			'uploadPasteUrl' => 'You can upload or paste a url for your preffered image',
 			'back' => 'back',
@@ -8719,7 +8382,6 @@ extension on Translations {
 			'fetchingNote' => 'Fetching note',
 			'noteNotFound' => 'Note could not be found',
 			'eventNotFound' => 'Event could not be found',
-			'verifiedNoteNotFound' => 'Verified note could not be found',
 			'eventNotRecognized' => 'Event could not be recognized',
 			'fetchingEventUserRelays' => 'Fetching event from user\'s relays',
 			'fetchingProfile' => 'Fetching profile',
@@ -8735,17 +8397,10 @@ extension on Translations {
 			'relaysListUpdated' => 'Relays list has been updated',
 			'couldNotUpdateRelaysList' => 'Could not update relays list',
 			'errorUpdatingRelaysList' => 'Error occured while updating relays list',
-			'errorClaimingReward' => 'Error occured while claimaing a reward',
 			'errorDecodingData' => 'Error occured while decoding data',
 			'loggingIn' => 'Logging in...',
 			'loggingOut' => 'Logging out...',
 			'disconnecting' => 'Disconnecting...',
-			'ratingSubmittedCheckReward' => 'Your rating has been submitted, check your rewards page to claim your rating reward',
-			'errorSubmittingRating' => 'Error occured while submitting your rating',
-			'verifiedNoteAdded' => 'Your verified note has been added, check your rewards page to claim your writing reward',
-			'errorAddingVerifiedNote' => 'Error occured while adding your verified note',
-			'ratingDeleted' => 'Your rating has been deleted',
-			'errorDeletingRating' => 'Error occured while deleting your rating',
 			'autoSavedArticleDeleted' => 'Auto-saved article has been deleted',
 			'articlePublished' => 'Your article has been published!',
 			'errorAddingArticle' => 'An error occured while adding the article',
@@ -8862,13 +8517,10 @@ extension on Translations {
 			'userQuotedNoteYouIn' => ({required Object name}) => '${name} quoted a note you were mentioned in',
 			'userQuotedPaidNoteYouIn' => ({required Object name}) => '${name} quoted a paid note you were mentioned in',
 			'reactedWith' => ({required Object name, required Object reaction}) => '${name} reacted with ${reaction}',
-			'verifiedNoteSealed' => 'Your verified note has been sealed.',
-			'verifiedNoteRateSealed' => 'An verified note you have rated has been sealed.',
 			'userNewVideo' => ({required Object name}) => '${name}\'s video',
 			'titleData' => ({required Object description}) => 'Title: ${description}',
 			'checkoutVideo' => 'checkout my video',
 			'yakihonneNotification' => 'YakiHonne\'s notification',
-			'unknownVerifiedNote' => 'Unknown\'s verified note',
 			'userReply' => ({required Object name}) => '${name}\'s replied',
 			'userPaidNote' => ({required Object name}) => '${name}\'s new paid note',
 			'contentData' => ({required Object description}) => 'Content: ${description}',
@@ -8943,12 +8595,6 @@ extension on Translations {
 			'roundStart' => 'Round start',
 			'roundEnd' => 'Round end',
 			'operator' => 'Operator',
-			_ => null,
-		};
-	}
-
-	dynamic _flatMapFunction$2(String path) {
-		return switch (path) {
 			'contractCreator' => 'Contract creator',
 			'contractAddress' => 'Contract address',
 			'blockHeight' => 'Block height',
@@ -9035,6 +8681,12 @@ extension on Translations {
 			'filterByTime' => 'Filter by time',
 			'allTime' => 'All time',
 			'oneMonth' => '1 month',
+			_ => null,
+		};
+	}
+
+	dynamic _flatMapFunction$2(String path) {
+		return switch (path) {
 			'threeMonths' => '3 months',
 			'sixMonths' => '6 months',
 			'oneYear' => '1 year',
@@ -9069,7 +8721,6 @@ extension on Translations {
 			'widgetSearchDesc' => 'searching for published smart widgets and what people made',
 			'getInspired' => 'Get inspired',
 			'getInspirtedDesc' => 'ask our AI to help you build your smart widget',
-			'trySearch' => 'Try out different methods of searching',
 			'typeForCommands' => 'Type / for commands',
 			'loadMore' => 'Load more',
 			'searchingFor' => ({required Object name}) => 'Search for: ${name}',
@@ -9461,12 +9112,6 @@ extension on Translations {
 			'pasteToken' => 'Paste token',
 			'scanToken' => 'Scan',
 			'tokenDetails' => 'Token Details',
-			_ => null,
-		};
-	}
-
-	dynamic _flatMapFunction$3(String path) {
-		return switch (path) {
 			'issuingMint' => 'Issuing Mint',
 			'proofs' => 'Proofs',
 			'redeemToken' => 'Redeem Token',
@@ -9554,6 +9199,12 @@ extension on Translations {
 			'noPacksFound' => 'No packs found',
 			'noPacksFoundDesc' => 'You haven\'t followed any packs yet.',
 			'browsePack' => 'Browse pack',
+			_ => null,
+		};
+	}
+
+	dynamic _flatMapFunction$3(String path) {
+		return switch (path) {
 			'inThisPack' => ({required Object number}) => 'In this pack (${number})',
 			'community' => 'Community',
 			'packCreated' => 'Pack created successfully',
@@ -9979,12 +9630,6 @@ extension on Translations {
 			'pomSignInWithGoogle' => 'Sign in with Google',
 			'pomLoginDesc' => 'Sign in using your Google account via the Pomegranate protocol',
 			'pomAuthenticating' => 'Authenticating with Google…',
-			_ => null,
-		};
-	}
-
-	dynamic _flatMapFunction$4(String path) {
-		return switch (path) {
 			'pomCheckingAccount' => 'Checking account…',
 			'pomCreatingAccount' => 'Creating account…',
 			'pomNewAccountTitle' => 'Save your private key',
@@ -10072,6 +9717,12 @@ extension on Translations {
 			'pricing_points_cost' => ({required Object points}) => '${points} points',
 			'pricing_redeem_with_points' => 'Redeem with Points',
 			'pricing_points_not_eligible' => 'Not enough points',
+			_ => null,
+		};
+	}
+
+	dynamic _flatMapFunction$4(String path) {
+		return switch (path) {
 			'pricing_points_success' => 'Subscription activated with points',
 			'settings_payment_method_points' => 'Points',
 			'points_pay_with_points' => 'Pay with Points',
@@ -10497,12 +10148,6 @@ extension on Translations {
 			'rsBrowse' => 'Browse online relays',
 			'rsBrowseSearch' => 'Browse search relays',
 			'rsWaiting' => 'Waiting to be saved',
-			_ => null,
-		};
-	}
-
-	dynamic _flatMapFunction$5(String path) {
-		return switch (path) {
 			'rsNotConnected' => 'Not connected',
 			'rsChecking' => 'Checking',
 			'rsReadAndWrite' => 'Read and write',

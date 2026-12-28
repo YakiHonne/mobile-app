@@ -16,7 +16,6 @@ import '../../creator_subscribe_view/creator_subscribe_view.dart';
 import '../../creators_subscriptions_view/creators_subscriptions_view.dart';
 import '../../main_view/widgets/profile_share_view.dart';
 import '../../widgets/app_icon.dart';
-import '../../widgets/buttons_containers_widgets.dart';
 import '../../widgets/custom_icon_buttons.dart';
 import '../../widgets/metadata_emoji_text.dart';
 import '../../widgets/subscription_badge_view.dart';
@@ -398,57 +397,6 @@ class UserStatsRow extends StatelessWidget {
           ),
         ),
       ],
-    );
-  }
-}
-
-class UnStatsRow extends StatelessWidget {
-  const UnStatsRow({
-    super.key,
-    required this.text,
-    required this.impact,
-    required this.onClicked,
-  });
-
-  final String text;
-  final num impact;
-  final Function() onClicked;
-
-  @override
-  Widget build(BuildContext context) {
-    return GestureDetector(
-      onTap: onClicked,
-      behavior: HitTestBehavior.translucent,
-      child: Row(
-        children: [
-          DotContainer(
-            color: Theme.of(context).highlightColor,
-            size: 3,
-          ),
-          Expanded(
-            child: Text(
-              text,
-              style: Theme.of(context).textTheme.labelSmall!.copyWith(
-                    color: Theme.of(context).primaryColorDark,
-                  ),
-            ),
-          ),
-          Text(
-            impact.toString(),
-            style: Theme.of(context).textTheme.labelMedium!.copyWith(
-                  color: Theme.of(context).primaryColorDark,
-                  fontWeight: FontWeight.w700,
-                ),
-          ),
-          const SizedBox(
-            width: kDefaultPadding / 4,
-          ),
-          const Icon(
-            LucideIcons.chevronRight,
-            size: 20,
-          ),
-        ],
-      ),
     );
   }
 }

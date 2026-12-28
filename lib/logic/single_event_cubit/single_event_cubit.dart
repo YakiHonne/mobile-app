@@ -12,8 +12,6 @@ import 'package:nostr_core_enhanced/utils/utils.dart';
 import '../../common/mixins/later_function.dart';
 import '../../common/notifications/notification_tap.dart';
 import '../../models/poll_model.dart';
-import '../../models/uncensored_notes_models.dart';
-import '../../repositories/http_functions_repository.dart';
 import '../../repositories/missing_event_finder.dart';
 import '../../repositories/nostr_functions_repository.dart';
 import '../../routes/navigator.dart';
@@ -33,7 +31,6 @@ class SingleEventCubit extends Cubit<SingleEventState> with LaterFunction {
         super(
           const SingleEventState(
             refresh: false,
-            sealedNotes: {},
             pollStats: {},
             events: {},
           ),
@@ -79,7 +76,6 @@ class SingleEventCubit extends Cubit<SingleEventState> with LaterFunction {
   final List<String> _needUpdateIds = [];
   final List<String> _needUpdateDTags = [];
   final List<Event> _pendingEvents = [];
-  final List<String> _sealedIds = [];
   final _accessTimes = <String, int>{};
 
   Timer? searchOnStoppedTyping;
@@ -280,28 +276,6 @@ class SingleEventCubit extends Cubit<SingleEventState> with LaterFunction {
 
   Future<Event?> getCachedEvent(String id, bool r) async {
     return nc.db.loadEventById(id, r);
-  }
-
-  SealedNote? getSealedEventOverHttp(String id) {
-    final event = state.sealedNotes[id];
-
-    if (event != null) {
-      return event;
-    }
-
-    if (!_sealedIds.contains(id)) {
-      _sealedIds.add(id);
-    }
-
-    later(_laterSealedCallback, null);
-
-    return null;
-  }
-
-  void _laterSealedCallback() {
-    if (_sealedIds.isNotEmpty) {
-      _laterSealedSearch();
-    }
   }
 
   void _laterCallback() {
@@ -604,33 +578,6 @@ class SingleEventCubit extends Cubit<SingleEventState> with LaterFunction {
     }
 
     _firstSearches.removeAll(storeKeys);
-  }
-
-  Future<void> _laterSealedSearch() async {
-    if (_sealedIds.isEmpty) {
-      return;
-    }
-
-    final currentSealedNotes = Map<String, SealedNote>.from(state.sealedNotes);
-    final currentSealedIds = List<String>.from(_sealedIds);
-
-    final fetchedSealedNotes =
-        await HttpFunctionsRepository.getSealedNotesByIds(
-      flashNewsIds: currentSealedIds,
-    );
-
-    if (fetchedSealedNotes.isNotEmpty) {
-      currentSealedNotes.addAll(fetchedSealedNotes);
-      if (!isClosed) {
-        emit(
-          state.copyWith(
-            sealedNotes: currentSealedNotes,
-          ),
-        );
-      }
-    }
-
-    _sealedIds.clear();
   }
 
   Future<void> zapPollSearch(String id, Function() onFinished) async {

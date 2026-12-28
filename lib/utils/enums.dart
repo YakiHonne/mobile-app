@@ -19,7 +19,6 @@ enum UpdatingState {
 
 enum MainViews {
   notifications,
-  uncensoredNotes,
   dms,
   leading,
   wallet,
@@ -28,14 +27,6 @@ enum MainViews {
   media,
   communities,
   hidden,
-}
-
-enum FlashNewsType {
-  userActive,
-  userPending,
-  public,
-  display,
-  publicWithoutSealed
 }
 
 enum AuthenticationViews {
@@ -77,13 +68,7 @@ enum ProfileStatus { available, notAvailable, loading }
 
 enum CommentPrefixStatus { notUsed, used, notSet }
 
-enum AddUncensoredNote { enabled, added, disabled }
-
 enum ArticleCuration { curationsList, curationContent, zaps }
-
-enum WritingNoteStatus { disabled, alreadyWritten, canBeWritten }
-
-enum RewardStatus { not_claimed, in_progress, claimed }
 
 enum UrlType { image, video, text, audio }
 
@@ -113,7 +98,7 @@ enum TagType { article, video, notes }
 
 enum NoteRelatedEventsType { replies, reposts, quotes, reactions, zaps }
 
-enum TextContentType { flashnews, uncensoredNote, buzzFeed, note, smartWidget }
+enum TextContentType { flashnews, buzzFeed, note, smartWidget }
 
 // enum UserStatus { notConnected, UsingPubKey, UsingPrivKey }
 

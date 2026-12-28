@@ -2,7 +2,6 @@
 import 'package:nostr_core_enhanced/nostr/nostr.dart';
 
 import '../common/common_regex.dart';
-import 'app_models/extended_model.dart';
 import 'flash_news_model.dart';
 
 class EventRelation {
@@ -72,11 +71,6 @@ class EventRelation {
     }
 
     return false;
-  }
-
-  bool isUncensoredNote() {
-    final ev = ExtendedEvent.fromEv(origin);
-    return ev.isUncensoredNote();
   }
 
   EventRelation.fromEvent(Event event) {

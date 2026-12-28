@@ -111,7 +111,6 @@ class SearchCubit extends Cubit<SearchState> {
 
       nostrRepository.mainCubit.handleNostrEntity(
         nostrUri: searchWithoutScheme,
-        uriString: '',
         skipDelay: true,
       );
     } else {
