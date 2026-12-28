@@ -2649,6 +2649,13 @@ class TranslationsRu extends Translations {
 	@override String get desktopPlaybackUnavailable => 'Воспроизведение в приложении на этом устройстве недоступно.';
 	@override String get desktopGoogleSignInUnavailable => 'Вход через Google недоступен в Linux. Выберите другой способ.';
 	@override String get desktopCameraUnavailable => 'Съёмка на камеру недоступна на этом устройстве. Выберите файл.';
+	@override String get notifDigestTitle => 'Лучшее от тех, на кого вы подписаны';
+	@override String get notifDigestDesc => 'Присылать мне краткую подборку популярных публикаций людей, на которых я подписан(а). Это можно отключить в любой момент.';
+	@override String get notifNewsTitle => 'Новости и предложения YakiHonne';
+	@override String get notifNewsDesc => 'Присылать мне новости YakiHonne, информацию о новых функциях и предложения Premium. Это можно отключить в любой момент.';
+	@override String get notifTopicsTitle => 'Что ещё вы хотели бы получать?';
+	@override String get notifTopicsDesc => 'Выберите только то, что вам нужно. Это можно изменить позже в настройках уведомлений.';
+	@override String get notifTurnOn => 'Включить';
 }
 
 /// The flat map containing all translations for locale <ru>.
@@ -5308,6 +5315,13 @@ extension on TranslationsRu {
 			'desktopPlaybackUnavailable' => 'Воспроизведение в приложении на этом устройстве недоступно.',
 			'desktopGoogleSignInUnavailable' => 'Вход через Google недоступен в Linux. Выберите другой способ.',
 			'desktopCameraUnavailable' => 'Съёмка на камеру недоступна на этом устройстве. Выберите файл.',
+			'notifDigestTitle' => 'Лучшее от тех, на кого вы подписаны',
+			'notifDigestDesc' => 'Присылать мне краткую подборку популярных публикаций людей, на которых я подписан(а). Это можно отключить в любой момент.',
+			'notifNewsTitle' => 'Новости и предложения YakiHonne',
+			'notifNewsDesc' => 'Присылать мне новости YakiHonne, информацию о новых функциях и предложения Premium. Это можно отключить в любой момент.',
+			'notifTopicsTitle' => 'Что ещё вы хотели бы получать?',
+			'notifTopicsDesc' => 'Выберите только то, что вам нужно. Это можно изменить позже в настройках уведомлений.',
+			'notifTurnOn' => 'Включить',
 			_ => null,
 		};
 	}

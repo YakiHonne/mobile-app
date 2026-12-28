@@ -2608,5 +2608,12 @@
   "desktopSmartWidgetUnavailable": "Interactive signing is unavailable on this device. You can open the page in your browser.",
   "desktopPlaybackUnavailable": "Playback is unavailable in the app on this device.",
   "desktopGoogleSignInUnavailable": "Google sign-in is unavailable on Linux. Choose another sign-in method.",
-  "desktopCameraUnavailable": "Camera capture is unavailable on this device. Choose a file instead."
+  "desktopCameraUnavailable": "Camera capture is unavailable on this device. Choose a file instead.",
+  "notifDigestTitle": "Best posts from people you follow",
+  "notifDigestDesc": "Send me a short summary of popular posts from people I follow. You can turn this off at any time.",
+  "notifNewsTitle": "YakiHonne news and offers",
+  "notifNewsDesc": "Send me YakiHonne news, feature updates and Premium offers. You can turn this off at any time.",
+  "notifTopicsTitle": "What else would you like to receive?",
+  "notifTopicsDesc": "Choose only what you want. You can change this later in the notification settings.",
+  "notifTurnOn": "Turn on"
 }

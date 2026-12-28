@@ -243,6 +243,7 @@ class SmartWidgetAppCubit extends Cubit<SmartWidgetAppState> {
         onSuccess: (preimage, amount) => _sendPaymentResponse(preimage, true),
         onFailure: (message) => _sendPaymentResponse('', false),
         isZapSplit: false,
+        isZap: false,
         zapSplits: const [],
         eventId: paymentData['eventId'],
         aTag: paymentData['aTag'],

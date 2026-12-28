@@ -4,6 +4,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_hooks/flutter_hooks.dart';
 import 'package:nostr_core_enhanced/models/metadata.dart';
 
+import '../../../common/notifications/notification_topics.dart';
 import '../../../logic/cashu_wallet_manager_cubit/cashu_wallet_manager_cubit.dart';
 import '../../../logic/wallets_manager_cubit/wallets_manager_cubit.dart';
 import '../../../routes/navigator.dart';
@@ -74,6 +75,10 @@ class CashuNutZapAmountView extends HookWidget {
             mintUrl: selectedMintUrl.value,
             memo: memoController.text,
           );
+
+      if (success) {
+        NotificationTopics.askLater();
+      }
 
       if (success && context.mounted) {
         YNavigator.pop(context); // Close search view

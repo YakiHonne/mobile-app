@@ -19,6 +19,7 @@ import '../../common/animations/heartbeat_fade.dart';
 import '../../common/nip84_highlight.dart';
 import '../../common/nostr_features/custom_emojis.dart';
 import '../../common/nostr_features/event_queries.dart';
+import '../../common/notifications/notification_topics.dart';
 import '../../logic/leading_cubit/leading_cubit.dart';
 import '../../logic/metadata_cubit/metadata_cubit.dart';
 import '../../logic/notes_events_cubit/notes_events_cubit.dart';
@@ -1182,6 +1183,7 @@ class ZapButton extends HookWidget {
                   isFastZapping.value = false;
                 }
 
+                NotificationTopics.askLater();
                 notesEventsCubit.handleSubmittedZap(
                   eventId: id,
                   recipientPubkey: eventPubkey,

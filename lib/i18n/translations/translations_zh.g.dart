@@ -2649,6 +2649,13 @@ class TranslationsZh extends Translations {
 	@override String get desktopPlaybackUnavailable => '此设备不支持在应用内播放。';
 	@override String get desktopGoogleSignInUnavailable => 'Linux 不支持使用 Google 登录，请选择其他登录方式。';
 	@override String get desktopCameraUnavailable => '此设备不支持相机拍摄。请改为选择文件。';
+	@override String get notifDigestTitle => '关注的人的热门内容';
+	@override String get notifDigestDesc => '向我发送我关注的人的热门内容摘要。您可以随时关闭。';
+	@override String get notifNewsTitle => 'YakiHonne 新闻与优惠';
+	@override String get notifNewsDesc => '向我发送 YakiHonne 新闻、功能更新和 Premium 优惠。您可以随时关闭。';
+	@override String get notifTopicsTitle => '您还想接收哪些内容？';
+	@override String get notifTopicsDesc => '只选择您需要的内容。之后可以在通知设置中更改。';
+	@override String get notifTurnOn => '开启';
 }
 
 /// The flat map containing all translations for locale <zh>.
@@ -5308,6 +5315,13 @@ extension on TranslationsZh {
 			'desktopPlaybackUnavailable' => '此设备不支持在应用内播放。',
 			'desktopGoogleSignInUnavailable' => 'Linux 不支持使用 Google 登录，请选择其他登录方式。',
 			'desktopCameraUnavailable' => '此设备不支持相机拍摄。请改为选择文件。',
+			'notifDigestTitle' => '关注的人的热门内容',
+			'notifDigestDesc' => '向我发送我关注的人的热门内容摘要。您可以随时关闭。',
+			'notifNewsTitle' => 'YakiHonne 新闻与优惠',
+			'notifNewsDesc' => '向我发送 YakiHonne 新闻、功能更新和 Premium 优惠。您可以随时关闭。',
+			'notifTopicsTitle' => '您还想接收哪些内容？',
+			'notifTopicsDesc' => '只选择您需要的内容。之后可以在通知设置中更改。',
+			'notifTurnOn' => '开启',
 			_ => null,
 		};
 	}

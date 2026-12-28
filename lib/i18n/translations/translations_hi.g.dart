@@ -2649,6 +2649,13 @@ class TranslationsHi extends Translations {
 	@override String get desktopPlaybackUnavailable => 'इस डिवाइस पर ऐप में प्लेबैक उपलब्ध नहीं है।';
 	@override String get desktopGoogleSignInUnavailable => 'Linux पर Google साइन इन उपलब्ध नहीं है। दूसरा तरीका चुनें।';
 	@override String get desktopCameraUnavailable => 'इस डिवाइस पर कैमरा कैप्चर उपलब्ध नहीं है। इसके बजाय फ़ाइल चुनें।';
+	@override String get notifDigestTitle => 'आप जिन्हें फ़ॉलो करते हैं, उनकी बेहतरीन पोस्ट';
+	@override String get notifDigestDesc => 'मुझे उन लोगों की लोकप्रिय पोस्ट का छोटा सारांश भेजें जिन्हें मैं फ़ॉलो करता/करती हूँ। आप इसे कभी भी बंद कर सकते हैं।';
+	@override String get notifNewsTitle => 'YakiHonne समाचार और ऑफ़र';
+	@override String get notifNewsDesc => 'मुझे YakiHonne के समाचार, नई सुविधाओं की जानकारी और Premium ऑफ़र भेजें। आप इसे कभी भी बंद कर सकते हैं।';
+	@override String get notifTopicsTitle => 'आप और क्या पाना चाहेंगे?';
+	@override String get notifTopicsDesc => 'केवल वही चुनें जो आप चाहते हैं। आप इसे बाद में सूचना सेटिंग में बदल सकते हैं।';
+	@override String get notifTurnOn => 'चालू करें';
 }
 
 /// The flat map containing all translations for locale <hi>.
@@ -5308,6 +5315,13 @@ extension on TranslationsHi {
 			'desktopPlaybackUnavailable' => 'इस डिवाइस पर ऐप में प्लेबैक उपलब्ध नहीं है।',
 			'desktopGoogleSignInUnavailable' => 'Linux पर Google साइन इन उपलब्ध नहीं है। दूसरा तरीका चुनें।',
 			'desktopCameraUnavailable' => 'इस डिवाइस पर कैमरा कैप्चर उपलब्ध नहीं है। इसके बजाय फ़ाइल चुनें।',
+			'notifDigestTitle' => 'आप जिन्हें फ़ॉलो करते हैं, उनकी बेहतरीन पोस्ट',
+			'notifDigestDesc' => 'मुझे उन लोगों की लोकप्रिय पोस्ट का छोटा सारांश भेजें जिन्हें मैं फ़ॉलो करता/करती हूँ। आप इसे कभी भी बंद कर सकते हैं।',
+			'notifNewsTitle' => 'YakiHonne समाचार और ऑफ़र',
+			'notifNewsDesc' => 'मुझे YakiHonne के समाचार, नई सुविधाओं की जानकारी और Premium ऑफ़र भेजें। आप इसे कभी भी बंद कर सकते हैं।',
+			'notifTopicsTitle' => 'आप और क्या पाना चाहेंगे?',
+			'notifTopicsDesc' => 'केवल वही चुनें जो आप चाहते हैं। आप इसे बाद में सूचना सेटिंग में बदल सकते हैं।',
+			'notifTurnOn' => 'चालू करें',
 			_ => null,
 		};
 	}

@@ -2649,6 +2649,13 @@ class TranslationsAr extends Translations {
 	@override String get desktopPlaybackUnavailable => 'التشغيل غير متاح في التطبيق على هذا الجهاز.';
 	@override String get desktopGoogleSignInUnavailable => 'تسجيل الدخول باستخدام Google غير متاح على Linux. اختر طريقة أخرى.';
 	@override String get desktopCameraUnavailable => 'التقاط الصور بالكاميرا غير متاح على هذا الجهاز. اختر ملفًا بدلاً من ذلك.';
+	@override String get notifDigestTitle => 'أفضل منشورات من تتابعهم';
+	@override String get notifDigestDesc => 'أرسل لي ملخصًا قصيرًا لأبرز منشورات الأشخاص الذين أتابعهم. يمكنك إيقاف ذلك في أي وقت.';
+	@override String get notifNewsTitle => 'أخبار YakiHonne وعروضها';
+	@override String get notifNewsDesc => 'أرسل لي أخبار YakiHonne وتحديثات الميزات وعروض Premium. يمكنك إيقاف ذلك في أي وقت.';
+	@override String get notifTopicsTitle => 'ما الذي تود تلقيه أيضًا؟';
+	@override String get notifTopicsDesc => 'اختر ما تريده فقط. يمكنك تغيير ذلك لاحقًا في إعدادات الإشعارات.';
+	@override String get notifTurnOn => 'تفعيل';
 }
 
 /// The flat map containing all translations for locale <ar>.
@@ -5308,6 +5315,13 @@ extension on TranslationsAr {
 			'desktopPlaybackUnavailable' => 'التشغيل غير متاح في التطبيق على هذا الجهاز.',
 			'desktopGoogleSignInUnavailable' => 'تسجيل الدخول باستخدام Google غير متاح على Linux. اختر طريقة أخرى.',
 			'desktopCameraUnavailable' => 'التقاط الصور بالكاميرا غير متاح على هذا الجهاز. اختر ملفًا بدلاً من ذلك.',
+			'notifDigestTitle' => 'أفضل منشورات من تتابعهم',
+			'notifDigestDesc' => 'أرسل لي ملخصًا قصيرًا لأبرز منشورات الأشخاص الذين أتابعهم. يمكنك إيقاف ذلك في أي وقت.',
+			'notifNewsTitle' => 'أخبار YakiHonne وعروضها',
+			'notifNewsDesc' => 'أرسل لي أخبار YakiHonne وتحديثات الميزات وعروض Premium. يمكنك إيقاف ذلك في أي وقت.',
+			'notifTopicsTitle' => 'ما الذي تود تلقيه أيضًا؟',
+			'notifTopicsDesc' => 'اختر ما تريده فقط. يمكنك تغيير ذلك لاحقًا في إعدادات الإشعارات.',
+			'notifTurnOn' => 'تفعيل',
 			_ => null,
 		};
 	}

@@ -2,18 +2,26 @@ import 'dart:async';
 import 'dart:convert';
 import 'dart:io';
 
+import 'package:equatable/equatable.dart';
+import 'package:flutter/foundation.dart';
 import 'package:nostr_core_enhanced/nostr/nostr.dart';
 import 'package:nostr_core_enhanced/nostr_core.dart';
 import 'package:nostr_core_enhanced/utils/utils.dart';
 
+import '../../models/app_models/app_customization.dart';
 import '../../models/app_models/diverse_functions.dart';
 import '../../repositories/nostr_functions_repository.dart';
 import '../../utils/utils.dart';
+import 'notification_topics.dart';
 
 class NotificationHelper {
   factory NotificationHelper() => sharedInstance;
 
   NotificationHelper._internal();
+
+  @visibleForTesting
+  NotificationHelper.forTest({this.encodeContent, this.sendRegistration});
+
   static final NotificationHelper sharedInstance =
       NotificationHelper._internal();
 
@@ -32,6 +40,21 @@ class NotificationHelper {
   bool _heartBeatInFlight = false;
   String deviceId = '';
   String? configuredPubkey;
+
+  static const _retryDelay = Duration(minutes: 3);
+  static const _signerWait = Duration(milliseconds: 500);
+  static const _signerWaits = 60;
+
+  _Registration? _wanted;
+  _Registration? _lastRegistered;
+  DateTime? _failedAt;
+  Future<void>? _registering;
+
+  @visibleForTesting
+  Future<Event?> Function(String receiver, String content)? encodeContent;
+
+  @visibleForTesting
+  Future<bool> Function(Event event)? sendRegistration;
 
   Future<void> init() async {
     startHeartBeat();
@@ -113,13 +136,14 @@ class NotificationHelper {
 
       if (currentSigner is AmberEventSigner) {
         await Future.delayed(const Duration(seconds: 1));
-        forwardedToAmber = false;
       }
 
       return event;
     } catch (e) {
       lg.i(e);
       return null;
+    } finally {
+      forwardedToAmber = false;
     }
   }
 
@@ -129,6 +153,11 @@ class NotificationHelper {
       return;
     }
     if (_heartBeatInFlight || !canSign()) {
+      return;
+    }
+    if (_wanted != null) {
+      await (_registering ??=
+          _registerWanted().whenComplete(() => _registering = null));
       return;
     }
 
@@ -179,6 +208,8 @@ class NotificationHelper {
     _stopHeartBeat();
     deviceId = '';
     configuredPubkey = null;
+    _wanted = null;
+    _lastRegistered = null;
 
     if (canSign()) {
       final map = {'online': 0, 'deviceId': ''};
@@ -203,48 +234,99 @@ class NotificationHelper {
     return false;
   }
 
+  @visibleForTesting
+  static Map<String, dynamic> topicChoices(AppCustomization? customization) => {
+        'topics': NotificationTopics.of(customization),
+        'tzOffset': DateTime.now().timeZoneOffset.inMinutes,
+      };
+
   Future<void> setNotification(
     String deviceId,
     List<int> kinds,
   ) async {
-    if (!isPushNotificationEnabled()) {
+    if (!isPushNotificationEnabled() || serverPubkey.isEmpty) {
       return;
     }
 
     this.deviceId = deviceId;
     configuredPubkey = currentSigner?.getPublicKey();
 
-    if (serverPubkey.isEmpty || forwardedToAmber) {
-      forwardedToAmber = false;
+    final registration = _Registration(
+      pubkey: configuredPubkey ?? '',
+      content: jsonEncode({
+        'online': deviceId.isEmpty ? 0 : 1,
+        'kinds': kinds,
+        'deviceId': deviceId,
+        if (Platform.isAndroid || Platform.isIOS)
+          'deviceOs': Platform.isAndroid ? 'android' : 'ios',
+        'enableMaxMentions':
+            nostrRepository.currentAppCustomization?.notifMaxMentions ?? true,
+        ...topicChoices(nostrRepository.currentAppCustomization),
+      }),
+    );
+
+    if (_isRepeated(registration)) {
       return;
     }
 
-    final c = nostrRepository.currentAppCustomization;
+    _wanted = registration;
+    unSendNotification = null;
+    await init();
+    await (_registering ??=
+        _registerWanted().whenComplete(() => _registering = null));
+  }
 
-    final map = {
-      'online': deviceId.isEmpty ? 0 : 1,
-      'kinds': kinds,
-      'deviceId': deviceId,
-      if (Platform.isAndroid || Platform.isIOS)
-        'deviceOs': Platform.isAndroid ? 'android' : 'ios',
-      'enableMaxMentions': c?.notifMaxMentions ?? true,
-    };
-
-    final event = await _encode(serverPubkey, jsonEncode(map));
-
-    unSendNotification = event;
-    if (isPushNotificationEnabled()) {
-      await init();
-    } else if (identical(unSendNotification, event)) {
-      unSendNotification = null;
+  bool _isRepeated(_Registration registration) {
+    if (registration == _wanted) {
+      final failedAt = _failedAt;
+      return failedAt == null ||
+          DateTime.now().difference(failedAt) < _retryDelay;
     }
 
-    if (event != null && isPushNotificationEnabled()) {
-      final isSuccessful = await NostrFunctionsRepository.sendEvent(
-        event: event,
-        setProgress: false,
-        relyOnUnsentEvents: false,
-      );
+    return _wanted == null &&
+        forwardedToAmber &&
+        registration == _lastRegistered;
+  }
+
+  Future<void> _registerWanted() async {
+    while (_wanted != null) {
+      final wanted = _wanted!;
+
+      if (!isPushNotificationEnabled() ||
+          currentSigner?.getPublicKey() != wanted.pubkey) {
+        _wanted = null;
+        return;
+      }
+
+      _failedAt = null;
+
+      for (var i = 0; i < _signerWaits && forwardedToAmber; i++) {
+        await Future<void>.delayed(_signerWait);
+      }
+
+      final event = forwardedToAmber
+          ? null
+          : await (encodeContent ?? _encode)(serverPubkey, wanted.content);
+
+      if (_wanted != wanted) {
+        continue;
+      }
+
+      if (event == null) {
+        _failedAt = DateTime.now();
+        return;
+      }
+
+      if (!isPushNotificationEnabled()) {
+        _wanted = null;
+        return;
+      }
+
+      _wanted = null;
+      _lastRegistered = wanted;
+      unSendNotification = event;
+
+      final isSuccessful = await (sendRegistration ?? _send)(event);
       if (isSuccessful && identical(unSendNotification, event)) {
         unSendNotification = null;
       }
@@ -253,7 +335,21 @@ class NotificationHelper {
           ? 'Notification event sent successfully'
           : 'Failed to send notification event');
     }
-
-    return;
   }
+
+  static Future<bool> _send(Event event) => NostrFunctionsRepository.sendEvent(
+        event: event,
+        setProgress: false,
+        relyOnUnsentEvents: false,
+      );
+}
+
+class _Registration extends Equatable {
+  const _Registration({required this.pubkey, required this.content});
+
+  final String pubkey;
+  final String content;
+
+  @override
+  List<Object> get props => [pubkey, content];
 }

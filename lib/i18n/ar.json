@@ -2608,5 +2608,12 @@
   "desktopSmartWidgetUnavailable": "التوقيع التفاعلي غير متاح على هذا الجهاز. يمكنك فتح الصفحة في المتصفح.",
   "desktopPlaybackUnavailable": "التشغيل غير متاح في التطبيق على هذا الجهاز.",
   "desktopGoogleSignInUnavailable": "تسجيل الدخول باستخدام Google غير متاح على Linux. اختر طريقة أخرى.",
-  "desktopCameraUnavailable": "التقاط الصور بالكاميرا غير متاح على هذا الجهاز. اختر ملفًا بدلاً من ذلك."
+  "desktopCameraUnavailable": "التقاط الصور بالكاميرا غير متاح على هذا الجهاز. اختر ملفًا بدلاً من ذلك.",
+  "notifDigestTitle": "أفضل منشورات من تتابعهم",
+  "notifDigestDesc": "أرسل لي ملخصًا قصيرًا لأبرز منشورات الأشخاص الذين أتابعهم. يمكنك إيقاف ذلك في أي وقت.",
+  "notifNewsTitle": "أخبار YakiHonne وعروضها",
+  "notifNewsDesc": "أرسل لي أخبار YakiHonne وتحديثات الميزات وعروض Premium. يمكنك إيقاف ذلك في أي وقت.",
+  "notifTopicsTitle": "ما الذي تود تلقيه أيضًا؟",
+  "notifTopicsDesc": "اختر ما تريده فقط. يمكنك تغيير ذلك لاحقًا في إعدادات الإشعارات.",
+  "notifTurnOn": "تفعيل"
 }

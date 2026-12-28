@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:bot_toast/bot_toast.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -6,6 +8,7 @@ import 'package:liquid_glass_widgets/liquid_glass_widgets.dart';
 import 'package:nostr_core_enhanced/core/nostr_core_repository.dart';
 import 'package:nostr_core_enhanced/db/nostr_cache_manager.dart';
 import 'package:nostr_core_enhanced/nostr/nostr.dart';
+import 'package:nostr_core_enhanced/utils/utils.dart';
 import 'package:yakihonne/common/notifications/notification_tap.dart';
 import 'package:yakihonne/common/tracker/umami_tracker.dart';
 import 'package:yakihonne/logic/dms_cubit/dms_cubit.dart';
@@ -15,6 +18,7 @@ import 'package:yakihonne/logic/theme_cubit/theme_cubit.dart';
 import 'package:yakihonne/repositories/missing_event_finder.dart';
 import 'package:yakihonne/repositories/nostr_data_repository.dart';
 import 'package:yakihonne/utils/utils.dart';
+import 'package:yakihonne/views/article_view/article_view.dart';
 import 'package:yakihonne/views/dm_view/dm_view.dart';
 import 'package:yakihonne/views/dm_view/messages_page.dart';
 import 'package:yakihonne/views/notifications_view/widgets/notifications_customization.dart';
@@ -102,11 +106,14 @@ class _Cubit extends SingleEventCubit {
         );
 
   final searched = <String>[];
+  Completer<void>? gate;
+  Event? found;
 
   @override
   Future<Event?> findNotificationEvent(EventReference reference) async {
     searched.add(reference.id);
-    return null;
+    await gate?.future;
+    return found;
   }
 }
 
@@ -304,6 +311,34 @@ void main() {
       tap({'type': 'activity', 'event_id': _id});
       await tester.pump();
       expect(cubit.searched, [_id]);
+      await tester.pump(const Duration(seconds: 10));
+      await tester.pumpAndSettle();
+    });
+
+    testWidgets('during a slow search does not open the page twice',
+        (tester) async {
+      await start(tester);
+      cubit
+        ..gate = Completer<void>()
+        ..found = Event.partial(
+          id: _id,
+          pubkey: 'a' * 64,
+          kind: EventKind.LONG_FORM,
+          tags: [
+            ['d', 'slug'],
+          ],
+        );
+      tap({'type': 'activity', 'event_id': _id});
+      tap({'type': 'digest', 'event_id': _id});
+      await tester.runAsync(
+        () => Future<void>.delayed(const Duration(milliseconds: 5100)),
+      );
+      tap({'type': 'activity', 'event_id': _id});
+      expect(cubit.searched, [_id]);
+      cubit.gate!.complete();
+      await tester.idle();
+      expect(pages.names, ['$ArticleView']);
+      Navigator.of(context).pop();
       await tester.pump(const Duration(seconds: 10));
       await tester.pumpAndSettle();
     });

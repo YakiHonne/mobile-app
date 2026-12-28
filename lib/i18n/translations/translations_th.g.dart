@@ -2649,6 +2649,13 @@ class TranslationsTh extends Translations {
 	@override String get desktopPlaybackUnavailable => 'อุปกรณ์นี้ไม่รองรับการเล่นในแอป';
 	@override String get desktopGoogleSignInUnavailable => 'ไม่รองรับการเข้าสู่ระบบด้วย Google บน Linux โปรดเลือกวิธีอื่น';
 	@override String get desktopCameraUnavailable => 'อุปกรณ์นี้ไม่รองรับการถ่ายด้วยกล้อง โปรดเลือกไฟล์แทน';
+	@override String get notifDigestTitle => 'โพสต์เด่นจากคนที่คุณติดตาม';
+	@override String get notifDigestDesc => 'ส่งสรุปสั้น ๆ ของโพสต์ยอดนิยมจากคนที่ฉันติดตาม คุณสามารถปิดได้ทุกเมื่อ';
+	@override String get notifNewsTitle => 'ข่าวสารและข้อเสนอจาก YakiHonne';
+	@override String get notifNewsDesc => 'ส่งข่าวสารของ YakiHonne อัปเดตฟีเจอร์ และข้อเสนอ Premium ให้ฉัน คุณสามารถปิดได้ทุกเมื่อ';
+	@override String get notifTopicsTitle => 'คุณอยากได้รับอะไรเพิ่มเติมอีกไหม';
+	@override String get notifTopicsDesc => 'เลือกเฉพาะสิ่งที่คุณต้องการ คุณสามารถเปลี่ยนได้ภายหลังในการตั้งค่าการแจ้งเตือน';
+	@override String get notifTurnOn => 'เปิด';
 }
 
 /// The flat map containing all translations for locale <th>.
@@ -5308,6 +5315,13 @@ extension on TranslationsTh {
 			'desktopPlaybackUnavailable' => 'อุปกรณ์นี้ไม่รองรับการเล่นในแอป',
 			'desktopGoogleSignInUnavailable' => 'ไม่รองรับการเข้าสู่ระบบด้วย Google บน Linux โปรดเลือกวิธีอื่น',
 			'desktopCameraUnavailable' => 'อุปกรณ์นี้ไม่รองรับการถ่ายด้วยกล้อง โปรดเลือกไฟล์แทน',
+			'notifDigestTitle' => 'โพสต์เด่นจากคนที่คุณติดตาม',
+			'notifDigestDesc' => 'ส่งสรุปสั้น ๆ ของโพสต์ยอดนิยมจากคนที่ฉันติดตาม คุณสามารถปิดได้ทุกเมื่อ',
+			'notifNewsTitle' => 'ข่าวสารและข้อเสนอจาก YakiHonne',
+			'notifNewsDesc' => 'ส่งข่าวสารของ YakiHonne อัปเดตฟีเจอร์ และข้อเสนอ Premium ให้ฉัน คุณสามารถปิดได้ทุกเมื่อ',
+			'notifTopicsTitle' => 'คุณอยากได้รับอะไรเพิ่มเติมอีกไหม',
+			'notifTopicsDesc' => 'เลือกเฉพาะสิ่งที่คุณต้องการ คุณสามารถเปลี่ยนได้ภายหลังในการตั้งค่าการแจ้งเตือน',
+			'notifTurnOn' => 'เปิด',
 			_ => null,
 		};
 	}

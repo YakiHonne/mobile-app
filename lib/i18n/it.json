@@ -2608,5 +2608,12 @@
   "desktopSmartWidgetUnavailable": "La firma interattiva non è disponibile su questo dispositivo. Puoi aprire la pagina nel browser.",
   "desktopPlaybackUnavailable": "La riproduzione non è disponibile nell’app su questo dispositivo.",
   "desktopGoogleSignInUnavailable": "L’accesso con Google non è disponibile su Linux. Scegli un altro metodo.",
-  "desktopCameraUnavailable": "L’acquisizione dalla fotocamera non è disponibile su questo dispositivo. Scegli un file."
+  "desktopCameraUnavailable": "L’acquisizione dalla fotocamera non è disponibile su questo dispositivo. Scegli un file.",
+  "notifDigestTitle": "Il meglio delle persone che segui",
+  "notifDigestDesc": "Inviami un breve riepilogo dei post popolari delle persone che seguo. Puoi disattivarlo in qualsiasi momento.",
+  "notifNewsTitle": "Novità e offerte di YakiHonne",
+  "notifNewsDesc": "Inviami novità di YakiHonne, aggiornamenti sulle funzioni e offerte Premium. Puoi disattivarlo in qualsiasi momento.",
+  "notifTopicsTitle": "Cos'altro vorresti ricevere?",
+  "notifTopicsDesc": "Scegli solo ciò che vuoi. Puoi modificarlo in seguito nelle impostazioni delle notifiche.",
+  "notifTurnOn": "Attiva"
 }

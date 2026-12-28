@@ -2649,6 +2649,13 @@ class TranslationsIt extends Translations {
 	@override String get desktopPlaybackUnavailable => 'La riproduzione non è disponibile nell’app su questo dispositivo.';
 	@override String get desktopGoogleSignInUnavailable => 'L’accesso con Google non è disponibile su Linux. Scegli un altro metodo.';
 	@override String get desktopCameraUnavailable => 'L’acquisizione dalla fotocamera non è disponibile su questo dispositivo. Scegli un file.';
+	@override String get notifDigestTitle => 'Il meglio delle persone che segui';
+	@override String get notifDigestDesc => 'Inviami un breve riepilogo dei post popolari delle persone che seguo. Puoi disattivarlo in qualsiasi momento.';
+	@override String get notifNewsTitle => 'Novità e offerte di YakiHonne';
+	@override String get notifNewsDesc => 'Inviami novità di YakiHonne, aggiornamenti sulle funzioni e offerte Premium. Puoi disattivarlo in qualsiasi momento.';
+	@override String get notifTopicsTitle => 'Cos\'altro vorresti ricevere?';
+	@override String get notifTopicsDesc => 'Scegli solo ciò che vuoi. Puoi modificarlo in seguito nelle impostazioni delle notifiche.';
+	@override String get notifTurnOn => 'Attiva';
 }
 
 /// The flat map containing all translations for locale <it>.
@@ -5308,6 +5315,13 @@ extension on TranslationsIt {
 			'desktopPlaybackUnavailable' => 'La riproduzione non è disponibile nell’app su questo dispositivo.',
 			'desktopGoogleSignInUnavailable' => 'L’accesso con Google non è disponibile su Linux. Scegli un altro metodo.',
 			'desktopCameraUnavailable' => 'L’acquisizione dalla fotocamera non è disponibile su questo dispositivo. Scegli un file.',
+			'notifDigestTitle' => 'Il meglio delle persone che segui',
+			'notifDigestDesc' => 'Inviami un breve riepilogo dei post popolari delle persone che seguo. Puoi disattivarlo in qualsiasi momento.',
+			'notifNewsTitle' => 'Novità e offerte di YakiHonne',
+			'notifNewsDesc' => 'Inviami novità di YakiHonne, aggiornamenti sulle funzioni e offerte Premium. Puoi disattivarlo in qualsiasi momento.',
+			'notifTopicsTitle' => 'Cos\'altro vorresti ricevere?',
+			'notifTopicsDesc' => 'Scegli solo ciò che vuoi. Puoi modificarlo in seguito nelle impostazioni delle notifiche.',
+			'notifTurnOn' => 'Attiva',
 			_ => null,
 		};
 	}

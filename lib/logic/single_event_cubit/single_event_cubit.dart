@@ -347,6 +347,7 @@ class SingleEventCubit extends Cubit<SingleEventState> with LaterFunction {
   NotificationTap? _pendingNotificationTap;
   NotificationTap? _lastNotificationTap;
   DateTime? _lastNotificationTapAt;
+  final Set<NotificationTap> _openingNotificationTaps = {};
 
   void flushPendingPushNotification() {
     final tap = _pendingNotificationTap;
@@ -369,9 +370,10 @@ class SingleEventCubit extends Cubit<SingleEventState> with LaterFunction {
     final now = DateTime.now();
     final lastAt = _lastNotificationTapAt;
 
-    if (tap == _lastNotificationTap &&
-        lastAt != null &&
-        now.difference(lastAt) < _repeatedNotificationTap) {
+    if (_openingNotificationTaps.contains(tap) ||
+        (tap == _lastNotificationTap &&
+            lastAt != null &&
+            now.difference(lastAt) < _repeatedNotificationTap)) {
       return;
     }
 
@@ -381,7 +383,12 @@ class SingleEventCubit extends Cubit<SingleEventState> with LaterFunction {
     if (tap.type == NotificationType.privateMessage) {
       _openMessages();
     } else if (tap.eventId.isNotEmpty) {
-      await _findAndOpenNotificationEvent(tap.eventId);
+      _openingNotificationTaps.add(tap);
+      try {
+        await _findAndOpenNotificationEvent(tap.eventId);
+      } finally {
+        _openingNotificationTaps.remove(tap);
+      }
     } else {
       final page = settingsPage(tap.screen);
 

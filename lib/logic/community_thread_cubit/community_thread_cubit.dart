@@ -8,6 +8,7 @@ import 'package:nostr_core_enhanced/nostr/nostr.dart';
 import 'package:nostr_core_enhanced/services/group_relay_service.dart';
 import 'package:nostr_core_enhanced/utils/utils.dart';
 
+import '../../common/notifications/notification_topics.dart';
 import '../../models/app_models/diverse_functions.dart';
 import '../../models/community_models.dart';
 import '../../utils/utils.dart';
@@ -181,7 +182,7 @@ class CommunityThreadCubit extends Cubit<CommunityThreadState> {
     List<List<String>> extraTags = const [],
   }) async {
     final content = text.trim();
-    return _show(
+    final result = _show(
       await _relays.publish(
         groupId,
         kind: EventKind.COMMENT,
@@ -192,6 +193,10 @@ class CommunityThreadCubit extends Cubit<CommunityThreadState> {
         ],
       ),
     );
+    if (result.isAccepted) {
+      NotificationTopics.askLater();
+    }
+    return result;
   }
 
   Future<GroupSendResult?> react(

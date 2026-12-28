@@ -2649,6 +2649,13 @@ class TranslationsJa extends Translations {
 	@override String get desktopPlaybackUnavailable => 'このデバイスではアプリ内再生を利用できません。';
 	@override String get desktopGoogleSignInUnavailable => 'Linux では Google ログインを利用できません。別の方法を選んでください。';
 	@override String get desktopCameraUnavailable => 'このデバイスではカメラ撮影を利用できません。代わりにファイルを選択してください。';
+	@override String get notifDigestTitle => 'フォロー中の人の人気投稿';
+	@override String get notifDigestDesc => 'フォロー中の人の人気投稿の短いまとめを受け取ります。いつでもオフにできます。';
+	@override String get notifNewsTitle => 'YakiHonneのお知らせとオファー';
+	@override String get notifNewsDesc => 'YakiHonneのお知らせ、機能の更新情報、Premiumのオファーを受け取ります。いつでもオフにできます。';
+	@override String get notifTopicsTitle => 'ほかに受け取りたいものはありますか？';
+	@override String get notifTopicsDesc => '必要なものだけを選んでください。あとで通知設定から変更できます。';
+	@override String get notifTurnOn => 'オンにする';
 }
 
 /// The flat map containing all translations for locale <ja>.
@@ -5308,6 +5315,13 @@ extension on TranslationsJa {
 			'desktopPlaybackUnavailable' => 'このデバイスではアプリ内再生を利用できません。',
 			'desktopGoogleSignInUnavailable' => 'Linux では Google ログインを利用できません。別の方法を選んでください。',
 			'desktopCameraUnavailable' => 'このデバイスではカメラ撮影を利用できません。代わりにファイルを選択してください。',
+			'notifDigestTitle' => 'フォロー中の人の人気投稿',
+			'notifDigestDesc' => 'フォロー中の人の人気投稿の短いまとめを受け取ります。いつでもオフにできます。',
+			'notifNewsTitle' => 'YakiHonneのお知らせとオファー',
+			'notifNewsDesc' => 'YakiHonneのお知らせ、機能の更新情報、Premiumのオファーを受け取ります。いつでもオフにできます。',
+			'notifTopicsTitle' => 'ほかに受け取りたいものはありますか？',
+			'notifTopicsDesc' => '必要なものだけを選んでください。あとで通知設定から変更できます。',
+			'notifTurnOn' => 'オンにする',
 			_ => null,
 		};
 	}

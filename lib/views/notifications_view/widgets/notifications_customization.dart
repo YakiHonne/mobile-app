@@ -139,6 +139,27 @@ class NotificationsCustomization extends StatelessWidget {
                         .setPrivateMessages();
                   },
                 ),
+                const Divider(
+                  height: kDefaultPadding * 1.5,
+                  thickness: 0.5,
+                ),
+                SwitchRow(
+                  title: context.t.notifDigestTitle,
+                  desc: context.t.notifDigestDesc,
+                  val: state.notifDigest,
+                  onSwitched:
+                      context.read<CustomizeNotificationsCubit>().setDigest,
+                ),
+                const SizedBox(
+                  height: kDefaultPadding,
+                ),
+                SwitchRow(
+                  title: context.t.notifNewsTitle,
+                  desc: context.t.notifNewsDesc,
+                  val: state.notifNews,
+                  onSwitched:
+                      context.read<CustomizeNotificationsCubit>().setNews,
+                ),
                 const SizedBox(
                   height: kBottomNavigationBarHeight,
                 ),

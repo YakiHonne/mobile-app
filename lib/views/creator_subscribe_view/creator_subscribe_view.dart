@@ -682,6 +682,7 @@ class _PlanCard extends HookWidget {
         zapSplits: const [],
         initialVal: amountSats > 0 ? amountSats : null,
         lockAmount: true,
+        isZap: false,
         extraTags: [
           ['P', gatewayPubkey],
           ['interval', plan.interval],

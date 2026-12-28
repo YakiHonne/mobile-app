@@ -27,6 +27,9 @@ class AppCustomization {
   bool notifFollowings;
   bool notifPrivateMessage;
   bool notifMaxMentions;
+  bool notifDigest;
+  bool notifNews;
+  bool askedNotifTopics;
   bool enableActionsPopups;
   String writingContentType;
   Map<String, bool> actionsArrangement;
@@ -56,6 +59,9 @@ class AppCustomization {
     this.enableLinkPreview = true,
     this.notifFollowings = false,
     this.notifMaxMentions = true,
+    this.notifDigest = false,
+    this.notifNews = false,
+    this.askedNotifTopics = false,
     this.enableActionsPopups = true,
     this.writingContentType = 'note',
     this.actionsArrangement = defaultActionsArrangement,
@@ -90,6 +96,9 @@ class AppCustomization {
       'actionsArrangement': actionsArrangement,
       'notifFollowings': notifFollowings,
       'notifMaxMentions': notifMaxMentions,
+      'notifDigest': notifDigest,
+      'notifNews': notifNews,
+      'askedNotifTopics': askedNotifTopics,
       'enableActionsPopups': enableActionsPopups,
     };
   }
@@ -132,6 +141,9 @@ class AppCustomization {
               map['actionsArrangement'] as Map<String, dynamic>,
             ),
       notifMaxMentions: map['notifMaxMentions'] as bool? ?? true,
+      notifDigest: map['notifDigest'] as bool? ?? false,
+      notifNews: map['notifNews'] as bool? ?? false,
+      askedNotifTopics: map['askedNotifTopics'] as bool? ?? false,
       enableActionsPopups: map['enableActionsPopups'] as bool? ?? true,
     );
   }

@@ -7,6 +7,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_hooks/flutter_hooks.dart';
 import 'package:nostr_core_enhanced/models/models.dart';
 
+import '../../../common/notifications/notification_topics.dart';
 import '../../../logic/wallets_manager_cubit/wallets_manager_cubit.dart';
 import '../../../models/article_model.dart';
 import '../../../utils/utils.dart';
@@ -37,6 +38,7 @@ class SendZapsView extends HookWidget {
     this.lockAmount = false,
     this.successActionLabel,
     this.onSuccessAction,
+    this.isZap = true,
   });
 
   final bool isZapSplit;
@@ -60,6 +62,7 @@ class SendZapsView extends HookWidget {
   /// Optional call-to-action shown under a successful payment result.
   final String? successActionLabel;
   final VoidCallback? onSuccessAction;
+  final bool isZap;
 
   @override
   Widget build(BuildContext context) {
@@ -249,8 +252,15 @@ class SendZapsView extends HookWidget {
       onSuccess?.call(preimage, amount);
     }
 
+    _suggestNotificationTopics();
     resultData.value = _createSuccessResult(data);
     type.value = SendZapViewType.result;
+  }
+
+  void _suggestNotificationTopics() {
+    if (isZap && lnbc == null) {
+      NotificationTopics.askLater();
+    }
   }
 
   /// Handle successful invoice payment
@@ -264,6 +274,7 @@ class SendZapsView extends HookWidget {
       'amount': amount,
     });
 
+    _suggestNotificationTopics();
     onSuccess?.call('', amount);
     type.value = SendZapViewType.result;
   }

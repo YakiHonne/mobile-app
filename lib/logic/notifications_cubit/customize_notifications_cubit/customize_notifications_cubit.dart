@@ -3,6 +3,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 
 import '../../../common/notifications/local_notification_manager.dart';
 import '../../../common/notifications/notification_helper.dart';
+import '../../../common/notifications/notification_topics.dart';
 import '../../../common/notifications/push_core.dart';
 import '../../../utils/bot_toast_util.dart';
 import '../../../utils/utils.dart';
@@ -43,6 +44,8 @@ class CustomizeNotificationsCubit extends Cubit<CustomizeNotificationsState> {
           enablePushNotification: c.enablePushNotification,
           notifPrivateMessage: c.notifPrivateMessage,
           notifMaxMentions: c.notifMaxMentions,
+          notifDigest: c.notifDigest,
+          notifNews: c.notifNews,
         ),
       );
     }
@@ -86,6 +89,22 @@ class CustomizeNotificationsCubit extends Cubit<CustomizeNotificationsState> {
           notifMaxMentions: !state.notifMaxMentions,
         ),
       );
+    }
+  }
+
+  void setDigest(bool value) {
+    NotificationTopics.save(digest: value);
+
+    if (!isClosed) {
+      emit(state.copyWith(notifDigest: value));
+    }
+  }
+
+  void setNews(bool value) {
+    NotificationTopics.save(news: value);
+
+    if (!isClosed) {
+      emit(state.copyWith(notifNews: value));
     }
   }
 

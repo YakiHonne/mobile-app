@@ -2649,6 +2649,13 @@ class TranslationsFr extends Translations {
 	@override String get desktopPlaybackUnavailable => 'La lecture est indisponible dans l’application sur cet appareil.';
 	@override String get desktopGoogleSignInUnavailable => 'La connexion Google est indisponible sous Linux. Choisissez une autre méthode.';
 	@override String get desktopCameraUnavailable => 'La capture par caméra est indisponible sur cet appareil. Choisissez plutôt un fichier.';
+	@override String get notifDigestTitle => 'Le meilleur des personnes que vous suivez';
+	@override String get notifDigestDesc => 'Envoyez-moi un court résumé des publications populaires des personnes que je suis. Vous pouvez désactiver cette option à tout moment.';
+	@override String get notifNewsTitle => 'Actualités et offres YakiHonne';
+	@override String get notifNewsDesc => 'Envoyez-moi les actualités de YakiHonne, les nouveautés et les offres Premium. Vous pouvez désactiver cette option à tout moment.';
+	@override String get notifTopicsTitle => 'Que souhaitez-vous recevoir d\'autre ?';
+	@override String get notifTopicsDesc => 'Choisissez uniquement ce que vous voulez. Vous pourrez le modifier plus tard dans les paramètres de notification.';
+	@override String get notifTurnOn => 'Activer';
 }
 
 /// The flat map containing all translations for locale <fr>.
@@ -5308,6 +5315,13 @@ extension on TranslationsFr {
 			'desktopPlaybackUnavailable' => 'La lecture est indisponible dans l’application sur cet appareil.',
 			'desktopGoogleSignInUnavailable' => 'La connexion Google est indisponible sous Linux. Choisissez une autre méthode.',
 			'desktopCameraUnavailable' => 'La capture par caméra est indisponible sur cet appareil. Choisissez plutôt un fichier.',
+			'notifDigestTitle' => 'Le meilleur des personnes que vous suivez',
+			'notifDigestDesc' => 'Envoyez-moi un court résumé des publications populaires des personnes que je suis. Vous pouvez désactiver cette option à tout moment.',
+			'notifNewsTitle' => 'Actualités et offres YakiHonne',
+			'notifNewsDesc' => 'Envoyez-moi les actualités de YakiHonne, les nouveautés et les offres Premium. Vous pouvez désactiver cette option à tout moment.',
+			'notifTopicsTitle' => 'Que souhaitez-vous recevoir d\'autre ?',
+			'notifTopicsDesc' => 'Choisissez uniquement ce que vous voulez. Vous pourrez le modifier plus tard dans les paramètres de notification.',
+			'notifTurnOn' => 'Activer',
 			_ => null,
 		};
 	}

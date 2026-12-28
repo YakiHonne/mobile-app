@@ -13,6 +13,7 @@ import 'package:pull_down_button/pull_down_button.dart';
 import 'package:visibility_detector/visibility_detector.dart';
 
 import '../../common/nostr_features/zap_goals.dart';
+import '../../common/notifications/notification_topics.dart';
 import '../../logic/notes_events_cubit/notes_events_cubit.dart';
 import '../../logic/users_info_list_cubit/users_info_list_cubit.dart';
 import '../../models/app_models/diverse_functions.dart';
@@ -783,6 +784,7 @@ class ContentZapButton extends HookWidget {
               onSuccess: (_) {
                 isFastZapping.value = false;
 
+                NotificationTopics.askLater();
                 notesEventsCubit.handleSubmittedZap(
                   eventId: aTag,
                   recipientPubkey: pubkey,

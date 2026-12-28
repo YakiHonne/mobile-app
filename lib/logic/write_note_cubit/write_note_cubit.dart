@@ -12,6 +12,7 @@ import 'package:nostr_core_enhanced/services/schedule_dvm_service.dart';
 import 'package:nostr_core_enhanced/utils/utils.dart';
 
 import '../../common/nostr_features/custom_emojis.dart';
+import '../../common/notifications/notification_topics.dart';
 import '../../models/app_models/diverse_functions.dart';
 import '../../models/article_model.dart';
 import '../../models/curation_model.dart';
@@ -392,6 +393,9 @@ class WriteNoteCubit extends Cubit<WriteNoteState> {
             : t.notePublished.capitalizeFirst(),
       );
       resetDraft(replyContent);
+      if (replyContent != null && scheduled == null) {
+        NotificationTopics.askLater();
+      }
       onSuccess?.call(event);
     } else {
       BotToastUtils.showError(

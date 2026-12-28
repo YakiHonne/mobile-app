@@ -2649,6 +2649,13 @@ class TranslationsEs extends Translations {
 	@override String get desktopPlaybackUnavailable => 'La reproducción no está disponible en la aplicación en este dispositivo.';
 	@override String get desktopGoogleSignInUnavailable => 'El inicio de sesión con Google no está disponible en Linux. Elige otro método.';
 	@override String get desktopCameraUnavailable => 'La captura con cámara no está disponible en este dispositivo. Elige un archivo en su lugar.';
+	@override String get notifDigestTitle => 'Lo mejor de las personas que sigues';
+	@override String get notifDigestDesc => 'Envíame un breve resumen de las publicaciones populares de las personas que sigo. Puedes desactivarlo en cualquier momento.';
+	@override String get notifNewsTitle => 'Noticias y ofertas de YakiHonne';
+	@override String get notifNewsDesc => 'Envíame noticias de YakiHonne, novedades de funciones y ofertas Premium. Puedes desactivarlo en cualquier momento.';
+	@override String get notifTopicsTitle => '¿Qué más te gustaría recibir?';
+	@override String get notifTopicsDesc => 'Elige solo lo que quieras. Puedes cambiarlo más tarde en los ajustes de notificaciones.';
+	@override String get notifTurnOn => 'Activar';
 }
 
 /// The flat map containing all translations for locale <es>.
@@ -5308,6 +5315,13 @@ extension on TranslationsEs {
 			'desktopPlaybackUnavailable' => 'La reproducción no está disponible en la aplicación en este dispositivo.',
 			'desktopGoogleSignInUnavailable' => 'El inicio de sesión con Google no está disponible en Linux. Elige otro método.',
 			'desktopCameraUnavailable' => 'La captura con cámara no está disponible en este dispositivo. Elige un archivo en su lugar.',
+			'notifDigestTitle' => 'Lo mejor de las personas que sigues',
+			'notifDigestDesc' => 'Envíame un breve resumen de las publicaciones populares de las personas que sigo. Puedes desactivarlo en cualquier momento.',
+			'notifNewsTitle' => 'Noticias y ofertas de YakiHonne',
+			'notifNewsDesc' => 'Envíame noticias de YakiHonne, novedades de funciones y ofertas Premium. Puedes desactivarlo en cualquier momento.',
+			'notifTopicsTitle' => '¿Qué más te gustaría recibir?',
+			'notifTopicsDesc' => 'Elige solo lo que quieras. Puedes cambiarlo más tarde en los ajustes de notificaciones.',
+			'notifTurnOn' => 'Activar',
 			_ => null,
 		};
 	}

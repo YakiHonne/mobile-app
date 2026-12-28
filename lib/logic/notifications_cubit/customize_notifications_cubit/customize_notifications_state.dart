@@ -11,6 +11,8 @@ class CustomizeNotificationsState extends Equatable {
   final bool notifFollowings;
   final bool notifPrivateMessage;
   final bool notifMaxMentions;
+  final bool notifDigest;
+  final bool notifNews;
   final bool refresh;
 
   const CustomizeNotificationsState({
@@ -23,6 +25,8 @@ class CustomizeNotificationsState extends Equatable {
     required this.notifFollowings,
     required this.notifPrivateMessage,
     required this.notifMaxMentions,
+    this.notifDigest = false,
+    this.notifNews = false,
     required this.refresh,
   });
 
@@ -37,6 +41,8 @@ class CustomizeNotificationsState extends Equatable {
         notifFollowings,
         notifPrivateMessage,
         notifMaxMentions,
+        notifDigest,
+        notifNews,
         refresh,
       ];
 
@@ -50,6 +56,8 @@ class CustomizeNotificationsState extends Equatable {
     bool? notifFollowings,
     bool? notifPrivateMessage,
     bool? notifMaxMentions,
+    bool? notifDigest,
+    bool? notifNews,
     bool? refresh,
   }) {
     return CustomizeNotificationsState(
@@ -63,6 +71,8 @@ class CustomizeNotificationsState extends Equatable {
       notifFollowings: notifFollowings ?? this.notifFollowings,
       notifPrivateMessage: notifPrivateMessage ?? this.notifPrivateMessage,
       notifMaxMentions: notifMaxMentions ?? this.notifMaxMentions,
+      notifDigest: notifDigest ?? this.notifDigest,
+      notifNews: notifNews ?? this.notifNews,
       refresh: refresh ?? this.refresh,
     );
   }

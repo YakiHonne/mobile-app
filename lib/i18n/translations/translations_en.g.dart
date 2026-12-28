@@ -7870,6 +7870,27 @@ class Translations implements BaseTranslations<AppLocale, Translations> {
 
 	/// en: 'Camera capture is unavailable on this device. Choose a file instead.'
 	String get desktopCameraUnavailable => 'Camera capture is unavailable on this device. Choose a file instead.';
+
+	/// en: 'Best posts from people you follow'
+	String get notifDigestTitle => 'Best posts from people you follow';
+
+	/// en: 'Send me a short summary of popular posts from people I follow. You can turn this off at any time.'
+	String get notifDigestDesc => 'Send me a short summary of popular posts from people I follow. You can turn this off at any time.';
+
+	/// en: 'YakiHonne news and offers'
+	String get notifNewsTitle => 'YakiHonne news and offers';
+
+	/// en: 'Send me YakiHonne news, feature updates and Premium offers. You can turn this off at any time.'
+	String get notifNewsDesc => 'Send me YakiHonne news, feature updates and Premium offers. You can turn this off at any time.';
+
+	/// en: 'What else would you like to receive?'
+	String get notifTopicsTitle => 'What else would you like to receive?';
+
+	/// en: 'Choose only what you want. You can change this later in the notification settings.'
+	String get notifTopicsDesc => 'Choose only what you want. You can change this later in the notification settings.';
+
+	/// en: 'Turn on'
+	String get notifTurnOn => 'Turn on';
 }
 
 /// The flat map containing all translations for locale <en>.
@@ -10529,6 +10550,13 @@ extension on Translations {
 			'desktopPlaybackUnavailable' => 'Playback is unavailable in the app on this device.',
 			'desktopGoogleSignInUnavailable' => 'Google sign-in is unavailable on Linux. Choose another sign-in method.',
 			'desktopCameraUnavailable' => 'Camera capture is unavailable on this device. Choose a file instead.',
+			'notifDigestTitle' => 'Best posts from people you follow',
+			'notifDigestDesc' => 'Send me a short summary of popular posts from people I follow. You can turn this off at any time.',
+			'notifNewsTitle' => 'YakiHonne news and offers',
+			'notifNewsDesc' => 'Send me YakiHonne news, feature updates and Premium offers. You can turn this off at any time.',
+			'notifTopicsTitle' => 'What else would you like to receive?',
+			'notifTopicsDesc' => 'Choose only what you want. You can change this later in the notification settings.',
+			'notifTurnOn' => 'Turn on',
 			_ => null,
 		};
 	}
