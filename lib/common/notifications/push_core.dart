@@ -5,7 +5,9 @@ import 'dart:io';
 import 'package:flutter/services.dart';
 import 'package:unifiedpush/unifiedpush.dart';
 
+import '../../models/app_models/diverse_functions.dart';
 import '../../utils/utils.dart';
+import 'grouped_notifications.dart';
 import 'local_notification_manager.dart';
 import 'notification_tap.dart';
 import 'push_registration.dart';
@@ -60,6 +62,15 @@ class PushCore {
     }
   }
 
+  Future<void> skipIfUnused() async {
+    final isUsed = canSign() &&
+        (nostrRepository.currentAppCustomization?.enablePushNotification ??
+            false);
+    if (Platform.isAndroid && !isUsed) {
+      await GroupedNotifications.setListening(false);
+    }
+  }
+
   Future<void> _setupPlatform() async {
     if (Platform.isIOS) {
       await _setupIOS();
@@ -71,6 +82,7 @@ class PushCore {
   /// Stops push endpoint registration when the user disables push.
   Future<void> disable() async {
     _generation++;
+    final wasSetup = _isSetup;
     _isSetup = false;
     final runningSetup = _setupInFlight;
     if (runningSetup != null) {
@@ -83,6 +95,9 @@ class PushCore {
     registration.stop();
 
     if (Platform.isAndroid) {
+      if (!wasSetup && runningSetup == null) {
+        await GroupedNotifications.setListening(false);
+      }
       try {
         await UPFunctions.unregister();
       } catch (e) {
@@ -111,6 +126,7 @@ class PushCore {
       onRegistrationFailed: (_) => registration.onFailed(),
       onUnregistered: UPFunctions.onUnregistered,
     );
+    await GroupedNotifications.setListening(true);
 
     await UPFunctions.initRegisterApp();
   }

@@ -9,6 +9,14 @@ class GroupedNotifications {
   static const _key = 'yaki_notifications';
   static const _summaryId = 10000;
 
+  static Future<void> setListening(bool isListening) async {
+    try {
+      await _channel.invokeMethod<void>('setListening', isListening);
+    } catch (e) {
+      lg.w('Push state not reported: $e');
+    }
+  }
+
   static Future<bool> show(NotificationContent content) async {
     final summary = NotificationContent(
       id: _summaryId,

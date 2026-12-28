@@ -16,6 +16,7 @@ import 'package:sentry_flutter/sentry_flutter.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 import 'common/notifications/local_notification_manager.dart';
+import 'common/notifications/push_core.dart';
 import 'common/tracker/umami_tracker.dart';
 import 'logic/app_settings_manager_cubit/app_settings_manager_cubit.dart';
 import 'logic/bot_utils_loading_progress_cubit/bot_utils_loading_progress_cubit.dart';
@@ -447,6 +448,7 @@ class AppInitializer {
   /// Initialize notifications (critical timing: right after cubits)
   static void _initializeNotifications() {
     LocalNotificationManager.instance.initNotifications();
+    unawaited(PushCore.sharedInstance.skipIfUnused());
 
     notificationsCubit.loadNotifications();
   }

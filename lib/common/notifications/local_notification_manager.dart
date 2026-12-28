@@ -25,6 +25,7 @@ class LocalNotificationManager with WidgetsBindingObserver {
   bool _isInitialized = false;
   bool _observingLifecycle = false;
   Future<void>? _initialization;
+  int _lastNotificationId = 0;
 
   /// Initialize Awesome Notifications and permissions
   Future<void> initNotifications() async {
@@ -172,6 +173,14 @@ class LocalNotificationManager with WidgetsBindingObserver {
     );
   }
 
+  @visibleForTesting
+  int nextNotificationId() {
+    final now = DateTime.now().millisecondsSinceEpoch;
+    _lastNotificationId =
+        now > _lastNotificationId ? now : _lastNotificationId + 1;
+    return _lastNotificationId % 10000;
+  }
+
   /// Show a local notification
   Future<void> showLocalNotification(
     int notificationID,
@@ -196,7 +205,7 @@ class LocalNotificationManager with WidgetsBindingObserver {
 
     try {
       final content = NotificationContent(
-        id: DateTime.now().millisecondsSinceEpoch % 10000,
+        id: nextNotificationId(),
         channelKey: 'yaki_channel',
         title: title,
         body: body,

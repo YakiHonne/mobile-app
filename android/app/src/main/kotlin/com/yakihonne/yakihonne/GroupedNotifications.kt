@@ -16,20 +16,31 @@ import me.carda.awesome_notifications.core.models.NotificationModel
 class GroupedNotifications : FlutterPlugin, MethodChannel.MethodCallHandler {
     private var channel: MethodChannel? = null
     private lateinit var context: Context
+    private var isListening: Boolean? = null
 
     override fun onAttachedToEngine(binding: FlutterPlugin.FlutterPluginBinding) {
         context = binding.applicationContext
         channel = MethodChannel(binding.binaryMessenger, "grouped_notifications").apply {
             setMethodCallHandler(this@GroupedNotifications)
         }
+        current = this
     }
 
     override fun onDetachedFromEngine(binding: FlutterPlugin.FlutterPluginBinding) {
         channel?.setMethodCallHandler(null)
         channel = null
+        if (current === this) {
+            current = null
+        }
     }
 
     override fun onMethodCall(call: MethodCall, result: MethodChannel.Result) {
+        if (call.method == "setListening") {
+            isListening = call.arguments as Boolean
+            result.success(null)
+            return
+        }
+
         if (call.method != "show") {
             result.notImplemented()
             return
@@ -73,4 +84,11 @@ class GroupedNotifications : FlutterPlugin, MethodChannel.MethodCallHandler {
 
     private fun build(model: NotificationModel): Notification =
         NotificationBuilder.getNewBuilder().createNewAndroidNotification(context, null, model)
+
+    companion object {
+        private var current: GroupedNotifications? = null
+
+        val isListening: Boolean?
+            get() = current?.isListening
+    }
 }
