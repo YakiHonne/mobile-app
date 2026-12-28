@@ -43,11 +43,13 @@ class DmsView extends HookWidget {
   DmsView({
     super.key,
     required this.scrollController,
+    this.isPage = false,
   }) {
     umamiAnalytics.trackEvent(screenName: 'Private messages view');
   }
 
   final ScrollController scrollController;
+  final bool isPage;
 
   @override
   Widget build(BuildContext context) {
@@ -71,8 +73,11 @@ class DmsView extends HookWidget {
 
     return FadeIn(
       child: PopScope(
-        canPop: false,
+        canPop: isPage,
         onPopInvokedWithResult: (didPop, result) {
+          if (isPage) {
+            return;
+          }
           nostrRepository.mainCubit.updateIndex(MainViews.leading);
         },
         child: BlocConsumer<DmsCubit, DmsState>(

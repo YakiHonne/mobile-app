@@ -10,6 +10,7 @@ import 'package:nostr_core_enhanced/nostr/nostr.dart';
 import 'package:nostr_core_enhanced/utils/utils.dart';
 
 import '../../common/mixins/later_function.dart';
+import '../../common/notifications/notification_tap.dart';
 import '../../models/poll_model.dart';
 import '../../models/uncensored_notes_models.dart';
 import '../../repositories/http_functions_repository.dart';
@@ -18,6 +19,8 @@ import '../../repositories/nostr_functions_repository.dart';
 import '../../routes/navigator.dart';
 import '../../utils/bot_toast_util.dart';
 import '../../utils/utils.dart';
+import '../../views/dm_view/messages_page.dart';
+import '../../views/settings_view/settings_page.dart';
 import '../../views/wallet_cashu_view/widgets/cashu_history.dart';
 import '../../views/widgets/event_page.dart';
 
@@ -36,6 +39,7 @@ class SingleEventCubit extends Cubit<SingleEventState> with LaterFunction {
         );
 
   static const _firstSearchTimeout = Duration(seconds: 3);
+  static const _repeatedNotificationTap = Duration(seconds: 5);
   static const _notificationSearches = 3;
   static const _notificationRetryDelay = Duration(seconds: 2);
   static const _notificationSearchLimit = Duration(seconds: 20);
@@ -340,26 +344,64 @@ class SingleEventCubit extends Cubit<SingleEventState> with LaterFunction {
     }
   }
 
-  String? _pendingPushNotificationId;
+  NotificationTap? _pendingNotificationTap;
+  NotificationTap? _lastNotificationTap;
+  DateTime? _lastNotificationTapAt;
 
   void flushPendingPushNotification() {
-    final id = _pendingPushNotificationId;
-    if (id != null) {
-      _pendingPushNotificationId = null;
-      handlePushNotificationEventId(id);
+    final tap = _pendingNotificationTap;
+    if (tap != null) {
+      _pendingNotificationTap = null;
+      handleNotificationTap(tap);
     }
   }
 
-  Future<void> handlePushNotificationEventId(String id) async {
+  Future<void> handleNotificationTap(NotificationTap tap) async {
+    if (tap.opensNothing) {
+      return;
+    }
+
     if (!nostrRepository.isMainCubitReady) {
-      _pendingPushNotificationId = id;
+      _pendingNotificationTap = tap;
       return;
     }
 
-    if (id.isEmpty) {
+    final now = DateTime.now();
+    final lastAt = _lastNotificationTapAt;
+
+    if (tap == _lastNotificationTap &&
+        lastAt != null &&
+        now.difference(lastAt) < _repeatedNotificationTap) {
       return;
     }
 
+    _lastNotificationTap = tap;
+    _lastNotificationTapAt = now;
+
+    if (tap.type == NotificationType.privateMessage) {
+      _openMessages();
+    } else if (tap.eventId.isNotEmpty) {
+      await _findAndOpenNotificationEvent(tap.eventId);
+    } else {
+      final page = settingsPage(tap.screen);
+
+      if (page != null) {
+        YNavigator.pushPage(nostrRepository.currentContext(), (_) => page);
+      }
+    }
+  }
+
+  void _openMessages() {
+    final context = nostrRepository.currentContext();
+
+    if (YNavigator.canPop(context)) {
+      YNavigator.pushPage(context, (_) => const MessagesPage());
+    } else {
+      nostrRepository.mainCubit.updateIndex(MainViews.dms);
+    }
+  }
+
+  Future<void> _findAndOpenNotificationEvent(String id) async {
     BotToastUtils.showInformation(
       nostrRepository.currentContext().t.fetchingNotificationEvent,
     );

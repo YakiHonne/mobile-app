@@ -7,6 +7,7 @@ import 'package:unifiedpush/unifiedpush.dart';
 
 import '../../utils/utils.dart';
 import 'local_notification_manager.dart';
+import 'notification_tap.dart';
 import 'up_functions.dart';
 
 /// Handles communication between the native platform and Flutter
@@ -116,12 +117,9 @@ class PushCore {
           final cleanedToken = rawToken.replaceAll(RegExp(r'\s+'), '');
           notificationsCubit.setPushNotifications(cleanedToken);
         case 'onNotificationTapped':
-          final args = _parseArgs(call.arguments);
-          final id = args['event_id'];
-
-          if (id != null && id.isNotEmpty) {
-            LocalNotificationManager.instance.handleNotificationTap(id);
-          }
+          LocalNotificationManager.instance.handleNotificationTap(
+            NotificationTap.fromPayload(_parseArgs(call.arguments)),
+          );
 
         default:
           lg.w('Unknown method call from native: ${call.method}');

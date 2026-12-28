@@ -8,6 +8,7 @@ import 'package:flutter/widgets.dart';
 
 import '../../models/app_models/diverse_functions.dart';
 import '../../utils/utils.dart';
+import 'notification_tap.dart';
 
 NotificationChannel? notificationChannel;
 
@@ -144,7 +145,7 @@ class LocalNotificationManager with WidgetsBindingObserver {
     int notificationID = message.hashCode;
     String showTitle = '';
     String showContent = '';
-    String eventId = '';
+    Map<String, String> payload = const {};
 
     try {
       final result = utf8.decode(message);
@@ -153,7 +154,7 @@ class LocalNotificationManager with WidgetsBindingObserver {
       notificationID = jsonMap.hashCode;
       showTitle = jsonMap['gcm.notification.title'] ?? 'YakiHonne';
       showContent = jsonMap['gcm.notification.body'] ?? 'New message';
-      eventId = jsonMap['event_id'] ?? '';
+      payload = NotificationTap.payloadOf(jsonMap);
     } catch (e) {
       showContent = "You've received a message";
     }
@@ -162,7 +163,7 @@ class LocalNotificationManager with WidgetsBindingObserver {
       notificationID,
       showTitle,
       showContent,
-      payload: {'id': eventId},
+      payload: payload,
     );
   }
 
@@ -211,12 +212,12 @@ class LocalNotificationManager with WidgetsBindingObserver {
   }
 
   /// Handle notification taps from both platforms
-  void handleNotificationTap(String id) {
+  void handleNotificationTap(NotificationTap tap) {
     if (kDebugMode) {
-      print('Notification tapped: $id');
+      print('Notification tapped: $tap');
     }
 
-    singleEventCubit.handlePushNotificationEventId(id);
+    singleEventCubit.handleNotificationTap(tap);
   }
 
   // ===================== AwesomeNotifications listeners =====================
@@ -225,13 +226,9 @@ class LocalNotificationManager with WidgetsBindingObserver {
   static Future<void> onActionReceivedMethod(
       ReceivedAction receivedAction) async {
     if (receivedAction.actionType == ActionType.Default) {
-      final payload = receivedAction.payload ?? {};
-
-      final id = payload['id'];
-
-      if (id != null && id.isNotEmpty) {
-        LocalNotificationManager.instance.handleNotificationTap(id);
-      }
+      LocalNotificationManager.instance.handleNotificationTap(
+        NotificationTap.fromPayload(receivedAction.payload ?? const {}),
+      );
     }
   }
 

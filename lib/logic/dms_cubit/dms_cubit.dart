@@ -1809,7 +1809,7 @@ class DmsCubit extends Cubit<DmsState>
           largeIcon: metadata?.picture,
           title: title,
           body: body,
-          payload: {'name': 'new notification'},
+          payload: {'type': 'private_message'},
           badge: globalCounter + 1,
         ),
       );
