@@ -45,6 +45,9 @@ class SingleEventCubit extends Cubit<SingleEventState> with LaterFunction {
         );
 
   static const _firstSearchTimeout = Duration(seconds: 3);
+  static const _notificationSearches = 3;
+  static const _notificationRetryDelay = Duration(seconds: 2);
+  static const _notificationSearchLimit = Duration(seconds: 20);
 
   static MissingEventFinder _createFinder() {
     final temporaryRelays = TemporaryRelays(
@@ -362,25 +365,18 @@ class SingleEventCubit extends Cubit<SingleEventState> with LaterFunction {
       return;
     }
 
-    final context = nostrRepository.currentContext();
-    BotToastUtils.showInformation(context.t.fetchingNotificationEvent);
-
     if (id.isEmpty) {
       return;
     }
 
-    for (var i = 0; i < 10 && nc.activeRelays().isEmpty; i++) {
-      await Future.delayed(const Duration(milliseconds: 500));
-    }
-
-    if (nc.activeRelays().isNotEmpty) {
-      await Future.delayed(const Duration(seconds: 1));
-    }
-
-    final event = await NostrFunctionsRepository.getEventById(
-      isIdentifier: false,
-      eventId: id,
+    BotToastUtils.showInformation(
+      nostrRepository.currentContext().t.fetchingNotificationEvent,
     );
+
+    final event = await findNotificationEvent(
+      _finder.reference(id, isAddress: false),
+    );
+    final context = nostrRepository.currentContext();
 
     if (event == null) {
       BotToastUtils.showInformation(context.t.notificationEventNotFound);
@@ -391,46 +387,92 @@ class SingleEventCubit extends Cubit<SingleEventState> with LaterFunction {
         event.kind == EventKind.HIGHLIGHT) {
       _handleNotificationEventView(event: event, context: context);
     } else {
-      _handleNonNoteActions(event, context);
+      _handleNonNoteActions(event);
     }
   }
 
-  Future<void> _handleNonNoteActions(Event event, BuildContext context) async {
-    String? parent;
-    bool isRepleaceable = false;
+  @visibleForTesting
+  Future<Event?> findNotificationEvent(EventReference reference) async {
+    if (!reference.isAddress) {
+      final saved = await nc.db.loadEventById(reference.id, false);
 
-    final kind = event.kind;
-
-    for (final tag in event.tags) {
-      if (kind == EventKind.REACTION ||
-          kind == EventKind.REPOST ||
-          kind == EventKind.ZAP) {
-        if ((tag.first == 'a' || tag.first == 'e') && tag.length > 1) {
-          if (tag.first == 'e') {
-            parent = tag[1];
-            isRepleaceable = false;
-          } else {
-            if (tag[1].contains(':')) {
-              parent = tag[1].split(':').last;
-            }
-
-            isRepleaceable = true;
-          }
-        }
+      if (saved != null && reference.matches(saved)) {
+        return saved;
       }
     }
 
-    if (parent != null && parent.isNotEmpty) {
-      final e = await NostrFunctionsRepository.getEventById(
-        isIdentifier: isRepleaceable,
-        eventId: parent,
+    var isStopped = false;
+
+    Future<Event?> searchRepeatedly() async {
+      for (var search = 1; search <= _notificationSearches; search++) {
+        if (search > 1) {
+          await Future<void>.delayed(_notificationRetryDelay);
+        }
+
+        if (isStopped) {
+          break;
+        }
+
+        final event = await _searchNotificationEvent(reference);
+
+        if (event != null) {
+          _onEvent(event);
+          return event;
+        }
+      }
+
+      return null;
+    }
+
+    return searchRepeatedly().timeout(
+      _notificationSearchLimit,
+      onTimeout: () {
+        isStopped = true;
+        return null;
+      },
+    );
+  }
+
+  Future<Event?> _searchNotificationEvent(EventReference reference) async {
+    if (nc.activeRelays().isNotEmpty) {
+      final event = await NostrFunctionsRepository.getEventById(
+        isIdentifier: reference.isAddress,
+        eventId: reference.id,
+        author: reference.isAddress ? reference.author : null,
+        kinds: reference.kind == null ? null : [reference.kind!],
       );
 
-      if (e != null) {
-        _handleNotificationEventView(event: e, context: context);
-      } else {
-        BotToastUtils.showInformation(context.t.notificationEventNotFound);
+      if (event != null && reference.matches(event)) {
+        return event;
       }
+    }
+
+    return _finder.find(reference, ignorePause: true);
+  }
+
+  Future<void> _handleNonNoteActions(Event event) async {
+    if (event.kind != EventKind.REACTION &&
+        event.kind != EventKind.REPOST &&
+        event.kind != EventKind.ZAP) {
+      return;
+    }
+
+    final parent = EventReference.fromTags([
+      for (final tag in event.tags)
+        if (tag.isNotEmpty && (tag.first == 'a' || tag.first == 'e')) tag,
+    ]).lastOrNull;
+
+    if (parent == null) {
+      return;
+    }
+
+    final e = await findNotificationEvent(parent);
+    final context = nostrRepository.currentContext();
+
+    if (e != null) {
+      _handleNotificationEventView(event: e, context: context);
+    } else {
+      BotToastUtils.showInformation(context.t.notificationEventNotFound);
     }
   }
 

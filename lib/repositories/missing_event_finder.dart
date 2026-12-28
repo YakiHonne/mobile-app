@@ -189,8 +189,8 @@ class MissingEventFinder {
     return missedAt != null && now().difference(missedAt) < pause;
   }
 
-  Future<Event?> find(EventReference reference) {
-    if (!reference.canBeSearched || isPaused(reference)) {
+  Future<Event?> find(EventReference reference, {bool ignorePause = false}) {
+    if (!reference.canBeSearched || (!ignorePause && isPaused(reference))) {
       return Future.value();
     }
 
