@@ -70,6 +70,10 @@ jobs:
             fi
           done
           printf '%s' "$APP_ENV" > .env
+          if ! grep -Eq '^YAKIHONNE_CHECKER_PUBKEY=["'\'']?[0-9a-f]{64}' .env; then
+            echo 'APP_ENV is missing a valid YAKIHONNE_CHECKER_PUBKEY.' >&2
+            exit 1
+          fi
       - name: Restore iOS Firebase configuration
         working-directory: mobile-app
         env:

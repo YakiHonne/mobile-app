@@ -473,8 +473,7 @@ class DmsCubit extends Cubit<DmsState>
 
     try {
       final userPubkey = currentSigner!.getPublicKey();
-      const targetPubkey =
-          'db48fbfb9f89b2870bcfd96cb1d283af6da999dde248b9bed6660f3c1e591380';
+      final targetPubkey = yakihonneCheckerPubkey;
 
       // 1. Simulate fake invoice for validation
       final mockMetadata = Metadata.empty().copyWith(lud16: receiverAddress);

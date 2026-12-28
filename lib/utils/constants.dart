@@ -2,6 +2,7 @@
 
 import 'package:flutter/material.dart';
 import 'package:flutter_cache_manager/flutter_cache_manager.dart';
+import 'package:flutter_dotenv/flutter_dotenv.dart';
 import 'package:form_field_validator/form_field_validator.dart';
 import 'package:intl/intl.dart';
 import 'package:logger/logger.dart';
@@ -19,6 +20,7 @@ bool get deviceIsTablet {
 const String appVersion = 'v2.1.2+214';
 
 //** network
+String get yakihonneCheckerPubkey => dotenv.env['YAKIHONNE_CHECKER_PUBKEY']!;
 const yakiProBlossomServer = 'https://blossom.yakihonne.com';
 const uploadUrl = 'api/v1/file-upload';
 const baseUrl = 'https://yakihonne.com/';

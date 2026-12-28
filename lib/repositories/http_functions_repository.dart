@@ -1213,7 +1213,7 @@ class HttpFunctionsRepository {
         'pubkey': pubkey,
         'sent_at': DateTime.now().toSecondsSinceEpoch(),
       }),
-      'db48fbfb9f89b2870bcfd96cb1d283af6da999dde248b9bed6660f3c1e591380',
+      yakihonneCheckerPubkey,
     );
     return {'pubkey': pubkey, 'password': password};
   }

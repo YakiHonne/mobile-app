@@ -1747,9 +1747,7 @@ void showScheduledNotesSheet(BuildContext context) {
 
 String encodeGiftToken(Map<String, dynamic> payload) {
   try {
-    final secret = dotenv
-        .get('NEXT_PUBLIC_ENC_SECRET', fallback: 'fallback_secret')
-        .trim();
+    final secret = dotenv.get('FN_KEY', fallback: 'fallback_secret').trim();
     final header = {'typ': 'JWT', 'alg': 'HS256'};
 
     String base64url(List<int> source) {
