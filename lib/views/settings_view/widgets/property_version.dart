@@ -39,14 +39,16 @@ class PropertyVersion extends StatelessWidget {
               const SizedBox(
                 height: kDefaultPadding / 2,
               ),
-              Text(
-                context.t.striveToMake.capitalizeFirst(),
-                style: Theme.of(context).textTheme.labelMedium,
-                textAlign: TextAlign.center,
-              ),
-              const SizedBox(
-                height: kDefaultPadding / 2,
-              ),
+              if (supportUsEnabled) ...[
+                Text(
+                  context.t.striveToMake.capitalizeFirst(),
+                  style: Theme.of(context).textTheme.labelMedium,
+                  textAlign: TextAlign.center,
+                ),
+                const SizedBox(
+                  height: kDefaultPadding / 2,
+                ),
+              ],
               _infos(context),
             ],
           ),
@@ -142,33 +144,34 @@ class PropertyVersion extends StatelessWidget {
       mainAxisAlignment: MainAxisAlignment.center,
       spacing: kDefaultPadding / 2,
       children: [
-        CustomIconButton(
-          onClicked: () async {
-            final metadata =
-                await metadataCubit.getFutureMetadata(yakihonneHex);
+        if (supportUsEnabled)
+          CustomIconButton(
+            onClicked: () async {
+              final metadata =
+                  await metadataCubit.getFutureMetadata(yakihonneHex);
 
-            if (context.mounted) {
-              showAdaptiveModal(
-                context,
-                builder: (_) {
-                  return SendZapsView(
-                    metadata: metadata ??
-                        Metadata.empty().copyWith(
-                          pubkey: yakihonneHex,
-                          lud16: 'yakihonne@getalby.com',
-                        ),
-                    isZapSplit: false,
-                    zapSplits: const [],
-                  );
-                },
-                backgroundColor: Theme.of(context).scaffoldBackgroundColor,
-              );
-            }
-          },
-          icon: FeatureIcons.zap,
-          size: 20,
-          backgroundColor: Theme.of(context).cardColor,
-        ),
+              if (context.mounted) {
+                showAdaptiveModal(
+                  context,
+                  builder: (_) {
+                    return SendZapsView(
+                      metadata: metadata ??
+                          Metadata.empty().copyWith(
+                            pubkey: yakihonneHex,
+                            lud16: 'yakihonne@getalby.com',
+                          ),
+                      isZapSplit: false,
+                      zapSplits: const [],
+                    );
+                  },
+                  backgroundColor: Theme.of(context).scaffoldBackgroundColor,
+                );
+              }
+            },
+            icon: FeatureIcons.zap,
+            size: 20,
+            backgroundColor: Theme.of(context).cardColor,
+          ),
         CustomIconButton(
           onClicked: () {
             sendEmail();

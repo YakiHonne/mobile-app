@@ -16,6 +16,7 @@ import 'package:nostr_core_enhanced/services/schedule_dvm_service.dart';
 import 'package:nostr_core_enhanced/utils/utils.dart';
 import 'package:uuid/v4.dart';
 
+import '../common/nostr_features/event_queries.dart';
 import '../models/app_models/app_customization.dart';
 import '../models/app_models/diverse_functions.dart';
 import '../models/app_models/extended_model.dart';
@@ -3597,7 +3598,7 @@ class NostrFunctionsRepository {
           try {
             if (ev.content.isNotEmpty && ev.kind == EventKind.GENERIC_REPOST) {
               if (ev.content.isNotEmpty) {
-                final event = _parseRepostContent(ev.content);
+                final event = repostedEvent(ev);
                 if (event != null) {
                   setEvent(event, relay);
                 }

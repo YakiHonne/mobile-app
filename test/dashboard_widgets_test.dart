@@ -466,8 +466,13 @@ void main() {
       expect(taps, 3);
     });
 
-    test('a repost counts reactions on the original note', () {
-      final original = _event(EventKind.TEXT_NOTE, content: 'Original');
+    test('a repost counts reactions on the original note', () async {
+      final original = (await Event.genEvent(
+        kind: EventKind.TEXT_NOTE,
+        tags: const [],
+        content: 'Original',
+        signer: currentSigner,
+      ))!;
       final item = DashboardItem.of(
         RepostModel.fromEvent(
           _event(EventKind.REPOST, content: jsonEncode(original.toJson())),

@@ -23,20 +23,20 @@ bool isNewerEvent(Event event, Event? previous) =>
     (event.createdAt == previous.createdAt &&
         event.id.compareTo(previous.id) < 0);
 
-bool isSignedEvent(Event event) {
-  try {
-    final expectedId = Event.partial(
-      pubkey: event.pubkey,
-      createdAt: event.createdAt,
-      kind: event.kind,
-      tags: event.tags,
-      content: event.content,
-    ).id;
-    return event.id == expectedId &&
-        Keychain.verify(event.pubkey, event.id, event.sig);
-  } catch (_) {
-    return false;
+bool isSignedEvent(Event event) => event.hasValidSignature();
+
+Event? repostedEvent(Event repost) {
+  final original = Event.fromString(repost.content);
+  if (original == null || !isSignedEvent(original)) {
+    return null;
   }
+  final isReferenced = repost.eTags.contains(original.id) ||
+      repost.aTags.contains(
+        '${original.kind}:${original.pubkey}:${original.dTag ?? ''}',
+      );
+  return isReferenced || (repost.eTags.isEmpty && repost.aTags.isEmpty)
+      ? original
+      : null;
 }
 
 String? eventTag(Event event, String name) {

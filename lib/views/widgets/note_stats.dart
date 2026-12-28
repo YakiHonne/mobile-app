@@ -1,6 +1,5 @@
 // ignore_for_file: public_member_api_docs, sort_constructors_first, avoid_bool_literals_in_conditional_expressions
 import 'dart:async';
-import 'dart:convert';
 import 'dart:ui' as ui;
 
 import 'package:flutter/material.dart';
@@ -19,6 +18,7 @@ import 'package:visibility_detector/visibility_detector.dart';
 import '../../common/animations/heartbeat_fade.dart';
 import '../../common/nip84_highlight.dart';
 import '../../common/nostr_features/custom_emojis.dart';
+import '../../common/nostr_features/event_queries.dart';
 import '../../logic/leading_cubit/leading_cubit.dart';
 import '../../logic/metadata_cubit/metadata_cubit.dart';
 import '../../logic/notes_events_cubit/notes_events_cubit.dart';
@@ -1726,7 +1726,7 @@ class RepostNoteContainer extends HookWidget {
           id: originalEvent.value,
           isReplaceable: false,
           child: (event) {
-            if (event == null) {
+            if (event == null || !isSignedEvent(event)) {
               return Container(
                 width: double.infinity,
                 padding: const EdgeInsets.all(kDefaultPadding),
@@ -1826,21 +1826,8 @@ class RepostNoteContainer extends HookWidget {
     );
   }
 
-  dynamic getRepostedEvent() {
-    dynamic data;
-
-    if (event.content.isNotEmpty) {
-      try {
-        data = Event.fromJson(jsonDecode(event.content));
-      } catch (_) {
-        data = event.eTags.isNotEmpty ? event.eTags.first : null;
-      }
-    } else {
-      data = event.eTags.isNotEmpty ? event.eTags.first : null;
-    }
-
-    return data;
-  }
+  dynamic getRepostedEvent() =>
+      repostedEvent(event) ?? event.eTags.firstOrNull;
 }
 
 class DetailedNoteContainer extends HookWidget {

@@ -173,6 +173,10 @@ class MultiSuggestionBox extends StatelessWidget {
     final currentIndex = index - 1;
     final c = nostrRepository.currentAppCustomization;
 
+    if (currentIndex == 3 && !supportUsEnabled) {
+      return true;
+    }
+
     if (desktopPane) {
       return _isEmpty(state) || (currentIndex >= 3 && !canSign());
     }

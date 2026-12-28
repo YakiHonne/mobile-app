@@ -6,6 +6,7 @@ import 'package:nostr_core_enhanced/models/models.dart';
 import 'package:nostr_core_enhanced/nostr/nostr.dart';
 import 'package:nostr_core_enhanced/utils/utils.dart';
 
+import '../../../common/nostr_features/event_queries.dart';
 import '../../../models/app_models/diverse_functions.dart';
 import '../../../models/app_models/extended_model.dart';
 import '../../../models/article_model.dart';
@@ -278,7 +279,7 @@ class NotificationEventMain extends HookWidget {
     } else if (mainEvent.kind == EventKind.REPOST) {
       List<InlineSpan> spans = [metadataSpan];
 
-      final ev = event ?? Event.fromString(mainEvent.origin.content);
+      final ev = event ?? repostedEvent(mainEvent.origin);
 
       if (ev != null) {
         spans = getSpans(ev, isAuthor, metadataSpan, context);

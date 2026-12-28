@@ -5,6 +5,7 @@ import 'package:equatable/equatable.dart';
 import 'package:nostr_core_enhanced/nostr/nostr.dart';
 import 'package:nostr_core_enhanced/utils/utils.dart';
 
+import '../common/nostr_features/event_queries.dart';
 import '../utils/utils.dart';
 import 'app_models/diverse_functions.dart';
 import 'flash_news_model.dart';
@@ -450,17 +451,7 @@ class RepostModel extends Equatable implements BaseEventModel {
     );
   }
 
-  Event? getRepostedEvent() {
-    try {
-      if (event.content.isNotEmpty) {
-        return Event.fromJson(jsonDecode(event.content));
-      } else {
-        return null;
-      }
-    } catch (_) {
-      return null;
-    }
-  }
+  Event? getRepostedEvent() => repostedEvent(event);
 
   @override
   String getScheme() {
