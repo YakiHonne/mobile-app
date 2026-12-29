@@ -3,6 +3,7 @@
 import 'package:unifiedpush/unifiedpush.dart';
 
 const DISTRIBUTOR = 'com.yakihonne.yakihonne';
+const INSTANCE = 'yakihonne-instance';
 
 class UPFunctions {
   static Future<void> initRegisterApp([
@@ -13,11 +14,12 @@ class UPFunctions {
   }
 
   static Future<void> registerApp() async {
-    await UnifiedPush.registerApp('yakihonne-instance');
+    await UnifiedPush.registerApp(INSTANCE);
   }
 
   static Future<void> unregister() async {
-    return UnifiedPush.unregister();
+    await UnifiedPush.unregister(INSTANCE);
+    await UnifiedPush.unregister();
   }
 
   static Future<List<String>> getDistributors(List<String>? features) async {

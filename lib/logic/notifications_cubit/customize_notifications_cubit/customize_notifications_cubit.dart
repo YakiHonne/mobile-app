@@ -246,8 +246,8 @@ class CustomizeNotificationsCubit extends Cubit<CustomizeNotificationsState> {
         await LocalNotificationManager.instance.initNotifications();
         await notificationsCubit.refreshPushConfiguration();
       } else {
-        await NotificationHelper.sharedInstance.logout();
         await PushCore.sharedInstance.disable();
+        await NotificationHelper.sharedInstance.logout();
       }
 
       nostrRepository.broadcastCurrentAppCustomization();

@@ -2,6 +2,7 @@ import 'dart:async';
 import 'dart:convert';
 import 'dart:io';
 
+import 'package:flutter/foundation.dart';
 import 'package:flutter/services.dart';
 import 'package:unifiedpush/unifiedpush.dart';
 
@@ -16,11 +17,20 @@ import 'up_functions.dart';
 /// Handles communication between the native platform and Flutter
 /// for push notifications (APNs / UnifiedPush).
 class PushCore {
-  PushCore._internal();
+  PushCore._internal()
+      : _isAndroid = Platform.isAndroid,
+        _isIOS = Platform.isIOS;
+
+  @visibleForTesting
+  PushCore.forTest({bool isAndroid = false, bool isIOS = false})
+      : _isAndroid = isAndroid,
+        _isIOS = isIOS;
 
   static final PushCore sharedInstance = PushCore._internal();
 
   static const MethodChannel _channel = MethodChannel('apn_notifications');
+  final bool _isAndroid;
+  final bool _isIOS;
   Future<void>? _setupInFlight;
   bool _isSetup = false;
   int _generation = 0;
@@ -66,16 +76,28 @@ class PushCore {
     final isUsed = canSign() &&
         (nostrRepository.currentAppCustomization?.enablePushNotification ??
             false);
-    if (Platform.isAndroid && !isUsed) {
+    if (_isAndroid && !isUsed) {
       await GroupedNotifications.setListening(false);
+      if (currentSigner != null ||
+          await localDatabaseRepository.getKeysMap() == '{}') {
+        await _unregister();
+      }
     }
   }
 
   Future<void> _setupPlatform() async {
-    if (Platform.isIOS) {
+    if (_isIOS) {
       await _setupIOS();
-    } else if (Platform.isAndroid) {
+    } else if (_isAndroid) {
       await _setupAndroid();
+    }
+  }
+
+  Future<void> _unregister() async {
+    try {
+      await UPFunctions.unregister();
+    } catch (e) {
+      lg.e('Error unregistering UnifiedPush: $e');
     }
   }
 
@@ -94,15 +116,11 @@ class PushCore {
     }
     registration.stop();
 
-    if (Platform.isAndroid) {
+    if (_isAndroid) {
       if (!wasSetup && runningSetup == null) {
         await GroupedNotifications.setListening(false);
       }
-      try {
-        await UPFunctions.unregister();
-      } catch (e) {
-        lg.e('Error unregistering UnifiedPush: $e');
-      }
+      await _unregister();
     }
   }
 
