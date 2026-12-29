@@ -2148,7 +2148,13 @@ class TranslationsIt extends Translations {
 	@override String get unpaid => 'Non pagato';
 	@override String get incomplete => 'Incompleto';
 	@override String get spamFilter => 'Filtro per spam potenziale';
-	@override String get spamFilterDesc => 'Comprimi le risposte degli autori che sembrano fare spam. Puoi sempre espanderle.';
+	@override String get spamFilterDesc => 'Metti da parte le risposte e le notifiche degli autori che sembrano fare spam. Puoi sempre aprirle.';
+	@override String get filteredNotifications => 'Filtrate';
+	@override String get filteredNotificationsDesc => 'Sposta qui le note degli account che sembrano fare spam. Le persone che segui non vengono mai filtrate.';
+	@override String get filteredNotificationsEmpty => 'Le notifiche che sembrano spam aspetteranno qui.';
+	@override String get spamFilterOff => 'Il filtro antispam è disattivato';
+	@override String get spamFilterOffDesc => 'Tutto appare nelle tue notifiche.';
+	@override String get spamRestored => 'Appare di nuovo nelle tue notifiche.';
 	@override String seePotentialSpams({required Object count}) => 'Vedi ${count} spam potenziali';
 	@override String get showSpamReplies => 'Mostra le risposte potenzialmente spam';
 	@override String get hideSpamReplies => 'Nascondi le risposte potenzialmente spam';
@@ -4721,7 +4727,13 @@ extension on TranslationsIt {
 			'unpaid' => 'Non pagato',
 			'incomplete' => 'Incompleto',
 			'spamFilter' => 'Filtro per spam potenziale',
-			'spamFilterDesc' => 'Comprimi le risposte degli autori che sembrano fare spam. Puoi sempre espanderle.',
+			'spamFilterDesc' => 'Metti da parte le risposte e le notifiche degli autori che sembrano fare spam. Puoi sempre aprirle.',
+			'filteredNotifications' => 'Filtrate',
+			'filteredNotificationsDesc' => 'Sposta qui le note degli account che sembrano fare spam. Le persone che segui non vengono mai filtrate.',
+			'filteredNotificationsEmpty' => 'Le notifiche che sembrano spam aspetteranno qui.',
+			'spamFilterOff' => 'Il filtro antispam è disattivato',
+			'spamFilterOffDesc' => 'Tutto appare nelle tue notifiche.',
+			'spamRestored' => 'Appare di nuovo nelle tue notifiche.',
 			'seePotentialSpams' => ({required Object count}) => 'Vedi ${count} spam potenziali',
 			'showSpamReplies' => 'Mostra le risposte potenzialmente spam',
 			'hideSpamReplies' => 'Nascondi le risposte potenzialmente spam',

@@ -8,6 +8,7 @@ import 'package:nostr_core_enhanced/nostr/nostr.dart';
 import 'package:nostr_core_enhanced/nostr_core.dart';
 import 'package:nostr_core_enhanced/utils/utils.dart';
 
+import '../../logic/spam_filter/nspam_safety_service.dart';
 import '../../models/app_models/app_customization.dart';
 import '../../models/app_models/diverse_functions.dart';
 import '../../repositories/nostr_functions_repository.dart';
@@ -261,6 +262,7 @@ class NotificationHelper {
           'deviceOs': Platform.isAndroid ? 'android' : 'ios',
         'enableMaxMentions':
             nostrRepository.currentAppCustomization?.notifMaxMentions ?? true,
+        'spamFilter': NSpamSafetyService.instance.isEnabled,
         ...topicChoices(nostrRepository.currentAppCustomization),
       }),
     );

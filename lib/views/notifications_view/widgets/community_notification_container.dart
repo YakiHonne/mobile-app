@@ -13,9 +13,16 @@ import '../../widgets/data_providers.dart';
 import 'notification_image_container.dart';
 
 class CommunityNotificationContainer extends HookWidget {
-  const CommunityNotificationContainer({super.key, required this.event});
+  const CommunityNotificationContainer({
+    super.key,
+    required this.event,
+    this.filterButton,
+    this.isRestored = false,
+  });
 
   final Event event;
+  final Widget? filterButton;
+  final bool isRestored;
 
   @override
   Widget build(BuildContext context) {
@@ -59,21 +66,33 @@ class CommunityNotificationContainer extends HookWidget {
               crossAxisAlignment: CrossAxisAlignment.start,
               spacing: kDefaultPadding / 2,
               children: [
-                NotificationImageContainer(
-                  metadata: metadata,
-                  event: relation,
-                  isReply: type != CommunityNotificationType.mention,
+                Opacity(
+                  opacity: isRestored ? 0.4 : 1,
+                  child: NotificationImageContainer(
+                    metadata: metadata,
+                    event: relation,
+                    isReply: type != CommunityNotificationType.mention,
+                  ),
                 ),
                 Expanded(
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     spacing: kDefaultPadding / 8,
                     children: [
-                      Text(
-                        StringUtil.formatTimeDifference(message.date),
-                        style: theme.textTheme.labelMedium!.copyWith(
-                          color: theme.highlightColor,
-                        ),
+                      Row(
+                        children: [
+                          Expanded(
+                            child: Text(
+                              StringUtil.formatTimeDifference(message.date),
+                              maxLines: 1,
+                              overflow: TextOverflow.ellipsis,
+                              style: theme.textTheme.labelMedium!.copyWith(
+                                color: theme.highlightColor,
+                              ),
+                            ),
+                          ),
+                          if (filterButton != null) filterButton!,
+                        ],
                       ),
                       Text(
                         switch (type) {
@@ -97,14 +116,30 @@ class CommunityNotificationContainer extends HookWidget {
                         overflow: TextOverflow.ellipsis,
                         style: theme.textTheme.bodySmall!.copyWith(
                           fontWeight: FontWeight.w600,
+                          color: isRestored ? theme.highlightColor : null,
                         ),
                       ),
-                      CommunityPreviewText.ofMessage(
-                        message,
-                        style: theme.textTheme.labelMedium!.copyWith(
-                          color: theme.highlightColor,
+                      if (isRestored)
+                        Text(
+                          context.t.spamRestored,
+                          style: theme.textTheme.labelMedium!.copyWith(
+                            color: theme.highlightColor,
+                          ),
+                        )
+                      else
+                        CommunityPreviewText(
+                          text: communityTitleOf(
+                            message.event,
+                            text: message.text,
+                          ),
+                          tags: filterButton == null
+                              ? message.event.tags
+                              : const [],
+                          loadPeople: filterButton == null,
+                          style: theme.textTheme.labelMedium!.copyWith(
+                            color: theme.highlightColor,
+                          ),
                         ),
-                      ),
                     ],
                   ),
                 ),

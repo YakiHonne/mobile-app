@@ -26,6 +26,10 @@ class ContactListCubit extends Cubit<ContactListState> {
     }
 
     contacts = contactList?.contacts ?? [];
+
+    if (!isClosed) {
+      emit(state.copyWith(refresh: !state.refresh));
+    }
   }
 
   Future<ContactList?> getContactList(String pubkey) async {

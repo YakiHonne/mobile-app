@@ -2148,7 +2148,13 @@ class TranslationsAr extends Translations {
 	@override String get unpaid => 'غير مدفوع';
 	@override String get incomplete => 'غير مكتمل';
 	@override String get spamFilter => 'مرشح الرسائل المزعجة المحتملة';
-	@override String get spamFilterDesc => 'طيّ الردود من المؤلفين الذين يبدون كأنهم يرسلون رسائل مزعجة. يمكنك دائمًا توسيعها.';
+	@override String get spamFilterDesc => 'وضع الردود والإشعارات من المؤلفين الذين يبدون كأنهم يرسلون رسائل مزعجة جانبًا. يمكنك دائمًا فتحها.';
+	@override String get filteredNotifications => 'المُصفّاة';
+	@override String get filteredNotificationsDesc => 'ينقل إلى هنا ملاحظات الحسابات التي تبدو مزعجة. لا يُصفّى أبدًا الأشخاص الذين تتابعهم.';
+	@override String get filteredNotificationsEmpty => 'ستنتظر هنا الإشعارات التي تبدو مزعجة.';
+	@override String get spamFilterOff => 'مرشح الرسائل المزعجة متوقف';
+	@override String get spamFilterOffDesc => 'يظهر كل شيء في إشعاراتك.';
+	@override String get spamRestored => 'يظهر في إشعاراتك من جديد.';
 	@override String seePotentialSpams({required Object count}) => 'رؤية ${count} من الرسائل المزعجة المحتملة';
 	@override String get showSpamReplies => 'إظهار الردود المشتبه بأنها مزعجة';
 	@override String get hideSpamReplies => 'إخفاء الردود المشتبه بأنها مزعجة';
@@ -4721,7 +4727,13 @@ extension on TranslationsAr {
 			'unpaid' => 'غير مدفوع',
 			'incomplete' => 'غير مكتمل',
 			'spamFilter' => 'مرشح الرسائل المزعجة المحتملة',
-			'spamFilterDesc' => 'طيّ الردود من المؤلفين الذين يبدون كأنهم يرسلون رسائل مزعجة. يمكنك دائمًا توسيعها.',
+			'spamFilterDesc' => 'وضع الردود والإشعارات من المؤلفين الذين يبدون كأنهم يرسلون رسائل مزعجة جانبًا. يمكنك دائمًا فتحها.',
+			'filteredNotifications' => 'المُصفّاة',
+			'filteredNotificationsDesc' => 'ينقل إلى هنا ملاحظات الحسابات التي تبدو مزعجة. لا يُصفّى أبدًا الأشخاص الذين تتابعهم.',
+			'filteredNotificationsEmpty' => 'ستنتظر هنا الإشعارات التي تبدو مزعجة.',
+			'spamFilterOff' => 'مرشح الرسائل المزعجة متوقف',
+			'spamFilterOffDesc' => 'يظهر كل شيء في إشعاراتك.',
+			'spamRestored' => 'يظهر في إشعاراتك من جديد.',
 			'seePotentialSpams' => ({required Object count}) => 'رؤية ${count} من الرسائل المزعجة المحتملة',
 			'showSpamReplies' => 'إظهار الردود المشتبه بأنها مزعجة',
 			'hideSpamReplies' => 'إخفاء الردود المشتبه بأنها مزعجة',

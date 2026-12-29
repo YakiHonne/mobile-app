@@ -2148,7 +2148,13 @@ class TranslationsTh extends Translations {
 	@override String get unpaid => 'ยังไม่ชำระ';
 	@override String get incomplete => 'ไม่สมบูรณ์';
 	@override String get spamFilter => 'ตัวกรองสแปมที่อาจเกิดขึ้น';
-	@override String get spamFilterDesc => 'ยุบการตอบกลับจากผู้เขียนที่ดูเหมือนเป็นสแปม คุณสามารถขยายได้ทุกเมื่อ';
+	@override String get spamFilterDesc => 'แยกการตอบกลับและการแจ้งเตือนจากผู้เขียนที่ดูเหมือนเป็นสแปม คุณเปิดดูได้ทุกเมื่อ';
+	@override String get filteredNotifications => 'ที่กรองไว้';
+	@override String get filteredNotificationsDesc => 'ย้ายโน้ตจากบัญชีที่ดูเหมือนเป็นสแปมมาไว้ที่นี่ คนที่คุณติดตามจะไม่ถูกกรอง';
+	@override String get filteredNotificationsEmpty => 'การแจ้งเตือนที่ดูเหมือนสแปมจะรออยู่ที่นี่';
+	@override String get spamFilterOff => 'ตัวกรองสแปมปิดอยู่';
+	@override String get spamFilterOffDesc => 'ทุกอย่างแสดงในการแจ้งเตือนของคุณ';
+	@override String get spamRestored => 'แสดงในการแจ้งเตือนของคุณอีกครั้ง';
 	@override String seePotentialSpams({required Object count}) => 'ดูสแปมที่อาจเกิดขึ้น ${count} รายการ';
 	@override String get showSpamReplies => 'แสดงการตอบกลับที่อาจเป็นสแปม';
 	@override String get hideSpamReplies => 'ซ่อนการตอบกลับที่อาจเป็นสแปม';
@@ -4721,7 +4727,13 @@ extension on TranslationsTh {
 			'unpaid' => 'ยังไม่ชำระ',
 			'incomplete' => 'ไม่สมบูรณ์',
 			'spamFilter' => 'ตัวกรองสแปมที่อาจเกิดขึ้น',
-			'spamFilterDesc' => 'ยุบการตอบกลับจากผู้เขียนที่ดูเหมือนเป็นสแปม คุณสามารถขยายได้ทุกเมื่อ',
+			'spamFilterDesc' => 'แยกการตอบกลับและการแจ้งเตือนจากผู้เขียนที่ดูเหมือนเป็นสแปม คุณเปิดดูได้ทุกเมื่อ',
+			'filteredNotifications' => 'ที่กรองไว้',
+			'filteredNotificationsDesc' => 'ย้ายโน้ตจากบัญชีที่ดูเหมือนเป็นสแปมมาไว้ที่นี่ คนที่คุณติดตามจะไม่ถูกกรอง',
+			'filteredNotificationsEmpty' => 'การแจ้งเตือนที่ดูเหมือนสแปมจะรออยู่ที่นี่',
+			'spamFilterOff' => 'ตัวกรองสแปมปิดอยู่',
+			'spamFilterOffDesc' => 'ทุกอย่างแสดงในการแจ้งเตือนของคุณ',
+			'spamRestored' => 'แสดงในการแจ้งเตือนของคุณอีกครั้ง',
 			'seePotentialSpams' => ({required Object count}) => 'ดูสแปมที่อาจเกิดขึ้น ${count} รายการ',
 			'showSpamReplies' => 'แสดงการตอบกลับที่อาจเป็นสแปม',
 			'hideSpamReplies' => 'ซ่อนการตอบกลับที่อาจเป็นสแปม',

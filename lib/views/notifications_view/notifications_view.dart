@@ -27,6 +27,7 @@ import '../widgets/fluid_blur_container.dart';
 import '../widgets/fluid_source_filter_row.dart';
 import '../widgets/no_content_widgets.dart';
 import 'widgets/community_notification_container.dart';
+import 'widgets/filtered_notifications.dart';
 import 'widgets/notification_global_container.dart';
 import 'widgets/notifications_customization.dart';
 
@@ -76,6 +77,7 @@ class NotificationsView extends HookWidget {
       buildWhen: (previous, current) =>
           previous.index != current.index ||
           previous.events != current.events ||
+          previous.filteredIds != current.filteredIds ||
           previous.premiumEvents != current.premiumEvents,
       builder: (context, state) {
         if (isDisconnected() || canRoam()) {
@@ -295,17 +297,9 @@ class SelectedNotifications extends HookWidget {
     useEffect(() => localScrollController.dispose, [localScrollController]);
 
     final state = context.watch<NotificationsCubit>().state;
-    final isLoading = index == 5 ? state.isPremiumLoading : state.isLoading;
     final isActiveTab = index == state.index;
     final usedScrollController =
         isActiveTab ? scrollController : localScrollController;
-
-    useEffect(() {
-      if (!isLoading) {
-        controller.refreshCompleted();
-      }
-      return null;
-    }, [isLoading]);
 
     if (index != 5 && enableNotifications()) {
       return const EnableTypeNotifications();
@@ -330,24 +324,48 @@ class SelectedNotifications extends HookWidget {
     }
 
     final usedEvents = useMemoized(
-      () =>
-          index == 5 ? state.premiumEvents : getUsedEvents(index, state.events),
-      [index, state.events, state.premiumEvents],
+      () => index == 5
+          ? state.premiumEvents
+          : getUsedEvents(index, state.shownEvents),
+      [index, state.events, state.filteredIds, state.premiumEvents],
     );
+    final filteredCount = useMemoized(
+      () => index == 0 || index == 1 || index == 3
+          ? getUsedEvents(
+              0,
+              state.events
+                  .where((event) => state.filteredIds.contains(event.id))
+                  .toList(),
+            ).length
+          : 0,
+      [index, state.events, state.filteredIds],
+    );
+    final hasFiltered = filteredCount > 0;
+    final filteredRow = FilteredNotificationsRow(count: filteredCount);
 
     final topInset = isFluid() ? fluidFeedTopInset(context, extra: 50) : 0.0;
 
     return SmartRefresher(
       controller: controller,
-      scrollController: usedEvents.isEmpty ? null : usedScrollController,
+      scrollController:
+          usedEvents.isEmpty && !hasFiltered ? null : usedScrollController,
       enablePullUp: usedEvents.isNotEmpty,
       header: const RefresherClassicHeader(
         additionalOffset: kDefaultPadding * 3,
       ),
-      onRefresh: () => index == 5
-          ? context.read<NotificationsCubit>().fetchPremiumContent(force: true)
-          : context.read<NotificationsCubit>().loadHistory(force: true),
-      child: usedEvents.isEmpty
+      onRefresh: () async {
+        final cubit = context.read<NotificationsCubit>();
+        try {
+          await (index == 5
+              ? cubit.fetchPremiumContent(force: true)
+              : cubit.loadHistory(force: true));
+        } finally {
+          if (context.mounted) {
+            controller.refreshCompleted();
+          }
+        }
+      },
+      child: usedEvents.isEmpty && !hasFiltered
           ? Padding(
               padding: EdgeInsets.only(top: topInset),
               child: EmptyList(
@@ -358,7 +376,7 @@ class SelectedNotifications extends HookWidget {
             )
           : ListView.separated(
               physics: const AlwaysScrollableScrollPhysics(),
-              separatorBuilder: (context, index) => const Divider(
+              separatorBuilder: (context, _) => const Divider(
                 thickness: 0.5,
                 height: 0,
               ),
@@ -379,8 +397,18 @@ class SelectedNotifications extends HookWidget {
                     ? kDefaultPadding
                     : (isMobile ? kDefaultPadding / 2 : min(20.w, 100)),
               ),
-              itemBuilder: (context, index) {
-                final ev = usedEvents[index];
+              itemBuilder: (context, position) {
+                if (hasFiltered && position == 0) {
+                  return filteredRow;
+                }
+                if (usedEvents.isEmpty) {
+                  return EmptyList(
+                    description:
+                        context.t.noNotificationCanBeFound.capitalizeFirst(),
+                    icon: FeatureIcons.notification,
+                  );
+                }
+                final ev = usedEvents[position - (hasFiltered ? 1 : 0)];
                 if (CommunityNotification.isFromCommunity(ev)) {
                   return CommunityNotificationContainer(
                     key: ValueKey(ev.id),
@@ -392,7 +420,7 @@ class SelectedNotifications extends HookWidget {
                   mainEvent: ev,
                 );
               },
-              itemCount: usedEvents.length,
+              itemCount: max(usedEvents.length, 1) + (hasFiltered ? 1 : 0),
             ),
     );
   }
@@ -406,7 +434,7 @@ class SelectedNotifications extends HookWidget {
         index == 4 && !(c?.notifFollowings ?? false);
   }
 
-  List<Event> getUsedEvents(int index, List<Event> allEvents) {
+  static List<Event> getUsedEvents(int index, List<Event> allEvents) {
     if (!canSign()) {
       return [];
     }
@@ -436,7 +464,8 @@ class SelectedNotifications extends HookWidget {
           ..sort((a, b) => b.createdAt.compareTo(a.createdAt)));
   }
 
-  List<Event> _getOtherEvents(int index, List<Event> events, String pubkey) {
+  static List<Event> _getOtherEvents(
+      int index, List<Event> events, String pubkey) {
     return List<Event>.from(
       index == 0
           ? events

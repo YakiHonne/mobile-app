@@ -2148,7 +2148,13 @@ class TranslationsFr extends Translations {
 	@override String get unpaid => 'Impayé';
 	@override String get incomplete => 'Incomplet';
 	@override String get spamFilter => 'Filtre de spam potentiel';
-	@override String get spamFilterDesc => 'Réduire les réponses des auteurs qui semblent faire du spam. Vous pouvez toujours les développer.';
+	@override String get spamFilterDesc => 'Mettre de côté les réponses et les notifications des auteurs qui semblent faire du spam. Vous pouvez toujours les ouvrir.';
+	@override String get filteredNotifications => 'Filtrées';
+	@override String get filteredNotificationsDesc => 'Place ici les notes des comptes qui semblent faire du spam. Les personnes que vous suivez ne sont jamais filtrées.';
+	@override String get filteredNotificationsEmpty => 'Les notifications qui ressemblent à du spam attendront ici.';
+	@override String get spamFilterOff => 'Le filtre de spam est désactivé';
+	@override String get spamFilterOffDesc => 'Tout apparaît dans vos notifications.';
+	@override String get spamRestored => 'Apparaît de nouveau dans vos notifications.';
 	@override String seePotentialSpams({required Object count}) => 'Voir ${count} spams potentiels';
 	@override String get showSpamReplies => 'Afficher les réponses potentiellement indésirables';
 	@override String get hideSpamReplies => 'Masquer les réponses potentiellement indésirables';
@@ -4721,7 +4727,13 @@ extension on TranslationsFr {
 			'unpaid' => 'Impayé',
 			'incomplete' => 'Incomplet',
 			'spamFilter' => 'Filtre de spam potentiel',
-			'spamFilterDesc' => 'Réduire les réponses des auteurs qui semblent faire du spam. Vous pouvez toujours les développer.',
+			'spamFilterDesc' => 'Mettre de côté les réponses et les notifications des auteurs qui semblent faire du spam. Vous pouvez toujours les ouvrir.',
+			'filteredNotifications' => 'Filtrées',
+			'filteredNotificationsDesc' => 'Place ici les notes des comptes qui semblent faire du spam. Les personnes que vous suivez ne sont jamais filtrées.',
+			'filteredNotificationsEmpty' => 'Les notifications qui ressemblent à du spam attendront ici.',
+			'spamFilterOff' => 'Le filtre de spam est désactivé',
+			'spamFilterOffDesc' => 'Tout apparaît dans vos notifications.',
+			'spamRestored' => 'Apparaît de nouveau dans vos notifications.',
 			'seePotentialSpams' => ({required Object count}) => 'Voir ${count} spams potentiels',
 			'showSpamReplies' => 'Afficher les réponses potentiellement indésirables',
 			'hideSpamReplies' => 'Masquer les réponses potentiellement indésirables',

@@ -15,6 +15,7 @@ import 'package:yakihonne/common/notifications/push_core.dart';
 import 'package:yakihonne/logic/main_cubit/main_cubit.dart';
 import 'package:yakihonne/logic/notifications_cubit/customize_notifications_cubit/customize_notifications_cubit.dart';
 import 'package:yakihonne/logic/notifications_cubit/notifications_cubit.dart';
+import 'package:yakihonne/logic/spam_filter/nspam_safety_service.dart';
 import 'package:yakihonne/logic/theme_cubit/theme_cubit.dart';
 import 'package:yakihonne/models/app_models/app_customization.dart';
 import 'package:yakihonne/repositories/localdatabase_repository.dart';
@@ -350,6 +351,28 @@ void main() {
       expect(sent, [
         ['news'],
       ]);
+    });
+
+    test('sends the spam filter switch, and again when it changes', () async {
+      final filter = NSpamSafetyService.instance;
+      final switches = <Object?>[];
+      final helper = NotificationHelper.forTest(
+        encodeContent: (_, content) async =>
+            Event.partial(pubkey: 'a' * 64, content: content),
+        sendRegistration: (event) async {
+          switches.add((jsonDecode(event.content) as Map)['spamFilter']);
+          return true;
+        },
+      );
+      addTearDown(() => helper.timer?.cancel());
+      filter.onEnabledChanged = () => helper.setNotification('token', [1]);
+      addTearDown(() => filter.onEnabledChanged = null);
+
+      await helper.setNotification('token', [1]);
+      await filter.setEnabled(false);
+      await filter.setEnabled(false);
+      await filter.setEnabled(true);
+      expect(switches, [true, false, true]);
     });
 
     test('an opt-out during signing replaces the opt-in', () async {

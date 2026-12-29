@@ -41,6 +41,7 @@ import 'logic/relays_progress_cubit/relays_progress_cubit.dart';
 import 'logic/routing_cubit/routing_cubit.dart';
 import 'logic/settings_cubit/settings_cubit.dart';
 import 'logic/single_event_cubit/single_event_cubit.dart';
+import 'logic/spam_filter/nspam_safety_service.dart';
 import 'logic/subscription_badge_cubit/subscription_badge_cubit.dart';
 import 'logic/subscription_cubit/subscription_cubit.dart';
 import 'logic/suggestion_box_cubit/suggestions_box_cubit.dart';
@@ -352,6 +353,11 @@ class AppInitializer {
     );
     notificationsCubit.communityEvents = communityNotifications.eventsOf;
     contactListCubit = ContactListCubit();
+    NSpamSafetyService.instance
+      ..addListener(notificationsCubit.refreshFiltered)
+      ..onEnabledChanged = notificationsCubit.refreshPushConfiguration;
+    contactListCubit.stream
+        .listen((_) => NSpamSafetyService.instance.onFollowsChanged());
     appSettingsManagerCubit = AppSettingsManagerCubit();
     mediaServersCubit = MediaServersCubit();
     relayInfoCubit = RelayInfoCubit();
@@ -551,6 +557,7 @@ class AppInitializer {
       );
 
       if (contactList != null) {
+        NSpamSafetyService.instance.onFollowsChanged();
         if (settingsCubit.gossip ?? false) {
           feedRelaySet = await nc.getRelaySet(
             'feed',

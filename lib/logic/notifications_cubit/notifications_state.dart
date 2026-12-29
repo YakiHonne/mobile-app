@@ -3,6 +3,7 @@ part of 'notifications_cubit.dart';
 
 class NotificationsState extends Equatable {
   final List<Event> events;
+  final Set<String> filteredIds;
   final List<Event> premiumEvents;
   final int index;
   final bool isRead;
@@ -16,13 +17,19 @@ class NotificationsState extends Equatable {
     required this.isRead,
     required this.refresh,
     required this.isLoading,
+    this.filteredIds = const <String>{},
     this.premiumEvents = const <Event>[],
     this.isPremiumLoading = false,
   });
 
+  List<Event> get shownEvents => filteredIds.isEmpty
+      ? events
+      : events.where((event) => !filteredIds.contains(event.id)).toList();
+
   @override
   List<Object> get props => [
         events,
+        filteredIds,
         premiumEvents,
         index,
         isRead,
@@ -33,6 +40,7 @@ class NotificationsState extends Equatable {
 
   NotificationsState copyWith({
     List<Event>? events,
+    Set<String>? filteredIds,
     List<Event>? premiumEvents,
     int? index,
     bool? isRead,
@@ -42,6 +50,7 @@ class NotificationsState extends Equatable {
   }) {
     return NotificationsState(
       events: events ?? this.events,
+      filteredIds: filteredIds ?? this.filteredIds,
       premiumEvents: premiumEvents ?? this.premiumEvents,
       index: index ?? this.index,
       isRead: isRead ?? this.isRead,

@@ -2148,7 +2148,13 @@ class TranslationsHi extends Translations {
 	@override String get unpaid => 'अवैतनिक';
 	@override String get incomplete => 'अपूर्ण';
 	@override String get spamFilter => 'संभावित स्पैम फ़िल्टर';
-	@override String get spamFilterDesc => 'उन लेखकों की प्रतिक्रियाएँ समेटें जो स्पैम जैसे लगते हैं। आप उन्हें कभी भी खोल सकते हैं।';
+	@override String get spamFilterDesc => 'स्पैम जैसे लगने वाले लेखकों की प्रतिक्रियाएँ और सूचनाएँ अलग रखें। आप उन्हें कभी भी खोल सकते हैं।';
+	@override String get filteredNotifications => 'फ़िल्टर की गई';
+	@override String get filteredNotificationsDesc => 'स्पैम जैसे लगने वाले खातों के नोट यहाँ ले आता है। जिन लोगों को आप फ़ॉलो करते हैं, वे कभी फ़िल्टर नहीं होते।';
+	@override String get filteredNotificationsEmpty => 'स्पैम जैसी लगने वाली सूचनाएँ यहाँ रहेंगी।';
+	@override String get spamFilterOff => 'स्पैम फ़िल्टर बंद है';
+	@override String get spamFilterOffDesc => 'सब कुछ आपकी सूचनाओं में दिखता है।';
+	@override String get spamRestored => 'आपकी सूचनाओं में फिर से दिखता है।';
 	@override String seePotentialSpams({required Object count}) => '${count} संभावित स्पैम देखें';
 	@override String get showSpamReplies => 'संभावित स्पैम प्रतिक्रियाएँ दिखाएँ';
 	@override String get hideSpamReplies => 'संभावित स्पैम प्रतिक्रियाएँ छिपाएँ';
@@ -4721,7 +4727,13 @@ extension on TranslationsHi {
 			'unpaid' => 'अवैतनिक',
 			'incomplete' => 'अपूर्ण',
 			'spamFilter' => 'संभावित स्पैम फ़िल्टर',
-			'spamFilterDesc' => 'उन लेखकों की प्रतिक्रियाएँ समेटें जो स्पैम जैसे लगते हैं। आप उन्हें कभी भी खोल सकते हैं।',
+			'spamFilterDesc' => 'स्पैम जैसे लगने वाले लेखकों की प्रतिक्रियाएँ और सूचनाएँ अलग रखें। आप उन्हें कभी भी खोल सकते हैं।',
+			'filteredNotifications' => 'फ़िल्टर की गई',
+			'filteredNotificationsDesc' => 'स्पैम जैसे लगने वाले खातों के नोट यहाँ ले आता है। जिन लोगों को आप फ़ॉलो करते हैं, वे कभी फ़िल्टर नहीं होते।',
+			'filteredNotificationsEmpty' => 'स्पैम जैसी लगने वाली सूचनाएँ यहाँ रहेंगी।',
+			'spamFilterOff' => 'स्पैम फ़िल्टर बंद है',
+			'spamFilterOffDesc' => 'सब कुछ आपकी सूचनाओं में दिखता है।',
+			'spamRestored' => 'आपकी सूचनाओं में फिर से दिखता है।',
 			'seePotentialSpams' => ({required Object count}) => '${count} संभावित स्पैम देखें',
 			'showSpamReplies' => 'संभावित स्पैम प्रतिक्रियाएँ दिखाएँ',
 			'hideSpamReplies' => 'संभावित स्पैम प्रतिक्रियाएँ छिपाएँ',

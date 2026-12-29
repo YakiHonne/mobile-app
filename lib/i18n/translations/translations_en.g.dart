@@ -6398,8 +6398,26 @@ class Translations implements BaseTranslations<AppLocale, Translations> {
 	/// en: 'Potential spam filter'
 	String get spamFilter => 'Potential spam filter';
 
-	/// en: 'Collapse replies from authors that look like spam. You can always expand them.'
-	String get spamFilterDesc => 'Collapse replies from authors that look like spam. You can always expand them.';
+	/// en: 'Set aside replies and notifications from authors that look like spam. You can always open them.'
+	String get spamFilterDesc => 'Set aside replies and notifications from authors that look like spam. You can always open them.';
+
+	/// en: 'Filtered'
+	String get filteredNotifications => 'Filtered';
+
+	/// en: 'Moves notes from accounts that look like spam here. People you follow are never filtered.'
+	String get filteredNotificationsDesc => 'Moves notes from accounts that look like spam here. People you follow are never filtered.';
+
+	/// en: 'Notifications that look like spam will wait here.'
+	String get filteredNotificationsEmpty => 'Notifications that look like spam will wait here.';
+
+	/// en: 'The spam filter is off'
+	String get spamFilterOff => 'The spam filter is off';
+
+	/// en: 'Everything shows in your notifications.'
+	String get spamFilterOffDesc => 'Everything shows in your notifications.';
+
+	/// en: 'Shows in your notifications again.'
+	String get spamRestored => 'Shows in your notifications again.';
 
 	/// en: 'See {{count}} potential spams'
 	String seePotentialSpams({required Object count}) => 'See ${count} potential spams';
@@ -9794,7 +9812,13 @@ extension on Translations {
 			'unpaid' => 'Unpaid',
 			'incomplete' => 'Incomplete',
 			'spamFilter' => 'Potential spam filter',
-			'spamFilterDesc' => 'Collapse replies from authors that look like spam. You can always expand them.',
+			'spamFilterDesc' => 'Set aside replies and notifications from authors that look like spam. You can always open them.',
+			'filteredNotifications' => 'Filtered',
+			'filteredNotificationsDesc' => 'Moves notes from accounts that look like spam here. People you follow are never filtered.',
+			'filteredNotificationsEmpty' => 'Notifications that look like spam will wait here.',
+			'spamFilterOff' => 'The spam filter is off',
+			'spamFilterOffDesc' => 'Everything shows in your notifications.',
+			'spamRestored' => 'Shows in your notifications again.',
 			'seePotentialSpams' => ({required Object count}) => 'See ${count} potential spams',
 			'showSpamReplies' => 'Show potentially spam replies',
 			'hideSpamReplies' => 'Hide potentially spam replies',

@@ -2148,7 +2148,13 @@ class TranslationsZh extends Translations {
 	@override String get unpaid => '未支付';
 	@override String get incomplete => '未完成';
 	@override String get spamFilter => '潜在垃圾信息过滤器';
-	@override String get spamFilterDesc => '折叠看起来像垃圾信息发布者的回复。你随时可以展开查看。';
+	@override String get spamFilterDesc => '将看起来像垃圾信息发布者的回复和通知单独存放。你随时可以打开查看。';
+	@override String get filteredNotifications => '已过滤';
+	@override String get filteredNotificationsDesc => '将看起来像垃圾信息的账号的笔记移到这里。你关注的人永远不会被过滤。';
+	@override String get filteredNotificationsEmpty => '看起来像垃圾信息的通知会放在这里。';
+	@override String get spamFilterOff => '垃圾信息过滤器已关闭';
+	@override String get spamFilterOffDesc => '所有内容都会显示在你的通知中。';
+	@override String get spamRestored => '已重新显示在你的通知中。';
 	@override String seePotentialSpams({required Object count}) => '查看 ${count} 条潜在垃圾信息';
 	@override String get showSpamReplies => '显示疑似垃圾信息回复';
 	@override String get hideSpamReplies => '隐藏疑似垃圾信息回复';
@@ -4721,7 +4727,13 @@ extension on TranslationsZh {
 			'unpaid' => '未支付',
 			'incomplete' => '未完成',
 			'spamFilter' => '潜在垃圾信息过滤器',
-			'spamFilterDesc' => '折叠看起来像垃圾信息发布者的回复。你随时可以展开查看。',
+			'spamFilterDesc' => '将看起来像垃圾信息发布者的回复和通知单独存放。你随时可以打开查看。',
+			'filteredNotifications' => '已过滤',
+			'filteredNotificationsDesc' => '将看起来像垃圾信息的账号的笔记移到这里。你关注的人永远不会被过滤。',
+			'filteredNotificationsEmpty' => '看起来像垃圾信息的通知会放在这里。',
+			'spamFilterOff' => '垃圾信息过滤器已关闭',
+			'spamFilterOffDesc' => '所有内容都会显示在你的通知中。',
+			'spamRestored' => '已重新显示在你的通知中。',
 			'seePotentialSpams' => ({required Object count}) => '查看 ${count} 条潜在垃圾信息',
 			'showSpamReplies' => '显示疑似垃圾信息回复',
 			'hideSpamReplies' => '隐藏疑似垃圾信息回复',

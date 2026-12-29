@@ -16,6 +16,7 @@ import '../../models/app_models/diverse_functions.dart';
 import '../../repositories/nostr_functions_repository.dart';
 import '../../repositories/premium_media.dart';
 import '../../utils/utils.dart';
+import '../spam_filter/nspam_safety_service.dart';
 
 part 'notifications_state.dart';
 
@@ -65,6 +66,9 @@ class NotificationsCubit extends Cubit<NotificationsState> {
   bool hasHistoryForAccount(String pubkey) => _historySnapshotPubkey == pubkey;
   final Map<String, Future<void>> _historySnapshotRestores = {};
   Future<void> _historySnapshotPersistence = Future<void>.value();
+  final Set<String> _checkedEventIds = <String>{};
+  final Set<String> _spamEventIds = <String>{};
+  bool _isShowingEvents = false;
   bool _liveInitialized = false;
   int _syncGeneration = 0;
   int _historyGeneration = 0;
@@ -190,6 +194,8 @@ class NotificationsCubit extends Cubit<NotificationsState> {
     _unemittedEvents.clear();
     _recentLiveEvents.clear();
     _recentHandledEventIds.clear();
+    _checkedEventIds.clear();
+    _spamEventIds.clear();
     _livePubkey = null;
     _handledAccountPubkey = null;
     _historyLoadedPubkey = null;
@@ -201,6 +207,7 @@ class NotificationsCubit extends Cubit<NotificationsState> {
       emit(
         state.copyWith(
           events: <Event>[],
+          filteredIds: <String>{},
           premiumEvents: <Event>[],
           index: 0,
           isRead: true,
@@ -408,23 +415,28 @@ class NotificationsCubit extends Cubit<NotificationsState> {
         return;
       }
 
-      final eventsById = <String, Event>{
-        for (final event in state.events) event.id: event,
-        for (final event in communityEvents(pubkey)) event.id: event,
-        for (final event in result.events) event.id: event,
-        ..._recentLiveEvents,
-        ..._unemittedEvents,
-      };
-      final events = eventsById.values.toList()
-        ..sort((a, b) => b.createdAt.compareTo(a.createdAt));
-      if (events.length > 500) {
-        events.removeRange(500, events.length);
-      }
-      since = events.isEmpty ? null : events.first.createdAt;
+      List<Event> loadedEvents() => <String, Event>{
+            for (final event in state.events) event.id: event,
+            for (final event in communityEvents(pubkey)) event.id: event,
+            for (final event in result.events) event.id: event,
+            ..._recentLiveEvents,
+            ..._unemittedEvents,
+          }.values.toList();
 
-      if (!isClosed) {
-        emit(state.copyWith(events: events, isLoading: false));
+      await _checkSpam(
+        loadedEvents(),
+        pubkey,
+        onChecking: () {
+          if (generation == _historyGeneration) {
+            _showEvents(loadedEvents(), isLoading: false);
+          }
+        },
+      );
+      if (!_isCurrentAccount(pubkey) || generation != _historyGeneration) {
+        _resetLoadingIfLoggedOut();
+        return;
       }
+      _showEvents(loadedEvents(), isLoading: false);
 
       if (result.isComplete) {
         _historyLoadedPubkey = pubkey;
@@ -500,16 +512,20 @@ class NotificationsCubit extends Cubit<NotificationsState> {
         return;
       }
 
-      _historySnapshotPubkey = pubkey;
-      events.sort((a, b) => b.createdAt.compareTo(a.createdAt));
-      if (!isClosed) {
-        emit(
-          state.copyWith(
-            events: events,
-            isLoading: false,
-          ),
-        );
+      await _checkSpam(
+        events,
+        pubkey,
+        onChecking: () {
+          _historySnapshotPubkey = pubkey;
+          _showEvents(events, isLoading: false);
+        },
+      );
+      if (!_isCurrentAccount(pubkey) || isClosed) {
+        return;
       }
+
+      _historySnapshotPubkey = pubkey;
+      _showEvents(events, isLoading: false);
     } catch (error) {
       lg.i('Unable to restore cached notifications: $error');
       if (_isCurrentAccount(pubkey)) {
@@ -537,7 +553,10 @@ class NotificationsCubit extends Cubit<NotificationsState> {
       await localDatabaseRepository.setMainViewFeedSnapshot(
         owner,
         'notifications',
-        nextIds,
+        [
+          ...nextIds.where((id) => !change.nextState.filteredIds.contains(id)),
+          ...change.nextState.filteredIds,
+        ],
       );
     });
   }
@@ -764,8 +783,15 @@ class NotificationsCubit extends Cubit<NotificationsState> {
       return;
     }
 
+    final generation = _historyGeneration;
     final filtered = await filteredWotEvents(events);
     if (!_isCurrentAccount(pubkey)) {
+      _resetLoadingIfLoggedOut();
+      return;
+    }
+
+    await _checkSpam(filtered, pubkey);
+    if (!_isCurrentAccount(pubkey) || generation != _historyGeneration) {
       _resetLoadingIfLoggedOut();
       return;
     }
@@ -794,31 +820,40 @@ class NotificationsCubit extends Cubit<NotificationsState> {
 
     final registeredIds = registredNotifications[pubkey]?.toSet() ?? <String>{};
     final unreadIds = newNotifications[pubkey]?.toSet() ?? <String>{};
-    final unhandledEvents = filtered.where(
-      (event) =>
-          !_recentHandledEventIds.contains(event.id) &&
-          !registeredIds.contains(event.id) &&
-          !unreadIds.contains(event.id),
-    );
-    final unhandledIds = unhandledEvents.map((event) => event.id).toList();
+    final unhandledIds = filtered
+        .map((event) => event.id)
+        .where(
+          (id) =>
+              !_recentHandledEventIds.contains(id) &&
+              !registeredIds.contains(id) &&
+              !unreadIds.contains(id),
+        )
+        .toList();
     _rememberHandledIds(filtered.map((event) => event.id));
 
     if (unhandledIds.isEmpty) {
       return;
     }
 
-    if (isNotificationView) {
+    final quietIds = isNotificationView
+        ? unhandledIds
+        : unhandledIds.where(_spamEventIds.contains).toList();
+    if (quietIds.isNotEmpty) {
       registredNotifications[pubkey] = _boundedNotificationIds([
         ...registredNotifications[pubkey] ?? <String>[],
-        ...unhandledIds,
+        ...quietIds,
       ], maxIds: 2000);
       _scheduleNotificationPersistence();
+    }
+
+    final newIds = unhandledIds.toSet().difference(quietIds.toSet());
+    if (newIds.isEmpty) {
       return;
     }
 
     newNotifications[pubkey] = _boundedNotificationIds([
       ...newNotifications[pubkey] ?? <String>[],
-      ...unhandledIds,
+      ...newIds,
     ], maxIds: 500);
     if (!isClosed && state.isRead) {
       emit(state.copyWith(isRead: false));
@@ -838,33 +873,167 @@ class NotificationsCubit extends Cubit<NotificationsState> {
       return;
     }
 
-    _uiUpdateTimer = Timer(const Duration(milliseconds: 250), () {
-      if (_unemittedEvents.isNotEmpty && !isClosed) {
-        final map = {for (final e in state.events) e.id: e};
-        map.addAll(_unemittedEvents);
+    _uiUpdateTimer = Timer(
+      const Duration(milliseconds: 250),
+      () => unawaited(_showUnemittedEvents()),
+    );
+  }
 
-        final newEvents = map.values.toList();
-        newEvents.sort(
-          (Event a, Event b) => b.createdAt.compareTo(a.createdAt),
+  Future<void> _showUnemittedEvents() async {
+    if (_isShowingEvents || _unemittedEvents.isEmpty || isClosed) {
+      return;
+    }
+
+    _isShowingEvents = true;
+    final pubkey = currentSigner?.getPublicKey() ?? '';
+    final generation = _historyGeneration;
+    final batch = Map<String, Event>.of(_unemittedEvents);
+
+    bool isCurrent() =>
+        !isClosed &&
+        generation == _historyGeneration &&
+        (currentSigner?.getPublicKey() ?? '') == pubkey;
+
+    void show() {
+      if (isCurrent()) {
+        _showEvents(
+          <String, Event>{
+            for (final event in state.events) event.id: event,
+            ...batch,
+          }.values.toList(),
+          isLoading: _historyLoadInFlight != null && state.isLoading,
         );
-        if (newEvents.length > 500) {
-          newEvents.removeRange(500, newEvents.length);
-        }
-
-        if (newEvents.isNotEmpty) {
-          since = newEvents.first.createdAt;
-        }
-
-        emit(
-          state.copyWith(
-            events: newEvents,
-            isLoading: _historyLoadInFlight != null && state.isLoading,
-          ),
-        );
-
-        _unemittedEvents.clear();
       }
-    });
+    }
+
+    try {
+      final unchecked = batch.values
+          .where((event) => !_checkedEventIds.contains(event.id))
+          .toList();
+      if (unchecked.isNotEmpty) {
+        await _checkSpam(unchecked, pubkey, onChecking: show);
+      }
+      if (isCurrent()) {
+        _unemittedEvents.removeWhere((id, _) => batch.containsKey(id));
+        show();
+      }
+    } finally {
+      _isShowingEvents = false;
+      if (_unemittedEvents.isNotEmpty && !isClosed) {
+        _scheduleUIUpdate();
+      }
+    }
+  }
+
+  void _showEvents(List<Event> candidates, {required bool isLoading}) {
+    if (isClosed) {
+      return;
+    }
+
+    final checked = candidates
+        .where((event) => _checkedEventIds.contains(event.id))
+        .toList()
+      ..sort((a, b) => b.createdAt.compareTo(a.createdAt));
+    final events = <Event>[];
+    var shownCount = 0;
+    var spamCount = 0;
+    for (final event in checked) {
+      final isSpam = _spamEventIds.contains(event.id);
+      if (isSpam ? spamCount++ < 200 : shownCount++ < 500) {
+        events.add(event);
+      }
+    }
+    since = events.firstOrNull?.createdAt;
+
+    emit(
+      state.copyWith(
+        events: events,
+        filteredIds: _filteredIdsOf(events),
+        isLoading: isLoading,
+      ),
+    );
+  }
+
+  Set<String> _filteredIdsOf(List<Event> events) => {
+        for (final event in events)
+          if (_spamEventIds.contains(event.id)) event.id,
+      };
+
+  Future<void> _checkSpam(
+    List<Event> events,
+    String pubkey, {
+    void Function()? onChecking,
+  }) async {
+    final spamFilter = NSpamSafetyService.instance;
+
+    void remember(Set<String> spamIds, {Set<String> uncheckedIds = const {}}) {
+      for (final event in events) {
+        if (uncheckedIds.contains(event.id)) {
+          continue;
+        }
+        _checkedEventIds.add(event.id);
+        if (spamIds.contains(event.id)) {
+          _spamEventIds.add(event.id);
+        } else {
+          _spamEventIds.remove(event.id);
+        }
+      }
+    }
+
+    int revision;
+    do {
+      revision = spamFilter.revision;
+      final spamIds = await spamFilter.findSpamEvents(
+        events,
+        onChecking: (suspectIds) {
+          if (!isClosed && _isCurrentAccount(pubkey)) {
+            final newSuspectIds = suspectIds.difference(_checkedEventIds);
+            remember(
+              suspectIds.intersection(_spamEventIds),
+              uncheckedIds: newSuspectIds,
+            );
+            onChecking?.call();
+          }
+        },
+      );
+      if (isClosed || (canSign() && !_isCurrentAccount(pubkey))) {
+        return;
+      }
+      if (revision == spamFilter.revision) {
+        remember(spamIds);
+      }
+    } while (revision != spamFilter.revision);
+  }
+
+  Future<void> refreshFiltered() async {
+    final pubkey = currentSigner?.getPublicKey();
+    final events = state.events;
+    if (isClosed || pubkey == null || events.isEmpty) {
+      return;
+    }
+
+    await _checkSpam(events, pubkey);
+    if (!isClosed && _isCurrentAccount(pubkey)) {
+      emit(state.copyWith(filteredIds: _filteredIdsOf(state.events)));
+      _markSpamRead(pubkey);
+    }
+  }
+
+  void _markSpamRead(String pubkey) {
+    final unreadIds = newNotifications[pubkey] ?? const <String>[];
+    final spamIds = unreadIds.where(_spamEventIds.contains).toList();
+    if (spamIds.isEmpty) {
+      return;
+    }
+
+    registredNotifications[pubkey] = _boundedNotificationIds([
+      ...registredNotifications[pubkey] ?? <String>[],
+      ...spamIds,
+    ], maxIds: 2000);
+    newNotifications[pubkey] =
+        unreadIds.where((id) => !_spamEventIds.contains(id)).toList();
+    _emitReadState();
+    _scheduleNotificationPersistence();
   }
 
   void _rememberHandledIds(Iterable<String> eventIds) {

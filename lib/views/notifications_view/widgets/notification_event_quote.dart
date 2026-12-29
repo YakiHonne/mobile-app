@@ -19,6 +19,7 @@ import '../../../models/poll_model.dart';
 import '../../../models/smart_widgets_components.dart';
 import '../../../models/video_model.dart';
 import '../../../utils/utils.dart';
+import '../../communities_view/widgets/chat/community_preview_text.dart';
 import '../../widgets/data_providers.dart';
 
 class NotificationEventQuote extends StatefulWidget {
@@ -28,12 +29,16 @@ class NotificationEventQuote extends StatefulWidget {
     required this.metadata,
     required this.onRelatedEvent,
     required this.onClick,
+    this.maxLines = 3,
+    this.isTextOnly = false,
   });
 
   final EventRelation eventRelation;
   final Metadata metadata;
   final Function(Event?) onRelatedEvent;
   final Function() onClick;
+  final int maxLines;
+  final bool isTextOnly;
 
   @override
   State<NotificationEventQuote> createState() => _NotificationEventQuoteState();
@@ -115,6 +120,8 @@ class _NotificationEventQuoteState extends State<NotificationEventQuote> {
           mainEvent: widget.eventRelation,
           metadata: widget.metadata,
           onClick: widget.onClick,
+          maxLines: widget.maxLines,
+          isTextOnly: widget.isTextOnly,
         );
       },
     );
@@ -128,12 +135,16 @@ class NotificationEventMain extends HookWidget {
     required this.mainEvent,
     required this.metadata,
     required this.onClick,
+    this.maxLines = 3,
+    this.isTextOnly = false,
   });
 
   final Event? event;
   final EventRelation mainEvent;
   final Metadata metadata;
   final Function() onClick;
+  final int maxLines;
+  final bool isTextOnly;
 
   @override
   Widget build(BuildContext context) {
@@ -163,7 +174,7 @@ class NotificationEventMain extends HookWidget {
 
     Widget getRichtext(List<InlineSpan> spans) {
       return RichText(
-        maxLines: 3,
+        maxLines: maxLines,
         overflow: TextOverflow.ellipsis,
         text: TextSpan(
           children: spans,
@@ -292,13 +303,13 @@ class NotificationEventMain extends HookWidget {
       }
 
       return getRichtext(spans);
-    } else if (mainEvent.kind == EventKind.TEXT_NOTE) {
+    } else if (isNote(mainEvent.kind)) {
       final ev = ExtendedEvent.fromEv(mainEvent.origin);
 
       if (ev.isUserTagged()) {
         List<InlineSpan> spans = [metadataSpan];
 
-        if (event != null) {
+        if (event != null && _noteParents.contains(event.kind)) {
           spans = getSpans(event, isAuthor, metadataSpan, context);
         } else {
           spans = [
@@ -321,18 +332,22 @@ class NotificationEventMain extends HookWidget {
                     ),
               ),
               WidgetSpan(
-                child: ParsedText(
-                  text: ev.content,
-                  scrollPhysics: const NeverScrollableScrollPhysics(),
-                  disableNoteParsing: false,
-                  enableHidingMedia: true,
-                  emojis: parseEmojiTags(ev.tags),
-                  pubkey: ev.pubkey,
-                  style: Theme.of(context).textTheme.labelMedium!.copyWith(
-                        color: Theme.of(context).highlightColor,
-                      ),
-                  isNotification: true,
-                  onClicked: onClick,
+                child: _noteText(
+                  context,
+                  ev.content.trim(),
+                  ParsedText(
+                    text: ev.content,
+                    scrollPhysics: const NeverScrollableScrollPhysics(),
+                    disableNoteParsing: false,
+                    enableHidingMedia: true,
+                    emojis: parseEmojiTags(ev.tags),
+                    pubkey: ev.pubkey,
+                    style: Theme.of(context).textTheme.labelMedium!.copyWith(
+                          color: Theme.of(context).highlightColor,
+                        ),
+                    isNotification: true,
+                    onClicked: onClick,
+                  ),
                 ),
               ),
             ]
@@ -491,6 +506,35 @@ class NotificationEventMain extends HookWidget {
     return text;
   }
 
+  Widget _noteText(BuildContext context, String text, Widget richText) =>
+      isTextOnly
+          ? CommunityPreviewText(
+              text: text,
+              maxLines: 3,
+              loadPeople: false,
+              style: Theme.of(context).textTheme.labelMedium!.copyWith(
+                    color: Theme.of(context).highlightColor,
+                  ),
+            )
+          : richText;
+
+  static const _noteParents = {
+    EventKind.TEXT_NOTE,
+    EventKind.COMMENT,
+    EventKind.LONG_FORM,
+    EventKind.CURATION_ARTICLES,
+    EventKind.SMART_WIDGET_ENH,
+    EventKind.VIDEO_HORIZONTAL,
+    EventKind.VIDEO_VERTICAL,
+    EventKind.LEGACY_VIDEO_HORIZONTAL,
+    EventKind.LEGACY_VIDEO_VERTICAL,
+    EventKind.PICTURE,
+    EventKind.POLL,
+  };
+
+  static bool isNote(int kind) =>
+      kind == EventKind.TEXT_NOTE || kind == EventKind.COMMENT;
+
   List<InlineSpan> getSpans(
     Event ev,
     bool isAuthor,
@@ -517,13 +561,18 @@ class NotificationEventMain extends HookWidget {
     } else if (event.kind == EventKind.PICTURE) {
       final picture = PictureModel.fromEvent(event);
       attachedText = picture.title.trim();
-    } else if (event.kind == EventKind.TEXT_NOTE) {
+    } else if (isNote(event.kind)) {
       if (mainEvent.origin.kind != EventKind.REACTION &&
           mainEvent.origin.kind != EventKind.REPOST) {
         attachedText = mainEvent.origin.content.trim();
       } else {
         attachedText = ev.content.trim();
       }
+    }
+
+    if (mainEvent.kind == EventKind.COMMENT ||
+        (mainEvent.kind == EventKind.TEXT_NOTE && attachedText.isEmpty)) {
+      attachedText = mainEvent.origin.content.trim();
     }
 
     if (event.kind != EventKind.LONG_FORM &&
@@ -538,7 +587,7 @@ class NotificationEventMain extends HookWidget {
         event.kind != EventKind.LEGACY_VIDEO_VERTICAL &&
         event.kind != EventKind.PICTURE &&
         event.kind != EventKind.POLL &&
-        event.kind != EventKind.TEXT_NOTE) {
+        !isNote(event.kind)) {
       spans.add(const TextSpan(text: 'undefined'));
     } else {
       String text = '';
@@ -573,6 +622,7 @@ class NotificationEventMain extends HookWidget {
           );
 
         case EventKind.TEXT_NOTE:
+        case EventKind.COMMENT:
           if (mainEvent.isMention(currentSigner!.getPublicKey())) {
             text = getMentionText(
               origin: mainEvent.origin,
@@ -629,19 +679,23 @@ class NotificationEventMain extends HookWidget {
                 ),
           ),
           WidgetSpan(
-            child: ParsedText(
-              text: attachedText,
-              enableHidingMedia: true,
-              emojis: parseEmojiTags(ev.tags),
-              pubkey: mainEvent.kind == EventKind.TEXT_NOTE
-                  ? mainEvent.pubkey
-                  : ev.pubkey,
-              scrollPhysics: const NeverScrollableScrollPhysics(),
-              style: Theme.of(context).textTheme.labelMedium!.copyWith(
-                    color: Theme.of(context).highlightColor,
-                  ),
-              isNotification: true,
-              onClicked: onClick,
+            child: _noteText(
+              context,
+              attachedText,
+              ParsedText(
+                text: attachedText,
+                enableHidingMedia: true,
+                emojis: parseEmojiTags(
+                  isNote(mainEvent.kind) ? mainEvent.origin.tags : ev.tags,
+                ),
+                pubkey: isNote(mainEvent.kind) ? mainEvent.pubkey : ev.pubkey,
+                scrollPhysics: const NeverScrollableScrollPhysics(),
+                style: Theme.of(context).textTheme.labelMedium!.copyWith(
+                      color: Theme.of(context).highlightColor,
+                    ),
+                isNotification: true,
+                onClicked: onClick,
+              ),
             ),
           ),
         ]
@@ -714,6 +768,7 @@ class NotificationEventMain extends HookWidget {
           number: amount,
         );
       case EventKind.TEXT_NOTE:
+      case EventKind.COMMENT:
         text = event.isFlashNews()
             ? text = context.t.userZappedYourPaidNote(
                 name: metadata.getName().trim(),
@@ -845,6 +900,7 @@ class NotificationEventMain extends HookWidget {
                 reaction: getReaction(origin),
               );
       case EventKind.TEXT_NOTE:
+      case EventKind.COMMENT:
         text = event.isFlashNews()
             ? text = isAuthor
                 ? context.t.userReactedYourPaidNote(
@@ -881,6 +937,7 @@ class NotificationEventMain extends HookWidget {
 
     switch (event.kind) {
       case EventKind.TEXT_NOTE:
+      case EventKind.COMMENT:
         text = event.isFlashNews()
             ? text = isAuthor
                 ? context.t.userRepostedYourPaidNote(
@@ -993,6 +1050,7 @@ class NotificationEventMain extends HookWidget {
                 name: metadata.getName().trim(),
               );
       case EventKind.TEXT_NOTE:
+      case EventKind.COMMENT:
         text = event.isFlashNews()
             ? text = isAuthor
                 ? context.t.userRepliedYourPaidNote(
@@ -1045,12 +1103,14 @@ class NotificationEventMain extends HookWidget {
       case EventKind.POLL:
         text = context.t.userMentionedYouInPoll(name: name);
       case EventKind.TEXT_NOTE:
+      case EventKind.COMMENT:
         text = event.isFlashNews()
             ? text = context.t.userMentionedYouInPaidNote(name: name)
-            : text = hasMention(
-                        content: origin.content,
-                        pubkey: currentSigner!.getPublicKey()) &&
-                    origin.root != null
+            : text = origin.kind == EventKind.COMMENT ||
+                    (hasMention(
+                            content: origin.content,
+                            pubkey: currentSigner!.getPublicKey()) &&
+                        origin.root != null)
                 ? context.t.userMentionedYouInComment(name: name)
                 : context.t.userMentionedYouInNote(name: name);
     }
@@ -1111,6 +1171,7 @@ class NotificationEventMain extends HookWidget {
             ? context.t.userCommentedYourPoll(name: name)
             : context.t.userCommentedPollYouIn(name: name);
       case EventKind.TEXT_NOTE:
+      case EventKind.COMMENT:
         text = event.isFlashNews()
             ? text = isAuthor
                 ? context.t.userCommentedYourPaidNote(name: name)
@@ -1204,6 +1265,7 @@ class NotificationEventMain extends HookWidget {
                 name: metadata.getName().trim(),
               );
       case EventKind.TEXT_NOTE:
+      case EventKind.COMMENT:
         text = event.isFlashNews()
             ? text = isAuthor
                 ? context.t.userQuotedYourPaidNote(

@@ -25,9 +25,13 @@ class NotificationGlobalContainer extends StatefulWidget {
   const NotificationGlobalContainer({
     super.key,
     required this.mainEvent,
+    this.filterButton,
+    this.isRestored = false,
   });
 
   final Event mainEvent;
+  final Widget? filterButton;
+  final bool isRestored;
 
   @override
   State<NotificationGlobalContainer> createState() =>
@@ -57,6 +61,7 @@ class _NotificationGlobalContainerState
       enabled:
           (ev.kind == EventKind.TEXT_NOTE || ev.kind == EventKind.COMMENT) &&
               ev.isUserTagged() &&
+              widget.filterButton == null &&
               canSign(),
       endActionPane: ActionPane(
         motion: const DrawerMotion(),
@@ -84,10 +89,13 @@ class _NotificationGlobalContainerState
             return Row(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                NotificationImageContainer(
-                  metadata: metadata,
-                  event: _eventRelation,
-                  isPremium: isPremium,
+                Opacity(
+                  opacity: widget.isRestored ? 0.4 : 1,
+                  child: NotificationImageContainer(
+                    metadata: metadata,
+                    event: _eventRelation,
+                    isPremium: isPremium,
+                  ),
                 ),
                 const SizedBox(
                   width: kDefaultPadding / 2,
@@ -98,38 +106,66 @@ class _NotificationGlobalContainerState
                     children: [
                       Row(
                         children: [
-                          Text(
-                            StringUtil.formatTimeDifference(
-                              DateTime.fromMillisecondsSinceEpoch(
-                                widget.mainEvent.createdAt * 1000,
-                              ),
-                            ),
-                            style: Theme.of(context)
-                                .textTheme
-                                .labelMedium!
-                                .copyWith(
-                                  color: Theme.of(context).highlightColor,
+                          Expanded(
+                            child: Row(
+                              children: [
+                                Flexible(
+                                  child: Text(
+                                    StringUtil.formatTimeDifference(
+                                      DateTime.fromMillisecondsSinceEpoch(
+                                        widget.mainEvent.createdAt * 1000,
+                                      ),
+                                    ),
+                                    maxLines: 1,
+                                    overflow: TextOverflow.ellipsis,
+                                    style: Theme.of(context)
+                                        .textTheme
+                                        .labelMedium!
+                                        .copyWith(
+                                          color:
+                                              Theme.of(context).highlightColor,
+                                        ),
+                                  ),
                                 ),
-                          ),
-                          if (isPremium) ...[
-                            const SizedBox(
-                              width: kDefaultPadding / 4,
+                                if (isPremium) ...[
+                                  const SizedBox(
+                                    width: kDefaultPadding / 4,
+                                  ),
+                                  const PremiumBadge(),
+                                ],
+                              ],
                             ),
-                            const PremiumBadge(),
-                          ],
+                          ),
+                          if (widget.filterButton != null) widget.filterButton!,
                         ],
                       ),
                       const SizedBox(
                         height: kDefaultPadding / 8,
                       ),
-                      NotificationEventQuote(
-                        eventRelation: _eventRelation,
-                        metadata: metadata,
-                        onRelatedEvent: (event) {
-                          relatedEvent = event;
-                        },
-                        onClick: () => onClick.call(context),
+                      IgnorePointer(
+                        ignoring: widget.filterButton != null,
+                        child: Opacity(
+                          opacity: widget.isRestored ? 0.4 : 1,
+                          child: NotificationEventQuote(
+                            eventRelation: _eventRelation,
+                            metadata: metadata,
+                            onRelatedEvent: (event) {
+                              relatedEvent = event;
+                            },
+                            onClick: () => onClick.call(context),
+                            maxLines: widget.isRestored ? 1 : 3,
+                            isTextOnly: widget.filterButton != null,
+                          ),
+                        ),
                       ),
+                      if (widget.isRestored)
+                        Text(
+                          context.t.spamRestored,
+                          style:
+                              Theme.of(context).textTheme.labelMedium!.copyWith(
+                                    color: Theme.of(context).highlightColor,
+                                  ),
+                        ),
                     ],
                   ),
                 ),
@@ -318,7 +354,8 @@ class SlidableButton extends StatelessWidget {
             borderRadius: BorderRadius.circular(borderRadius),
           ),
           side: BorderSide.none,
-        ).copyWith(overlayColor: desktopNoHoverOverlay(effectiveForegroundColor)),
+        ).copyWith(
+            overlayColor: desktopNoHoverOverlay(effectiveForegroundColor)),
         child: Column(
           mainAxisSize: MainAxisSize.min,
           spacing: kDefaultPadding / 4,

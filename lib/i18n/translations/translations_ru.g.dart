@@ -2148,7 +2148,13 @@ class TranslationsRu extends Translations {
 	@override String get unpaid => 'Не оплачена';
 	@override String get incomplete => 'Не завершена';
 	@override String get spamFilter => 'Фильтр потенциального спама';
-	@override String get spamFilterDesc => 'Сворачивать ответы авторов, которые похожи на спамеров. Их всегда можно развернуть.';
+	@override String get spamFilterDesc => 'Откладывать ответы и уведомления авторов, которые похожи на спамеров. Их всегда можно открыть.';
+	@override String get filteredNotifications => 'Отфильтрованные';
+	@override String get filteredNotificationsDesc => 'Переносит сюда заметки аккаунтов, похожих на спам. Люди, на которых вы подписаны, никогда не фильтруются.';
+	@override String get filteredNotificationsEmpty => 'Уведомления, похожие на спам, будут ждать здесь.';
+	@override String get spamFilterOff => 'Фильтр спама выключен';
+	@override String get spamFilterOffDesc => 'Всё отображается в ваших уведомлениях.';
+	@override String get spamRestored => 'Снова отображается в ваших уведомлениях.';
 	@override String seePotentialSpams({required Object count}) => 'Посмотреть потенциальный спам: ${count}';
 	@override String get showSpamReplies => 'Показать потенциально нежелательные ответы';
 	@override String get hideSpamReplies => 'Скрыть потенциально нежелательные ответы';
@@ -4721,7 +4727,13 @@ extension on TranslationsRu {
 			'unpaid' => 'Не оплачена',
 			'incomplete' => 'Не завершена',
 			'spamFilter' => 'Фильтр потенциального спама',
-			'spamFilterDesc' => 'Сворачивать ответы авторов, которые похожи на спамеров. Их всегда можно развернуть.',
+			'spamFilterDesc' => 'Откладывать ответы и уведомления авторов, которые похожи на спамеров. Их всегда можно открыть.',
+			'filteredNotifications' => 'Отфильтрованные',
+			'filteredNotificationsDesc' => 'Переносит сюда заметки аккаунтов, похожих на спам. Люди, на которых вы подписаны, никогда не фильтруются.',
+			'filteredNotificationsEmpty' => 'Уведомления, похожие на спам, будут ждать здесь.',
+			'spamFilterOff' => 'Фильтр спама выключен',
+			'spamFilterOffDesc' => 'Всё отображается в ваших уведомлениях.',
+			'spamRestored' => 'Снова отображается в ваших уведомлениях.',
 			'seePotentialSpams' => ({required Object count}) => 'Посмотреть потенциальный спам: ${count}',
 			'showSpamReplies' => 'Показать потенциально нежелательные ответы',
 			'hideSpamReplies' => 'Скрыть потенциально нежелательные ответы',

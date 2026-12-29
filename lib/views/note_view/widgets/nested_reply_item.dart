@@ -66,7 +66,15 @@ class NestedReplyItem extends HookWidget {
         if (!context.mounted) {
           return;
         }
-        final partition = await spamFilter.partitionReplies(rawReplies);
+        final partition = await spamFilter.partitionReplies(
+          rawReplies,
+          onChecking: (visibleReplies) {
+            if (context.mounted) {
+              replies.value = visibleReplies;
+              isLoading.value = false;
+            }
+          },
+        );
         if (!context.mounted) {
           return;
         }

@@ -120,6 +120,7 @@ class NotificationImageContainer extends StatelessWidget {
         icon = _NIcons.smartWidgets;
 
       case EventKind.TEXT_NOTE:
+      case EventKind.COMMENT:
         if (canSign() && event.isMention(currentSigner!.getPublicKey())) {
           icon = _NIcons.mentions;
         } else if (event.isFlashNews()) {

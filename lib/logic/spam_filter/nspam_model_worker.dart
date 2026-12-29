@@ -155,22 +155,24 @@ void _nspamWorkerMain(Map<String, Object> bootstrap) {
     try {
       final scores = <String, double>{};
       for (final entry in rawNotesByAuthor.entries) {
-        final notes = (entry.value! as List<Object?>).map((rawNote) {
-          final note = rawNote! as Map<Object?, Object?>;
-          final rawTags = note['tags']! as List<Object?>;
-          return NSpamNoteInput(
-            content: note['content']! as String,
-            tags: rawTags
-                .map(
-                  (tag) => (tag! as List<Object?>)
-                      .map((value) => value! as String)
-                      .toList(),
-                )
-                .toList(),
-            createdAt: note['createdAt']! as int,
-          );
-        }).toList();
-        scores[entry.key.toString()] = model.score(notes);
+        try {
+          final notes = (entry.value! as List<Object?>).map((rawNote) {
+            final note = rawNote! as Map<Object?, Object?>;
+            final rawTags = note['tags']! as List<Object?>;
+            return NSpamNoteInput(
+              content: note['content']! as String,
+              tags: rawTags
+                  .map(
+                    (tag) => (tag! as List<Object?>)
+                        .map((value) => value! as String)
+                        .toList(),
+                  )
+                  .toList(),
+              createdAt: note['createdAt']! as int,
+            );
+          }).toList();
+          scores[entry.key.toString()] = model.score(notes);
+        } catch (_) {}
       }
       mainPort.send(<String, Object>{
         'requestId': requestId,

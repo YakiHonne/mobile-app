@@ -2147,8 +2147,14 @@ class TranslationsJa extends Translations {
 	@override String get pastDue => '支払い延滞';
 	@override String get unpaid => '未払い';
 	@override String get incomplete => '未完了';
-	@override String get spamFilter => 'スパムの可能性がある返信のフィルター';
-	@override String get spamFilterDesc => 'スパムのように見える投稿者の返信を折りたたみます。いつでも展開できます。';
+	@override String get spamFilter => 'スパムの可能性がある投稿のフィルター';
+	@override String get spamFilterDesc => 'スパムのように見える投稿者の返信と通知を別の場所にまとめます。いつでも開けます。';
+	@override String get filteredNotifications => 'フィルター済み';
+	@override String get filteredNotificationsDesc => 'スパムのように見えるアカウントの投稿をここに移します。フォロー中の人はフィルターされません。';
+	@override String get filteredNotificationsEmpty => 'スパムのように見える通知はここに入ります。';
+	@override String get spamFilterOff => 'スパムフィルターはオフです';
+	@override String get spamFilterOffDesc => 'すべて通知に表示されます。';
+	@override String get spamRestored => '再び通知に表示されます。';
 	@override String seePotentialSpams({required Object count}) => 'スパムの可能性がある投稿を${count}件表示';
 	@override String get showSpamReplies => 'スパムの可能性がある返信を表示';
 	@override String get hideSpamReplies => 'スパムの可能性がある返信を非表示';
@@ -4720,8 +4726,14 @@ extension on TranslationsJa {
 			'pastDue' => '支払い延滞',
 			'unpaid' => '未払い',
 			'incomplete' => '未完了',
-			'spamFilter' => 'スパムの可能性がある返信のフィルター',
-			'spamFilterDesc' => 'スパムのように見える投稿者の返信を折りたたみます。いつでも展開できます。',
+			'spamFilter' => 'スパムの可能性がある投稿のフィルター',
+			'spamFilterDesc' => 'スパムのように見える投稿者の返信と通知を別の場所にまとめます。いつでも開けます。',
+			'filteredNotifications' => 'フィルター済み',
+			'filteredNotificationsDesc' => 'スパムのように見えるアカウントの投稿をここに移します。フォロー中の人はフィルターされません。',
+			'filteredNotificationsEmpty' => 'スパムのように見える通知はここに入ります。',
+			'spamFilterOff' => 'スパムフィルターはオフです',
+			'spamFilterOffDesc' => 'すべて通知に表示されます。',
+			'spamRestored' => '再び通知に表示されます。',
 			'seePotentialSpams' => ({required Object count}) => 'スパムの可能性がある投稿を${count}件表示',
 			'showSpamReplies' => 'スパムの可能性がある返信を表示',
 			'hideSpamReplies' => 'スパムの可能性がある返信を非表示',

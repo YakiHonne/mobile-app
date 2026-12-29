@@ -29,6 +29,7 @@ class MetadataCubit extends Cubit<MetadataState> with LaterFunction {
   final Set<String> _needUpdateNip05s = {};
   final Set<String> _pendingMetadatas = {};
   final Set<String> _pendingNip05s = {};
+  final Set<String> _skippedNip05s = {};
   final Map<String, int> _accessTimes = {};
   final Map<String, Metadata> _pendingCacheUpdates = {};
   Timer? _metadataEmitTimer;
@@ -131,7 +132,17 @@ class MetadataCubit extends Cubit<MetadataState> with LaterFunction {
     later(_laterNip05Callback, null);
   }
 
+  void skipNip05(Iterable<String> pubkeys) => _skippedNip05s.addAll(pubkeys);
+
+  void resumeNip05(String pubkey) {
+    final metadata = state.metadataCache[pubkey];
+    if (_skippedNip05s.remove(pubkey) && metadata != null) {
+      loadNip05([metadata]);
+    }
+  }
+
   List<Metadata> filteredMetadataForNip05Search(List<Metadata> metadatas) {
+    metadatas.removeWhere((m) => _skippedNip05s.contains(m.pubkey));
     metadatas.removeWhere((m) => state.nip05Status.containsKey(m.pubkey));
 
     if (metadatas.isEmpty) {

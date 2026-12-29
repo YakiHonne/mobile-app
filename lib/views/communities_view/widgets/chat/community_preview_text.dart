@@ -42,8 +42,7 @@ String? communityMentionPubkey(String code) {
   }
 }
 
-String communityTitleOf(Event event, {String? text}) =>
-    switch (event.kind) {
+String communityTitleOf(Event event, {String? text}) => switch (event.kind) {
       EventKind.THREAD ||
       EventKind.CALENDAR_DATE_EVENT ||
       EventKind.CALENDAR_TIME_EVENT =>
@@ -61,18 +60,24 @@ class CommunityPreviewText extends HookWidget {
     required this.text,
     this.tags = const [],
     this.style,
+    this.maxLines = 1,
+    this.loadPeople = true,
   });
 
   CommunityPreviewText.ofMessage(
     CommunityMessage message, {
     super.key,
     this.style,
+    this.maxLines = 1,
+    this.loadPeople = true,
   })  : text = communityTitleOf(message.event, text: message.text),
         tags = message.event.tags;
 
   final String text;
   final List<List<String>> tags;
   final TextStyle? style;
+  final int maxLines;
+  final bool loadPeople;
 
   @override
   Widget build(BuildContext context) {
@@ -88,14 +93,17 @@ class CommunityPreviewText extends HookWidget {
 
     useEffect(
       () {
-        people.values.nonNulls.forEach(metadataCubit.requestMetadata);
+        if (loadPeople) {
+          people.values.nonNulls.forEach(metadataCubit.requestMetadata);
+        }
         return null;
       },
       [people],
     );
 
     if (people.isEmpty) {
-      return CustomEmojiText(text, emojis: emojis, style: style, maxLines: 1);
+      return CustomEmojiText(text,
+          emojis: emojis, style: style, maxLines: maxLines);
     }
 
     return BlocSelector<MetadataCubit, MetadataState, String>(
@@ -111,7 +119,7 @@ class CommunityPreviewText extends HookWidget {
         value,
         emojis: emojis,
         style: style,
-        maxLines: 1,
+        maxLines: maxLines,
       ),
     );
   }

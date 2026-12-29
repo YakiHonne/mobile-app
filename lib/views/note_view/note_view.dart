@@ -190,6 +190,11 @@ class NoteView extends HookWidget {
         try {
           final partition = await spamFilter.partitionReplies(
             evs.map(DetailedNoteModel.fromEvent).toList(),
+            onChecking: (visibleReplies) {
+              if (context.mounted) {
+                replies.value = visibleReplies;
+              }
+            },
           );
           if (!context.mounted) {
             return;
