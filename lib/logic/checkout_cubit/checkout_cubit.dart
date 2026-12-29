@@ -3,11 +3,11 @@ import 'dart:convert';
 import 'dart:io';
 
 import 'package:equatable/equatable.dart';
+import 'package:flutter/foundation.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_dotenv/flutter_dotenv.dart';
 import 'package:in_app_purchase/in_app_purchase.dart';
-import 'package:in_app_purchase_android/billing_client_wrappers.dart';
 import 'package:in_app_purchase_android/in_app_purchase_android.dart';
 import 'package:in_app_purchase_storekit/store_kit_wrappers.dart';
 import 'package:url_launcher/url_launcher.dart';
@@ -17,6 +17,7 @@ import '../../models/points_system_models.dart';
 import '../../models/subscription_models.dart';
 import '../../repositories/http_functions_repository.dart';
 import '../../utils/utils.dart';
+import 'store_account_token.dart';
 import 'subscription_billing_policy.dart';
 
 part 'checkout_state.dart';
@@ -103,7 +104,9 @@ class CheckoutCubit extends Cubit<CheckoutState> {
     this.lightningInvoiceLoader,
     this.lightningStatusLoader,
     this.sessionRenewer,
-  })  : _accountPubkey = currentSigner?.getPublicKey(),
+    @visibleForTesting bool? isAndroid,
+  })  : _isAndroid = isAndroid ?? Platform.isAndroid,
+        _accountPubkey = currentSigner?.getPublicKey(),
         super(const CheckoutState()) {
     if (method == CheckoutMethod.iap) {
       _iapSub = InAppPurchase.instance.purchaseStream.listen(
@@ -132,6 +135,7 @@ class CheckoutCubit extends Cubit<CheckoutState> {
   })? lightningInvoiceLoader;
   final Future<UserGlobalStats?> Function()? lightningStatusLoader;
   final Future<bool> Function()? sessionRenewer;
+  final bool _isAndroid;
   final String? _accountPubkey;
 
   bool get _sameAccount =>
@@ -242,6 +246,8 @@ class CheckoutCubit extends Cubit<CheckoutState> {
   // -- IAP --
 
   Future<void> _startIap() async {
+    final accountStatusRequest =
+        HttpFunctionsRepository.subscriptionGetStatus();
     await subscriptionCubit.refreshStatus();
     if (isClosed) {
       return;
@@ -286,7 +292,7 @@ class CheckoutCubit extends Cubit<CheckoutState> {
     final activeIap =
         status != null && status.active && status.lastPaymentMethod == 'iap';
 
-    if (activeIap && Platform.isAndroid && _androidPurchase == null) {
+    if (activeIap && _isAndroid && _androidPurchase == null) {
       await _recoverAndroidPurchase();
       if (isClosed) {
         return;
@@ -298,12 +304,61 @@ class CheckoutCubit extends Cubit<CheckoutState> {
     }
 
     final oldPurchase = _androidPurchase;
-    final isAndroidPlanSwitch = Platform.isAndroid &&
+    final isAndroidPlanSwitch = _isAndroid &&
         oldPurchase != null &&
         oldPurchase.productID != product.id;
 
+    if (isAndroidPlanSwitch) {
+      final oldId = oldPurchase.productID;
+      final old = await InAppPurchase.instance
+          .queryProductDetails({oldId}).timeout(
+        const Duration(seconds: 10),
+        onTimeout: () => ProductDetailsResponse(
+          productDetails: const [],
+          notFoundIDs: [oldId],
+        ),
+      );
+      if (isClosed) {
+        return;
+      }
+      if (!old.productDetails.any((p) => p.id == oldId)) {
+        lg.i(
+          '[IAP] no details for the plan being replaced, $oldId — '
+          'error=${old.error?.code} notFound=${old.notFoundIDs}',
+        );
+        _fail(t.pricing_error_store);
+        return;
+      }
+    }
+
     await _snapshotPendingTransactions();
+    final accountStatus = await accountStatusRequest
+        .timeout(const Duration(seconds: 10), onTimeout: () => null);
     if (isClosed) {
+      return;
+    }
+
+    final accountToken = _sameAccount
+        ? storeAccountTokenFor(_accountPubkey, accountStatus)
+        : null;
+    final replacedPurchase =
+        isAndroidPlanSwitch ? oldPurchase as GooglePlayPurchaseDetails : null;
+    final sessionPubkey = accountStatus?['pubkey'];
+    if (replacedPurchase != null &&
+        (!_sameAccount ||
+            (sessionPubkey != null && sessionPubkey != _accountPubkey))) {
+      lg.i('[IAP] switch stopped, the session is not the buying account');
+      _fail(t.pricing_error_store);
+      return;
+    }
+    if (replacedPurchase != null &&
+        isOtherAccountsPurchase(
+          replacedPurchase,
+          accountToken: accountToken,
+          status: status,
+        )) {
+      lg.i('[IAP] switch stopped, the plan belongs to another account');
+      _fail(t.pricing_restore_other_account);
       return;
     }
 
@@ -317,17 +372,13 @@ class CheckoutCubit extends Cubit<CheckoutState> {
         _fail(t.pricing_error_store);
       }
     });
-    await _buy(
-      isAndroidPlanSwitch
-          ? GooglePlayPurchaseParam(
-              productDetails: product,
-              changeSubscriptionParam: ChangeSubscriptionParam(
-                oldPurchaseDetails: oldPurchase as GooglePlayPurchaseDetails,
-                replacementMode: ReplacementMode.withTimeProration,
-              ),
-            )
-          : PurchaseParam(productDetails: product),
+    final param = storePurchaseParam(
+      product: product,
+      accountToken: accountToken,
+      replacedPurchase: replacedPurchase,
     );
+    lg.i('[IAP] account token sent: ${param.applicationUserName != null}');
+    await _buy(param);
     // Outcome arrives on the stream — stay in `paying`.
   }
 
@@ -435,7 +486,7 @@ class CheckoutCubit extends Cubit<CheckoutState> {
       // StoreKit always fills productID, so the leniency stays Android-only.
       final isThisPlan = _awaitingTap &&
           (purchase.productID == plan.iapProductId ||
-              (Platform.isAndroid && purchase.productID.isEmpty));
+              (_isAndroid && purchase.productID.isEmpty));
       switch (purchase.status) {
         case PurchaseStatus.pending:
           break;
