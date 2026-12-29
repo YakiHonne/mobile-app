@@ -25,6 +25,7 @@ import '../models/points_system_models.dart';
 import '../models/smart_widgets_components.dart';
 import '../models/subscription_models.dart';
 import '../utils/utils.dart';
+import 'api_session.dart';
 
 // ==================================================
 // MAIN HTTP REPOSITORY CLASS
@@ -40,6 +41,7 @@ class HttpFunctionsRepository {
   static const _kReceiveTimeout = Duration(seconds: 15);
   static const _kSendTimeout = Duration(seconds: 15);
   static const _kWalletCreateTimeout = Duration(seconds: 30);
+  static const _kLogoutTimeout = Duration(seconds: 3);
 
   // ==================================================
   // DIO FACTORY METHODS (PRESERVED EXACTLY)
@@ -50,15 +52,33 @@ class HttpFunctionsRepository {
   }) async {
     if (_dio == null) {
       final appDocPath = (await getApplicationDocumentsDirectory()).path;
-      final cookieJar = PersistCookieJar(
-        storage: FileStorage('$appDocPath/cookies'),
-      );
-
-      _dio = _createAppDio(cookieJar, headers: headers);
+      if (_dio == null) {
+        final cookieJar = PersistCookieJar(
+          storage: FileStorage('$appDocPath/cookies'),
+        );
+        final dio = _createAppDio(cookieJar, headers: headers);
+        dio.interceptors.insert(0, ApiSessionInterceptor(dio, session));
+        _cookieJar = cookieJar;
+        _dio = dio;
+      }
     }
 
     return _dio!;
   }
+
+  static CookieJar? _cookieJar;
+  static ApiSession? _session;
+
+  static ApiSession get session => _session ??= ApiSession(
+        account: () => canSign() ? currentSigner!.getPublicKey() : null,
+        buildMessage: () async {
+          final message = await _appLoginPayload(currentSigner!);
+          return message['password'] == null ? null : message;
+        },
+        sendMessage: (message) => post('${apiUrl}login', message),
+        forgetCookies: () async =>
+            _cookieJar?.delete(Uri.parse(apiBaseUrl), true),
+      );
 
   static Dio _createAppDio(
     CookieJar cookieJar, {
@@ -981,37 +1001,24 @@ class HttpFunctionsRepository {
   }
 
   static Future<Map<String, dynamic>?> loginToAppSystem() async {
-    try {
-      final signer = currentSigner;
-      if (signer == null || !signer.canSign()) {
-        return null;
-      }
+    final response = await session.logIn();
 
-      final response = await post(
-        '${apiUrl}login',
-        await _appLoginPayload(signer),
-      );
-
-      if (response == null) {
-        return null;
-      }
-
-      final actions = PointAction.fromList(
-        response['actions'],
-        onMalformed: () => lg.i('Skipping malformed points action'),
-      );
-
-      final xp = response['xp'];
-
-      return {
-        'isNew': response['is_new'] ?? false,
-        'actions': actions,
-        'xp': xp,
-      };
-    } on DioException catch (e) {
-      lg.i(e.response);
+    if (response == null) {
       return null;
     }
+
+    final actions = PointAction.fromList(
+      response['actions'],
+      onMalformed: () => lg.i('Skipping malformed points action'),
+    );
+
+    final xp = response['xp'];
+
+    return {
+      'isNew': response['is_new'] ?? false,
+      'actions': actions,
+      'xp': xp,
+    };
   }
 
   static Future<bool> sendActionThroughEvent(Event ev) async {
@@ -1082,11 +1089,22 @@ class HttpFunctionsRepository {
   }
 
   static Future<bool> logoutAppSystem() async {
+    final cancelToken = CancelToken();
+    final timer = Timer(_kLogoutTimeout, cancelToken.cancel);
     try {
-      await post('${apiUrl}logout', {});
+      await session.logOut(() async {
+        final dio = await getDio();
+        await dio.post(
+          '${apiUrl}logout',
+          data: <String, dynamic>{},
+          cancelToken: cancelToken,
+        );
+      });
       return true;
     } catch (e) {
       return false;
+    } finally {
+      timer.cancel();
     }
   }
 
@@ -1151,6 +1169,8 @@ class HttpFunctionsRepository {
     _smDio?.close();
     _dio = null;
     _smDio = null;
+    _cookieJar = null;
+    _session = null;
   }
 
   // ==================================================
@@ -1349,12 +1369,12 @@ class HttpFunctionsRepository {
         String? lightningAddress,
         String? nwc,
         String? reason,
-        bool nameRejected
+        bool nameRejected,
+        bool nameReserved,
       })> createLightningWallet(
     String name, {
     EventSigner? signupSigner,
     @visibleForTesting Dio? dioOverride,
-    @visibleForTesting Future<bool> Function()? reloginOverride,
   }) async {
     final signupDio =
         dioOverride != null || signupSigner == null
@@ -1369,40 +1389,14 @@ class HttpFunctionsRepository {
         );
       }
 
-      Future<Response<dynamic>> postWallet() => dio.post(
-            '${apiUrl}wallet',
-            data: {'username': name},
-            options: Options(
-              receiveTimeout: _kWalletCreateTimeout,
-              sendTimeout: _kWalletCreateTimeout,
-            ),
-          );
-
-      Response<dynamic> response;
-      try {
-        response = await postWallet();
-      } on DioException catch (ex) {
-        final status = ex.response?.statusCode;
-        final errData = _decodeResponseMap(ex.response?.data);
-        final errMessage =
-            errData?['message'] ?? errData?['reason'] ?? errData?['error'];
-        final isLoggedOut = status == 401 ||
-            (status == 403 &&
-                errMessage is String &&
-                errMessage.toLowerCase().contains('logged out'));
-        if (signupSigner == null && isLoggedOut) {
-          final loggedIn = reloginOverride != null
-              ? await reloginOverride()
-              : (await loginToAppSystem()) != null;
-          if (loggedIn) {
-            response = await postWallet();
-          } else {
-            rethrow;
-          }
-        } else {
-          rethrow;
-        }
-      }
+      final response = await dio.post(
+        '${apiUrl}wallet',
+        data: {'username': name},
+        options: Options(
+          receiveTimeout: _kWalletCreateTimeout,
+          sendTimeout: _kWalletCreateTimeout,
+        ),
+      );
 
       final data = _decodeResponseMap(response.data);
       final nwc = data?['connectionSecret'] ?? data?['connection_secret'];
@@ -1416,6 +1410,7 @@ class HttpFunctionsRepository {
           nwc: nwc,
           reason: null,
           nameRejected: false,
+          nameReserved: false,
         );
       }
 
@@ -1428,21 +1423,29 @@ class HttpFunctionsRepository {
       final data = _decodeResponseMap(ex.response?.data);
       final status = ex.response?.statusCode;
       final rawReason = data?['message'] ?? data?['reason'] ?? data?['error'];
-      final reason =
-          rawReason is String && rawReason.trim().isNotEmpty
-              ? rawReason.trim()
-              : null;
-      final nameRejected = ex.requestOptions.path == '${apiUrl}wallet' &&
-          (status == 400 || status == 409 || status == 422);
+      final serverReason = rawReason is String && rawReason.trim().isNotEmpty
+          ? rawReason.trim()
+          : null;
+      final isWalletCall = ex.requestOptions.path == '${apiUrl}wallet';
+      final code = isWalletCall ? (data?['reason']) : null;
+      final nameReserved = code == 'reserved';
+      final nameRejected = isWalletCall &&
+          (nameReserved || status == 400 || status == 409 || status == 422);
       lg.i(
         '[wallet] create failed: status=$status type=${ex.type} '
-        'reason=$reason',
+        'reason=$serverReason',
       );
       return (
         lightningAddress: null,
         nwc: null,
-        reason: reason,
+        reason: switch (code) {
+          'upgrade_required' => t.walletUpgradeRequired,
+          'quota_exceeded' => t.walletLimitReached,
+          'reserved' => t.walletNameReserved,
+          _ => serverReason,
+        },
         nameRejected: nameRejected,
+        nameReserved: nameReserved,
       );
     } catch (e) {
       lg.i('[wallet] create failed: ${e.runtimeType}');
@@ -1454,7 +1457,8 @@ class HttpFunctionsRepository {
       lightningAddress: null,
       nwc: null,
       reason: null,
-      nameRejected: false
+      nameRejected: false,
+      nameReserved: false,
     );
   }
 
@@ -1676,13 +1680,14 @@ class HttpFunctionsRepository {
   /// The backend session is a cookie, so `authenticated: false` means the
   /// yaki-chest login never ran (or expired) — log in once and refetch.
   static Future<Map<String, dynamic>?> getWorkshop(String id) async {
+    final account = session.account();
+    final mark = session.mark;
     final res = await get('${apiUrl}workshops/$id');
 
-    if (res == null || res['authenticated'] != true) {
-      final login = await loginToAppSystem();
-      if (login != null) {
-        return get('${apiUrl}workshops/$id');
-      }
+    if (res != null &&
+        res['authenticated'] != true &&
+        await session.renew(account, since: mark)) {
+      return get('${apiUrl}workshops/$id');
     }
 
     return res;
@@ -1779,16 +1784,8 @@ class HttpFunctionsRepository {
   // -- Paid notes payment verification --
 
   /// One-shot status check: GET /paid-notes/status/:note_id
-  /// Re-logins once on an expired session and retries.
   static Future<bool> getPaidNoteStatus(String noteId) async {
-    var res = await get('${apiUrl}paid-notes/status/$noteId');
-
-    if (res == null) {
-      final login = await loginToAppSystem();
-      if (login != null) {
-        res = await get('${apiUrl}paid-notes/status/$noteId');
-      }
-    }
+    final res = await get('${apiUrl}paid-notes/status/$noteId');
 
     return res?['status'] == 'paid';
   }
@@ -1797,48 +1794,22 @@ class HttpFunctionsRepository {
     String noteId,
     CancelToken? cancelToken,
   ) async {
-    Future<ResponseBody?> attempt() async {
-      try {
-        final dio = await getDio();
-        final response = await dio.get<ResponseBody>(
-          '${apiUrl}paid-notes/payment-stream/$noteId',
-          options: Options(
-            responseType: ResponseType.stream,
-            // Base receiveTimeout (15s) would abort during the silent gap
-            // between `waiting` and the terminal event.
-            receiveTimeout: const Duration(minutes: 1),
-          ),
-          cancelToken: cancelToken,
-        );
-        return response.data;
-      } on DioException catch (e) {
-        if (e.response?.statusCode == 401 && cancelToken?.isCancelled != true) {
-          final login = await loginToAppSystem();
-          if (login == null) {
-            return null;
-          }
-          try {
-            final dio = await getDio();
-            final response = await dio.get<ResponseBody>(
-              '${apiUrl}paid-notes/payment-stream/$noteId',
-              options: Options(
-                responseType: ResponseType.stream,
-                receiveTimeout: const Duration(minutes: 1),
-              ),
-              cancelToken: cancelToken,
-            );
-            return response.data;
-          } catch (_) {
-            return null;
-          }
-        }
-        return null;
-      } catch (_) {
-        return null;
-      }
+    try {
+      final dio = await getDio();
+      final response = await dio.get<ResponseBody>(
+        '${apiUrl}paid-notes/payment-stream/$noteId',
+        options: Options(
+          responseType: ResponseType.stream,
+          // Base receiveTimeout (15s) would abort during the silent gap
+          // between `waiting` and the terminal event.
+          receiveTimeout: const Duration(minutes: 1),
+        ),
+        cancelToken: cancelToken,
+      );
+      return response.data;
+    } catch (_) {
+      return null;
     }
-
-    return attempt();
   }
 
   static Future<bool> waitForPaidNotePayment(

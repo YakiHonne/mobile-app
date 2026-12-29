@@ -131,7 +131,13 @@ void main() {
       adapter.respond = (_) => _json(status, {'message': 'refused'});
 
       expect(await listen().toList(), isEmpty);
-      expect(adapter.requests, hasLength(1));
+      expect(
+        adapter.requests.map((r) => r.uri.path),
+        [
+          '/api/lightning/payment-stream/${user.public}',
+          if (status == 401) '/api/v1/login',
+        ],
+      );
     });
   }
 

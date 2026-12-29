@@ -4,6 +4,9 @@ import 'dart:typed_data';
 
 import 'package:dio/dio.dart';
 import 'package:nostr_core_enhanced/nostr/nostr.dart';
+import 'package:yakihonne/globals.dart';
+import 'package:yakihonne/models/app_models/diverse_functions.dart';
+import 'package:yakihonne/repositories/api_session.dart';
 import 'package:yakihonne/repositories/subscriber_communities_api.dart';
 import 'package:yakihonne/repositories/subscriber_communities_repository.dart';
 
@@ -15,13 +18,24 @@ class FakeSubscriberApi implements HttpClientAdapter {
   int logIns = 0;
   bool canLogIn = true;
 
-  late final SubscriberCommunitiesApi api = SubscriberCommunitiesApi(
-    dio: () async => Dio()..httpClientAdapter = this,
-    logIn: () async {
-      logIns++;
-      return canLogIn;
-    },
-  );
+  late final SubscriberCommunitiesApi api =
+      SubscriberCommunitiesApi(dio: () async => _dio);
+
+  late final Dio _dio = _createDio();
+
+  Dio _createDio() {
+    final dio = Dio()..httpClientAdapter = this;
+    final session = ApiSession(
+      account: () => canSign() ? currentSigner!.getPublicKey() : null,
+      buildMessage: () async => {},
+      sendMessage: (_) async {
+        logIns++;
+        return canLogIn ? {} : null;
+      },
+      forgetCookies: () async {},
+    );
+    return dio..interceptors.insert(0, ApiSessionInterceptor(dio, session));
+  }
 
   static const String creators = 'community-creators';
   static const String subscriptions = 'subscriber/subscriptions';

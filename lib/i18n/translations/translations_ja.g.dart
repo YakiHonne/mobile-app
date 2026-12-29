@@ -716,6 +716,9 @@ class TranslationsJa extends Translations {
 	@override String get walletCreated => 'ウォレット作成成功';
 	@override String get walletLinked => 'ウォレットリンク成功';
 	@override String get errorCreatingWallet => 'ウォレット作成エラー';
+	@override String get walletUpgradeRequired => '現在のプランではウォレットを作成できません。作成するにはプランをアップグレードしてください。';
+	@override String get walletLimitReached => '今はこれ以上ウォレットを作成できません。プランまたは1日の上限に達しました。';
+	@override String get walletNameReserved => 'この名前は予約されています。別の名前をお試しください。';
 	@override String get walletNotLinked => 'ウォレットリンク不可。無効Lightningアドレス';
 	@override String get invalidPairingSecret => '無効ペアリング秘密';
 	@override String get errorSettingToken => 'トークン設定エラー';
@@ -3277,6 +3280,9 @@ extension on TranslationsJa {
 			'walletCreated' => 'ウォレット作成成功',
 			'walletLinked' => 'ウォレットリンク成功',
 			'errorCreatingWallet' => 'ウォレット作成エラー',
+			'walletUpgradeRequired' => '現在のプランではウォレットを作成できません。作成するにはプランをアップグレードしてください。',
+			'walletLimitReached' => '今はこれ以上ウォレットを作成できません。プランまたは1日の上限に達しました。',
+			'walletNameReserved' => 'この名前は予約されています。別の名前をお試しください。',
 			'walletNotLinked' => 'ウォレットリンク不可。無効Lightningアドレス',
 			'invalidPairingSecret' => '無効ペアリング秘密',
 			'errorSettingToken' => 'トークン設定エラー',
@@ -3621,15 +3627,15 @@ extension on TranslationsJa {
 			'allTime' => '全時間',
 			'oneMonth' => '1ヶ月',
 			'threeMonths' => '3ヶ月',
-			'sixMonths' => '6ヶ月',
-			'oneYear' => '1年',
-			'defaultZapAmount' => 'デフォルトZap額',
 			_ => null,
 		};
 	}
 
 	dynamic _flatMapFunction$2(String path) {
 		return switch (path) {
+			'sixMonths' => '6ヶ月',
+			'oneYear' => '1年',
+			'defaultZapAmount' => 'デフォルトZap額',
 			'oneTapZap' => 'ワンタップZap有効',
 			'verify' => '検証',
 			'reset' => 'リセット',
@@ -4139,15 +4145,15 @@ extension on TranslationsJa {
 			'errorOnUpdatingPack' => 'パックの更新中にエラーが発生しました',
 			'clonePack' => 'パックを複製',
 			'addPack' => 'パックを追加',
-			'updatePack' => 'パックを更新',
-			'peopleCount' => ({required Object number}) => 'ユーザー (${number})',
-			'peopleCountDesc' => 'このパックの人数',
 			_ => null,
 		};
 	}
 
 	dynamic _flatMapFunction$3(String path) {
 		return switch (path) {
+			'updatePack' => 'パックを更新',
+			'peopleCount' => ({required Object number}) => 'ユーザー (${number})',
+			'peopleCountDesc' => 'このパックの人数',
 			'packDeleted' => 'パックを削除しました',
 			'errorDeletingEvent' => 'イベントの削除中にエラーが発生しました',
 			'packUpdated' => 'パックを更新しました',
@@ -4657,15 +4663,15 @@ extension on TranslationsJa {
 			'points_insufficient' => 'ポイントが足りません',
 			'points_insufficient_code' => '利用可能なポイントでは引き換えコードを作成できません',
 			'points_request_login' => 'Yaki Chestにログインして引き換えコードを作成してください',
-			'points_request_limit' => '現在、引き換えコードの作成上限に達しています',
-			'points_redeem_codes' => '引き換えコード',
-			'points_request_code' => 'コードをリクエスト',
 			_ => null,
 		};
 	}
 
 	dynamic _flatMapFunction$4(String path) {
 		return switch (path) {
+			'points_request_limit' => '現在、引き換えコードの作成上限に達しています',
+			'points_redeem_codes' => '引き換えコード',
+			'points_request_code' => 'コードをリクエスト',
 			'points_no_codes' => 'まだコードがありません',
 			'points_code_redeemed' => '引き換え済み',
 			'points_code_pending' => '保留中',

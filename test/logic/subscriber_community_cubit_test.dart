@@ -282,8 +282,26 @@ void main() {
       expect(await opened.join(), SubscriberJoinResult.stopped);
     });
 
-    test('not connected shows the prices and does not log in', () async {
+    test('an expired login is renewed without asking to connect', () async {
       useCreator();
+      server.answerInOrder(FakeSubscriberApi.subscriptions, [
+        (status: 401, body: {'message': 'The user is logged out'}),
+        (
+          status: 200,
+          body: {
+            'subscriptions': [
+              {'creator_pubkey': creator, 'display_status': 'active'},
+            ],
+          },
+        ),
+      ]);
+      await openAt(SubscriberStage.subscribed);
+      expect(server.logIns, 1);
+    });
+
+    test('a refused login shows the prices as not connected', () async {
+      useCreator();
+      server.canLogIn = false;
       server.answer(
         FakeSubscriberApi.subscriptions,
         {'message': 'Please log in'},
@@ -291,7 +309,7 @@ void main() {
       );
       final opened = await openAt(SubscriberStage.notSubscribed);
       expect(opened.state.connection, SubscriberConnection.notConnected);
-      expect(server.logIns, 0);
+      expect(server.logIns, 1);
     });
 
     test('a 401 after a network change logs in and repeats once', () async {

@@ -716,6 +716,9 @@ class TranslationsFr extends Translations {
 	@override String get walletCreated => 'Portefeuille créé avec succès';
 	@override String get walletLinked => 'Portefeuille lié avec succès';
 	@override String get errorCreatingWallet => 'Erreur lors de la création du portefeuille';
+	@override String get walletUpgradeRequired => 'Votre offre ne permet pas de créer un portefeuille. Passez à l\'offre supérieure pour en créer un.';
+	@override String get walletLimitReached => 'Vous ne pouvez pas créer d\'autre portefeuille pour le moment. Vous avez atteint la limite de votre offre ou de la journée.';
+	@override String get walletNameReserved => 'Ce nom est réservé. Essayez-en un autre.';
 	@override String get walletNotLinked => 'Impossible de lier le portefeuille. Adresse Lightning invalide';
 	@override String get invalidPairingSecret => 'Secret de jumelage invalide';
 	@override String get errorSettingToken => 'Erreur lors de la définition du jeton';
@@ -3277,6 +3280,9 @@ extension on TranslationsFr {
 			'walletCreated' => 'Portefeuille créé avec succès',
 			'walletLinked' => 'Portefeuille lié avec succès',
 			'errorCreatingWallet' => 'Erreur lors de la création du portefeuille',
+			'walletUpgradeRequired' => 'Votre offre ne permet pas de créer un portefeuille. Passez à l\'offre supérieure pour en créer un.',
+			'walletLimitReached' => 'Vous ne pouvez pas créer d\'autre portefeuille pour le moment. Vous avez atteint la limite de votre offre ou de la journée.',
+			'walletNameReserved' => 'Ce nom est réservé. Essayez-en un autre.',
 			'walletNotLinked' => 'Impossible de lier le portefeuille. Adresse Lightning invalide',
 			'invalidPairingSecret' => 'Secret de jumelage invalide',
 			'errorSettingToken' => 'Erreur lors de la définition du jeton',
@@ -3621,15 +3627,15 @@ extension on TranslationsFr {
 			'allTime' => 'Tout le temps',
 			'oneMonth' => '1 mois',
 			'threeMonths' => '3 mois',
-			'sixMonths' => '6 mois',
-			'oneYear' => '1 an',
-			'defaultZapAmount' => 'Montant zap par défaut',
 			_ => null,
 		};
 	}
 
 	dynamic _flatMapFunction$2(String path) {
 		return switch (path) {
+			'sixMonths' => '6 mois',
+			'oneYear' => '1 an',
+			'defaultZapAmount' => 'Montant zap par défaut',
 			'oneTapZap' => 'Activer zap d\'un tap',
 			'verify' => 'Vérifier',
 			'reset' => 'réinitialiser',
@@ -4139,15 +4145,15 @@ extension on TranslationsFr {
 			'errorOnUpdatingPack' => 'Une erreur s\'est produite lors de la mise à jour du pack',
 			'clonePack' => 'Cloner le pack',
 			'addPack' => 'Ajouter un pack',
-			'updatePack' => 'Mettre à jour le pack',
-			'peopleCount' => ({required Object number}) => 'Personnes (${number})',
-			'peopleCountDesc' => 'Nombre de personnes dans ce pack',
 			_ => null,
 		};
 	}
 
 	dynamic _flatMapFunction$3(String path) {
 		return switch (path) {
+			'updatePack' => 'Mettre à jour le pack',
+			'peopleCount' => ({required Object number}) => 'Personnes (${number})',
+			'peopleCountDesc' => 'Nombre de personnes dans ce pack',
 			'packDeleted' => 'Pack supprimé avec succès',
 			'errorDeletingEvent' => 'Une erreur s\'est produite lors de la suppression de l\'événement',
 			'packUpdated' => 'Pack mis à jour avec succès',
@@ -4657,15 +4663,15 @@ extension on TranslationsFr {
 			'points_insufficient' => 'Points insuffisants',
 			'points_insufficient_code' => 'Vos points disponibles ne suffisent pas pour créer un code de rachat',
 			'points_request_login' => 'Connectez-vous à votre Yaki Chest pour créer un code de rachat',
-			'points_request_limit' => 'Vous avez atteint la limite de création de codes de rachat pour le moment',
-			'points_redeem_codes' => 'Codes de rachat',
-			'points_request_code' => 'Demander un code',
 			_ => null,
 		};
 	}
 
 	dynamic _flatMapFunction$4(String path) {
 		return switch (path) {
+			'points_request_limit' => 'Vous avez atteint la limite de création de codes de rachat pour le moment',
+			'points_redeem_codes' => 'Codes de rachat',
+			'points_request_code' => 'Demander un code',
 			'points_no_codes' => 'Aucun code pour le moment',
 			'points_code_redeemed' => 'Utilisé',
 			'points_code_pending' => 'En attente',

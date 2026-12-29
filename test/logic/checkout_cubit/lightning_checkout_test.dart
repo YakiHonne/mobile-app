@@ -167,14 +167,12 @@ void main() {
     });
   }
 
-  test('an expired session logs in once, then finds the payment', () async {
+  test('a session of another account logs in once, then finds the payment',
+      () async {
     final cubit = await openInvoice();
-    var expired = true;
+    var calls = 0;
     status = () {
-      if (expired) {
-        expired = false;
-        return null;
-      }
+      session = calls++ == 0 ? 'other' : 'account';
       return _paid;
     };
     expect(await cubit.checkLightningPayment(), isTrue);
@@ -183,8 +181,14 @@ void main() {
 
   test('a failed login or a server error does not confirm', () async {
     final cubit = await openInvoice();
-    status = () => null;
+    session = 'other';
+    status = () => _paid;
     loginWorks = false;
+    expect(await cubit.checkLightningPayment(), isFalse);
+    expect(logins, 1);
+
+    session = 'account';
+    status = () => null;
     expect(await cubit.checkLightningPayment(), isFalse);
     expect(logins, 1);
 

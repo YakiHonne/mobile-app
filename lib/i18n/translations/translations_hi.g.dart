@@ -716,6 +716,9 @@ class TranslationsHi extends Translations {
 	@override String get walletCreated => 'वॉलेट सफलतापूर्वक बनाया गया';
 	@override String get walletLinked => 'वॉलेट सफलतापूर्वक लिंक्ड';
 	@override String get errorCreatingWallet => 'वॉलेट बनाने में त्रुटि';
+	@override String get walletUpgradeRequired => 'आपके प्लान में वॉलेट बनाना शामिल नहीं है। वॉलेट बनाने के लिए अपना प्लान अपग्रेड करें।';
+	@override String get walletLimitReached => 'आप अभी दूसरा वॉलेट नहीं बना सकते। आप अपने प्लान की या आज की सीमा तक पहुँच चुके हैं।';
+	@override String get walletNameReserved => 'यह नाम आरक्षित है। कोई और आज़माएँ।';
 	@override String get walletNotLinked => 'वॉलेट लिंक नहीं किया जा सकता. अवैध लाइटनिंग पता';
 	@override String get invalidPairingSecret => 'अवैध पेयरिंग सीक्रेट';
 	@override String get errorSettingToken => 'टोकन सेट करने में त्रुटि';
@@ -3277,6 +3280,9 @@ extension on TranslationsHi {
 			'walletCreated' => 'वॉलेट सफलतापूर्वक बनाया गया',
 			'walletLinked' => 'वॉलेट सफलतापूर्वक लिंक्ड',
 			'errorCreatingWallet' => 'वॉलेट बनाने में त्रुटि',
+			'walletUpgradeRequired' => 'आपके प्लान में वॉलेट बनाना शामिल नहीं है। वॉलेट बनाने के लिए अपना प्लान अपग्रेड करें।',
+			'walletLimitReached' => 'आप अभी दूसरा वॉलेट नहीं बना सकते। आप अपने प्लान की या आज की सीमा तक पहुँच चुके हैं।',
+			'walletNameReserved' => 'यह नाम आरक्षित है। कोई और आज़माएँ।',
 			'walletNotLinked' => 'वॉलेट लिंक नहीं किया जा सकता. अवैध लाइटनिंग पता',
 			'invalidPairingSecret' => 'अवैध पेयरिंग सीक्रेट',
 			'errorSettingToken' => 'टोकन सेट करने में त्रुटि',
@@ -3621,15 +3627,15 @@ extension on TranslationsHi {
 			'allTime' => 'सभी समय',
 			'oneMonth' => '1 महीना',
 			'threeMonths' => '3 महीने',
-			'sixMonths' => '6 महीने',
-			'oneYear' => '1 साल',
-			'defaultZapAmount' => 'डिफॉल्ट Zap राशि',
 			_ => null,
 		};
 	}
 
 	dynamic _flatMapFunction$2(String path) {
 		return switch (path) {
+			'sixMonths' => '6 महीने',
+			'oneYear' => '1 साल',
+			'defaultZapAmount' => 'डिफॉल्ट Zap राशि',
 			'oneTapZap' => 'वन टैप Zap सक्षम करें',
 			'verify' => 'सत्यापित करें',
 			'reset' => 'रीसेट',
@@ -4139,15 +4145,15 @@ extension on TranslationsHi {
 			'errorOnUpdatingPack' => 'पैक अपडेट करते समय त्रुटि हुई',
 			'clonePack' => 'पैक क्लोन करें',
 			'addPack' => 'पैक जोड़ें',
-			'updatePack' => 'पैक अपडेट करें',
-			'peopleCount' => ({required Object number}) => 'लोग (${number})',
-			'peopleCountDesc' => 'इस पैक में लोगों की संख्या',
 			_ => null,
 		};
 	}
 
 	dynamic _flatMapFunction$3(String path) {
 		return switch (path) {
+			'updatePack' => 'पैक अपडेट करें',
+			'peopleCount' => ({required Object number}) => 'लोग (${number})',
+			'peopleCountDesc' => 'इस पैक में लोगों की संख्या',
 			'packDeleted' => 'पैक सफलतापूर्वक हटा दिया गया',
 			'errorDeletingEvent' => 'घटना हटाते समय त्रुटि हुई',
 			'packUpdated' => 'पैक सफलतापूर्वक अपडेट किया गया',
@@ -4657,15 +4663,15 @@ extension on TranslationsHi {
 			'points_insufficient' => 'पर्याप्त पॉइंट नहीं',
 			'points_insufficient_code' => 'रिडीम कोड बनाने के लिए आपके उपलब्ध पॉइंट पर्याप्त नहीं हैं',
 			'points_request_login' => 'रिडीम कोड बनाने के लिए अपने Yaki Chest में लॉग इन करें',
-			'points_request_limit' => 'अभी आप रिडीम कोड बनाने की सीमा तक पहुँच चुके हैं',
-			'points_redeem_codes' => 'रिडीम कोड',
-			'points_request_code' => 'कोड का अनुरोध करें',
 			_ => null,
 		};
 	}
 
 	dynamic _flatMapFunction$4(String path) {
 		return switch (path) {
+			'points_request_limit' => 'अभी आप रिडीम कोड बनाने की सीमा तक पहुँच चुके हैं',
+			'points_redeem_codes' => 'रिडीम कोड',
+			'points_request_code' => 'कोड का अनुरोध करें',
 			'points_no_codes' => 'अभी तक कोई कोड नहीं',
 			'points_code_redeemed' => 'भुनाया गया',
 			'points_code_pending' => 'लंबित',

@@ -1044,8 +1044,8 @@ class _SignupBody extends HookWidget {
                         }
                       },
                       name: walletNameCtrl.text,
-                      onNameFailure: () {
-                        walletError.value = context.t.usernameTaken;
+                      onNameFailure: (message) {
+                        walletError.value = message;
                       },
                     );
                 isCreatingWallet.value = false;

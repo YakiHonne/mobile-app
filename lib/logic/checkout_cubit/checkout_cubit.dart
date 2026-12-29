@@ -722,21 +722,19 @@ class CheckoutCubit extends Cubit<CheckoutState> {
   SubscriptionStatus? _statusBeforeInvoice;
 
   Future<SubscriptionStatus?> _loadLightningStatus() async {
-    Future<SubscriptionStatus?> load() async {
-      final stats = await (lightningStatusLoader ??
-          HttpFunctionsRepository.getUserStats)();
-      return stats?.pubkey == _accountPubkey ? stats?.subscriptionStatus : null;
-    }
+    final load = lightningStatusLoader ?? HttpFunctionsRepository.getUserStats;
 
     try {
-      final status = await load();
-      if (status != null || !_sameAccount) {
-        return status;
+      final session = HttpFunctionsRepository.session;
+      final mark = session.mark;
+      var stats = await load();
+      if (stats != null && stats.pubkey != _accountPubkey && _sameAccount) {
+        final renewed = sessionRenewer == null
+            ? await session.renew(_accountPubkey, since: mark)
+            : await sessionRenewer!();
+        stats = renewed ? await load() : null;
       }
-      final renewed = sessionRenewer == null
-          ? await HttpFunctionsRepository.loginToAppSystem() != null
-          : await sessionRenewer!();
-      return renewed ? await load() : null;
+      return stats?.pubkey == _accountPubkey ? stats?.subscriptionStatus : null;
     } catch (e) {
       lg.i('[Lightning] status check failed: ${e.runtimeType}');
       return null;

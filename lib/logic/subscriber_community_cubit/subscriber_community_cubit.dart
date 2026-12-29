@@ -152,16 +152,13 @@ class SubscriberCommunityCubit extends Cubit<SubscriberCommunityState> {
     }
   }
 
-  Future<void> _loadSubscriptions(
-    int generation, {
-    bool canLogIn = false,
-  }) async {
+  Future<void> _loadSubscriptions(int generation) async {
     if (!canSign()) {
       _subscriptions = const [];
       emit(state.copyWith(connection: SubscriberConnection.loggedOut));
       return;
     }
-    final answer = await _api.subscriptions(canLogIn: canLogIn);
+    final answer = await _api.subscriptions();
     if (_isStale(generation)) {
       return;
     }
@@ -235,12 +232,12 @@ class SubscriberCommunityCubit extends Cubit<SubscriberCommunityState> {
     return date.isAfter(DateTime.now()) ? null : date;
   }
 
-  Future<void> refresh({bool canLogIn = false}) async {
+  Future<void> refresh() async {
     if (!state.isForSubscribers || state.isJoining) {
       return;
     }
     final generation = _generation;
-    await _loadSubscriptions(generation, canLogIn: canLogIn);
+    await _loadSubscriptions(generation);
     if (!_isStale(generation)) {
       _settle();
     }
@@ -268,7 +265,7 @@ class SubscriberCommunityCubit extends Cubit<SubscriberCommunityState> {
           return;
         }
       }
-      await _loadSubscriptions(generation, canLogIn: check == 0);
+      await _loadSubscriptions(generation);
       if (_isStale(generation)) {
         return;
       }
@@ -312,7 +309,7 @@ class SubscriberCommunityCubit extends Cubit<SubscriberCommunityState> {
   }
 
   Future<SubscriberJoinResult> _join(int generation) async {
-    await _loadSubscriptions(generation, canLogIn: true);
+    await _loadSubscriptions(generation);
     if (_isStale(generation)) {
       return SubscriberJoinResult.stopped;
     }

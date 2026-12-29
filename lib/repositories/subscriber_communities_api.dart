@@ -5,6 +5,7 @@ import 'package:nostr_core_enhanced/models/models.dart';
 
 import '../models/creator_subscription_models.dart';
 import '../utils/utils.dart';
+import 'api_session.dart';
 import 'http_functions_repository.dart';
 
 enum SubscriptionsStatus { loaded, notConnected, unavailable }
@@ -33,18 +34,12 @@ class CommunityCodeAnswer {
 }
 
 class SubscriberCommunitiesApi {
-  SubscriberCommunitiesApi({
-    Future<Dio> Function()? dio,
-    Future<bool> Function()? logIn,
-  })  : _dio = dio ?? HttpFunctionsRepository.getDio,
-        _logIn = logIn ??
-            (() async =>
-                await HttpFunctionsRepository.loginToAppSystem() != null);
+  SubscriberCommunitiesApi({Future<Dio> Function()? dio})
+      : _dio = dio ?? HttpFunctionsRepository.getDio;
 
   static const int _groupsPerRequest = 50;
 
   final Future<Dio> Function() _dio;
-  final Future<bool> Function() _logIn;
 
   Future<Map<GroupId, String>> creatorsOf(Iterable<GroupId> groups) async {
     final ids = groups.toSet().toList();
@@ -79,12 +74,11 @@ class SubscriberCommunitiesApi {
     return creators;
   }
 
-  Future<SubscriptionsAnswer> subscriptions({bool canLogIn = false}) async {
+  Future<SubscriptionsAnswer> subscriptions() async {
     final response = await _send(
       (dio) => dio.get('${apiUrl}subscriber/subscriptions'),
-      canLogIn: canLogIn,
     );
-    if (response != null && _isLoggedOut(response)) {
+    if (ApiSession.isLoggedOut(response)) {
       return const SubscriptionsAnswer(SubscriptionsStatus.notConnected);
     }
     final list = _mapOf(response?.data)['subscriptions'];
@@ -108,12 +102,11 @@ class SubscriberCommunitiesApi {
         '${apiUrl}subscriber/community-join',
         data: _body(groupId),
       ),
-      canLogIn: true,
     );
     if (response == null) {
       return const CommunityCodeAnswer(CommunityCodeStatus.unavailable);
     }
-    if (_isLoggedOut(response)) {
+    if (ApiSession.isLoggedOut(response)) {
       return const CommunityCodeAnswer(CommunityCodeStatus.notConnected);
     }
     final data = _mapOf(response.data);
@@ -147,51 +140,23 @@ class SubscriberCommunitiesApi {
         '${apiUrl}subscriber/community-join/failed',
         data: {..._body(groupId), 'code': code, 'reason': reason},
       ),
-      canLogIn: true,
     );
     return response?.statusCode == 200 &&
         _mapOf(response?.data)['status'] == 'waiting';
   }
 
   Future<Response<dynamic>?> _send(
-    Future<Response<dynamic>> Function(Dio dio) request, {
-    bool canLogIn = false,
-  }) async {
+    Future<Response<dynamic>> Function(Dio dio) request,
+  ) async {
     try {
-      final dio = await _dio();
-      final response = await _answerOf(() => request(dio));
-      final shouldLogIn = response != null &&
-          _isLoggedOut(response) &&
-          (canLogIn || _isFaultyToken(response));
-      return shouldLogIn && await _logIn()
-          ? await _answerOf(() => request(dio))
-          : response;
+      return await request(await _dio());
+    } on DioException catch (e) {
+      return e.response;
     } catch (e) {
       lg.i('subscriber communities request failed: $e');
       return null;
     }
   }
-
-  static Future<Response<dynamic>?> _answerOf(
-    Future<Response<dynamic>> Function() request,
-  ) async {
-    try {
-      return await request();
-    } on DioException catch (e) {
-      return e.response;
-    }
-  }
-
-  static bool _isLoggedOut(Response<dynamic> response) =>
-      response.statusCode == 401 ||
-      (response.statusCode == 403 &&
-          _messageOf(response).contains('logged out'));
-
-  static bool _isFaultyToken(Response<dynamic> response) =>
-      _messageOf(response).contains('faulty token');
-
-  static String _messageOf(Response<dynamic> response) =>
-      '${_mapOf(response.data)['message'] ?? ''}'.toLowerCase();
 
   static Map<dynamic, dynamic> _mapOf(dynamic data) {
     if (data is Map) {

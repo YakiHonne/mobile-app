@@ -716,6 +716,9 @@ class TranslationsEs extends Translations {
 	@override String get walletCreated => 'Billetera creada exitosamente';
 	@override String get walletLinked => 'Billetera vinculada exitosamente';
 	@override String get errorCreatingWallet => 'Error al crear billetera';
+	@override String get walletUpgradeRequired => 'Tu plan no incluye la creación de billeteras. Mejora tu plan para crear una.';
+	@override String get walletLimitReached => 'No puedes crear otra billetera por ahora. Has alcanzado el límite de tu plan o del día.';
+	@override String get walletNameReserved => 'Este nombre está reservado. Prueba con otro.';
 	@override String get walletNotLinked => 'No se puede vincular la billetera. Dirección Lightning inválida';
 	@override String get invalidPairingSecret => 'Secreto de emparejamiento inválido';
 	@override String get errorSettingToken => 'Error al establecer token';
@@ -3277,6 +3280,9 @@ extension on TranslationsEs {
 			'walletCreated' => 'Billetera creada exitosamente',
 			'walletLinked' => 'Billetera vinculada exitosamente',
 			'errorCreatingWallet' => 'Error al crear billetera',
+			'walletUpgradeRequired' => 'Tu plan no incluye la creación de billeteras. Mejora tu plan para crear una.',
+			'walletLimitReached' => 'No puedes crear otra billetera por ahora. Has alcanzado el límite de tu plan o del día.',
+			'walletNameReserved' => 'Este nombre está reservado. Prueba con otro.',
 			'walletNotLinked' => 'No se puede vincular la billetera. Dirección Lightning inválida',
 			'invalidPairingSecret' => 'Secreto de emparejamiento inválido',
 			'errorSettingToken' => 'Error al establecer token',
@@ -3621,15 +3627,15 @@ extension on TranslationsEs {
 			'allTime' => 'Todo el tiempo',
 			'oneMonth' => '1 mes',
 			'threeMonths' => '3 meses',
-			'sixMonths' => '6 meses',
-			'oneYear' => '1 año',
-			'defaultZapAmount' => 'Cantidad zap predeterminada',
 			_ => null,
 		};
 	}
 
 	dynamic _flatMapFunction$2(String path) {
 		return switch (path) {
+			'sixMonths' => '6 meses',
+			'oneYear' => '1 año',
+			'defaultZapAmount' => 'Cantidad zap predeterminada',
 			'oneTapZap' => 'Habilitar zap de un toque',
 			'verify' => 'Verificar',
 			'reset' => 'reiniciar',
@@ -4139,15 +4145,15 @@ extension on TranslationsEs {
 			'errorOnUpdatingPack' => 'Se produjo un error al actualizar el paquete',
 			'clonePack' => 'Clonar paquete',
 			'addPack' => 'Agregar paquete',
-			'updatePack' => 'Actualizar paquete',
-			'peopleCount' => ({required Object number}) => 'Personas (${number})',
-			'peopleCountDesc' => 'Número de personas en este paquete',
 			_ => null,
 		};
 	}
 
 	dynamic _flatMapFunction$3(String path) {
 		return switch (path) {
+			'updatePack' => 'Actualizar paquete',
+			'peopleCount' => ({required Object number}) => 'Personas (${number})',
+			'peopleCountDesc' => 'Número de personas en este paquete',
 			'packDeleted' => 'Paquete eliminado con éxito',
 			'errorDeletingEvent' => 'Se produjo un error al eliminar el evento',
 			'packUpdated' => 'Paquete actualizado con éxito',
@@ -4657,15 +4663,15 @@ extension on TranslationsEs {
 			'points_insufficient' => 'Puntos insuficientes',
 			'points_insufficient_code' => 'Tus puntos disponibles no son suficientes para crear un código de canje',
 			'points_request_login' => 'Inicia sesión en tu Yaki Chest para crear un código de canje',
-			'points_request_limit' => 'Has alcanzado el límite de creación de códigos de canje por ahora',
-			'points_redeem_codes' => 'Códigos de canje',
-			'points_request_code' => 'Solicitar código',
 			_ => null,
 		};
 	}
 
 	dynamic _flatMapFunction$4(String path) {
 		return switch (path) {
+			'points_request_limit' => 'Has alcanzado el límite de creación de códigos de canje por ahora',
+			'points_redeem_codes' => 'Códigos de canje',
+			'points_request_code' => 'Solicitar código',
 			'points_no_codes' => 'Aún no hay códigos',
 			'points_code_redeemed' => 'Canjeado',
 			'points_code_pending' => 'Pendiente',

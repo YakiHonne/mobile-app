@@ -3,6 +3,7 @@ import 'dart:typed_data';
 
 import 'package:dio/dio.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:yakihonne/i18n/translations/translations.g.dart';
 import 'package:yakihonne/repositories/http_functions_repository.dart';
 import 'package:yakihonne/utils/constants.dart';
 
@@ -69,55 +70,32 @@ void main() {
       expect(res.nameRejected, isFalse);
     });
 
-    test('retries once after auto-login on 401 and succeeds', () async {
-      var walletPosts = 0;
-      var relogins = 0;
-      final dio = Dio()
-        ..httpClientAdapter = _FakeWalletAdapter((_) async {
-          walletPosts++;
-          if (walletPosts == 1) {
-            return _jsonBody(401, {'message': 'The user is logged out'});
-          }
-          return _jsonBody(200, {
-            'connectionSecret': 'nostr+walletconnect://retried',
-            'lightningAddress': 'maya@wallet.yakihonne.com',
+    for (final (status, code, message, rejected) in [
+      (403, 'upgrade_required', t.walletUpgradeRequired, false),
+      (429, 'quota_exceeded', t.walletLimitReached, false),
+      (409, 'reserved', t.walletNameReserved, true),
+      (403, 'reserved', t.walletNameReserved, true),
+    ]) {
+      test('$status $code says why, in the language of the app', () async {
+        var posts = 0;
+        final dio = Dio()
+          ..httpClientAdapter = _FakeWalletAdapter((_) async {
+            posts++;
+            return _jsonBody(status, {'message': 'server', 'reason': code});
           });
-        });
 
-      final res = await HttpFunctionsRepository.createLightningWallet(
-        'maya',
-        dioOverride: dio,
-        reloginOverride: () async {
-          relogins++;
-          return true;
-        },
-      );
+        final res = await HttpFunctionsRepository.createLightningWallet(
+          'maya',
+          dioOverride: dio,
+        );
 
-      expect(walletPosts, 2);
-      expect(relogins, 1);
-      expect(res.nwc, 'nostr+walletconnect://retried');
-      expect(res.nameRejected, isFalse);
-    });
-
-    test('surfaces server message on 401 when auto-login fails', () async {
-      var walletPosts = 0;
-      final dio = Dio()
-        ..httpClientAdapter = _FakeWalletAdapter((_) async {
-          walletPosts++;
-          return _jsonBody(401, {'message': 'The user is logged out'});
-        });
-
-      final res = await HttpFunctionsRepository.createLightningWallet(
-        'maya',
-        dioOverride: dio,
-        reloginOverride: () async => false,
-      );
-
-      expect(walletPosts, 1);
-      expect(res.nwc, isNull);
-      expect(res.reason, 'The user is logged out');
-      expect(res.nameRejected, isFalse);
-    });
+        expect(posts, 1);
+        expect(res.nwc, isNull);
+        expect(res.reason, message);
+        expect(res.nameRejected, rejected);
+        expect(res.nameReserved, code == 'reserved');
+      });
+    }
 
     test('marks 409 as nameRejected and preserves server reason', () async {
       final dio = Dio()

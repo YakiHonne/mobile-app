@@ -716,6 +716,9 @@ class TranslationsRu extends Translations {
 	@override String get walletCreated => 'Кошелёк успешно создан';
 	@override String get walletLinked => 'Кошелёк успешно привязан';
 	@override String get errorCreatingWallet => 'Ошибка при создании кошелька';
+	@override String get walletUpgradeRequired => 'Ваш тариф не позволяет создать кошелёк. Смените тариф, чтобы создать его.';
+	@override String get walletLimitReached => 'Сейчас нельзя создать ещё один кошелёк. Достигнут лимит вашего тарифа или дневной лимит.';
+	@override String get walletNameReserved => 'Это имя зарезервировано. Попробуйте другое.';
 	@override String get walletNotLinked => 'Кошелёк не может быть привязан. Неверный Lightning-адрес';
 	@override String get invalidPairingSecret => 'Некорректный секрет подключения';
 	@override String get errorSettingToken => 'Ошибка при настройке токена';
@@ -3277,6 +3280,9 @@ extension on TranslationsRu {
 			'walletCreated' => 'Кошелёк успешно создан',
 			'walletLinked' => 'Кошелёк успешно привязан',
 			'errorCreatingWallet' => 'Ошибка при создании кошелька',
+			'walletUpgradeRequired' => 'Ваш тариф не позволяет создать кошелёк. Смените тариф, чтобы создать его.',
+			'walletLimitReached' => 'Сейчас нельзя создать ещё один кошелёк. Достигнут лимит вашего тарифа или дневной лимит.',
+			'walletNameReserved' => 'Это имя зарезервировано. Попробуйте другое.',
 			'walletNotLinked' => 'Кошелёк не может быть привязан. Неверный Lightning-адрес',
 			'invalidPairingSecret' => 'Некорректный секрет подключения',
 			'errorSettingToken' => 'Ошибка при настройке токена',
@@ -3621,15 +3627,15 @@ extension on TranslationsRu {
 			'allTime' => 'За всё время',
 			'oneMonth' => '1 месяц',
 			'threeMonths' => '3 месяца',
-			'sixMonths' => '6 месяцев',
-			'oneYear' => '1 год',
-			'defaultZapAmount' => 'Сумма запа по умолчанию',
 			_ => null,
 		};
 	}
 
 	dynamic _flatMapFunction$2(String path) {
 		return switch (path) {
+			'sixMonths' => '6 месяцев',
+			'oneYear' => '1 год',
+			'defaultZapAmount' => 'Сумма запа по умолчанию',
 			'oneTapZap' => 'Включить зап одним нажатием',
 			'verify' => 'Проверить',
 			'reset' => 'сбросить',
@@ -4139,15 +4145,15 @@ extension on TranslationsRu {
 			'errorOnUpdatingPack' => 'Произошла ошибка при обновлении пакета',
 			'clonePack' => 'Клонировать пакет',
 			'addPack' => 'Добавить пакет',
-			'updatePack' => 'Обновить пакет',
-			'peopleCount' => ({required Object number}) => 'Люди (${number})',
-			'peopleCountDesc' => 'Количество людей в этом пакете',
 			_ => null,
 		};
 	}
 
 	dynamic _flatMapFunction$3(String path) {
 		return switch (path) {
+			'updatePack' => 'Обновить пакет',
+			'peopleCount' => ({required Object number}) => 'Люди (${number})',
+			'peopleCountDesc' => 'Количество людей в этом пакете',
 			'packDeleted' => 'Пакет успешно удален',
 			'errorDeletingEvent' => 'Произошла ошибка при удалении события',
 			'packUpdated' => 'Пакет успешно обновлен',
@@ -4657,15 +4663,15 @@ extension on TranslationsRu {
 			'points_insufficient' => 'Недостаточно баллов',
 			'points_insufficient_code' => 'Доступных баллов недостаточно для создания кода на вывод',
 			'points_request_login' => 'Войдите в свой Yaki Chest, чтобы создать код на вывод',
-			'points_request_limit' => 'Вы достигли лимита создания кодов на вывод на данный момент',
-			'points_redeem_codes' => 'Коды на вывод',
-			'points_request_code' => 'Запросить код',
 			_ => null,
 		};
 	}
 
 	dynamic _flatMapFunction$4(String path) {
 		return switch (path) {
+			'points_request_limit' => 'Вы достигли лимита создания кодов на вывод на данный момент',
+			'points_redeem_codes' => 'Коды на вывод',
+			'points_request_code' => 'Запросить код',
 			'points_no_codes' => 'Кодов пока нет',
 			'points_code_redeemed' => 'Использован',
 			'points_code_pending' => 'Ожидает',

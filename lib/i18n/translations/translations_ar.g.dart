@@ -716,6 +716,9 @@ class TranslationsAr extends Translations {
 	@override String get walletCreated => 'تم إنشاء المحفظة بنجاح';
 	@override String get walletLinked => 'تم ربط المحفظة بنجاح';
 	@override String get errorCreatingWallet => 'خطأ في إنشاء المحفظة';
+	@override String get walletUpgradeRequired => 'خطتك لا تشمل إنشاء محفظة. قم بترقية خطتك لإنشاء واحدة.';
+	@override String get walletLimitReached => 'لا يمكنك إنشاء محفظة أخرى حالياً. لقد بلغت حد خطتك أو الحد اليومي.';
+	@override String get walletNameReserved => 'هذا الاسم مخصص ولا يمكن استخدامه. جرّب اسماً آخر.';
 	@override String get walletNotLinked => 'لا يمكن ربط المحفظة. عنوان Lightning غير صالح';
 	@override String get invalidPairingSecret => 'سر الاقتران غير صالح';
 	@override String get errorSettingToken => 'خطأ في تعيين الرمز';
@@ -3277,6 +3280,9 @@ extension on TranslationsAr {
 			'walletCreated' => 'تم إنشاء المحفظة بنجاح',
 			'walletLinked' => 'تم ربط المحفظة بنجاح',
 			'errorCreatingWallet' => 'خطأ في إنشاء المحفظة',
+			'walletUpgradeRequired' => 'خطتك لا تشمل إنشاء محفظة. قم بترقية خطتك لإنشاء واحدة.',
+			'walletLimitReached' => 'لا يمكنك إنشاء محفظة أخرى حالياً. لقد بلغت حد خطتك أو الحد اليومي.',
+			'walletNameReserved' => 'هذا الاسم مخصص ولا يمكن استخدامه. جرّب اسماً آخر.',
 			'walletNotLinked' => 'لا يمكن ربط المحفظة. عنوان Lightning غير صالح',
 			'invalidPairingSecret' => 'سر الاقتران غير صالح',
 			'errorSettingToken' => 'خطأ في تعيين الرمز',
@@ -3621,15 +3627,15 @@ extension on TranslationsAr {
 			'allTime' => 'كل الوقت',
 			'oneMonth' => 'شهر واحد',
 			'threeMonths' => '3 أشهر',
-			'sixMonths' => '6 أشهر',
-			'oneYear' => 'سنة واحدة',
-			'defaultZapAmount' => 'مبلغ الزاب الافتراضي',
 			_ => null,
 		};
 	}
 
 	dynamic _flatMapFunction$2(String path) {
 		return switch (path) {
+			'sixMonths' => '6 أشهر',
+			'oneYear' => 'سنة واحدة',
+			'defaultZapAmount' => 'مبلغ الزاب الافتراضي',
 			'oneTapZap' => 'تمكين زاب بنقرة واحدة',
 			'verify' => 'التحقق',
 			'reset' => 'إعادة تعيين',
@@ -4139,15 +4145,15 @@ extension on TranslationsAr {
 			'errorOnUpdatingPack' => 'حدث خطأ أثناء تحديث الحزمة',
 			'clonePack' => 'تكرار الحزمة',
 			'addPack' => 'إضافة حزمة',
-			'updatePack' => 'تحديث الحزمة',
-			'peopleCount' => ({required Object number}) => 'الأشخاص (${number})',
-			'peopleCountDesc' => 'عدد الأشخاص في هذه الحزمة',
 			_ => null,
 		};
 	}
 
 	dynamic _flatMapFunction$3(String path) {
 		return switch (path) {
+			'updatePack' => 'تحديث الحزمة',
+			'peopleCount' => ({required Object number}) => 'الأشخاص (${number})',
+			'peopleCountDesc' => 'عدد الأشخاص في هذه الحزمة',
 			'packDeleted' => 'تم حذف الحزمة بنجاح',
 			'errorDeletingEvent' => 'حدث خطأ أثناء حذف الحدث',
 			'packUpdated' => 'تم تحديث الحزمة بنجاح',
@@ -4657,15 +4663,15 @@ extension on TranslationsAr {
 			'points_insufficient' => 'النقاط غير كافية',
 			'points_insufficient_code' => 'نقاطك المتاحة غير كافية لإنشاء رمز استبدال',
 			'points_request_login' => 'سجّل الدخول إلى Yaki Chest لإنشاء رمز استبدال',
-			'points_request_limit' => 'لقد وصلت إلى حد إنشاء رموز الاستبدال في الوقت الحالي',
-			'points_redeem_codes' => 'رموز الاستبدال',
-			'points_request_code' => 'طلب رمز',
 			_ => null,
 		};
 	}
 
 	dynamic _flatMapFunction$4(String path) {
 		return switch (path) {
+			'points_request_limit' => 'لقد وصلت إلى حد إنشاء رموز الاستبدال في الوقت الحالي',
+			'points_redeem_codes' => 'رموز الاستبدال',
+			'points_request_code' => 'طلب رمز',
 			'points_no_codes' => 'لا توجد رموز بعد',
 			'points_code_redeemed' => 'تم استبداله',
 			'points_code_pending' => 'قيد الانتظار',

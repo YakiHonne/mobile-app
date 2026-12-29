@@ -716,6 +716,9 @@ class TranslationsPt extends Translations {
 	@override String get walletCreated => 'Carteira criada com sucesso';
 	@override String get walletLinked => 'Carteira ligada com sucesso';
 	@override String get errorCreatingWallet => 'Erro ao criar carteira';
+	@override String get walletUpgradeRequired => 'Seu plano não inclui a criação de carteiras. Faça upgrade do plano para criar uma.';
+	@override String get walletLimitReached => 'Você não pode criar outra carteira por enquanto. Você atingiu o limite do seu plano ou do dia.';
+	@override String get walletNameReserved => 'Este nome é reservado. Tente outro.';
 	@override String get walletNotLinked => 'Não é possível ligar a carteira. Endereço Lightning inválido';
 	@override String get invalidPairingSecret => 'Segredo de pareamento inválido';
 	@override String get errorSettingToken => 'Erro ao definir token';
@@ -3277,6 +3280,9 @@ extension on TranslationsPt {
 			'walletCreated' => 'Carteira criada com sucesso',
 			'walletLinked' => 'Carteira ligada com sucesso',
 			'errorCreatingWallet' => 'Erro ao criar carteira',
+			'walletUpgradeRequired' => 'Seu plano não inclui a criação de carteiras. Faça upgrade do plano para criar uma.',
+			'walletLimitReached' => 'Você não pode criar outra carteira por enquanto. Você atingiu o limite do seu plano ou do dia.',
+			'walletNameReserved' => 'Este nome é reservado. Tente outro.',
 			'walletNotLinked' => 'Não é possível ligar a carteira. Endereço Lightning inválido',
 			'invalidPairingSecret' => 'Segredo de pareamento inválido',
 			'errorSettingToken' => 'Erro ao definir token',
@@ -3621,15 +3627,15 @@ extension on TranslationsPt {
 			'allTime' => 'Todo o tempo',
 			'oneMonth' => '1 mês',
 			'threeMonths' => '3 meses',
-			'sixMonths' => '6 meses',
-			'oneYear' => '1 ano',
-			'defaultZapAmount' => 'Quantia zap padrão',
 			_ => null,
 		};
 	}
 
 	dynamic _flatMapFunction$2(String path) {
 		return switch (path) {
+			'sixMonths' => '6 meses',
+			'oneYear' => '1 ano',
+			'defaultZapAmount' => 'Quantia zap padrão',
 			'oneTapZap' => 'Habilitar zap um toque',
 			'verify' => 'Verificar',
 			'reset' => 'resetar',
@@ -4139,15 +4145,15 @@ extension on TranslationsPt {
 			'errorOnUpdatingPack' => 'Ocorreu um erro ao atualizar o pacote',
 			'clonePack' => 'Clonar pacote',
 			'addPack' => 'Adicionar pacote',
-			'updatePack' => 'Atualizar pacote',
-			'peopleCount' => ({required Object number}) => 'Pessoas (${number})',
-			'peopleCountDesc' => 'Número de pessoas neste pacote',
 			_ => null,
 		};
 	}
 
 	dynamic _flatMapFunction$3(String path) {
 		return switch (path) {
+			'updatePack' => 'Atualizar pacote',
+			'peopleCount' => ({required Object number}) => 'Pessoas (${number})',
+			'peopleCountDesc' => 'Número de pessoas neste pacote',
 			'packDeleted' => 'Pacote excluído com sucesso',
 			'errorDeletingEvent' => 'Ocorreu um erro ao excluir o evento',
 			'packUpdated' => 'Pacote atualizado com sucesso',
@@ -4657,15 +4663,15 @@ extension on TranslationsPt {
 			'points_insufficient' => 'Pontos insuficientes',
 			'points_insufficient_code' => 'Seus pontos disponíveis não são suficientes para criar um código de resgate',
 			'points_request_login' => 'Faça login no seu Yaki Chest para criar um código de resgate',
-			'points_request_limit' => 'Você atingiu o limite de criação de códigos de resgate por agora',
-			'points_redeem_codes' => 'Códigos de resgate',
-			'points_request_code' => 'Solicitar código',
 			_ => null,
 		};
 	}
 
 	dynamic _flatMapFunction$4(String path) {
 		return switch (path) {
+			'points_request_limit' => 'Você atingiu o limite de criação de códigos de resgate por agora',
+			'points_redeem_codes' => 'Códigos de resgate',
+			'points_request_code' => 'Solicitar código',
 			'points_no_codes' => 'Nenhum código ainda',
 			'points_code_redeemed' => 'Resgatado',
 			'points_code_pending' => 'Pendente',

@@ -2084,6 +2084,15 @@ class Translations implements BaseTranslations<AppLocale, Translations> {
 	/// en: 'Error occurred while creating wallet'
 	String get errorCreatingWallet => 'Error occurred while creating wallet';
 
+	/// en: 'Your plan doesn't include creating a wallet. Upgrade your plan to create one.'
+	String get walletUpgradeRequired => 'Your plan doesn\'t include creating a wallet. Upgrade your plan to create one.';
+
+	/// en: 'You can't create another wallet for now. You've reached the limit of your plan or of the day.'
+	String get walletLimitReached => 'You can\'t create another wallet for now. You\'ve reached the limit of your plan or of the day.';
+
+	/// en: 'This name is reserved. Try another one.'
+	String get walletNameReserved => 'This name is reserved. Try another one.';
+
 	/// en: 'Wallet cannot be linked. Wrong lighting address'
 	String get walletNotLinked => 'Wallet cannot be linked. Wrong lighting address';
 
@@ -8356,6 +8365,9 @@ extension on Translations {
 			'walletCreated' => 'Wallet has been created successfuly',
 			'walletLinked' => 'Wallet has been linked successfuly',
 			'errorCreatingWallet' => 'Error occurred while creating wallet',
+			'walletUpgradeRequired' => 'Your plan doesn\'t include creating a wallet. Upgrade your plan to create one.',
+			'walletLimitReached' => 'You can\'t create another wallet for now. You\'ve reached the limit of your plan or of the day.',
+			'walletNameReserved' => 'This name is reserved. Try another one.',
 			'walletNotLinked' => 'Wallet cannot be linked. Wrong lighting address',
 			'invalidPairingSecret' => 'Invalid pairing secret',
 			'errorSettingToken' => 'Error occured while setting up the token',
@@ -8696,15 +8708,15 @@ extension on Translations {
 			'closeAppClearingCache' => 'It is preferable to restart the app upon clearing cache to ensure all changes take effect and the app runs smoothly',
 			'appCacheNotice' => 'Your app cache is growing in size. To ensure smooth performance, it\'s recommended to clear old data.',
 			'manageCache' => 'Manage cache',
-			'filterByTime' => 'Filter by time',
-			'allTime' => 'All time',
-			'oneMonth' => '1 month',
 			_ => null,
 		};
 	}
 
 	dynamic _flatMapFunction$2(String path) {
 		return switch (path) {
+			'filterByTime' => 'Filter by time',
+			'allTime' => 'All time',
+			'oneMonth' => '1 month',
 			'threeMonths' => '3 months',
 			'sixMonths' => '6 months',
 			'oneYear' => '1 year',
@@ -9214,15 +9226,15 @@ extension on Translations {
 			'followPacksDesc' => 'Explore and find packs to use on Nostr',
 			'starterPacks' => 'Starter packs',
 			'mediaPacks' => 'Media packs',
-			'noPacksFound' => 'No packs found',
-			'noPacksFoundDesc' => 'You haven\'t followed any packs yet.',
-			'browsePack' => 'Browse pack',
 			_ => null,
 		};
 	}
 
 	dynamic _flatMapFunction$3(String path) {
 		return switch (path) {
+			'noPacksFound' => 'No packs found',
+			'noPacksFoundDesc' => 'You haven\'t followed any packs yet.',
+			'browsePack' => 'Browse pack',
 			'inThisPack' => ({required Object number}) => 'In this pack (${number})',
 			'community' => 'Community',
 			'packCreated' => 'Pack created successfully',
@@ -9732,15 +9744,15 @@ extension on Translations {
 			'pricing_toggle_store' => '🛍️ Store',
 			'pricing_toggle_points' => '🏆 Points',
 			'pricing_points_period' => 'pts / month',
-			'pricing_points_cost' => ({required Object points}) => '${points} points',
-			'pricing_redeem_with_points' => 'Redeem with Points',
-			'pricing_points_not_eligible' => 'Not enough points',
 			_ => null,
 		};
 	}
 
 	dynamic _flatMapFunction$4(String path) {
 		return switch (path) {
+			'pricing_points_cost' => ({required Object points}) => '${points} points',
+			'pricing_redeem_with_points' => 'Redeem with Points',
+			'pricing_points_not_eligible' => 'Not enough points',
 			'pricing_points_success' => 'Subscription activated with points',
 			'settings_payment_method_points' => 'Points',
 			'points_pay_with_points' => 'Pay with Points',

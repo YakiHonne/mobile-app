@@ -363,7 +363,7 @@ class LogifyCubit extends Cubit<LogifyState> {
   Future<bool> createWallet({
     required String name,
     required Function(String, String) onSuccess,
-    required Function() onNameFailure,
+    required Function(String message) onNameFailure,
   }) async {
     if (_createdWalletName == name && state.wallet.isNotEmpty) {
       onSuccess(state.lightningAddress, state.wallet);
@@ -386,7 +386,9 @@ class LogifyCubit extends Cubit<LogifyState> {
     final address = result.lightningAddress;
     if (wallet == null || address == null) {
       if (result.nameRejected) {
-        onNameFailure();
+        onNameFailure(
+          result.nameReserved ? t.walletNameReserved : t.usernameTaken,
+        );
       } else {
         BotToastUtils.showError(
           result.reason ?? t.errorCreatingWallet.capitalizeFirst(),
@@ -602,7 +604,7 @@ class LogifyCubit extends Cubit<LogifyState> {
 
   Future<void> setupDirectAccount({
     required String walletName,
-    required Function() onNameFailure,
+    required Function(String message) onNameFailure,
     required Function() onSuccess,
   }) async {
     if (isClosed || state.isSettingAccount) {

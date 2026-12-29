@@ -408,9 +408,8 @@ class SignupViewDirect extends HookWidget {
               if (formKey.currentState!.validate()) {
                 await context.read<LogifyCubit>().setupDirectAccount(
                       walletName: useWallet.value ? wallet.text : '',
-                      onNameFailure: () {
-                        errorMessage.value =
-                            context.t.usernameTaken.capitalizeFirst();
+                      onNameFailure: (message) {
+                        errorMessage.value = message.capitalizeFirst();
                       },
                       onSuccess: () {
                         isAccountCreated.value = true;

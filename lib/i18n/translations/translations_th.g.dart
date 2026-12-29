@@ -716,6 +716,9 @@ class TranslationsTh extends Translations {
 	@override String get walletCreated => 'สร้างกระเป๋าเงินสำเร็จ';
 	@override String get walletLinked => 'เชื่อมโยงกระเป๋าเงินสำเร็จ';
 	@override String get errorCreatingWallet => 'เกิดข้อผิดพลาดขณะสร้างกระเป๋าเงิน';
+	@override String get walletUpgradeRequired => 'แพ็กเกจของคุณไม่รวมการสร้างกระเป๋าเงิน อัปเกรดแพ็กเกจเพื่อสร้าง';
+	@override String get walletLimitReached => 'ตอนนี้คุณสร้างกระเป๋าเงินเพิ่มไม่ได้ คุณใช้ถึงขีดจำกัดของแพ็กเกจหรือของวันนี้แล้ว';
+	@override String get walletNameReserved => 'ชื่อนี้ถูกสงวนไว้ ลองชื่ออื่น';
 	@override String get walletNotLinked => 'ไม่สามารถเชื่อมโยงกระเป๋าเงินได้ ที่อยู่ Lightning ไม่ถูกต้อง';
 	@override String get invalidPairingSecret => 'ความลับการจับคู่ไม่ถูกต้อง';
 	@override String get errorSettingToken => 'เกิดข้อผิดพลาดขณะตั้งโทเค็น';
@@ -3277,6 +3280,9 @@ extension on TranslationsTh {
 			'walletCreated' => 'สร้างกระเป๋าเงินสำเร็จ',
 			'walletLinked' => 'เชื่อมโยงกระเป๋าเงินสำเร็จ',
 			'errorCreatingWallet' => 'เกิดข้อผิดพลาดขณะสร้างกระเป๋าเงิน',
+			'walletUpgradeRequired' => 'แพ็กเกจของคุณไม่รวมการสร้างกระเป๋าเงิน อัปเกรดแพ็กเกจเพื่อสร้าง',
+			'walletLimitReached' => 'ตอนนี้คุณสร้างกระเป๋าเงินเพิ่มไม่ได้ คุณใช้ถึงขีดจำกัดของแพ็กเกจหรือของวันนี้แล้ว',
+			'walletNameReserved' => 'ชื่อนี้ถูกสงวนไว้ ลองชื่ออื่น',
 			'walletNotLinked' => 'ไม่สามารถเชื่อมโยงกระเป๋าเงินได้ ที่อยู่ Lightning ไม่ถูกต้อง',
 			'invalidPairingSecret' => 'ความลับการจับคู่ไม่ถูกต้อง',
 			'errorSettingToken' => 'เกิดข้อผิดพลาดขณะตั้งโทเค็น',
@@ -3621,15 +3627,15 @@ extension on TranslationsTh {
 			'allTime' => 'ตลอดเวลา',
 			'oneMonth' => '1 เดือน',
 			'threeMonths' => '3 เดือน',
-			'sixMonths' => '6 เดือน',
-			'oneYear' => '1 ปี',
-			'defaultZapAmount' => 'จำนวน Zap เริ่มต้น',
 			_ => null,
 		};
 	}
 
 	dynamic _flatMapFunction$2(String path) {
 		return switch (path) {
+			'sixMonths' => '6 เดือน',
+			'oneYear' => '1 ปี',
+			'defaultZapAmount' => 'จำนวน Zap เริ่มต้น',
 			'oneTapZap' => 'เปิดใช้งาน Zap ด้วยการแตะหนึ่งครั้ง',
 			'verify' => 'ตรวจสอบ',
 			'reset' => 'รีเซ็ต',
@@ -4139,15 +4145,15 @@ extension on TranslationsTh {
 			'errorOnUpdatingPack' => 'เกิดข้อผิดพลาดในการอัปเดตแพ็ก',
 			'clonePack' => 'โคลนแพ็ก',
 			'addPack' => 'เพิ่มแพ็ก',
-			'updatePack' => 'อัปเดตแพ็ก',
-			'peopleCount' => ({required Object number}) => 'บุคคล (${number})',
-			'peopleCountDesc' => 'จำนวนคนในแพ็ก',
 			_ => null,
 		};
 	}
 
 	dynamic _flatMapFunction$3(String path) {
 		return switch (path) {
+			'updatePack' => 'อัปเดตแพ็ก',
+			'peopleCount' => ({required Object number}) => 'บุคคล (${number})',
+			'peopleCountDesc' => 'จำนวนคนในแพ็ก',
 			'packDeleted' => 'ลบแพ็กสำเร็จ',
 			'errorDeletingEvent' => 'เกิดข้อผิดพลาดในการลบเหตุการณ์',
 			'packUpdated' => 'อัปเดตแพ็กสำเร็จ',
@@ -4657,15 +4663,15 @@ extension on TranslationsTh {
 			'points_insufficient' => 'แต้มไม่เพียงพอ',
 			'points_insufficient_code' => 'แต้มที่คุณมีไม่เพียงพอสำหรับสร้างรหัสแลกรับ',
 			'points_request_login' => 'เข้าสู่ระบบ Yaki Chest ของคุณเพื่อสร้างรหัสแลกรับ',
-			'points_request_limit' => 'ขณะนี้คุณสร้างรหัสแลกรับถึงขีดจำกัดแล้ว',
-			'points_redeem_codes' => 'รหัสแลกรับ',
-			'points_request_code' => 'ขอรหัส',
 			_ => null,
 		};
 	}
 
 	dynamic _flatMapFunction$4(String path) {
 		return switch (path) {
+			'points_request_limit' => 'ขณะนี้คุณสร้างรหัสแลกรับถึงขีดจำกัดแล้ว',
+			'points_redeem_codes' => 'รหัสแลกรับ',
+			'points_request_code' => 'ขอรหัส',
 			'points_no_codes' => 'ยังไม่มีรหัส',
 			'points_code_redeemed' => 'แลกแล้ว',
 			'points_code_pending' => 'รอดำเนินการ',

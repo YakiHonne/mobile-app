@@ -716,6 +716,9 @@ class TranslationsZh extends Translations {
 	@override String get walletCreated => '钱包创建成功';
 	@override String get walletLinked => '钱包链接成功';
 	@override String get errorCreatingWallet => '创建钱包错误';
+	@override String get walletUpgradeRequired => '您的套餐不包含创建钱包。请升级套餐以创建钱包。';
+	@override String get walletLimitReached => '您暂时无法再创建钱包。您已达到套餐上限或当日上限。';
+	@override String get walletNameReserved => '该名称为保留名称。请尝试其他名称。';
 	@override String get walletNotLinked => '无法链接钱包。无效Lightning地址';
 	@override String get invalidPairingSecret => '无效配对秘密';
 	@override String get errorSettingToken => '设置令牌错误';
@@ -3277,6 +3280,9 @@ extension on TranslationsZh {
 			'walletCreated' => '钱包创建成功',
 			'walletLinked' => '钱包链接成功',
 			'errorCreatingWallet' => '创建钱包错误',
+			'walletUpgradeRequired' => '您的套餐不包含创建钱包。请升级套餐以创建钱包。',
+			'walletLimitReached' => '您暂时无法再创建钱包。您已达到套餐上限或当日上限。',
+			'walletNameReserved' => '该名称为保留名称。请尝试其他名称。',
 			'walletNotLinked' => '无法链接钱包。无效Lightning地址',
 			'invalidPairingSecret' => '无效配对秘密',
 			'errorSettingToken' => '设置令牌错误',
@@ -3621,15 +3627,15 @@ extension on TranslationsZh {
 			'allTime' => '所有时间',
 			'oneMonth' => '1个月',
 			'threeMonths' => '3个月',
-			'sixMonths' => '6个月',
-			'oneYear' => '1年',
-			'defaultZapAmount' => '默认Zap金额',
 			_ => null,
 		};
 	}
 
 	dynamic _flatMapFunction$2(String path) {
 		return switch (path) {
+			'sixMonths' => '6个月',
+			'oneYear' => '1年',
+			'defaultZapAmount' => '默认Zap金额',
 			'oneTapZap' => '启用一触Zap',
 			'verify' => '验证',
 			'reset' => '重置',
@@ -4139,15 +4145,15 @@ extension on TranslationsZh {
 			'errorOnUpdatingPack' => '更新包时出错',
 			'clonePack' => '克隆包',
 			'addPack' => '添加包',
-			'updatePack' => '更新包',
-			'peopleCount' => ({required Object number}) => '人 (${number})',
-			'peopleCountDesc' => '此包中的人数',
 			_ => null,
 		};
 	}
 
 	dynamic _flatMapFunction$3(String path) {
 		return switch (path) {
+			'updatePack' => '更新包',
+			'peopleCount' => ({required Object number}) => '人 (${number})',
+			'peopleCountDesc' => '此包中的人数',
 			'packDeleted' => '包删除成功',
 			'errorDeletingEvent' => '删除事件时出错',
 			'packUpdated' => '包更新成功',
@@ -4657,15 +4663,15 @@ extension on TranslationsZh {
 			'points_insufficient' => '积分不足',
 			'points_insufficient_code' => '你的可用积分不足以创建兑换码',
 			'points_request_login' => '登录你的 Yaki Chest 以创建兑换码',
-			'points_request_limit' => '你已达到当前创建兑换码的上限',
-			'points_redeem_codes' => '兑换码',
-			'points_request_code' => '申请兑换码',
 			_ => null,
 		};
 	}
 
 	dynamic _flatMapFunction$4(String path) {
 		return switch (path) {
+			'points_request_limit' => '你已达到当前创建兑换码的上限',
+			'points_redeem_codes' => '兑换码',
+			'points_request_code' => '申请兑换码',
 			'points_no_codes' => '暂无兑换码',
 			'points_code_redeemed' => '已兑换',
 			'points_code_pending' => '处理中',

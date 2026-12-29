@@ -716,6 +716,9 @@ class TranslationsIt extends Translations {
 	@override String get walletCreated => 'Portafoglio creato con successo';
 	@override String get walletLinked => 'Portafoglio legato con successo';
 	@override String get errorCreatingWallet => 'Errore durante la creazione del portafoglio';
+	@override String get walletUpgradeRequired => 'Il tuo piano non include la creazione di un portafoglio. Passa a un piano superiore per crearne uno.';
+	@override String get walletLimitReached => 'Per ora non puoi creare un altro portafoglio. Hai raggiunto il limite del tuo piano o della giornata.';
+	@override String get walletNameReserved => 'Questo nome è riservato. Provane un altro.';
 	@override String get walletNotLinked => 'Impossibile legare il portafoglio. Indirizzo Lightning invalido';
 	@override String get invalidPairingSecret => 'Segreto di pairing invalido';
 	@override String get errorSettingToken => 'Errore durante l\'impostazione del token';
@@ -3277,6 +3280,9 @@ extension on TranslationsIt {
 			'walletCreated' => 'Portafoglio creato con successo',
 			'walletLinked' => 'Portafoglio legato con successo',
 			'errorCreatingWallet' => 'Errore durante la creazione del portafoglio',
+			'walletUpgradeRequired' => 'Il tuo piano non include la creazione di un portafoglio. Passa a un piano superiore per crearne uno.',
+			'walletLimitReached' => 'Per ora non puoi creare un altro portafoglio. Hai raggiunto il limite del tuo piano o della giornata.',
+			'walletNameReserved' => 'Questo nome è riservato. Provane un altro.',
 			'walletNotLinked' => 'Impossibile legare il portafoglio. Indirizzo Lightning invalido',
 			'invalidPairingSecret' => 'Segreto di pairing invalido',
 			'errorSettingToken' => 'Errore durante l\'impostazione del token',
@@ -3621,15 +3627,15 @@ extension on TranslationsIt {
 			'allTime' => 'Tutto il tempo',
 			'oneMonth' => '1 mese',
 			'threeMonths' => '3 mesi',
-			'sixMonths' => '6 mesi',
-			'oneYear' => '1 anno',
-			'defaultZapAmount' => 'Importo zap predefinito',
 			_ => null,
 		};
 	}
 
 	dynamic _flatMapFunction$2(String path) {
 		return switch (path) {
+			'sixMonths' => '6 mesi',
+			'oneYear' => '1 anno',
+			'defaultZapAmount' => 'Importo zap predefinito',
 			'oneTapZap' => 'Abilita zap un tap',
 			'verify' => 'Verifica',
 			'reset' => 'reset',
@@ -4139,15 +4145,15 @@ extension on TranslationsIt {
 			'errorOnUpdatingPack' => 'Si è verificato un errore durante l\'aggiornamento del pacchetto',
 			'clonePack' => 'Clona pacchetto',
 			'addPack' => 'Aggiungi pacchetto',
-			'updatePack' => 'Aggiorna pacchetto',
-			'peopleCount' => ({required Object number}) => 'Persone (${number})',
-			'peopleCountDesc' => 'Numero di persone in questo pacchetto',
 			_ => null,
 		};
 	}
 
 	dynamic _flatMapFunction$3(String path) {
 		return switch (path) {
+			'updatePack' => 'Aggiorna pacchetto',
+			'peopleCount' => ({required Object number}) => 'Persone (${number})',
+			'peopleCountDesc' => 'Numero di persone in questo pacchetto',
 			'packDeleted' => 'Pacchetto eliminato con successo',
 			'errorDeletingEvent' => 'Si è verificato un errore durante l\'eliminazione dell\'evento',
 			'packUpdated' => 'Pacchetto aggiornato con successo',
@@ -4657,15 +4663,15 @@ extension on TranslationsIt {
 			'points_insufficient' => 'Punti insufficienti',
 			'points_insufficient_code' => 'I tuoi punti disponibili non bastano per creare un codice di riscatto',
 			'points_request_login' => 'Accedi al tuo Yaki Chest per creare un codice di riscatto',
-			'points_request_limit' => 'Hai raggiunto il limite di creazione di codici di riscatto per ora',
-			'points_redeem_codes' => 'Codici di riscatto',
-			'points_request_code' => 'Richiedi codice',
 			_ => null,
 		};
 	}
 
 	dynamic _flatMapFunction$4(String path) {
 		return switch (path) {
+			'points_request_limit' => 'Hai raggiunto il limite di creazione di codici di riscatto per ora',
+			'points_redeem_codes' => 'Codici di riscatto',
+			'points_request_code' => 'Richiedi codice',
 			'points_no_codes' => 'Ancora nessun codice',
 			'points_code_redeemed' => 'Riscattato',
 			'points_code_pending' => 'In sospeso',
