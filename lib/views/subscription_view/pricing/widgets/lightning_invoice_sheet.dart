@@ -24,6 +24,7 @@ class LightningInvoiceSheet extends StatefulWidget {
     required this.sats,
     required this.pubkey,
     required this.onPaid,
+    required this.checkPayment,
   });
 
   final String invoice;
@@ -31,47 +32,118 @@ class LightningInvoiceSheet extends StatefulWidget {
   final String sats;
   final String pubkey;
   final VoidCallback onPaid;
+  final Future<bool> Function() checkPayment;
 
   @override
   State<LightningInvoiceSheet> createState() => _LightningInvoiceSheetState();
 }
 
-class _LightningInvoiceSheetState extends State<LightningInvoiceSheet> {
+class _LightningInvoiceSheetState extends State<LightningInvoiceSheet>
+    with WidgetsBindingObserver {
   LnPayStatus _status = LnPayStatus.waiting;
   StreamSubscription<Map<String, dynamic>>? _sub;
+  Timer? _closeTimer;
   DateTime? _renewsAt;
+  bool _wasAway = false;
+  bool _checking = false;
+  bool _canRefresh = false;
 
   @override
   void initState() {
     super.initState();
+    WidgetsBinding.instance.addObserver(this);
+    _listen();
+  }
+
+  @override
+  void didChangeAppLifecycleState(AppLifecycleState state) {
+    if (state == AppLifecycleState.paused || state == AppLifecycleState.hidden) {
+      _wasAway = true;
+    } else if (state == AppLifecycleState.resumed && _wasAway) {
+      _wasAway = false;
+      _refresh();
+    }
+  }
+
+  Future<bool> _check() async {
+    setState(() => _checking = true);
+    final paid = await widget.checkPayment();
+    if (mounted) {
+      setState(() => _checking = false);
+    }
+    return paid;
+  }
+
+  void _listen({bool again = false}) {
+    var checkAgain = again;
     _sub = HttpFunctionsRepository.subscriptionLightningPaymentStream(widget.pubkey)
         .listen(
-          (data) {
+          (data) async {
             if (data['status'] == 'paid') {
               final nextSub = data['next_subscription'];
-              _renewsAt = nextSub is num
-                  ? DateTime.fromMillisecondsSinceEpoch(
-                      nextSub.toInt() * 1000,
-                    )
-                  : null;
-              setState(() => _status = LnPayStatus.paid);
-              Future.delayed(const Duration(seconds: 2), () {
-                if (mounted) {
-                widget.onPaid();
+              _confirm(
+                renewsAt: nextSub is num
+                    ? DateTime.fromMillisecondsSinceEpoch(
+                        nextSub.toInt() * 1000,
+                      )
+                    : null,
+              );
+            } else if (checkAgain) {
+              checkAgain = false;
+              if (await _check()) {
+                _confirm();
               }
-              });
             }
           },
           onDone: () {
             if (_status != LnPayStatus.paid && mounted) {
-              setState(() => _status = LnPayStatus.error);
+              setState(() {
+                _canRefresh = true;
+                _status = LnPayStatus.error;
+              });
             }
           },
         );
   }
 
+  Future<void> _refresh() async {
+    if (_checking || _status == LnPayStatus.paid) {
+      return;
+    }
+    _sub?.cancel();
+    _canRefresh = true;
+    _status = LnPayStatus.waiting;
+    final paid = await _check();
+    if (!mounted || _status == LnPayStatus.paid) {
+      return;
+    }
+    if (paid) {
+      _confirm();
+    } else {
+      _listen(again: true);
+    }
+  }
+
+  void _confirm({DateTime? renewsAt}) {
+    if (!mounted || _status == LnPayStatus.paid) {
+      return;
+    }
+    setState(() {
+      _renewsAt = renewsAt;
+      _status = LnPayStatus.paid;
+    });
+    widget.onPaid();
+    _closeTimer = Timer(const Duration(seconds: 2), () {
+      if (mounted && (ModalRoute.of(context)?.isCurrent ?? false)) {
+        Navigator.of(context).pop();
+      }
+    });
+  }
+
   @override
   void dispose() {
+    WidgetsBinding.instance.removeObserver(this);
+    _closeTimer?.cancel();
     _sub?.cancel();
     super.dispose();
   }
@@ -98,6 +170,7 @@ class _LightningInvoiceSheetState extends State<LightningInvoiceSheet> {
               sats: widget.sats,
               status: _status,
               onCopy: _copyInvoice,
+              onRefresh: _canRefresh && !_checking ? _refresh : null,
               onCancel: () => Navigator.of(context).pop(),
             ),
         ],
@@ -156,6 +229,7 @@ class _WaitingState extends StatelessWidget {
     required this.sats,
     required this.status,
     required this.onCopy,
+    required this.onRefresh,
     required this.onCancel,
   });
 
@@ -164,6 +238,7 @@ class _WaitingState extends StatelessWidget {
   final String sats;
   final LnPayStatus status;
   final VoidCallback onCopy;
+  final VoidCallback? onRefresh;
   final VoidCallback onCancel;
 
   @override
@@ -260,6 +335,16 @@ class _WaitingState extends StatelessWidget {
             ),
           ),
         const SizedBox(height: kDefaultPadding),
+        if (onRefresh != null) ...[
+          SizedBox(
+            width: double.infinity,
+            child: TextButton(
+              onPressed: onRefresh,
+              child: Text(context.t.refresh.capitalizeFirst()),
+            ),
+          ),
+          const SizedBox(height: kDefaultPadding / 2),
+        ],
         SizedBox(
           width: double.infinity,
           child: OutlinedButton(onPressed: onCancel, child: Text(context.t.pricing_cancel)),

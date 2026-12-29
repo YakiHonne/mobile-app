@@ -163,7 +163,7 @@ class _PricingScreenState extends State<PricingScreen>
       ),
     );
     if (mounted &&
-        isDesktopPlatform &&
+        (isDesktopPlatform || _isLn) &&
         currentSigner?.getPublicKey() == _sessionPubkey) {
       await subscriptionCubit.refreshStatus();
     }

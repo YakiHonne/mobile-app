@@ -73,18 +73,16 @@ class _CheckoutBody extends StatelessWidget {
     await showAdaptiveModal<void>(
       context,
       backgroundColor: Colors.transparent,
-      builder: (sheetContext) => LightningInvoiceSheet(
+      builder: (_) => LightningInvoiceSheet(
         invoice: invoice,
         planName: cubit.plan.name,
         sats: cubit.plan.sats,
         pubkey: cubit.pubkey,
-        onPaid: () {
-          Navigator.of(sheetContext).pop();
-          cubit.lightningPaid();
-        },
+        onPaid: cubit.lightningPaid,
+        checkPayment: cubit.checkLightningPayment,
       ),
     );
-    cubit.lightningDismissed();
+    await cubit.lightningDismissed();
   }
 
   @override

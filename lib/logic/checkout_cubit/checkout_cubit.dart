@@ -13,6 +13,7 @@ import 'package:in_app_purchase_storekit/store_kit_wrappers.dart';
 import 'package:url_launcher/url_launcher.dart';
 
 import '../../models/app_models/pricing_plan_model.dart';
+import '../../models/points_system_models.dart';
 import '../../models/subscription_models.dart';
 import '../../repositories/http_functions_repository.dart';
 import '../../utils/utils.dart';
@@ -98,6 +99,10 @@ class CheckoutCubit extends Cubit<CheckoutState> {
     this.desktopStatusLoader,
     this.stripeLinkLoader,
     this.stripeLauncher,
+    this.lnurlpLoader,
+    this.lightningInvoiceLoader,
+    this.lightningStatusLoader,
+    this.sessionRenewer,
   })  : _accountPubkey = currentSigner?.getPublicKey(),
         super(const CheckoutState()) {
     if (method == CheckoutMethod.iap) {
@@ -119,6 +124,14 @@ class CheckoutCubit extends Cubit<CheckoutState> {
   final Future<SubscriptionStatus?> Function()? desktopStatusLoader;
   final Future<String?> Function(String plan)? stripeLinkLoader;
   final Future<bool> Function(Uri uri)? stripeLauncher;
+  final Future<Map<String, dynamic>?> Function(String address)? lnurlpLoader;
+  final Future<String?> Function({
+    required String callback,
+    required int amountSats,
+    required String comment,
+  })? lightningInvoiceLoader;
+  final Future<UserGlobalStats?> Function()? lightningStatusLoader;
+  final Future<bool> Function()? sessionRenewer;
   final String? _accountPubkey;
 
   bool get _sameAccount =>
@@ -608,7 +621,10 @@ class CheckoutCubit extends Cubit<CheckoutState> {
       return;
     }
 
-    final lnurlp = await HttpFunctionsRepository.lnurlpFetch(lnAddr);
+    final statusBefore = _loadLightningStatus()
+        .timeout(const Duration(seconds: 10), onTimeout: () => null);
+    final lnurlp =
+        await (lnurlpLoader ?? HttpFunctionsRepository.lnurlpFetch)(lnAddr);
     if (isClosed) {
       return;
     }
@@ -623,7 +639,12 @@ class CheckoutCubit extends Cubit<CheckoutState> {
     // Captured once: the sheet must show the same pubkey the LNURL comment
     // was signed with, even if the account switches while the invoice is open.
     pubkey = currentSigner?.getPublicKey() ?? '';
-    final invoice = await HttpFunctionsRepository.lnurlpInvoice(
+    _statusBeforeInvoice = await statusBefore;
+    if (isClosed) {
+      return;
+    }
+    final invoice = await (lightningInvoiceLoader ??
+        HttpFunctionsRepository.lnurlpInvoice)(
       callback: callback,
       amountSats: plan.satsRaw,
       comment: jsonEncode({'plan': plan.plan, 'pubkey': pubkey}),
@@ -647,17 +668,52 @@ class CheckoutCubit extends Cubit<CheckoutState> {
 
   bool _lightningPaid = false;
 
-  Future<void> lightningPaid() {
-    // Set synchronously: [lightningDismissed] runs before the async refresh in
-    // _succeed() lands, and would otherwise read the still-`paying` phase as
-    // "closed without paying" and pop the screen.
-    _lightningPaid = true;
-    return _succeed();
+  SubscriptionStatus? _statusBeforeInvoice;
+
+  Future<SubscriptionStatus?> _loadLightningStatus() async {
+    Future<SubscriptionStatus?> load() async {
+      final stats = await (lightningStatusLoader ??
+          HttpFunctionsRepository.getUserStats)();
+      return stats?.pubkey == _accountPubkey ? stats?.subscriptionStatus : null;
+    }
+
+    try {
+      final status = await load();
+      if (status != null || !_sameAccount) {
+        return status;
+      }
+      final renewed = sessionRenewer == null
+          ? await HttpFunctionsRepository.loginToAppSystem() != null
+          : await sessionRenewer!();
+      return renewed ? await load() : null;
+    } catch (e) {
+      lg.i('[Lightning] status check failed: ${e.runtimeType}');
+      return null;
+    }
   }
 
-  /// Invoice sheet closed without paying — back to the plans.
-  void lightningDismissed() {
-    if (!_lightningPaid && state.phase == CheckoutPhase.paying) {
+  Future<bool> checkLightningPayment() async {
+    final before = _statusBeforeInvoice;
+    if (before == null || !_sameAccount) {
+      return false;
+    }
+    final now = await _loadLightningStatus();
+    return now != null &&
+        !isClosed &&
+        _sameAccount &&
+        now.active &&
+        now.plan != 'free' &&
+        now.lastPaymentMethod.isNotEmpty &&
+        (now.lastSubscription > before.lastSubscription ||
+            now.history.length > before.history.length);
+  }
+
+  void lightningPaid() => _lightningPaid = true;
+
+  Future<void> lightningDismissed() async {
+    if (_lightningPaid) {
+      await _succeed();
+    } else if (state.phase == CheckoutPhase.paying) {
       _emit(state.copyWith(phase: CheckoutPhase.cancelled));
     }
   }
