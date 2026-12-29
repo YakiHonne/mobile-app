@@ -49,9 +49,9 @@ class _LightningInvoiceSheetState extends State<LightningInvoiceSheet> {
           (data) {
             if (data['status'] == 'paid') {
               final nextSub = data['next_subscription'];
-              _renewsAt = nextSub != null
+              _renewsAt = nextSub is num
                   ? DateTime.fromMillisecondsSinceEpoch(
-                      (nextSub as num).toInt() * 1000,
+                      nextSub.toInt() * 1000,
                     )
                   : null;
               setState(() => _status = LnPayStatus.paid);
@@ -62,7 +62,7 @@ class _LightningInvoiceSheetState extends State<LightningInvoiceSheet> {
               });
             }
           },
-          onError: (_) {
+          onDone: () {
             if (_status != LnPayStatus.paid && mounted) {
               setState(() => _status = LnPayStatus.error);
             }
@@ -234,32 +234,31 @@ class _WaitingState extends StatelessWidget {
           ),
         ),
         const SizedBox(height: kDefaultPadding),
-        Container(
-          padding: const EdgeInsets.symmetric(horizontal: kDefaultPadding, vertical: kDefaultPadding / 2),
-          decoration: BoxDecoration(
-            color: primary.withValues(alpha: 0.06),
-            borderRadius: BorderRadius.circular(kDefaultPadding / 2),
-          ),
-          child: Row(
-            mainAxisAlignment: MainAxisAlignment.center,
-            children: [
-              SpinKitCircle(color: primary, size: 14),
-              const SizedBox(width: kDefaultPadding / 2),
-              Text(
-                context.t.pricing_waiting,
-                style: TextStyle(fontSize: 13, fontWeight: FontWeight.w600, color: primary),
-              ),
-            ],
-          ),
-        ),
-        if (status == LnPayStatus.error) ...[
-          const SizedBox(height: kDefaultPadding / 2),
+        if (status == LnPayStatus.error)
           Text(
             context.t.pricing_connection_lost,
-            style: theme.textTheme.bodySmall?.copyWith(color: theme.hintColor.withValues(alpha: 0.7)),
+            style: theme.textTheme.bodySmall?.copyWith(color: theme.hintColor),
             textAlign: TextAlign.center,
+          )
+        else
+          Container(
+            padding: const EdgeInsets.symmetric(horizontal: kDefaultPadding, vertical: kDefaultPadding / 2),
+            decoration: BoxDecoration(
+              color: primary.withValues(alpha: 0.06),
+              borderRadius: BorderRadius.circular(kDefaultPadding / 2),
+            ),
+            child: Row(
+              mainAxisAlignment: MainAxisAlignment.center,
+              children: [
+                SpinKitCircle(color: primary, size: 14),
+                const SizedBox(width: kDefaultPadding / 2),
+                Text(
+                  context.t.pricing_waiting,
+                  style: TextStyle(fontSize: 13, fontWeight: FontWeight.w600, color: primary),
+                ),
+              ],
+            ),
           ),
-        ],
         const SizedBox(height: kDefaultPadding),
         SizedBox(
           width: double.infinity,

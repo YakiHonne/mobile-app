@@ -69,7 +69,7 @@ class HttpFunctionsRepository {
         connectTimeout: _kConnectTimeout,
         receiveTimeout: _kReceiveTimeout,
         sendTimeout: _kSendTimeout,
-        headers: headers ?? {'yakihonne-api-key': dotenv.env['API_KEY']},
+        headers: headers,
       ),
     );
 
@@ -1741,31 +1741,39 @@ class HttpFunctionsRepository {
   static Stream<Map<String, dynamic>> subscriptionLightningPaymentStream(
     String pubkey,
   ) async* {
+    final cancelToken = CancelToken();
     try {
       final dio = await getDio();
-      final apiKey = dotenv.env['API_KEY'] ?? '';
       final response = await dio.get<ResponseBody>(
-        '${apiUrl}lightning/payment-stream/$pubkey',
-        queryParameters: {'api_key': apiKey},
-        options: Options(responseType: ResponseType.stream),
+        '${apiBaseUrl}api/lightning/payment-stream/$pubkey',
+        options: Options(
+          responseType: ResponseType.stream,
+          receiveTimeout: const Duration(minutes: 1),
+        ),
+        cancelToken: cancelToken,
       );
-      await for (final chunk in response.data!.stream) {
-        final text = utf8.decode(chunk);
-        for (final line in text.split('\n')) {
-          final trimmed = line.trim();
-          if (trimmed.startsWith('data:')) {
-            final jsonStr = trimmed.substring(5).trim();
-            if (jsonStr.isEmpty) {
-              continue;
-            }
-            try {
-              final parsed = jsonDecode(jsonStr) as Map<String, dynamic>;
-              yield parsed;
-            } catch (_) {}
-          }
-        }
-      }
-    } catch (_) {}
+      yield* response.data!.stream
+          .cast<List<int>>()
+          .transform(utf8.decoder)
+          .transform(const LineSplitter())
+          .expand(_paymentEventsOf)
+          .handleError((_) {});
+    } catch (_) {
+    } finally {
+      cancelToken.cancel();
+    }
+  }
+
+  static Iterable<Map<String, dynamic>> _paymentEventsOf(String line) {
+    final trimmed = line.trim();
+    if (!trimmed.startsWith('data:')) {
+      return const [];
+    }
+    try {
+      return [jsonDecode(trimmed.substring(5)) as Map<String, dynamic>];
+    } catch (_) {
+      return const [];
+    }
   }
 
   // -- Paid notes payment verification --
