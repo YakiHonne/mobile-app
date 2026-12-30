@@ -35,6 +35,7 @@ import 'logic/metadata_cubit/metadata_cubit.dart';
 import 'logic/notes_events_cubit/notes_events_cubit.dart';
 import 'logic/notifications_cubit/notifications_cubit.dart';
 import 'logic/packs_settings_cubit/packs_settings_cubit.dart';
+import 'logic/paid_notes_cubit/paid_notes_cubit.dart';
 import 'logic/points_management_cubit/points_management_cubit.dart';
 import 'logic/relay_info_cubit/relay_info_cubit.dart';
 import 'logic/relays_progress_cubit/relays_progress_cubit.dart';
@@ -335,6 +336,7 @@ class AppInitializer {
     // Initialize all other cubits
     metadataCubit = MetadataCubit();
     themeCubit = ThemeCubit();
+    paidNotesCubit = PaidNotesCubit()..load();
     singleEventCubit = SingleEventCubit();
     notesEventsCubit = NotesEventsCubit();
     notificationsCubit = NotificationsCubit();

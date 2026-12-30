@@ -5,6 +5,7 @@ import 'package:nostr_core_enhanced/utils/utils.dart';
 
 import '../../utils/utils.dart';
 import '../flash_news_model.dart';
+import '../paid_note.dart';
 
 class ExtendedEvent extends Event {
   ExtendedEvent({
@@ -98,34 +99,7 @@ class ExtendedEvent extends Event {
     return isTagged;
   }
 
-  bool isFlashNews() {
-    final createdAtDate = DateTime.fromMillisecondsSinceEpoch(
-      createdAt * 1000,
-    );
-
-    String encryption = '';
-    bool isFlashNews = false;
-
-    for (final tag in tags) {
-      final tagLength = tag.length;
-
-      if (tagLength >= 2 &&
-          tag[0] == FN_SEARCH_KEY &&
-          tag[1] == FN_SEARCH_VALUE) {
-        isFlashNews = true;
-      }
-
-      if (tag.first == FN_ENCRYPTION && tag.length > 1) {
-        encryption = tag[1];
-      }
-    }
-
-    if (!isFlashNews || encryption.isEmpty) {
-      return false;
-    }
-
-    return checkAuthenticity(encryption, createdAtDate);
-  }
+  bool claimsPaid() => hasPaidLabel(tags);
 
   @override
   bool isUncensoredNote() {
@@ -138,7 +112,7 @@ class ExtendedEvent extends Event {
   }
 
   bool isSimpleNote() {
-    return !isUncensoredNote() && !isFlashNews();
+    return !isUncensoredNote() && !claimsPaid();
   }
 
   bool isReply({String? noteId}) {

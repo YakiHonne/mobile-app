@@ -104,6 +104,7 @@ class LocalDatabaseRepository {
   static const String _filterStatus = 'filter_status';
   static const String _defaultZapAmounts = 'default_zap_amounts';
   static const String _paidNoteAdsSeenCounts = 'paid_note_ads_seen_counts';
+  static const String _confirmedPaidNotes = 'confirmed_paid_notes';
   static const String _paidNoteAdsLastFetchedAt =
       'paid_note_ads_last_fetched_at';
   static const String _defaultReaction = 'default_reaction';
@@ -1144,6 +1145,13 @@ class LocalDatabaseRepository {
       lg.i('Error parsing paid note ads seen counts: $e');
       return {};
     }
+  }
+
+  List<String> getConfirmedPaidNotes() =>
+      _getPrefsData<List<String>>(_confirmedPaidNotes) ?? [];
+
+  Future<void> setConfirmedPaidNotes(List<String> notes) async {
+    await _setPrefsData(_confirmedPaidNotes, notes);
   }
 
   Future<void> setPaidNoteAdsLastFetchedAt(int timestampMs) async {

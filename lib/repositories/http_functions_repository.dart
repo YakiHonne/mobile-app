@@ -19,6 +19,7 @@ import '../models/app_models/diverse_functions.dart';
 import '../models/app_models/extended_model.dart';
 import '../models/app_models/pricing_plan_model.dart';
 import '../models/creator_subscription_models.dart';
+import '../models/paid_note.dart';
 import '../models/points_system_models.dart';
 import '../models/smart_widgets_components.dart';
 import '../models/subscription_models.dart';
@@ -817,7 +818,7 @@ class HttpFunctionsRepository {
       if (event.kind == EventKind.CATEGORIZED_BOOKMARK) {
         action = PointsActions.BOOKMARK;
       } else if (event.kind == EventKind.TEXT_NOTE) {
-        if (event.isFlashNews()) {
+        if (event.claimsPaid()) {
           action = PointsActions.FLASHNEWS_POST;
         } else if (event.isReply()) {
           action = PointsActions.COMMENT_POST;
@@ -1571,9 +1572,30 @@ class HttpFunctionsRepository {
 
   // -- Paid notes payment verification --
 
+  static Future<Set<String>> checkPaidNotes(List<PaidClaim> notes) async {
+    final dio = await getDio();
+    final response = await dio.post<dynamic>(
+      '${apiUrl}paid-notes/check',
+      data: {
+        'notes': [
+          for (final note in notes) {'id': note.id, 'pubkey': note.pubkey},
+        ],
+      },
+    );
+    final data = response.data;
+    final paid = data is Map ? data['paid'] : null;
+    if (paid is! List) {
+      throw const FormatException('No list of paid notes');
+    }
+    return paid.whereType<String>().toSet();
+  }
+
   /// One-shot status check: GET /paid-notes/status/:note_id
-  static Future<bool> getPaidNoteStatus(String noteId) async {
-    final res = await get('${apiUrl}paid-notes/status/$noteId');
+  static Future<bool> getPaidNoteStatus(PaidClaim note) async {
+    final res = await get(
+      '${apiUrl}paid-notes/status/${note.id}',
+      {'author': note.pubkey},
+    );
 
     return res?['status'] == 'paid';
   }

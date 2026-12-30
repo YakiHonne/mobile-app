@@ -33,29 +33,24 @@ class PaidNoteProcess extends HookWidget {
   final bool checkZap;
   final bool showPublishedSheet;
 
-  int get _effectiveSats {
+  bool _isOwnNote(BuildContext context) =>
+      context.read<WriteNoteCubit>().toBeSubmittedEvent?.pubkey ==
+      currentSigner?.getPublicKey();
+
+  int _price(BuildContext context) {
+    if (!_isOwnNote(context)) {
+      return 800;
+    }
     if (subscriptionCubit.isPremium) {
       return 0;
     }
-    if (subscriptionCubit.isBasic) {
-      return 400;
-    }
-    return 800;
+    return subscriptionCubit.isBasic ? 400 : 800;
   }
 
-  int get _effectivePoints {
-    if (subscriptionCubit.isPremium) {
-      return 0;
-    }
-    if (subscriptionCubit.isBasic) {
-      return 400;
-    }
-    return 800;
-  }
-
-  bool get _canPayWithPoints =>
+  bool _canPayWithPoints(BuildContext context) =>
+      _isOwnNote(context) &&
       !subscriptionCubit.isPremium &&
-      pointsManagementCubit.state.consumablePoints >= _effectivePoints;
+      pointsManagementCubit.state.consumablePoints >= _price(context);
 
   bool _hasPayOptions(WalletsManagerState wallets) =>
       wallets.hasSelectedWallet || _hasExternalWallet(wallets);
@@ -66,8 +61,8 @@ class PaidNoteProcess extends HookWidget {
       wallets.containsKey(walletsState.defaultExternalWallet);
 
   String _invoiceComment(Event event) {
-    return encodeGiftToken({
-      'pubkey': currentSigner?.getPublicKey() ?? '',
+    return encodeUnsignedToken({
+      'pubkey': event.pubkey,
       'note_id': event.id,
     });
   }
@@ -82,7 +77,7 @@ class PaidNoteProcess extends HookWidget {
   Widget build(BuildContext context) {
     final isTablet = ResponsiveBreakpoints.of(context).largerThan(MOBILE);
     final view = useState(_SheetView.initial);
-    final usePoints = useState(_canPayWithPoints);
+    final usePoints = useState(_canPayWithPoints(context));
 
     useEffect(
       () {
@@ -259,8 +254,8 @@ class PaidNoteProcess extends HookWidget {
     WriteNoteState state,
     ValueNotifier<bool> usePoints,
   ) {
-    final noPayOptions =
-        !_hasPayOptions(wallets) && !(usePoints.value && _canPayWithPoints);
+    final noPayOptions = !_hasPayOptions(wallets) &&
+        !(usePoints.value && _canPayWithPoints(context));
 
     return Column(
       mainAxisSize: MainAxisSize.min,
@@ -376,7 +371,7 @@ class PaidNoteProcess extends HookWidget {
     return Column(
       children: [
         Text(
-          (isSats ? _effectiveSats : _effectivePoints).toString(),
+          _price(context).toString(),
           style: theme.textTheme.displayMedium!.copyWith(
             fontWeight: FontWeight.w800,
           ),
@@ -490,7 +485,7 @@ class PaidNoteProcess extends HookWidget {
         if (verification == PaidNoteVerification.awaitingConfirm) {
           actions = _checkPayment(context);
         } else if (verification == PaidNoteVerification.idle) {
-          final canPayWithPoints = _canPayWithPoints;
+          final canPayWithPoints = _canPayWithPoints(context);
           final payWithPoints = canPayWithPoints && usePoints.value;
 
           // Points selected: the only action is Pay.
@@ -625,7 +620,7 @@ class PaidNoteProcess extends HookWidget {
         view.value = _SheetView.paying;
 
         walletsCubit.handleWalletZap(
-          sats: _effectiveSats,
+          sats: _price(context),
           user: Metadata.empty().copyWith(
             lud16: nostrRepository.paidNoteWallet,
             pubkey: yakihonneHex,
@@ -667,7 +662,7 @@ class PaidNoteProcess extends HookWidget {
         context.read<WriteNoteCubit>().verifyAndPublish();
 
         await context.read<WalletsManagerCubit>().generateZapInvoice(
-              sats: _effectiveSats,
+              sats: _price(context),
               user: Metadata.empty().copyWith(
                 lud16: nostrRepository.paidNoteWallet,
                 pubkey: yakihonneHex,

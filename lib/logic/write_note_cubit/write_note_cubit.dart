@@ -2,11 +2,9 @@
 
 import 'dart:async';
 
-import 'package:aescryptojs/aescryptojs.dart';
 import 'package:dio/dio.dart';
 import 'package:equatable/equatable.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:flutter_dotenv/flutter_dotenv.dart';
 import 'package:nostr_core_enhanced/nostr/nostr.dart';
 import 'package:nostr_core_enhanced/services/schedule_dvm_service.dart';
 import 'package:nostr_core_enhanced/utils/utils.dart';
@@ -180,7 +178,6 @@ class WriteNoteCubit extends Cubit<WriteNoteState> {
     final mentions = getPtags(content);
 
     List<List<String>>? replyData;
-    final int? createdAt;
 
     if (replyContent != null) {
       if (replyContent['pTags'] != null) {
@@ -250,25 +247,8 @@ class WriteNoteCubit extends Cubit<WriteNoteState> {
       if (nadresses.isNotEmpty)
         ...Nip33.coordinatesToTagsWithMentions(nadresses),
       if (replyData != null) ...replyData,
+      if (isPaid) [FN_SEARCH_KEY, FN_SEARCH_VALUE],
     ];
-
-    if (isPaid) {
-      createdAt = currentUnixTimestampSeconds();
-      final encryptedMessage = encryptAESCryptoJS(
-        createdAt.toString(),
-        dotenv.env['FN_KEY']!,
-      );
-
-      tags.addAll(
-        [
-          ['l', FN_SEARCH_VALUE],
-          [
-            FN_ENCRYPTION,
-            encryptedMessage,
-          ],
-        ],
-      );
-    }
 
     for (final imeta in state.imetas) {
       if (imeta['url'] != null &&
@@ -314,7 +294,9 @@ class WriteNoteCubit extends Cubit<WriteNoteState> {
         return;
       }
 
-      if (!isPaid || subscriptionCubit.isPremium) {
+      final isFree = subscriptionCubit.isPremium &&
+          event.pubkey == currentSigner?.getPublicKey();
+      if (!isPaid || isFree) {
         await sendEventAndVerify(
           event: event,
           onSuccess: onSuccess,
@@ -496,7 +478,7 @@ class WriteNoteCubit extends Cubit<WriteNoteState> {
     ));
 
     final isPaid = await HttpFunctionsRepository.getPaidNoteStatus(
-      toBeSubmittedEvent!.id,
+      (id: toBeSubmittedEvent!.id, pubkey: toBeSubmittedEvent!.pubkey),
     );
 
     if (!isPaid) {
@@ -547,7 +529,7 @@ class WriteNoteCubit extends Cubit<WriteNoteState> {
 
     if (isSuccessful) {
       localDatabaseRepository.removeUnpaidNote(
-        currentSigner!.getPublicKey(),
+        toBeSubmittedEvent!.pubkey,
         toBeSubmittedEvent!.id,
       );
 

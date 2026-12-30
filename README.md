@@ -147,7 +147,7 @@ lib/
 - **Media**: `video_player`, `chewie`, `just_audio`, `image_picker`
 - **Storage**: `flutter_secure_storage`, `shared_preferences`
 - **Localization**: `flutter_localizations`, `slang`
-- **Crypto**: `bip340`, `crypto`, `aescryptojs`
+- **Crypto**: `bip340`, `crypto`
 - **Error Tracking**: `sentry_flutter`
 - **Lightning Network**: `bolt11_decoder`
 

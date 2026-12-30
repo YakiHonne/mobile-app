@@ -9,14 +9,6 @@ packages:
       url: "https://pub.dev"
     source: hosted
     version: "85.0.0"
-  aescryptojs:
-    dependency: "direct main"
-    description:
-      name: aescryptojs
-      sha256: "2727de8a3006cda4fdb7b0ebd6155b777fc85169b34dbc632c07ed0fcfc84eeb"
-      url: "https://pub.dev"
-    source: hosted
-    version: "1.0.0"
   amberflutter:
     dependency: "direct main"
     description:
@@ -106,14 +98,6 @@ packages:
       url: "https://pub.dev"
     source: hosted
     version: "2.5.0"
-  asn1lib:
-    dependency: transitive
-    description:
-      name: asn1lib
-      sha256: "6b151826fcc95ff246cd219a0bf4c753ea14f4081ad71c61939becf3aba27f70"
-      url: "https://pub.dev"
-    source: hosted
-    version: "1.5.5"
   async:
     dependency: transitive
     description:
@@ -666,14 +650,6 @@ packages:
       url: "https://pub.dev"
     source: hosted
     version: "4.3.0"
-  encrypt:
-    dependency: transitive
-    description:
-      name: encrypt
-      sha256: "62d9aa4670cc2a8798bab89b39fc71b6dfbacf615de6cf5001fb39f7e4a996a2"
-      url: "https://pub.dev"
-    source: hosted
-    version: "5.0.3"
   equatable:
     dependency: "direct main"
     description:

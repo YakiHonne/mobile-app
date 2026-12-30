@@ -64,6 +64,7 @@ import 'modal_sheet_container.dart';
 import 'no_content_widgets.dart';
 import 'note_stats_chart.dart';
 import 'note_stats_view.dart';
+import 'paid_note_hook.dart';
 import 'parsed_media_container.dart';
 import 'profile_picture.dart';
 import 'profile_status_view.dart';
@@ -2703,8 +2704,9 @@ class DetailedNoteContainer extends HookWidget {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Builder(
+          HookBuilder(
             builder: (context) {
+              final isPaid = usePaidNote(note.paidClaim);
               final style = noRender
                   ? Theme.of(context).textTheme.labelLarge
                   : isMain
@@ -2737,14 +2739,14 @@ class DetailedNoteContainer extends HookWidget {
                       ]
                     ],
                   ),
-                  if (isMain || isReply || note.isPaid || isExtended) ...[
+                  if (isMain || isReply || isPaid || isExtended) ...[
                     const SizedBox(
                       height: kDefaultPadding / 4,
                     ),
                     Row(
                       mainAxisSize: MainAxisSize.min,
                       children: [
-                        if (note.isPaid)
+                        if (isPaid)
                           GestureDetector(
                             behavior: HitTestBehavior.opaque,
                             onTap: () => showAdaptiveModal(
@@ -2753,8 +2755,7 @@ class DetailedNoteContainer extends HookWidget {
                             ),
                             child: const PaidContainer(),
                           ),
-                        if (note.isPaid &&
-                            (isMain || isReply || isExtended)) ...[
+                        if (isPaid && (isMain || isReply || isExtended)) ...[
                           DotContainer(
                             color: Theme.of(context).primaryColorDark,
                             size: 3,

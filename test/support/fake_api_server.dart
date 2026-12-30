@@ -28,6 +28,7 @@ class FakeApiServer implements HttpClientAdapter {
   DioExceptionType? failure;
   int loginStatus = 200;
   bool acceptsLogin = true;
+  final openPaths = <String>{};
 
   int _sessions = 0;
   String? _valid;
@@ -81,7 +82,8 @@ class FakeApiServer implements HttpClientAdapter {
     if (failure != null) {
       throw DioException(requestOptions: options, type: failure!);
     }
-    if (_valid == null || options.headers['cookie'] != _valid) {
+    if (!openPaths.contains(options.uri.path) &&
+        (_valid == null || options.headers['cookie'] != _valid)) {
       return _body(answerOf(401, {'message': 'The user is logged out'}));
     }
     return _body(await respond!(options));

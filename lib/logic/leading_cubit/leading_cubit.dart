@@ -11,6 +11,7 @@ import 'package:nostr_core_enhanced/utils/utils.dart';
 import '../../models/app_models/diverse_functions.dart';
 import '../../models/flash_news_model.dart';
 import '../../models/packs_model.dart';
+import '../../models/paid_note.dart';
 import '../../models/relays_feed.dart';
 import '../../repositories/nostr_functions_repository.dart';
 import '../../utils/utils.dart';
@@ -71,7 +72,13 @@ class LeadingCubit extends Cubit<LeadingState> {
 
   final _adCache = PaidNotesAdCache();
   bool _paidNoteAdsRequested = false;
+  DateTime? _paidNoteAdsRetryAt;
+  int? _paidFeedUntil;
   static const int _adFreshnessMs = 24 * 60 * 60 * 1000;
+  static const _adRetryDelay = Duration(minutes: 10);
+  static const _minAds = 10;
+  static const _maxAds = 20;
+  static const _paidPageSize = 100;
 
   // =============================================================================
   // STREAMS & LISTENERS
@@ -212,11 +219,13 @@ class LeadingCubit extends Cubit<LeadingState> {
   }
 
   Future<void> ensurePaidNoteAdsLoaded() async {
-    if (_paidNoteAdsRequested || subscriptionCubit.isPremium) {
+    final isDue = _paidNoteAdsRetryAt?.isBefore(DateTime.now()) ?? false;
+    if ((_paidNoteAdsRequested && !isDue) || subscriptionCubit.isPremium) {
       return;
     }
 
     _paidNoteAdsRequested = true;
+    _paidNoteAdsRetryAt = null;
     try {
       await fetchPaidNoteAds();
     } catch (_) {
@@ -239,28 +248,36 @@ class LeadingCubit extends Cubit<LeadingState> {
     }
 
     final seenCounts = await localDatabaseRepository.getPaidNoteAdsSeenCounts();
-    final threeDaysAgo =
-        (DateTime.now().millisecondsSinceEpoch ~/ 1000) - (3 * 24 * 3600);
 
     try {
-      var events = await NostrFunctionsRepository.getEventsAsync(
-        lTags: [FN_SEARCH_VALUE],
-        kinds: [EventKind.TEXT_NOTE],
-        limit: 20,
-        since: threeDaysAgo,
-      );
-      if (events.length < 10) {
-        events = await NostrFunctionsRepository.getEventsAsync(
-          lTags: [FN_SEARCH_VALUE],
-          kinds: [EventKind.TEXT_NOTE],
-          limit: 20,
+      final ads = <Event>[];
+      int? until;
+      while (ads.length < _minAds) {
+        final page = await paidNotesCubit.confirmedPage(
+          until: until,
+          fetch: (until) => NostrFunctionsRepository.getEventsAsync(
+            lTags: [FN_SEARCH_VALUE],
+            kinds: [EventKind.TEXT_NOTE],
+            limit: _paidPageSize,
+            until: until,
+          ),
         );
+        ads.addAll(page.events);
+        if (page.events.isEmpty || page.until == until) {
+          break;
+        }
+        until = page.until;
       }
 
-      await localDatabaseRepository.setPaidNoteAdsLastFetchedAt(
-        DateTime.now().millisecondsSinceEpoch,
-      );
-      _adCache.setPool(events, seenCounts);
+      if (ads.isNotEmpty) {
+        await localDatabaseRepository.setPaidNoteAdsLastFetchedAt(
+          DateTime.now().millisecondsSinceEpoch,
+        );
+      } else {
+        _paidNoteAdsRetryAt = DateTime.now().add(_adRetryDelay);
+      }
+      ads.sort((a, b) => b.createdAt.compareTo(a.createdAt));
+      _adCache.setPool(ads.take(_maxAds).toList(), seenCounts);
       _emitAdGate();
     } catch (_) {
       _paidNoteAdsRequested = false;
@@ -400,6 +417,12 @@ class LeadingCubit extends Cubit<LeadingState> {
       final orderedEvents =
           savedIds.map((id) => eventsById[id]).whereType<Event>().toList();
       final content = applyNotesFilter(orderedEvents, removeMuted: true);
+      if (appSettingsManagerCubit.state.selectedNotesSource.value ==
+          SOURCE_PAID) {
+        content.removeWhere(
+          (event) => !paidNotesCubit.isPaid(paidClaimOf(event)),
+        );
+      }
       if (content.isEmpty) {
         return false;
       }
@@ -698,15 +721,34 @@ class LeadingCubit extends Cubit<LeadingState> {
       ];
     }
 
-    content = await NostrFunctionsRepository.buildLeadingRelaysFeed(
-      until: until,
-      limit: limit ?? 51,
-      type: type,
-      pubkeys: pubkeys,
-      since: since ?? f.from,
-      includeExpired: false,
-      relays: type == CommonFeedTypes.trending ? DEFAULT_TRENDING_RELAYS : null,
-    );
+    final isPaidFeed = type == CommonFeedTypes.paid;
+    Future<List<Event>> fetch(int? until) =>
+        NostrFunctionsRepository.buildLeadingRelaysFeed(
+          until: until,
+          limit: isPaidFeed ? _paidPageSize : limit ?? 51,
+          type: type,
+          pubkeys: pubkeys,
+          since: since ?? f.from,
+          includeExpired: false,
+          relays:
+              type == CommonFeedTypes.trending ? DEFAULT_TRENDING_RELAYS : null,
+        );
+
+    if (!isPaidFeed) {
+      content = await fetch(until);
+    } else if (isExtra) {
+      content = (await paidNotesCubit.confirmed(await fetch(until))).events;
+    } else {
+      final shownIds = {for (final event in state.content) event.id};
+      final page = await paidNotesCubit.confirmedPage(
+        until: shownIds.isEmpty ? until : _paidFeedUntil ?? until,
+        fetch: fetch,
+        retryNow: shownIds.isEmpty,
+      );
+      _paidFeedUntil = page.until;
+      content =
+          page.events.where((event) => !shownIds.contains(event.id)).toList();
+    }
 
     final filtered = applyNotesFilter(content);
 

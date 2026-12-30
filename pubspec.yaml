@@ -8,7 +8,6 @@ environment:
   sdk: ">=3.0.1 <4.0.0"
 
 dependencies:
-  aescryptojs: ^1.0.0
   amberflutter:
     git:
       url: https://github.com/YakiHonne/amberflutter.git

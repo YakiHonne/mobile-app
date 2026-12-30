@@ -1,11 +1,14 @@
 // ignore_for_file: public_member_api_docs, sort_constructors_first
 import 'package:flutter/material.dart';
+import 'package:flutter_hooks/flutter_hooks.dart';
 import 'package:nostr_core_enhanced/models/models.dart';
 import 'package:nostr_core_enhanced/utils/static_properties.dart';
 
 import '../../../models/app_models/diverse_functions.dart';
 import '../../../models/event_relation.dart';
+import '../../../models/paid_note.dart';
 import '../../../utils/utils.dart';
+import '../../widgets/paid_note_hook.dart';
 import '../../widgets/profile_picture.dart';
 import '../../widgets/user_profile_container.dart';
 
@@ -28,7 +31,7 @@ class _NIcons {
   static const String replies = 'assets/icons/features/n-replies-comments.svg';
 }
 
-class NotificationImageContainer extends StatelessWidget {
+class NotificationImageContainer extends HookWidget {
   const NotificationImageContainer({
     super.key,
     required this.metadata,
@@ -44,6 +47,8 @@ class NotificationImageContainer extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final isPaid = usePaidNote(paidClaimOf(event.origin));
+
     return Stack(
       children: [
         const SizedBox(
@@ -81,14 +86,14 @@ class NotificationImageContainer extends StatelessWidget {
             ),
             child: event.kind == EventKind.REACTION
                 ? ReactionIcon(event: event.origin)
-                : SvgPicture.asset(getIcon(), width: 18, height: 18),
+                : SvgPicture.asset(getIcon(isPaid), width: 18, height: 18),
           ),
         ),
       ],
     );
   }
 
-  String getIcon() {
+  String getIcon(bool isPaid) {
     if (isReply) {
       return _NIcons.replies;
     }
@@ -123,7 +128,7 @@ class NotificationImageContainer extends StatelessWidget {
       case EventKind.COMMENT:
         if (canSign() && event.isMention(currentSigner!.getPublicKey())) {
           icon = _NIcons.mentions;
-        } else if (event.isFlashNews()) {
+        } else if (isPaid) {
           icon = _NIcons.paidNotes;
         } else if (event.origin.isQuote()) {
           icon = _NIcons.quotes;

@@ -17,6 +17,7 @@ import 'package:yakihonne/utils/constants.dart';
 
 const _pathChannel = MethodChannel('plugins.flutter.io/path_provider');
 const _login = '/api/v1/login';
+const _note = (id: 'n', pubkey: 'a');
 
 const PricingPlan _plan = (
   id: 'fixture',
@@ -520,13 +521,13 @@ void main() {
           ];
         }
         expect(await HttpFunctionsRepository.getWorkshop('w'), isNull);
-        expect(await HttpFunctionsRepository.getPaidNoteStatus('n'), isFalse);
+        expect(await HttpFunctionsRepository.getPaidNoteStatus(_note), isFalse);
         expect(server.requests, hasLength(2));
       });
     }
 
     test('a paid note is found after an expired login', () async {
-      expect(await HttpFunctionsRepository.getPaidNoteStatus('n'), isTrue);
+      expect(await HttpFunctionsRepository.getPaidNoteStatus(_note), isTrue);
       expect(server.logins, hasLength(1));
     });
   });

@@ -405,7 +405,7 @@ class DmsCubit extends Cubit<DmsState>
         'c_at': createdAt,
       };
 
-      final encodedToken = encodeGiftToken(initialPayload);
+      final encodedToken = encodeUnsignedToken(initialPayload);
       lg.i('Encoded Gift Token: $encodedToken');
 
       // 2. Invoice Generation
@@ -440,7 +440,7 @@ class DmsCubit extends Cubit<DmsState>
             'img': cover,
           };
 
-          final finalEncodedToken = encodeGiftToken(finalPayload);
+          final finalEncodedToken = encodeUnsignedToken(finalPayload);
 
           // 5. Send DM
           await sendEvent(

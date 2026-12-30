@@ -12,6 +12,7 @@ import '../../../models/article_model.dart';
 import '../../../models/curation_model.dart';
 import '../../../models/detailed_note_model.dart';
 import '../../../models/flash_news_model.dart';
+import '../../../models/paid_note.dart';
 import '../../../models/picture_model.dart';
 import '../../../models/smart_widgets_components.dart';
 import '../../../models/video_model.dart';
@@ -27,6 +28,7 @@ import '../../widgets/fluid_pull_down_button.dart';
 import '../../widgets/media_components/horizontal_video_view.dart';
 import '../../widgets/media_components/picture_view.dart';
 import '../../widgets/media_components/vertical_video_view.dart';
+import '../../widgets/paid_note_hook.dart';
 import '../../widgets/pull_down_global_button.dart';
 import '../../widgets/response_snackbar.dart';
 import 'dashboard_layout.dart';
@@ -77,7 +79,7 @@ class DashboardItem {
     this.statsId,
     this.image,
     this.emojis,
-    this.isPaid = false,
+    this.paidClaim,
     this.isRepost = false,
   });
 
@@ -185,7 +187,7 @@ class DashboardItem {
         type: t.note,
         kind: EventKind.TEXT_NOTE,
         statsId: note.id,
-        isPaid: note.isPaid,
+        paidClaim: note.paidClaim,
         isRepost: isRepost,
         open: () => NoteView(note: note),
       );
@@ -198,7 +200,7 @@ class DashboardItem {
   final String type;
   final int kind;
   final String? statsId;
-  final bool isPaid;
+  final PaidClaim? paidClaim;
   final bool isRepost;
   final Widget Function() open;
 
@@ -207,7 +209,7 @@ class DashboardItem {
   bool get isDraft => kind == EventKind.LONG_FORM_DRAFT;
 }
 
-class DashboardItemRow extends StatelessWidget {
+class DashboardItemRow extends HookWidget {
   const DashboardItemRow({
     super.key,
     required this.item,
@@ -229,6 +231,8 @@ class DashboardItemRow extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final isPaid = usePaidNote(item.paidClaim);
+
     void open() => onTap != null
         ? onTap!()
         : YNavigator.pushPage(context, (_) => item.open());
@@ -241,7 +245,7 @@ class DashboardItemRow extends StatelessWidget {
         texts: [
           if (showType) item.type.capitalizeFirst(),
           date ?? dateFormat2.format(item.model.createdAt),
-          if (item.isPaid) context.t.paid.capitalizeFirst(),
+          if (isPaid) context.t.paid.capitalizeFirst(),
           if (item.isRepost) context.t.reposted.capitalizeFirst(),
         ],
         stats: showStats && item.statsId != null

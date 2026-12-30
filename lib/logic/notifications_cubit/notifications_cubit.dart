@@ -13,6 +13,8 @@ import '../../common/notifications/local_notification_manager.dart';
 import '../../common/notifications/notification_helper.dart';
 import '../../common/notifications/push_core.dart';
 import '../../models/app_models/diverse_functions.dart';
+import '../../models/app_models/extended_model.dart';
+import '../../models/paid_note.dart';
 import '../../repositories/nostr_functions_repository.dart';
 import '../../repositories/premium_media.dart';
 import '../../utils/utils.dart';
@@ -35,7 +37,14 @@ class NotificationsCubit extends Cubit<NotificationsState> {
             refresh: false,
             isLoading: true,
           ),
-        );
+        ) {
+    _paidNotes = paidNotesCubit.stream.listen((_) => _handleConfirmed());
+  }
+
+  static const _maxWaitingPaidNotes = 200;
+
+  late final StreamSubscription<Set<PaidClaim>> _paidNotes;
+  final Map<String, ({Event event, String pubkey})> _waitingPaidNotes = {};
 
   int? since;
   String? notificationsSubscriptionId;
@@ -196,6 +205,7 @@ class NotificationsCubit extends Cubit<NotificationsState> {
     _recentHandledEventIds.clear();
     _checkedEventIds.clear();
     _spamEventIds.clear();
+    _waitingPaidNotes.clear();
     _livePubkey = null;
     _handledAccountPubkey = null;
     _historyLoadedPubkey = null;
@@ -423,6 +433,9 @@ class NotificationsCubit extends Cubit<NotificationsState> {
             ..._unemittedEvents,
           }.values.toList();
 
+      await paidNotesCubit.confirmed(
+        result.events.where(_isUnconfirmedPaidNote).toList(),
+      );
       await _checkSpam(
         loadedEvents(),
         pubkey,
@@ -778,8 +791,44 @@ class NotificationsCubit extends Cubit<NotificationsState> {
     return currentSigner?.getPublicKey() == pubkey;
   }
 
+  bool _isUnconfirmedPaidNote(Event event) {
+    final claim = event.kind == EventKind.TEXT_NOTE ? paidClaimOf(event) : null;
+    return claim != null &&
+        !paidNotesCubit.isPaid(claim) &&
+        !ExtendedEvent.fromEv(event).isUserTagged();
+  }
+
+  void _handleConfirmed() {
+    final confirmed = _waitingPaidNotes.values
+        .where((note) => paidNotesCubit.isPaid(paidClaimOf(note.event)))
+        .toList();
+    for (final note in confirmed) {
+      _waitingPaidNotes.remove(note.event.id);
+      unawaited(_handleIncomingEvents([note.event], note.pubkey));
+    }
+  }
+
   Future<void> _handleIncomingEvents(List<Event> events, String pubkey) async {
     if (events.isEmpty || !_isCurrentAccount(pubkey)) {
+      return;
+    }
+
+    final claims = events.where(_isUnconfirmedPaidNote).toList();
+    if (claims.isNotEmpty) {
+      await _handleIncomingEvents(
+        events.where((event) => !_isUnconfirmedPaidNote(event)).toList(),
+        pubkey,
+      );
+      final paid = await paidNotesCubit.confirmed(claims);
+      if (!paid.isAnswered) {
+        for (final event in claims.where(_isUnconfirmedPaidNote)) {
+          _waitingPaidNotes[event.id] = (event: event, pubkey: pubkey);
+        }
+        while (_waitingPaidNotes.length > _maxWaitingPaidNotes) {
+          _waitingPaidNotes.remove(_waitingPaidNotes.keys.first);
+        }
+      }
+      await _handleIncomingEvents(paid.events, pubkey);
       return;
     }
 
@@ -931,7 +980,11 @@ class NotificationsCubit extends Cubit<NotificationsState> {
     }
 
     final checked = candidates
-        .where((event) => _checkedEventIds.contains(event.id))
+        .where(
+          (event) =>
+              _checkedEventIds.contains(event.id) &&
+              !_isUnconfirmedPaidNote(event),
+        )
         .toList()
       ..sort((a, b) => b.createdAt.compareTo(a.createdAt));
     final events = <Event>[];
@@ -1321,6 +1374,7 @@ class NotificationsCubit extends Cubit<NotificationsState> {
 
   @override
   Future<void> close() async {
+    unawaited(_paidNotes.cancel());
     _uiUpdateTimer?.cancel();
     await _persistNotificationMapsNow();
     _catchUpRetryTimer?.cancel();

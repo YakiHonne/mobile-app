@@ -2,7 +2,6 @@
 import 'package:nostr_core_enhanced/nostr/nostr.dart';
 
 import '../common/common_regex.dart';
-import 'flash_news_model.dart';
 
 class EventRelation {
   late String id;
@@ -57,20 +56,6 @@ class EventRelation {
     } catch (e) {
       return false;
     }
-  }
-
-  bool isFlashNews() {
-    for (final tag in origin.tags) {
-      final tagLength = tag.length;
-
-      if (tagLength >= 2 &&
-          tag[0] == FN_SEARCH_KEY &&
-          tag[1] == FN_SEARCH_VALUE) {
-        return true;
-      }
-    }
-
-    return false;
   }
 
   EventRelation.fromEvent(Event event) {

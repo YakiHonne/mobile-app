@@ -18,7 +18,7 @@ import 'workspace_feed.dart';
 import 'workspace_trending_source.dart';
 
 bool desktopCanShowTrendingNote(DetailedNoteModel note) {
-  if (note.isPaid ||
+  if (note.claimsPaid ||
       note.isPremium ||
       isUserMuted(note.pubkey) ||
       isThreadMutedById(note.id)) {

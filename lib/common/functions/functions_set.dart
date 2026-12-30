@@ -5,14 +5,11 @@ import 'dart:io';
 import 'dart:math';
 import 'dart:ui' as ui;
 
-import 'package:aescryptojs/aescryptojs.dart';
 import 'package:bolt11_decoder/bolt11_decoder.dart';
-import 'package:crypto/crypto.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:flutter_dotenv/flutter_dotenv.dart';
 import 'package:flutter_file_saver/flutter_file_saver.dart';
 import 'package:flutter_hooks/flutter_hooks.dart';
 import 'package:image_picker/image_picker.dart';
@@ -1173,29 +1170,6 @@ Color randomColor() {
       .withValues(alpha: 1.0);
 }
 
-bool checkAuthenticity(
-  String encryption,
-  DateTime createdAt,
-) {
-  try {
-    final decryptedDate = decryptAESCryptoJS(
-      encryption,
-      dotenv.env['FN_KEY']!,
-    );
-
-    final parsedDate = int.tryParse(decryptedDate);
-
-    if (parsedDate != null) {
-      final newDate = DateTime.fromMillisecondsSinceEpoch(parsedDate * 1000);
-      return newDate.isAtSameMomentAs(createdAt);
-    } else {
-      return false;
-    }
-  } catch (e) {
-    return false;
-  }
-}
-
 Future<File?> selectGalleryImage() async {
   try {
     final XFile? image;
@@ -1745,29 +1719,12 @@ void showScheduledNotesSheet(BuildContext context) {
   );
 }
 
-String encodeGiftToken(Map<String, dynamic> payload) {
-  try {
-    final secret = dotenv.get('FN_KEY', fallback: 'fallback_secret').trim();
-    final header = {'typ': 'JWT', 'alg': 'HS256'};
+String encodeUnsignedToken(Map<String, dynamic> payload) {
+  String encode(Map<String, dynamic> part) =>
+      base64Url.encode(utf8.encode(jsonEncode(part))).replaceAll('=', '');
 
-    String base64url(List<int> source) {
-      return base64Url.encode(source).replaceAll('=', '');
-    }
-
-    final h = base64url(utf8.encode(jsonEncode(header)));
-    final p = base64url(utf8.encode(jsonEncode(payload)));
-
-    final hmac = Hmac(sha256, utf8.encode(secret));
-    final signaturePart = '$h.$p';
-    final signature = hmac.convert(utf8.encode(signaturePart));
-    final s = base64url(signature.bytes);
-
-    final token = '$h.$p.$s';
-    return token;
-  } catch (err) {
-    lg.e('JWT Encoding error: $err');
-    return '';
-  }
+  final header = encode({'typ': 'JWT', 'alg': 'HS256'});
+  return '$header.${encode(payload)}.unsigned';
 }
 
 Map<String, dynamic> decodeGiftToken(String token) {

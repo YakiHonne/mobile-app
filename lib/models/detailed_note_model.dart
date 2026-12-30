@@ -9,6 +9,7 @@ import '../common/nostr_features/event_queries.dart';
 import '../utils/utils.dart';
 import 'app_models/diverse_functions.dart';
 import 'flash_news_model.dart';
+import 'paid_note.dart';
 
 final Expando<Map<String, String>> _emojiCache = Expando();
 
@@ -25,7 +26,7 @@ class DetailedNoteModel extends Equatable implements BaseEventModel {
   final String replyTo;
   final String stringifiedEvent;
   final List<String> pTags;
-  final bool isPaid;
+  final bool claimsPaid;
   final bool isPremium;
   final String? originId;
   final bool? isOriginEtag;
@@ -45,7 +46,7 @@ class DetailedNoteModel extends Equatable implements BaseEventModel {
     required this.replyTo,
     required this.stringifiedEvent,
     required this.pTags,
-    required this.isPaid,
+    required this.claimsPaid,
     this.isPremium = false,
     this.originId,
     this.isOriginEtag,
@@ -71,6 +72,8 @@ class DetailedNoteModel extends Equatable implements BaseEventModel {
     _emojiCache[this] = parsed;
     return parsed;
   }
+
+  PaidClaim? get paidClaim => claimsPaid ? (id: id, pubkey: pubkey) : null;
 
   bool get isNip84Highlight => kind == EventKind.HIGHLIGHT;
 
@@ -181,7 +184,7 @@ class DetailedNoteModel extends Equatable implements BaseEventModel {
       'originId': originId,
       'stringifiedEvent': stringifiedEvent,
       'pTags': pTags,
-      'isPaid': isPaid,
+      'isPaid': claimsPaid,
       'isPremium': isPremium,
       'isOriginEtag': isOriginEtag,
       'kind': kind,
@@ -205,7 +208,7 @@ class DetailedNoteModel extends Equatable implements BaseEventModel {
       pTags: List<String>.from(map['pTags']),
       originId: map['originId'],
       isOriginEtag: map['isOriginEtag'],
-      isPaid: map['isPaid'],
+      claimsPaid: map['isPaid'],
       isPremium: map['isPremium'] ?? false,
       kind: map['kind'] ?? EventKind.TEXT_NOTE,
       rootKind: map['rootKind'],
@@ -221,7 +224,6 @@ class DetailedNoteModel extends Equatable implements BaseEventModel {
     String replyTo = '';
     String? originEventId;
     bool? isOriginEtag;
-    bool isPaid = false;
     bool isPremium = false;
     int? rootKind;
     String? rootPubkey;
@@ -260,8 +262,6 @@ class DetailedNoteModel extends Equatable implements BaseEventModel {
           }
         } else if (tag.first == 'q') {
           isQuote = true;
-        } else if (tag.first == FN_ENCRYPTION && tag.length > 1) {
-          isPaid = true;
         } else if (tag.first == 'nip63') {
           isPremium = true;
         }
@@ -328,7 +328,7 @@ class DetailedNoteModel extends Equatable implements BaseEventModel {
             (p) => p.isNotEmpty,
           )
           .toList(),
-      isPaid: isPaid,
+      claimsPaid: hasPaidLabel(event.tags),
       isPremium: isPremium,
       isOriginEtag: isOriginEtag,
       kind: event.kind,
@@ -379,7 +379,7 @@ class DetailedNoteModel extends Equatable implements BaseEventModel {
         replyTo,
         stringifiedEvent,
         pTags,
-        isPaid,
+        claimsPaid,
         isPremium,
         isOriginEtag,
         kind,

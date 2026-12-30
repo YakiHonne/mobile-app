@@ -143,7 +143,7 @@ class ApiSession {
       if (!isCurrent()) {
         await _forget();
       } else if (status == 429) {
-        pause(pubkey, _waitOf(e.response!));
+        pause(pubkey, waitOf(e.response!));
       } else if (status != null) {
         pause(pubkey);
       }
@@ -164,7 +164,7 @@ class ApiSession {
     }
   }
 
-  static Duration _waitOf(Response<dynamic> response) {
+  static Duration waitOf(Response<dynamic> response) {
     final seconds = int.tryParse(
       response.headers.value('retry-after') ??
           response.headers.value('ratelimit-reset') ??

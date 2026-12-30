@@ -14,6 +14,7 @@ import '../../../models/cashu/nutzap.dart';
 import '../../../models/curation_model.dart';
 import '../../../models/detailed_note_model.dart';
 import '../../../models/event_relation.dart';
+import '../../../models/paid_note.dart';
 import '../../../models/picture_model.dart';
 import '../../../models/poll_model.dart';
 import '../../../models/smart_widgets_components.dart';
@@ -21,6 +22,7 @@ import '../../../models/video_model.dart';
 import '../../../utils/utils.dart';
 import '../../communities_view/widgets/chat/community_preview_text.dart';
 import '../../widgets/data_providers.dart';
+import '../../widgets/paid_note_hook.dart';
 
 class NotificationEventQuote extends StatefulWidget {
   const NotificationEventQuote({
@@ -152,8 +154,13 @@ class NotificationEventMain extends HookWidget {
       () => getEventContent(mainEvent.origin),
       [mainEvent.origin.id],
     );
+    final related = event;
+    usePaidNote(related == null ? null : paidClaimOf(related));
+    usePaidNote(paidClaimOf(mainEvent.origin));
     return getWidget(event, mainEvent, context, cachedOriginContent);
   }
+
+  bool _isPaid(Event event) => paidNotesCubit.isPaid(paidClaimOf(event));
 
   Widget getWidget(
     Event? event,
@@ -355,7 +362,7 @@ class NotificationEventMain extends HookWidget {
         }
 
         return getRichtext(spans);
-      } else if (ev.isFlashNews()) {
+      } else if (_isPaid(ev)) {
         List<InlineSpan> spans = [];
 
         spans = [
@@ -769,7 +776,7 @@ class NotificationEventMain extends HookWidget {
         );
       case EventKind.TEXT_NOTE:
       case EventKind.COMMENT:
-        text = event.isFlashNews()
+        text = _isPaid(event)
             ? text = context.t.userZappedYourPaidNote(
                 name: metadata.getName().trim(),
                 number: amount,
@@ -901,7 +908,7 @@ class NotificationEventMain extends HookWidget {
               );
       case EventKind.TEXT_NOTE:
       case EventKind.COMMENT:
-        text = event.isFlashNews()
+        text = _isPaid(event)
             ? text = isAuthor
                 ? context.t.userReactedYourPaidNote(
                     name: metadata.getName().trim(),
@@ -938,7 +945,7 @@ class NotificationEventMain extends HookWidget {
     switch (event.kind) {
       case EventKind.TEXT_NOTE:
       case EventKind.COMMENT:
-        text = event.isFlashNews()
+        text = _isPaid(event)
             ? text = isAuthor
                 ? context.t.userRepostedYourPaidNote(
                     name: metadata.getName().trim(),
@@ -1051,7 +1058,7 @@ class NotificationEventMain extends HookWidget {
               );
       case EventKind.TEXT_NOTE:
       case EventKind.COMMENT:
-        text = event.isFlashNews()
+        text = _isPaid(event)
             ? text = isAuthor
                 ? context.t.userRepliedYourPaidNote(
                     name: metadata.getName().trim(),
@@ -1104,7 +1111,7 @@ class NotificationEventMain extends HookWidget {
         text = context.t.userMentionedYouInPoll(name: name);
       case EventKind.TEXT_NOTE:
       case EventKind.COMMENT:
-        text = event.isFlashNews()
+        text = _isPaid(event)
             ? text = context.t.userMentionedYouInPaidNote(name: name)
             : text = origin.kind == EventKind.COMMENT ||
                     (hasMention(
@@ -1172,7 +1179,7 @@ class NotificationEventMain extends HookWidget {
             : context.t.userCommentedPollYouIn(name: name);
       case EventKind.TEXT_NOTE:
       case EventKind.COMMENT:
-        text = event.isFlashNews()
+        text = _isPaid(event)
             ? text = isAuthor
                 ? context.t.userCommentedYourPaidNote(name: name)
                 : context.t.userCommentedPaidNoteYouIn(name: name)
@@ -1266,7 +1273,7 @@ class NotificationEventMain extends HookWidget {
               );
       case EventKind.TEXT_NOTE:
       case EventKind.COMMENT:
-        text = event.isFlashNews()
+        text = _isPaid(event)
             ? text = isAuthor
                 ? context.t.userQuotedYourPaidNote(
                     name: metadata.getName().trim(),
