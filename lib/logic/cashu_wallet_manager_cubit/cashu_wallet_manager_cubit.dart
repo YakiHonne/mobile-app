@@ -743,6 +743,7 @@ class CashuWalletManagerCubit extends Cubit<CashuWalletManagerState> {
       botUtilsLoadingProgressCubit.emitStatus(t.payingInvoice);
       await walletManagerCubit.sendUsingInvoice(
         invoice: MapEntry(invoice, null),
+        walletId: walletId,
         onSuccess: () {
           isSuccessful = true;
         },

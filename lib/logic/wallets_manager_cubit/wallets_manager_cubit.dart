@@ -1024,6 +1024,7 @@ class WalletsManagerCubit extends Cubit<WalletsManagerState>
     Function(String)? onFailure,
     Function(bool)? onFinished,
     bool useDefaultWallet = false,
+    String? walletId,
   }) async {
     if (invoiceMillisats(invoice.key) == null) {
       final message = mainContext.t.submitValidInvoice.capitalizeFirst();
@@ -1047,11 +1048,11 @@ class WalletsManagerCubit extends Cubit<WalletsManagerState>
         onFinished?.call(isSuccess);
       }
     } else {
-      final selectedWallet = state.wallets[state.selectedWalletId];
+      final wallet = state.wallets[walletId ?? state.selectedWalletId];
 
-      if (selectedWallet is NostrWalletConnectModel) {
+      if (wallet is NostrWalletConnectModel) {
         await _processNwcPayment(
-          selectedWallet,
+          wallet,
           invoice,
           onSuccess,
           onFailure,
