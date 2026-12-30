@@ -128,25 +128,6 @@ class WalletImage extends StatelessWidget {
         ),
         if (removeExtra == null)
           Positioned(
-            left: 0,
-            top: 0,
-            child: Container(
-              width: 50,
-              height: 50,
-              decoration: BoxDecoration(
-                shape: BoxShape.circle,
-                color: Theme.of(context).scaffoldBackgroundColor,
-              ),
-              alignment: Alignment.center,
-              child: SvgPicture.asset(
-                FeatureIcons.alby,
-                width: 35,
-                height: 35,
-              ),
-            ),
-          ),
-        if (removeExtra == null)
-          Positioned(
             right: 0,
             bottom: 0,
             child: Container(

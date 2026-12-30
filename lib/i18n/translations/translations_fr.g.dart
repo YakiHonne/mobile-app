@@ -564,8 +564,9 @@ class TranslationsFr extends Translations {
 	@override String get orUseYourWallet => 'Ou utilisez votre portefeuille';
 	@override String get nostrWalletConnect => 'Nostr Wallet Connect';
 	@override String get nostrWalletConnectDesc => 'Connexion native de portefeuille Nostr';
-	@override String get alby => 'Alby';
-	@override String get albyConnect => 'Connexion Alby';
+	@override String get albyRemovedTitle => 'Votre portefeuille Alby a été supprimé';
+	@override String get albyRemovedDesc => 'Alby a mis fin à la connexion utilisée par cette application. Rien n\'a changé dans votre compte Alby. Pour l\'utiliser à nouveau ici, connectez Alby Hub avec Nostr Wallet Connect.';
+	@override String get albyRemovedNowUsing => 'Utilisé maintenant';
 	@override String get walletDataNote => 'Note : Toutes les données liées à votre portefeuille sont stockées de manière sécurisée localement et ne quittent jamais l\'application.';
 	@override String get availableWallets => 'Portefeuilles disponibles';
 	@override String get noWalletLinkedToYouProfile => 'Vous n\'avez pas de portefeuille lié à votre profil.';
@@ -721,7 +722,6 @@ class TranslationsFr extends Translations {
 	@override String get walletNameReserved => 'Ce nom est réservé. Essayez-en un autre.';
 	@override String get walletNotLinked => 'Impossible de lier le portefeuille. Adresse Lightning invalide';
 	@override String get invalidPairingSecret => 'Secret de jumelage invalide';
-	@override String get errorSettingToken => 'Erreur lors de la définition du jeton';
 	@override String get nwcInitialized => 'Nostr Wallet Connect initialisé';
 	@override String get noWalletLinkedMessage => 'Vous n\'avez pas de portefeuille lié, voulez-vous lier celui-ci ?';
 	@override String get errorUsingWallet => 'Erreur lors de l\'utilisation du portefeuille !';
@@ -3128,8 +3128,9 @@ extension on TranslationsFr {
 			'orUseYourWallet' => 'Ou utilisez votre portefeuille',
 			'nostrWalletConnect' => 'Nostr Wallet Connect',
 			'nostrWalletConnectDesc' => 'Connexion native de portefeuille Nostr',
-			'alby' => 'Alby',
-			'albyConnect' => 'Connexion Alby',
+			'albyRemovedTitle' => 'Votre portefeuille Alby a été supprimé',
+			'albyRemovedDesc' => 'Alby a mis fin à la connexion utilisée par cette application. Rien n\'a changé dans votre compte Alby. Pour l\'utiliser à nouveau ici, connectez Alby Hub avec Nostr Wallet Connect.',
+			'albyRemovedNowUsing' => 'Utilisé maintenant',
 			'walletDataNote' => 'Note : Toutes les données liées à votre portefeuille sont stockées de manière sécurisée localement et ne quittent jamais l\'application.',
 			'availableWallets' => 'Portefeuilles disponibles',
 			'noWalletLinkedToYouProfile' => 'Vous n\'avez pas de portefeuille lié à votre profil.',
@@ -3285,7 +3286,6 @@ extension on TranslationsFr {
 			'walletNameReserved' => 'Ce nom est réservé. Essayez-en un autre.',
 			'walletNotLinked' => 'Impossible de lier le portefeuille. Adresse Lightning invalide',
 			'invalidPairingSecret' => 'Secret de jumelage invalide',
-			'errorSettingToken' => 'Erreur lors de la définition du jeton',
 			'nwcInitialized' => 'Nostr Wallet Connect initialisé',
 			'noWalletLinkedMessage' => 'Vous n\'avez pas de portefeuille lié, voulez-vous lier celui-ci ?',
 			'errorUsingWallet' => 'Erreur lors de l\'utilisation du portefeuille !',

@@ -47,6 +47,7 @@ class LocalDatabaseRepository {
   static const String _appWallets = 'global_app_wallets';
   static const String _selectedWalletId = 'selected_wallet_id';
   static const String _defaultWallet = 'default_wallet';
+  static const String _albyRemovedOwners = 'alby_removed_owners';
   static const String _useDefaultWallet = 'use_default_wallet';
   static const String _allowAutomaticSigning = 'allow_mini_app_auto_signing';
   static const String _activeCurrency = 'active_currency';
@@ -275,6 +276,14 @@ class LocalDatabaseRepository {
 
   Future<String> getWallets() async {
     return await _getSecureData<String>(_appWallets) ?? '';
+  }
+
+  List<String> getAlbyRemovedOwners() {
+    return _getPrefsData<List<String>>(_albyRemovedOwners) ?? [];
+  }
+
+  Future<void> setAlbyRemovedOwners(List<String> owners) async {
+    await _setPrefsData(_albyRemovedOwners, owners);
   }
 
   Future<void> setSelectedWalletId(String walletId) async {

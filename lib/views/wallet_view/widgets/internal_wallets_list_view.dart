@@ -330,7 +330,7 @@ class _WalletItemContent extends StatelessWidget {
       children: [
         _SelectionIndicator(isSelected: isSelected),
         const SizedBox(width: kDefaultPadding / 2),
-        _WalletIcon(isAlby: walletInfo.isAlby),
+        const _WalletIcon(),
         const SizedBox(width: kDefaultPadding / 2),
         Expanded(
           child: Text(
@@ -385,18 +385,14 @@ class _SelectionIndicator extends StatelessWidget {
 }
 
 class _WalletIcon extends StatelessWidget {
-  const _WalletIcon({required this.isAlby});
-
-  final bool isAlby;
+  const _WalletIcon();
 
   @override
   Widget build(BuildContext context) {
     return SizedBox(
       height: 20,
       width: 20,
-      child: isAlby
-          ? SvgPicture.asset(FeatureIcons.alby)
-          : SvgPicture.asset(FeatureIcons.nwc),
+      child: SvgPicture.asset(FeatureIcons.nwc),
     );
   }
 }
@@ -671,7 +667,6 @@ class _AddWalletButton extends StatelessWidget {
 
 class _WalletItemInfo {
   const _WalletItemInfo({
-    required this.isAlby,
     required this.isLinked,
     required this.displayAddress,
   });
@@ -688,12 +683,10 @@ class _WalletItemInfo {
     }
 
     return _WalletItemInfo(
-      isAlby: wallet is AlbyConnectModel,
       isLinked: linked,
       displayAddress: wallet.lud16,
     );
   }
-  final bool isAlby;
   final bool isLinked;
   final String displayAddress;
 }

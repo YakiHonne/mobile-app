@@ -564,8 +564,9 @@ class TranslationsAr extends Translations {
 	@override String get orUseYourWallet => 'أو استخدم محفظتك الخاصة';
 	@override String get nostrWalletConnect => 'Nostr Wallet Connect';
 	@override String get nostrWalletConnectDesc => 'اتصال محفظة Nostr الأصلي';
-	@override String get alby => 'Alby';
-	@override String get albyConnect => 'اتصال Alby';
+	@override String get albyRemovedTitle => 'تمت إزالة محفظة Alby الخاصة بك';
+	@override String get albyRemovedDesc => 'أوقفت Alby تسجيل الدخول الذي كان يستخدمه هذا التطبيق. لم يتغير شيء في حسابك على Alby. لاستخدامها هنا مجددًا، اربط Alby Hub عبر Nostr Wallet Connect.';
+	@override String get albyRemovedNowUsing => 'المستخدمة الآن';
 	@override String get walletDataNote => 'ملاحظة: جميع البيانات المتعلقة بمحفظتك مخزنة بشكل آمن محليًا ولا تترك التطبيق أبدًا.';
 	@override String get availableWallets => 'المحافظ المتاحة';
 	@override String get noWalletLinkedToYouProfile => 'ليس لديك محفظة مرتبطة بملفك الشخصي.';
@@ -721,7 +722,6 @@ class TranslationsAr extends Translations {
 	@override String get walletNameReserved => 'هذا الاسم مخصص ولا يمكن استخدامه. جرّب اسماً آخر.';
 	@override String get walletNotLinked => 'لا يمكن ربط المحفظة. عنوان Lightning غير صالح';
 	@override String get invalidPairingSecret => 'سر الاقتران غير صالح';
-	@override String get errorSettingToken => 'خطأ في تعيين الرمز';
 	@override String get nwcInitialized => 'تم تهيئة Nostr Wallet Connect';
 	@override String get noWalletLinkedMessage => 'ليس لديك محفظة مرتبطة، هل تريد ربط هذه؟';
 	@override String get errorUsingWallet => 'خطأ في استخدام المحفظة!';
@@ -3128,8 +3128,9 @@ extension on TranslationsAr {
 			'orUseYourWallet' => 'أو استخدم محفظتك الخاصة',
 			'nostrWalletConnect' => 'Nostr Wallet Connect',
 			'nostrWalletConnectDesc' => 'اتصال محفظة Nostr الأصلي',
-			'alby' => 'Alby',
-			'albyConnect' => 'اتصال Alby',
+			'albyRemovedTitle' => 'تمت إزالة محفظة Alby الخاصة بك',
+			'albyRemovedDesc' => 'أوقفت Alby تسجيل الدخول الذي كان يستخدمه هذا التطبيق. لم يتغير شيء في حسابك على Alby. لاستخدامها هنا مجددًا، اربط Alby Hub عبر Nostr Wallet Connect.',
+			'albyRemovedNowUsing' => 'المستخدمة الآن',
 			'walletDataNote' => 'ملاحظة: جميع البيانات المتعلقة بمحفظتك مخزنة بشكل آمن محليًا ولا تترك التطبيق أبدًا.',
 			'availableWallets' => 'المحافظ المتاحة',
 			'noWalletLinkedToYouProfile' => 'ليس لديك محفظة مرتبطة بملفك الشخصي.',
@@ -3285,7 +3286,6 @@ extension on TranslationsAr {
 			'walletNameReserved' => 'هذا الاسم مخصص ولا يمكن استخدامه. جرّب اسماً آخر.',
 			'walletNotLinked' => 'لا يمكن ربط المحفظة. عنوان Lightning غير صالح',
 			'invalidPairingSecret' => 'سر الاقتران غير صالح',
-			'errorSettingToken' => 'خطأ في تعيين الرمز',
 			'nwcInitialized' => 'تم تهيئة Nostr Wallet Connect',
 			'noWalletLinkedMessage' => 'ليس لديك محفظة مرتبطة، هل تريد ربط هذه؟',
 			'errorUsingWallet' => 'خطأ في استخدام المحفظة!',

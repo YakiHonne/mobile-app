@@ -17,17 +17,19 @@ void main() {
       ..add(Uri.parse('https://yakihonne.com/lightning-wallet/alby?code=fake'));
     await Future<void>.delayed(Duration.zero);
     expect(received,
-        [DeepLinkKind.other, DeepLinkKind.walletConnect, DeepLinkKind.alby]);
+        [DeepLinkKind.other, DeepLinkKind.walletConnect, DeepLinkKind.other]);
     await listener.dispose();
     await links.close();
   });
 
-  test('an unrelated host cannot be mistaken for an Alby callback', () {
-    expect(
-      classifyDeepLink(
-          Uri.parse('https://example.com/yakihonne.com/lightning-wallet/alby')),
-      DeepLinkKind.other,
-    );
+  test('an old Alby callback is never treated as a wallet link', () {
+    for (final link in [
+      'https://yakihonne.com/lightning-wallet/alby',
+      'https://yakihonne.com/lightning-wallet/alby?code=fake',
+      'https://www.yakihonne.com/lightning-wallet/alby/?code=fake',
+    ]) {
+      expect(classifyDeepLink(Uri.parse(link)), DeepLinkKind.other);
+    }
   });
   test('queues a Nostr link until the main view is ready', () async {
     final links = StreamController<Uri>();

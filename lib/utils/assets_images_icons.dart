@@ -13,7 +13,6 @@ class LogosIcons {
   static const String logoBlack = 'assets/icons/logos/logo-black.svg';
   static const String logoPurple = 'assets/icons/logos/logo-purple.svg';
   static const String logoWhite = 'assets/icons/logos/logo-white.svg';
-  static const String alby = 'assets/icons/logos/alby.svg';
 }
 
 class Images {
@@ -62,7 +61,6 @@ class FeatureIcons {
   static const String gpt = 'assets/icons/features/gpt.svg';
   static const String giphy = 'assets/icons/features/giphy.svg';
   static const String google = 'assets/icons/features/google.svg';
-  static const String alby = 'assets/icons/features/alby.svg';
   static const String youtube = 'assets/icons/features/youtube.svg';
   static const String telegram = 'assets/icons/features/telegram.svg';
   static const String discord = 'assets/icons/features/discord.svg';

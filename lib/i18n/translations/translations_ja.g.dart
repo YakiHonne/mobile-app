@@ -564,8 +564,9 @@ class TranslationsJa extends Translations {
 	@override String get orUseYourWallet => 'または自分のウォレットを使用';
 	@override String get nostrWalletConnect => 'Nostr Wallet Connect';
 	@override String get nostrWalletConnectDesc => 'ネイティブNostrウォレット接続';
-	@override String get alby => 'Alby';
-	@override String get albyConnect => 'Alby接続';
+	@override String get albyRemovedTitle => 'Albyウォレットが削除されました';
+	@override String get albyRemovedDesc => 'このアプリが使用していたログインをAlbyが終了しました。Albyアカウントには何の変更もありません。ここで再び使うには、Nostr Wallet ConnectでAlby Hubを接続してください。';
+	@override String get albyRemovedNowUsing => '現在使用中';
 	@override String get walletDataNote => '注: ウォレット関連のすべてのデータはローカルに安全に保存され、アプリから決して離れません。';
 	@override String get availableWallets => '利用可能なウォレット';
 	@override String get noWalletLinkedToYouProfile => 'プロフィールにリンクされたウォレットがありません。';
@@ -721,7 +722,6 @@ class TranslationsJa extends Translations {
 	@override String get walletNameReserved => 'この名前は予約されています。別の名前をお試しください。';
 	@override String get walletNotLinked => 'ウォレットリンク不可。無効Lightningアドレス';
 	@override String get invalidPairingSecret => '無効ペアリング秘密';
-	@override String get errorSettingToken => 'トークン設定エラー';
 	@override String get nwcInitialized => 'Nostr Wallet Connect初期化';
 	@override String get noWalletLinkedMessage => 'リンクされたウォレットなし、これをリンクしますか？';
 	@override String get errorUsingWallet => 'ウォレット使用エラー！';
@@ -3128,8 +3128,9 @@ extension on TranslationsJa {
 			'orUseYourWallet' => 'または自分のウォレットを使用',
 			'nostrWalletConnect' => 'Nostr Wallet Connect',
 			'nostrWalletConnectDesc' => 'ネイティブNostrウォレット接続',
-			'alby' => 'Alby',
-			'albyConnect' => 'Alby接続',
+			'albyRemovedTitle' => 'Albyウォレットが削除されました',
+			'albyRemovedDesc' => 'このアプリが使用していたログインをAlbyが終了しました。Albyアカウントには何の変更もありません。ここで再び使うには、Nostr Wallet ConnectでAlby Hubを接続してください。',
+			'albyRemovedNowUsing' => '現在使用中',
 			'walletDataNote' => '注: ウォレット関連のすべてのデータはローカルに安全に保存され、アプリから決して離れません。',
 			'availableWallets' => '利用可能なウォレット',
 			'noWalletLinkedToYouProfile' => 'プロフィールにリンクされたウォレットがありません。',
@@ -3285,7 +3286,6 @@ extension on TranslationsJa {
 			'walletNameReserved' => 'この名前は予約されています。別の名前をお試しください。',
 			'walletNotLinked' => 'ウォレットリンク不可。無効Lightningアドレス',
 			'invalidPairingSecret' => '無効ペアリング秘密',
-			'errorSettingToken' => 'トークン設定エラー',
 			'nwcInitialized' => 'Nostr Wallet Connect初期化',
 			'noWalletLinkedMessage' => 'リンクされたウォレットなし、これをリンクしますか？',
 			'errorUsingWallet' => 'ウォレット使用エラー！',

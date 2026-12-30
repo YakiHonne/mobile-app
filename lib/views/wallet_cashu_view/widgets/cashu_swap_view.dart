@@ -244,12 +244,8 @@ class CashuSwapView extends HookWidget {
                                   value: wallet.id,
                                   label: wallet.lud16.isNotEmpty
                                       ? wallet.lud16
-                                      : (wallet is AlbyConnectModel
-                                          ? 'Alby Wallet'
-                                          : 'NWC Wallet'),
-                                  assetIcon: wallet is AlbyConnectModel
-                                      ? FeatureIcons.alby
-                                      : FeatureIcons.nwc,
+                                      : 'NWC Wallet',
+                                  assetIcon: FeatureIcons.nwc,
                                 );
                               }).toList()
                             : walletMints.map((mintUrl) {

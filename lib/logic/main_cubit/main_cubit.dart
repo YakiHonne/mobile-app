@@ -104,7 +104,7 @@ class MainCubit extends Cubit<MainState> {
       }
     });
     initShareIntent();
-    checkCurrentVersionNews();
+    _showStartupNotices();
     _loadUserPreferences();
     _setupSubscriptions();
     _activateMainView(state.mainView, restoreCachedContent: true);
@@ -192,6 +192,16 @@ class MainCubit extends Cubit<MainState> {
         name: '',
         nip05: '',
       ));
+    }
+  }
+
+  Future<void> _showStartupNotices() async {
+    await checkCurrentVersionNews();
+    await _walletInitialization;
+    await WidgetsBinding.instance.endOfFrame;
+
+    if (context.mounted && !isClosed) {
+      walletManagerCubit.showAlbyRemovedNotice();
     }
   }
 
@@ -300,18 +310,14 @@ class MainCubit extends Cubit<MainState> {
     }
     final uriString = uri.toString();
     final kind = classifyDeepLink(uri);
-    if (kind == DeepLinkKind.walletConnect || kind == DeepLinkKind.alby) {
+    if (kind == DeepLinkKind.walletConnect) {
       final signer = currentSigner;
       if (signer == null) {
         return true;
       }
       await _walletInitialization;
       if (context.mounted && !isClosed && identical(currentSigner, signer)) {
-        if (kind == DeepLinkKind.walletConnect) {
-          await walletManagerCubit.addNwc(uriString);
-        } else {
-          await walletManagerCubit.addAlby(uriString);
-        }
+        await walletManagerCubit.addNwc(uriString);
       }
     } else if (uriString.isNotEmpty) {
       final entity = _extractNostrEntity(uriString);

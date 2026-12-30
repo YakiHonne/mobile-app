@@ -12,7 +12,6 @@ import '../../../logic/main_cubit/main_cubit.dart';
 import '../../../logic/notifications_cubit/notifications_cubit.dart';
 import '../../../logic/wallets_manager_cubit/wallets_manager_cubit.dart';
 import '../../../models/app_models/diverse_functions.dart';
-import '../../../models/wallet_model.dart';
 import '../../../utils/utils.dart';
 import '../../wallet_cashu_view/widgets/mints_list.dart';
 import '../../wallet_view/widgets/internal_wallets_list_view.dart';
@@ -105,7 +104,6 @@ class SelectedWalletContainer extends StatelessWidget {
       child: Builder(
         builder: (context) {
           final wallet = state.wallets[state.selectedWalletId];
-          final isNwc = wallet is NostrWalletConnectModel;
           final walletId = wallet?.lud16 ?? 'wallet';
 
           return Row(
@@ -115,18 +113,11 @@ class SelectedWalletContainer extends StatelessWidget {
                 width: 30,
                 height: 30,
                 child: Center(
-                  child: isNwc
-                      ? SvgPicture.asset(
-                          FeatureIcons.nwc,
-                          width: 20,
-                          height: 20,
-                        )
-                      : SvgPicture.asset(
-                          FeatureIcons.alby,
-                          width: 20,
-                          height: 20,
-                          fit: BoxFit.scaleDown,
-                        ),
+                  child: SvgPicture.asset(
+                    FeatureIcons.nwc,
+                    width: 20,
+                    height: 20,
+                  ),
                 ),
               ),
               Expanded(

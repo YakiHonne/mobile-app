@@ -564,8 +564,9 @@ class TranslationsRu extends Translations {
 	@override String get orUseYourWallet => 'Или используйте свой кошелёк';
 	@override String get nostrWalletConnect => 'Nostr Wallet Connect';
 	@override String get nostrWalletConnectDesc => 'Нативное подключение кошелька Nostr';
-	@override String get alby => 'Alby';
-	@override String get albyConnect => 'Подключение Alby';
+	@override String get albyRemovedTitle => 'Ваш кошелёк Alby удалён';
+	@override String get albyRemovedDesc => 'Alby отключил вход, который использовало это приложение. В вашем аккаунте Alby ничего не изменилось. Чтобы снова использовать его здесь, подключите Alby Hub через Nostr Wallet Connect.';
+	@override String get albyRemovedNowUsing => 'Сейчас используется';
 	@override String get walletDataNote => 'Примечание: Все данные, связанные с вашим кошельком, безопасно хранятся локально и никогда не передаются за пределы приложения.';
 	@override String get availableWallets => 'Доступные кошельки';
 	@override String get noWalletLinkedToYouProfile => 'У вас нет кошелька, привязанного к профилю.';
@@ -721,7 +722,6 @@ class TranslationsRu extends Translations {
 	@override String get walletNameReserved => 'Это имя зарезервировано. Попробуйте другое.';
 	@override String get walletNotLinked => 'Кошелёк не может быть привязан. Неверный Lightning-адрес';
 	@override String get invalidPairingSecret => 'Некорректный секрет подключения';
-	@override String get errorSettingToken => 'Ошибка при настройке токена';
 	@override String get nwcInitialized => 'Nostr Wallet Connect инициализирован';
 	@override String get noWalletLinkedMessage => 'У вас нет привязанного кошелька, хотите привязать этот?';
 	@override String get errorUsingWallet => 'Ошибка при использовании кошелька!';
@@ -3128,8 +3128,9 @@ extension on TranslationsRu {
 			'orUseYourWallet' => 'Или используйте свой кошелёк',
 			'nostrWalletConnect' => 'Nostr Wallet Connect',
 			'nostrWalletConnectDesc' => 'Нативное подключение кошелька Nostr',
-			'alby' => 'Alby',
-			'albyConnect' => 'Подключение Alby',
+			'albyRemovedTitle' => 'Ваш кошелёк Alby удалён',
+			'albyRemovedDesc' => 'Alby отключил вход, который использовало это приложение. В вашем аккаунте Alby ничего не изменилось. Чтобы снова использовать его здесь, подключите Alby Hub через Nostr Wallet Connect.',
+			'albyRemovedNowUsing' => 'Сейчас используется',
 			'walletDataNote' => 'Примечание: Все данные, связанные с вашим кошельком, безопасно хранятся локально и никогда не передаются за пределы приложения.',
 			'availableWallets' => 'Доступные кошельки',
 			'noWalletLinkedToYouProfile' => 'У вас нет кошелька, привязанного к профилю.',
@@ -3285,7 +3286,6 @@ extension on TranslationsRu {
 			'walletNameReserved' => 'Это имя зарезервировано. Попробуйте другое.',
 			'walletNotLinked' => 'Кошелёк не может быть привязан. Неверный Lightning-адрес',
 			'invalidPairingSecret' => 'Некорректный секрет подключения',
-			'errorSettingToken' => 'Ошибка при настройке токена',
 			'nwcInitialized' => 'Nostr Wallet Connect инициализирован',
 			'noWalletLinkedMessage' => 'У вас нет привязанного кошелька, хотите привязать этот?',
 			'errorUsingWallet' => 'Ошибка при использовании кошелька!',

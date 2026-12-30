@@ -564,8 +564,9 @@ class TranslationsTh extends Translations {
 	@override String get orUseYourWallet => 'หรือใช้กระเป๋าเงินของคุณ';
 	@override String get nostrWalletConnect => 'Nostr Wallet Connect';
 	@override String get nostrWalletConnectDesc => 'การเชื่อมต่อกระเป๋าเงิน Nostr ดั้งเดิม';
-	@override String get alby => 'Alby';
-	@override String get albyConnect => 'การเชื่อมต่อ Alby';
+	@override String get albyRemovedTitle => 'กระเป๋าเงิน Alby ของคุณถูกลบแล้ว';
+	@override String get albyRemovedDesc => 'Alby ได้ยุติการเข้าสู่ระบบที่แอปนี้ใช้ บัญชี Alby ของคุณไม่มีอะไรเปลี่ยนแปลง หากต้องการใช้ที่นี่อีกครั้ง ให้เชื่อมต่อ Alby Hub ด้วย Nostr Wallet Connect';
+	@override String get albyRemovedNowUsing => 'กำลังใช้อยู่';
 	@override String get walletDataNote => 'หมายเหตุ: ข้อมูลทั้งหมดที่เกี่ยวข้องกับกระเป๋าเงินของคุณถูกเก็บไว้อย่างปลอดภัยในเครื่องและไม่เคยออกจากแอป';
 	@override String get availableWallets => 'กระเป๋าเงินที่มี';
 	@override String get noWalletLinkedToYouProfile => 'คุณไม่มีกระเป๋าเงินที่เชื่อมโยงกับโปรไฟล์ของคุณ';
@@ -721,7 +722,6 @@ class TranslationsTh extends Translations {
 	@override String get walletNameReserved => 'ชื่อนี้ถูกสงวนไว้ ลองชื่ออื่น';
 	@override String get walletNotLinked => 'ไม่สามารถเชื่อมโยงกระเป๋าเงินได้ ที่อยู่ Lightning ไม่ถูกต้อง';
 	@override String get invalidPairingSecret => 'ความลับการจับคู่ไม่ถูกต้อง';
-	@override String get errorSettingToken => 'เกิดข้อผิดพลาดขณะตั้งโทเค็น';
 	@override String get nwcInitialized => 'Nostr Wallet Connect เริ่มต้นแล้ว';
 	@override String get noWalletLinkedMessage => 'คุณไม่มีกระเป๋าเงินที่เชื่อมโยง คุณต้องการเชื่อมโยงกระเป๋านี้หรือไม่?';
 	@override String get errorUsingWallet => 'เกิดข้อผิดพลาดขณะใช้กระเป๋าเงิน!';
@@ -3128,8 +3128,9 @@ extension on TranslationsTh {
 			'orUseYourWallet' => 'หรือใช้กระเป๋าเงินของคุณ',
 			'nostrWalletConnect' => 'Nostr Wallet Connect',
 			'nostrWalletConnectDesc' => 'การเชื่อมต่อกระเป๋าเงิน Nostr ดั้งเดิม',
-			'alby' => 'Alby',
-			'albyConnect' => 'การเชื่อมต่อ Alby',
+			'albyRemovedTitle' => 'กระเป๋าเงิน Alby ของคุณถูกลบแล้ว',
+			'albyRemovedDesc' => 'Alby ได้ยุติการเข้าสู่ระบบที่แอปนี้ใช้ บัญชี Alby ของคุณไม่มีอะไรเปลี่ยนแปลง หากต้องการใช้ที่นี่อีกครั้ง ให้เชื่อมต่อ Alby Hub ด้วย Nostr Wallet Connect',
+			'albyRemovedNowUsing' => 'กำลังใช้อยู่',
 			'walletDataNote' => 'หมายเหตุ: ข้อมูลทั้งหมดที่เกี่ยวข้องกับกระเป๋าเงินของคุณถูกเก็บไว้อย่างปลอดภัยในเครื่องและไม่เคยออกจากแอป',
 			'availableWallets' => 'กระเป๋าเงินที่มี',
 			'noWalletLinkedToYouProfile' => 'คุณไม่มีกระเป๋าเงินที่เชื่อมโยงกับโปรไฟล์ของคุณ',
@@ -3285,7 +3286,6 @@ extension on TranslationsTh {
 			'walletNameReserved' => 'ชื่อนี้ถูกสงวนไว้ ลองชื่ออื่น',
 			'walletNotLinked' => 'ไม่สามารถเชื่อมโยงกระเป๋าเงินได้ ที่อยู่ Lightning ไม่ถูกต้อง',
 			'invalidPairingSecret' => 'ความลับการจับคู่ไม่ถูกต้อง',
-			'errorSettingToken' => 'เกิดข้อผิดพลาดขณะตั้งโทเค็น',
 			'nwcInitialized' => 'Nostr Wallet Connect เริ่มต้นแล้ว',
 			'noWalletLinkedMessage' => 'คุณไม่มีกระเป๋าเงินที่เชื่อมโยง คุณต้องการเชื่อมโยงกระเป๋านี้หรือไม่?',
 			'errorUsingWallet' => 'เกิดข้อผิดพลาดขณะใช้กระเป๋าเงิน!',

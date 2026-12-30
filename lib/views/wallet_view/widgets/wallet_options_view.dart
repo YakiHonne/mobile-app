@@ -132,17 +132,6 @@ class WalletOptions extends HookWidget {
                     link.clear();
                   },
                 ),
-                const SizedBox(
-                  height: kDefaultPadding / 4,
-                ),
-                WalletOption(
-                  icon: FeatureIcons.alby,
-                  title: context.t.alby.capitalizeFirst(),
-                  description: context.t.albyConnect.capitalizeFirst(),
-                  onClicked: () {
-                    context.read<WalletsManagerCubit>().launchUrl(false);
-                  },
-                ),
               ],
               const SizedBox(
                 height: kDefaultPadding,
@@ -303,7 +292,7 @@ class WalletOptions extends HookWidget {
       width: double.infinity,
       child: TextButton(
         onPressed: () {
-          context.read<WalletsManagerCubit>().launchUrl(true);
+          context.read<WalletsManagerCubit>().launchUrl();
         },
         style: TextButton.styleFrom(
           backgroundBuilder: (_, __, child) => child!,

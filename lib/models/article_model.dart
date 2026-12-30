@@ -466,9 +466,6 @@ class ArticleAutoSaveModel {
 List<WalletTransactionModel> getNwcWalletTransactions(List zaps) =>
     zaps.map((e) => WalletTransactionModel.fromNwcMap(e)).toList();
 
-List<WalletTransactionModel> getAlbyWalletTransactions(List zaps) =>
-    zaps.map((e) => WalletTransactionModel.fromAlbyMap(e)).toList();
-
 class WalletTransactionModel {
   DateTime createdAt;
   double amount;
@@ -495,37 +492,6 @@ class WalletTransactionModel {
 
     final isIncoming = transaction['type'] == 'incoming';
     final message = transaction['description'] as String? ?? '';
-
-    String pubkey = '';
-    final metadata = transaction['metadata'];
-
-    if (metadata != null &&
-        metadata is Map &&
-        metadata.isNotEmpty &&
-        metadata['zap_request'] != null) {
-      pubkey = metadata['zap_request']['pubkey'] as String? ?? '';
-    }
-
-    return WalletTransactionModel(
-      createdAt: createdAt,
-      amount: amount,
-      fees: fees,
-      isIncoming: isIncoming,
-      message: message,
-      pubkey: pubkey,
-    );
-  }
-
-  factory WalletTransactionModel.fromAlbyMap(Map<String, dynamic> transaction) {
-    final amount = (transaction['amount'] as int? ?? 0).toDouble();
-    final fees = (transaction['fees_paid'] as int? ?? 0) / 1000;
-
-    final createdAt = DateTime.fromMillisecondsSinceEpoch(
-      (transaction['creation_date'] as int) * 1000,
-    );
-
-    final isIncoming = transaction['type'] == 'incoming';
-    final message = transaction['comment'] as String? ?? '';
 
     String pubkey = '';
     final metadata = transaction['metadata'];

@@ -2,18 +2,11 @@ import 'dart:async';
 
 late final DeepLinkInbox deepLinkInbox;
 
-enum DeepLinkKind { walletConnect, alby, other }
+enum DeepLinkKind { walletConnect, other }
 
 DeepLinkKind classifyDeepLink(Uri uri) {
   if (uri.scheme.toLowerCase() == 'nostr+walletconnect') {
     return DeepLinkKind.walletConnect;
-  }
-  if ((uri.scheme == 'https' || uri.scheme == 'http') &&
-      (uri.host.toLowerCase() == 'yakihonne.com' ||
-          uri.host.toLowerCase() == 'www.yakihonne.com') &&
-      (uri.path == '/lightning-wallet/alby' ||
-          uri.path.startsWith('/lightning-wallet/alby/'))) {
-    return DeepLinkKind.alby;
   }
   return DeepLinkKind.other;
 }

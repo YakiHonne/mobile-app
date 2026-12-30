@@ -4,7 +4,36 @@ import 'dart:convert';
 import 'package:equatable/equatable.dart';
 
 const NostrWalletConnectKind = 1;
-const AlbyConnectKind = 2;
+
+({String wallets, List<String> owners}) dropAlbyWallets(String storedWallets) {
+  final owners = <String>[];
+
+  try {
+    final data = json.decode(storedWallets) as Map<String, dynamic>;
+
+    for (final owner in data.keys.toList()) {
+      final entries = data[owner];
+      if (entries is! List) {
+        continue;
+      }
+
+      final kept = entries.where((entry) => !_isAlbyWallet(entry)).toList();
+      if (kept.length != entries.length) {
+        data[owner] = kept;
+        owners.add(owner);
+      }
+    }
+
+    if (owners.isNotEmpty) {
+      return (wallets: json.encode(data), owners: owners);
+    }
+  } catch (_) {}
+
+  return (wallets: storedWallets, owners: const []);
+}
+
+bool _isAlbyWallet(dynamic entry) =>
+    entry is Map && (entry['kind'] == 2 || entry.containsKey('accessToken'));
 
 class WalletModel extends Equatable {
   final String id;
@@ -23,80 +52,6 @@ class WalletModel extends Equatable {
         kind,
         lud16,
       ];
-}
-
-class AlbyConnectModel extends WalletModel {
-  final String accessToken;
-  final String refreshToken;
-  final int expiry;
-  final int createdAt;
-
-  const AlbyConnectModel({
-    required super.id,
-    required super.kind,
-    required super.lud16,
-    required this.accessToken,
-    required this.refreshToken,
-    required this.expiry,
-    required this.createdAt,
-  });
-
-  @override
-  List<Object?> get props => [
-        id,
-        kind,
-        accessToken,
-        refreshToken,
-        expiry,
-        createdAt,
-        lud16,
-      ];
-
-  Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'id': id,
-      'kind': kind,
-      'accessToken': accessToken,
-      'refreshToken': refreshToken,
-      'expiry': expiry,
-      'createdAt': createdAt,
-      'lud16': lud16,
-    };
-  }
-
-  factory AlbyConnectModel.fromMap(Map<String, dynamic> map) {
-    return AlbyConnectModel(
-      id: map['id'] as String,
-      kind: map['kind'] as int,
-      lud16: map['lud16'] as String,
-      accessToken: map['accessToken'] as String,
-      refreshToken: map['refreshToken'] as String,
-      expiry: map['expiry'] as int,
-      createdAt: map['createdAt'] as int,
-    );
-  }
-
-  String toJson() => json.encode(toMap());
-
-  factory AlbyConnectModel.fromJson(String source) =>
-      AlbyConnectModel.fromMap(json.decode(source) as Map<String, dynamic>);
-
-  AlbyConnectModel copyWith({
-    String? accessToken,
-    String? refreshToken,
-    int? expiry,
-    int? createAt,
-  }) {
-    return AlbyConnectModel(
-      id: id,
-      kind: kind,
-      lud16: lud16,
-      accessToken: accessToken ?? this.accessToken,
-      refreshToken: refreshToken ?? this.refreshToken,
-      expiry: expiry ?? this.expiry,
-      createdAt: createAt ?? createdAt,
-    );
-  }
 }
 
 class NostrWalletConnectModel extends WalletModel {
@@ -186,9 +141,7 @@ class NostrWalletConnectModel extends WalletModel {
 
 extension WalletModelName on WalletModel {
   String get name {
-    if (this is AlbyConnectModel) {
-      return 'Alby';
-    } else if (this is NostrWalletConnectModel) {
+    if (this is NostrWalletConnectModel) {
       return 'NWC (${(this as NostrWalletConnectModel).lud16.isNotEmpty ? (this as NostrWalletConnectModel).lud16 : '...'})';
     }
     return 'Wallet';

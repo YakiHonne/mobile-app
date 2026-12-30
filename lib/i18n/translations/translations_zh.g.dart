@@ -564,8 +564,9 @@ class TranslationsZh extends Translations {
 	@override String get orUseYourWallet => '或使用您的钱包';
 	@override String get nostrWalletConnect => 'Nostr Wallet Connect';
 	@override String get nostrWalletConnectDesc => '原生Nostr钱包连接';
-	@override String get alby => 'Alby';
-	@override String get albyConnect => 'Alby连接';
+	@override String get albyRemovedTitle => '您的 Alby 钱包已被移除';
+	@override String get albyRemovedDesc => 'Alby 已停用此应用所使用的登录方式。您的 Alby 账户没有任何变化。如需在此重新使用，请通过 Nostr Wallet Connect 连接 Alby Hub。';
+	@override String get albyRemovedNowUsing => '当前使用';
 	@override String get walletDataNote => '注意：与您的钱包相关的所有数据安全本地存储，从不离开app。';
 	@override String get availableWallets => '可用钱包';
 	@override String get noWalletLinkedToYouProfile => '您没有与您的配置文件链接的钱包。';
@@ -721,7 +722,6 @@ class TranslationsZh extends Translations {
 	@override String get walletNameReserved => '该名称为保留名称。请尝试其他名称。';
 	@override String get walletNotLinked => '无法链接钱包。无效Lightning地址';
 	@override String get invalidPairingSecret => '无效配对秘密';
-	@override String get errorSettingToken => '设置令牌错误';
 	@override String get nwcInitialized => 'Nostr Wallet Connect初始化';
 	@override String get noWalletLinkedMessage => '您没有链接钱包，想链接这个吗？';
 	@override String get errorUsingWallet => '使用钱包错误！';
@@ -3128,8 +3128,9 @@ extension on TranslationsZh {
 			'orUseYourWallet' => '或使用您的钱包',
 			'nostrWalletConnect' => 'Nostr Wallet Connect',
 			'nostrWalletConnectDesc' => '原生Nostr钱包连接',
-			'alby' => 'Alby',
-			'albyConnect' => 'Alby连接',
+			'albyRemovedTitle' => '您的 Alby 钱包已被移除',
+			'albyRemovedDesc' => 'Alby 已停用此应用所使用的登录方式。您的 Alby 账户没有任何变化。如需在此重新使用，请通过 Nostr Wallet Connect 连接 Alby Hub。',
+			'albyRemovedNowUsing' => '当前使用',
 			'walletDataNote' => '注意：与您的钱包相关的所有数据安全本地存储，从不离开app。',
 			'availableWallets' => '可用钱包',
 			'noWalletLinkedToYouProfile' => '您没有与您的配置文件链接的钱包。',
@@ -3285,7 +3286,6 @@ extension on TranslationsZh {
 			'walletNameReserved' => '该名称为保留名称。请尝试其他名称。',
 			'walletNotLinked' => '无法链接钱包。无效Lightning地址',
 			'invalidPairingSecret' => '无效配对秘密',
-			'errorSettingToken' => '设置令牌错误',
 			'nwcInitialized' => 'Nostr Wallet Connect初始化',
 			'noWalletLinkedMessage' => '您没有链接钱包，想链接这个吗？',
 			'errorUsingWallet' => '使用钱包错误！',

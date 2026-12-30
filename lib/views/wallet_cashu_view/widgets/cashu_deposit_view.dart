@@ -34,7 +34,7 @@ class CashuDepositView extends HookWidget {
 
     final walletsState = context.watch<WalletsManagerCubit>().state;
     final availableWallets = walletsState.wallets.values
-        .where((w) => w is NostrWalletConnectModel || w is AlbyConnectModel)
+        .whereType<NostrWalletConnectModel>()
         .toList();
 
     useEffect(() {
@@ -222,7 +222,7 @@ class CashuDepositView extends HookWidget {
     ValueNotifier<int> amountInSats,
     bool showWalletSelection,
     ValueNotifier<String?> selectedWalletId,
-    List<WalletModel> availableWallets,
+    List<NostrWalletConnectModel> availableWallets,
   ) {
     return Expanded(
       child: Column(
@@ -306,20 +306,16 @@ class CashuDepositView extends HookWidget {
                     String label = '';
                     if (wallet.lud16.isNotEmpty) {
                       label = wallet.lud16;
-                    } else if (wallet is NostrWalletConnectModel) {
+                    } else {
                       label = wallet.relays.isNotEmpty
                           ? wallet.relays.first.split('://').last
                           : 'NWC Wallet';
-                    } else {
-                      label = 'Alby Wallet';
                     }
 
                     return CashuDropdownItem<String>(
                       value: wallet.id,
                       label: label,
-                      assetIcon: wallet is NostrWalletConnectModel
-                          ? FeatureIcons.nwc
-                          : FeatureIcons.alby,
+                      assetIcon: FeatureIcons.nwc,
                     );
                   }).toList(),
                   onChanged: (value) => selectedWalletId.value = value,
@@ -466,7 +462,7 @@ class CashuDepositView extends HookWidget {
     ValueNotifier<String?> generatedInvoice,
     ValueNotifier<String?> quoteId,
     TextEditingController amountController,
-    List<WalletModel> availableWallets,
+    List<NostrWalletConnectModel> availableWallets,
     ButtonStyle secondaryButtonStyle,
     VoidCallback payWithNwc,
     VoidCallback generateInvoice,

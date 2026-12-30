@@ -564,8 +564,9 @@ class TranslationsIt extends Translations {
 	@override String get orUseYourWallet => 'O usa il tuo portafoglio';
 	@override String get nostrWalletConnect => 'Nostr Wallet Connect';
 	@override String get nostrWalletConnectDesc => 'Connessione nativa portafoglio Nostr';
-	@override String get alby => 'Alby';
-	@override String get albyConnect => 'Connessione Alby';
+	@override String get albyRemovedTitle => 'Il tuo portafoglio Alby è stato rimosso';
+	@override String get albyRemovedDesc => 'Alby ha chiuso l\'accesso usato da questa app. Nel tuo account Alby non è cambiato nulla. Per usarlo di nuovo qui, collega Alby Hub con Nostr Wallet Connect.';
+	@override String get albyRemovedNowUsing => 'In uso ora';
 	@override String get walletDataNote => 'Nota: Tutti i dati relativi al tuo portafoglio sono archiviati in modo sicuro localmente e non lasciano mai l\'app.';
 	@override String get availableWallets => 'Portafogli disponibili';
 	@override String get noWalletLinkedToYouProfile => 'Non hai un portafoglio legato al tuo profilo.';
@@ -721,7 +722,6 @@ class TranslationsIt extends Translations {
 	@override String get walletNameReserved => 'Questo nome è riservato. Provane un altro.';
 	@override String get walletNotLinked => 'Impossibile legare il portafoglio. Indirizzo Lightning invalido';
 	@override String get invalidPairingSecret => 'Segreto di pairing invalido';
-	@override String get errorSettingToken => 'Errore durante l\'impostazione del token';
 	@override String get nwcInitialized => 'Nostr Wallet Connect inizializzato';
 	@override String get noWalletLinkedMessage => 'Non hai un portafoglio legato, vuoi legare questo?';
 	@override String get errorUsingWallet => 'Errore durante l\'uso del portafoglio!';
@@ -3128,8 +3128,9 @@ extension on TranslationsIt {
 			'orUseYourWallet' => 'O usa il tuo portafoglio',
 			'nostrWalletConnect' => 'Nostr Wallet Connect',
 			'nostrWalletConnectDesc' => 'Connessione nativa portafoglio Nostr',
-			'alby' => 'Alby',
-			'albyConnect' => 'Connessione Alby',
+			'albyRemovedTitle' => 'Il tuo portafoglio Alby è stato rimosso',
+			'albyRemovedDesc' => 'Alby ha chiuso l\'accesso usato da questa app. Nel tuo account Alby non è cambiato nulla. Per usarlo di nuovo qui, collega Alby Hub con Nostr Wallet Connect.',
+			'albyRemovedNowUsing' => 'In uso ora',
 			'walletDataNote' => 'Nota: Tutti i dati relativi al tuo portafoglio sono archiviati in modo sicuro localmente e non lasciano mai l\'app.',
 			'availableWallets' => 'Portafogli disponibili',
 			'noWalletLinkedToYouProfile' => 'Non hai un portafoglio legato al tuo profilo.',
@@ -3285,7 +3286,6 @@ extension on TranslationsIt {
 			'walletNameReserved' => 'Questo nome è riservato. Provane un altro.',
 			'walletNotLinked' => 'Impossibile legare il portafoglio. Indirizzo Lightning invalido',
 			'invalidPairingSecret' => 'Segreto di pairing invalido',
-			'errorSettingToken' => 'Errore durante l\'impostazione del token',
 			'nwcInitialized' => 'Nostr Wallet Connect inizializzato',
 			'noWalletLinkedMessage' => 'Non hai un portafoglio legato, vuoi legare questo?',
 			'errorUsingWallet' => 'Errore durante l\'uso del portafoglio!',

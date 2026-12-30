@@ -1628,11 +1628,14 @@ class Translations implements BaseTranslations<AppLocale, Translations> {
 	/// en: 'Native nostr wallet connection'
 	String get nostrWalletConnectDesc => 'Native nostr wallet connection';
 
-	/// en: 'Alby'
-	String get alby => 'Alby';
+	/// en: 'Your Alby wallet was removed'
+	String get albyRemovedTitle => 'Your Alby wallet was removed';
 
-	/// en: 'Alby connect'
-	String get albyConnect => 'Alby connect';
+	/// en: 'Alby has ended the login this app used. Nothing changed in your Alby account. To use it here again, connect Alby Hub with Nostr Wallet Connect.'
+	String get albyRemovedDesc => 'Alby has ended the login this app used. Nothing changed in your Alby account. To use it here again, connect Alby Hub with Nostr Wallet Connect.';
+
+	/// en: 'Now using'
+	String get albyRemovedNowUsing => 'Now using';
 
 	/// en: 'Note: All the data related to your wallet will be safely and securely stored locally and are never shared outside the confines of the application.'
 	String get walletDataNote => 'Note: All the data related to your wallet will be safely and securely stored locally and are never shared outside the confines of the application.';
@@ -2098,9 +2101,6 @@ class Translations implements BaseTranslations<AppLocale, Translations> {
 
 	/// en: 'Invalid pairing secret'
 	String get invalidPairingSecret => 'Invalid pairing secret';
-
-	/// en: 'Error occured while setting up the token'
-	String get errorSettingToken => 'Error occured while setting up the token';
 
 	/// en: 'Nostr wallet connect has been initialized'
 	String get nwcInitialized => 'Nostr wallet connect has been initialized';
@@ -8213,8 +8213,9 @@ extension on Translations {
 			'orUseYourWallet' => 'Or use your wallet',
 			'nostrWalletConnect' => 'Nostr wallet connect',
 			'nostrWalletConnectDesc' => 'Native nostr wallet connection',
-			'alby' => 'Alby',
-			'albyConnect' => 'Alby connect',
+			'albyRemovedTitle' => 'Your Alby wallet was removed',
+			'albyRemovedDesc' => 'Alby has ended the login this app used. Nothing changed in your Alby account. To use it here again, connect Alby Hub with Nostr Wallet Connect.',
+			'albyRemovedNowUsing' => 'Now using',
 			'walletDataNote' => 'Note: All the data related to your wallet will be safely and securely stored locally and are never shared outside the confines of the application.',
 			'availableWallets' => 'Available wallets',
 			'noWalletLinkedToYouProfile' => 'You have no wallet linked to your profile.',
@@ -8370,7 +8371,6 @@ extension on Translations {
 			'walletNameReserved' => 'This name is reserved. Try another one.',
 			'walletNotLinked' => 'Wallet cannot be linked. Wrong lighting address',
 			'invalidPairingSecret' => 'Invalid pairing secret',
-			'errorSettingToken' => 'Error occured while setting up the token',
 			'nwcInitialized' => 'Nostr wallet connect has been initialized',
 			'noWalletLinkedMessage' => 'You have no wallet linked to your profile, do you wish to link this wallet?',
 			'errorUsingWallet' => 'Error occured while using wallet!',

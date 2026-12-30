@@ -564,8 +564,9 @@ class TranslationsEs extends Translations {
 	@override String get orUseYourWallet => 'O usa tu billetera';
 	@override String get nostrWalletConnect => 'Nostr Wallet Connect';
 	@override String get nostrWalletConnectDesc => 'Conexión nativa de billetera Nostr';
-	@override String get alby => 'Alby';
-	@override String get albyConnect => 'Conexión Alby';
+	@override String get albyRemovedTitle => 'Se eliminó tu billetera Alby';
+	@override String get albyRemovedDesc => 'Alby ha retirado el inicio de sesión que usaba esta aplicación. Nada ha cambiado en tu cuenta de Alby. Para volver a usarla aquí, conecta Alby Hub con Nostr Wallet Connect.';
+	@override String get albyRemovedNowUsing => 'Usando ahora';
 	@override String get walletDataNote => 'Nota: Todos los datos relacionados con tu billetera se almacenan de forma segura localmente y nunca salen de la app.';
 	@override String get availableWallets => 'Billeteras disponibles';
 	@override String get noWalletLinkedToYouProfile => 'No tienes billetera vinculada a tu perfil.';
@@ -721,7 +722,6 @@ class TranslationsEs extends Translations {
 	@override String get walletNameReserved => 'Este nombre está reservado. Prueba con otro.';
 	@override String get walletNotLinked => 'No se puede vincular la billetera. Dirección Lightning inválida';
 	@override String get invalidPairingSecret => 'Secreto de emparejamiento inválido';
-	@override String get errorSettingToken => 'Error al establecer token';
 	@override String get nwcInitialized => 'Nostr Wallet Connect inicializado';
 	@override String get noWalletLinkedMessage => 'No tienes billetera vinculada, ¿quieres vincular esta?';
 	@override String get errorUsingWallet => '¡Error al usar billetera!';
@@ -3128,8 +3128,9 @@ extension on TranslationsEs {
 			'orUseYourWallet' => 'O usa tu billetera',
 			'nostrWalletConnect' => 'Nostr Wallet Connect',
 			'nostrWalletConnectDesc' => 'Conexión nativa de billetera Nostr',
-			'alby' => 'Alby',
-			'albyConnect' => 'Conexión Alby',
+			'albyRemovedTitle' => 'Se eliminó tu billetera Alby',
+			'albyRemovedDesc' => 'Alby ha retirado el inicio de sesión que usaba esta aplicación. Nada ha cambiado en tu cuenta de Alby. Para volver a usarla aquí, conecta Alby Hub con Nostr Wallet Connect.',
+			'albyRemovedNowUsing' => 'Usando ahora',
 			'walletDataNote' => 'Nota: Todos los datos relacionados con tu billetera se almacenan de forma segura localmente y nunca salen de la app.',
 			'availableWallets' => 'Billeteras disponibles',
 			'noWalletLinkedToYouProfile' => 'No tienes billetera vinculada a tu perfil.',
@@ -3285,7 +3286,6 @@ extension on TranslationsEs {
 			'walletNameReserved' => 'Este nombre está reservado. Prueba con otro.',
 			'walletNotLinked' => 'No se puede vincular la billetera. Dirección Lightning inválida',
 			'invalidPairingSecret' => 'Secreto de emparejamiento inválido',
-			'errorSettingToken' => 'Error al establecer token',
 			'nwcInitialized' => 'Nostr Wallet Connect inicializado',
 			'noWalletLinkedMessage' => 'No tienes billetera vinculada, ¿quieres vincular esta?',
 			'errorUsingWallet' => '¡Error al usar billetera!',

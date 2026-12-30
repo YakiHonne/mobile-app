@@ -564,8 +564,9 @@ class TranslationsPt extends Translations {
 	@override String get orUseYourWallet => 'Ou use sua carteira';
 	@override String get nostrWalletConnect => 'Nostr Wallet Connect';
 	@override String get nostrWalletConnectDesc => 'Conexão nativa de carteira Nostr';
-	@override String get alby => 'Alby';
-	@override String get albyConnect => 'Conexão Alby';
+	@override String get albyRemovedTitle => 'Sua carteira Alby foi removida';
+	@override String get albyRemovedDesc => 'A Alby encerrou o login que este aplicativo usava. Nada mudou na sua conta Alby. Para usá-la aqui novamente, conecte o Alby Hub com o Nostr Wallet Connect.';
+	@override String get albyRemovedNowUsing => 'Usando agora';
 	@override String get walletDataNote => 'Nota: Todos os dados relacionados à sua carteira são armazenados de forma segura localmente e nunca saem do app.';
 	@override String get availableWallets => 'Carteiras disponíveis';
 	@override String get noWalletLinkedToYouProfile => 'Você não tem carteira ligada ao seu perfil.';
@@ -721,7 +722,6 @@ class TranslationsPt extends Translations {
 	@override String get walletNameReserved => 'Este nome é reservado. Tente outro.';
 	@override String get walletNotLinked => 'Não é possível ligar a carteira. Endereço Lightning inválido';
 	@override String get invalidPairingSecret => 'Segredo de pareamento inválido';
-	@override String get errorSettingToken => 'Erro ao definir token';
 	@override String get nwcInitialized => 'Nostr Wallet Connect inicializado';
 	@override String get noWalletLinkedMessage => 'Você não tem carteira ligada, quer ligar esta?';
 	@override String get errorUsingWallet => 'Erro ao usar carteira!';
@@ -3128,8 +3128,9 @@ extension on TranslationsPt {
 			'orUseYourWallet' => 'Ou use sua carteira',
 			'nostrWalletConnect' => 'Nostr Wallet Connect',
 			'nostrWalletConnectDesc' => 'Conexão nativa de carteira Nostr',
-			'alby' => 'Alby',
-			'albyConnect' => 'Conexão Alby',
+			'albyRemovedTitle' => 'Sua carteira Alby foi removida',
+			'albyRemovedDesc' => 'A Alby encerrou o login que este aplicativo usava. Nada mudou na sua conta Alby. Para usá-la aqui novamente, conecte o Alby Hub com o Nostr Wallet Connect.',
+			'albyRemovedNowUsing' => 'Usando agora',
 			'walletDataNote' => 'Nota: Todos os dados relacionados à sua carteira são armazenados de forma segura localmente e nunca saem do app.',
 			'availableWallets' => 'Carteiras disponíveis',
 			'noWalletLinkedToYouProfile' => 'Você não tem carteira ligada ao seu perfil.',
@@ -3285,7 +3286,6 @@ extension on TranslationsPt {
 			'walletNameReserved' => 'Este nome é reservado. Tente outro.',
 			'walletNotLinked' => 'Não é possível ligar a carteira. Endereço Lightning inválido',
 			'invalidPairingSecret' => 'Segredo de pareamento inválido',
-			'errorSettingToken' => 'Erro ao definir token',
 			'nwcInitialized' => 'Nostr Wallet Connect inicializado',
 			'noWalletLinkedMessage' => 'Você não tem carteira ligada, quer ligar esta?',
 			'errorUsingWallet' => 'Erro ao usar carteira!',

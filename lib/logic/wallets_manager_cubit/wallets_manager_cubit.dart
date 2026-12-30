@@ -6,7 +6,6 @@ import 'dart:convert';
 import 'package:equatable/equatable.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:flutter_dotenv/flutter_dotenv.dart';
 import 'package:nostr_core_enhanced/models/metadata.dart';
 import 'package:nostr_core_enhanced/nostr/nostr.dart';
 import 'package:nostr_core_enhanced/nostr_core.dart';
@@ -28,6 +27,7 @@ import '../../utils/app_cycle.dart';
 import '../../utils/bot_toast_util.dart';
 import '../../utils/global_keys.dart';
 import '../../utils/utils.dart';
+import '../../views/wallet_view/widgets/alby_removed_notice.dart';
 import '../../views/wallet_view/widgets/export_wallets.dart';
 import '../../views/widgets/modal_with_blur.dart';
 
@@ -70,6 +70,9 @@ class WalletsManagerCubit extends Cubit<WalletsManagerState>
   DateTime? _btcRatesFetchedAt;
   Future<void>? _btcRatesRequest;
   int index = -1;
+  bool _albyNoticeOpen = false;
+  bool _albyNoticeReady = false;
+  Timer? _albyNoticeTimer;
 
   static const Duration _btcRatesFreshness = Duration(minutes: 30);
 
@@ -90,7 +93,16 @@ class WalletsManagerCubit extends Cubit<WalletsManagerState>
   Future<void> init() async {
     try {
       final results = await _loadStoredData();
-      final wallets = await _parseWallets(results.wallets);
+      final stored = dropAlbyWallets(results.wallets);
+      if (stored.owners.isNotEmpty) {
+        await localDatabaseRepository.setAlbyRemovedOwners({
+          ...localDatabaseRepository.getAlbyRemovedOwners(),
+          ...stored.owners,
+        }.toList());
+        await localDatabaseRepository.setUserWallets(stored.wallets);
+      }
+
+      final wallets = await _parseWallets(stored.wallets);
 
       final selectedWalletId =
           _determineSelectedWallet(results.selectedWalletId, wallets);
@@ -143,7 +155,7 @@ class WalletsManagerCubit extends Cubit<WalletsManagerState>
         }
       }
     } catch (e) {
-      _logError('Failed to parse wallets', e);
+      _logError('Failed to parse wallets', e.runtimeType);
     }
 
     return wallets;
@@ -151,22 +163,34 @@ class WalletsManagerCubit extends Cubit<WalletsManagerState>
 
   void _updateGlobalWallets(Map globalWalletsData) {
     for (final item in globalWalletsData.entries) {
-      globalWallets[item.key] = (item.value as List).map((e) {
-        return e['kind'] == 1
-            ? NostrWalletConnectModel.fromMap(e)
-            : AlbyConnectModel.fromMap(e);
-      }).toList();
+      final entries = item.value;
+      globalWallets[item.key] = [
+        if (entries is List) ...entries.map(_parseStoredWallet).nonNulls,
+      ];
+    }
+  }
+
+  NostrWalletConnectModel? _parseStoredWallet(dynamic entry) {
+    try {
+      return NostrWalletConnectModel.fromMap(entry);
+    } catch (_) {
+      lg.i('Skipped a saved wallet that could not be read');
+      return null;
     }
   }
 
   String _determineSelectedWallet(
       String selectedWalletId, Map<String, WalletModel> wallets) {
-    if (selectedWalletId.isEmpty && wallets.isNotEmpty) {
-      final firstWalletId = wallets.entries.first.key;
-      localDatabaseRepository.setSelectedWalletId(firstWalletId);
-      return firstWalletId;
+    if (wallets.containsKey(selectedWalletId)) {
+      return selectedWalletId;
     }
-    return selectedWalletId;
+    if (wallets.isEmpty) {
+      return '';
+    }
+
+    final firstWalletId = wallets.keys.first;
+    localDatabaseRepository.setSelectedWalletId(firstWalletId);
+    return firstWalletId;
   }
 
   void _updateStateAfterInit(
@@ -193,8 +217,6 @@ class WalletsManagerCubit extends Cubit<WalletsManagerState>
 
     if (selectedWallet is NostrWalletConnectModel) {
       await requestNwcBalance(selectedWallet);
-    } else if (selectedWallet is AlbyConnectModel) {
-      await requestAlbyBalance(selectedWallet);
     }
   }
 
@@ -337,52 +359,6 @@ class WalletsManagerCubit extends Cubit<WalletsManagerState>
     return '$p-$mainDomain';
   }
 
-  Future<void> addAlby(String uri) async {
-    try {
-      final albyModel = await _createAlbyModel(uri);
-      if (albyModel != null) {
-        addWalletAndSave(albyModel);
-      } else {
-        BotToastUtils.showError(
-            mainContext.t.errorSettingToken.capitalizeFirst());
-      }
-    } catch (e) {
-      _logError('Failed to add Alby wallet', e);
-    }
-  }
-
-  Future<AlbyConnectModel?> _createAlbyModel(String uri) async {
-    final details = Uri.parse(uri);
-    final code = details.queryParameters['code'];
-
-    if (code == null) {
-      return null;
-    }
-
-    final data = await HttpFunctionsRepository.handleAlbyApiToken(
-      code: code,
-      isRefreshing: false,
-    );
-
-    if (data.isEmpty) {
-      return null;
-    }
-
-    final lud16 = await HttpFunctionsRepository.getAlbyLightningAddress(
-      token: data['token'],
-    );
-
-    return AlbyConnectModel(
-      id: uuid.v4(),
-      kind: AlbyConnectKind,
-      lud16: lud16,
-      accessToken: data['token'],
-      refreshToken: data['refreshToken'],
-      expiry: data['expiresIn'],
-      createdAt: data['createdAt'],
-    );
-  }
-
   String getCurrencySymbol() {
     return currenciesSymbols[state.activeCurrency] ?? '';
   }
@@ -416,8 +392,6 @@ class WalletsManagerCubit extends Cubit<WalletsManagerState>
   void _requestBalanceForWallet(WalletModel wallet) {
     if (wallet is NostrWalletConnectModel) {
       requestNwcBalance(wallet);
-    } else if (wallet is AlbyConnectModel) {
-      requestAlbyBalance(wallet);
     }
   }
 
@@ -498,6 +472,56 @@ class WalletsManagerCubit extends Cubit<WalletsManagerState>
     } else {
       _resetWalletStateAndSave();
     }
+
+    _scheduleAlbyRemovedNotice();
+  }
+
+  void _scheduleAlbyRemovedNotice() {
+    _albyNoticeTimer?.cancel();
+    if (_albyNoticeReady) {
+      _albyNoticeTimer = Timer(
+        const Duration(seconds: 1),
+        showAlbyRemovedNotice,
+      );
+    }
+  }
+
+  void showAlbyRemovedNotice() {
+    _albyNoticeReady = true;
+    final owner = currentSigner?.getPublicKey();
+    final navigator = GlobalKeys.navigatorKey.currentState;
+    final context = navigator?.overlay?.context;
+
+    if (isClosed ||
+        _albyNoticeOpen ||
+        owner == null ||
+        navigator == null ||
+        context == null ||
+        !localDatabaseRepository.getAlbyRemovedOwners().contains(owner)) {
+      return;
+    }
+
+    if (navigator.canPop()) {
+      _scheduleAlbyRemovedNotice();
+      return;
+    }
+
+    final wallet = state.selectedWallet;
+
+    _albyNoticeOpen = true;
+    showBlurredModal(
+      context: context,
+      isDismissable: false,
+      view: AlbyRemovedNotice(
+        activeWallet: wallet == null
+            ? ''
+            : (wallet.lud16.isNotEmpty ? wallet.lud16 : 'NWC Wallet'),
+        onSeen: () => localDatabaseRepository.setAlbyRemovedOwners(
+          localDatabaseRepository.getAlbyRemovedOwners()..remove(owner),
+        ),
+        onClosed: () => _albyNoticeOpen = false,
+      ),
+    );
   }
 
   Map<String, WalletModel> _convertWalletsToMap(List<WalletModel> walletsList) {
@@ -627,19 +651,15 @@ class WalletsManagerCubit extends Cubit<WalletsManagerState>
     localDatabaseRepository.setUseDefaultWallet(useDefaultWallet);
   }
 
-  Future<void> launchUrl(bool isNwc) async {
+  Future<void> launchUrl() async {
     try {
       launchUrlString(
-        isNwc ? YAKIHONNE_NWC_LINK : getYakihonneAlbyApiLink(),
+        YAKIHONNE_NWC_LINK,
         mode: LaunchMode.externalApplication,
       );
     } catch (e) {
       _logError('Failed to launch URL', e);
     }
-  }
-
-  String getYakihonneAlbyApiLink() {
-    return 'https://getalby.com/oauth?client_id=${dotenv.env['CLIENT_ID']}&response_type=code&redirect_uri=$albyRedirectUri&scope=account:read%20invoices:create%20invoices:read%20transactions:read%20balance:read%20payments:send';
   }
 
   // =============================================================================
@@ -682,85 +702,6 @@ class WalletsManagerCubit extends Cubit<WalletsManagerState>
             : 0,
         refresh: !state.refresh,
       ));
-    }
-  }
-
-  Future<void> requestAlbyBalance(AlbyConnectModel albyConnectModel) async {
-    try {
-      final token = await checkAlbyWalletBeforeRequest(
-        albyConnectModel: albyConnectModel,
-      );
-
-      if (token != null) {
-        final balance =
-            await HttpFunctionsRepository.getAlbyBalance(token: token);
-        _updateBalanceFromAlbyResponse(balance);
-        getWalletBalanceInFiat();
-      } else {
-        _resetBalance();
-      }
-    } catch (e) {
-      _logError('Failed to request Alby balance', e);
-      _resetBalance();
-    }
-  }
-
-  void _updateBalanceFromAlbyResponse(num balance) {
-    if (!isClosed) {
-      emit(state.copyWith(
-        balance: balance >= 0 ? balance.toInt() : -1,
-        maxAmount: balance >= 0 ? balance.toInt() : -1,
-      ));
-    }
-  }
-
-  void _resetBalance() {
-    if (!isClosed) {
-      emit(state.copyWith(
-        balance: -1,
-        maxAmount: -1,
-      ));
-    }
-  }
-
-  Future<String?> checkAlbyWalletBeforeRequest({
-    required AlbyConnectModel albyConnectModel,
-  }) async {
-    if ((currentUnixTimestampSeconds()) >
-        (albyConnectModel.createdAt + albyConnectModel.expiry)) {
-      final Map<String, dynamic> data =
-          await HttpFunctionsRepository.handleAlbyApiToken(
-        code: albyConnectModel.refreshToken,
-        isRefreshing: true,
-      );
-
-      if (data.isNotEmpty) {
-        final AlbyConnectModel newAlbyConnectModel = albyConnectModel.copyWith(
-          accessToken: data['token'],
-          refreshToken: data['refreshToken'],
-          expiry: data['expiresIn'],
-          createAt: data['createdAt'],
-        );
-
-        final Map<String, WalletModel> updateWallets =
-            Map<String, WalletModel>.from(state.wallets);
-        updateWallets[newAlbyConnectModel.id] = newAlbyConnectModel;
-        if (!isClosed) {
-          emit(state.copyWith(
-            wallets: updateWallets,
-            selectedWalletId: newAlbyConnectModel.id,
-          ));
-        }
-
-        globalWallets[currentSigner!.getPublicKey()] =
-            updateWallets.values.toList();
-        saveWalletsToSecureStorage();
-        return newAlbyConnectModel.accessToken;
-      } else {
-        return null;
-      }
-    } else {
-      return albyConnectModel.accessToken;
     }
   }
 
@@ -906,8 +847,6 @@ class WalletsManagerCubit extends Cubit<WalletsManagerState>
 
     if (selectedWallet is NostrWalletConnectModel) {
       await _getNwcTransactions(selectedWallet, isAdding);
-    } else if (selectedWallet is AlbyConnectModel) {
-      await _getAlbyTransactions(selectedWallet, isAdding);
     } else {
       _handleTransactionError();
     }
@@ -952,30 +891,6 @@ class WalletsManagerCubit extends Cubit<WalletsManagerState>
         data['result_type'] == NWC_TRANSACTIONS_LIST) {
       final transactions = getNwcWalletTransactions(
         data['result']['transactions'],
-      );
-
-      _updateTransactionsState(transactions, isAdding);
-    } else {
-      _updateTransactionsState([], isAdding);
-    }
-  }
-
-  Future<void> _getAlbyTransactions(
-      AlbyConnectModel wallet, bool isAdding) async {
-    final token = await checkAlbyWalletBeforeRequest(albyConnectModel: wallet);
-
-    if (token != null) {
-      int? page;
-
-      if (isAdding) {
-        page = state.transactions.isNotEmpty
-            ? (state.transactions.length / 10).ceil()
-            : null;
-      }
-
-      final transactions = await HttpFunctionsRepository.getAlbyTransactions(
-        token: token,
-        page: page,
       );
 
       _updateTransactionsState(transactions, isAdding);
@@ -1116,10 +1031,6 @@ class WalletsManagerCubit extends Cubit<WalletsManagerState>
       return;
     }
 
-    if (state.selectedWalletId.isEmpty) {
-      return;
-    }
-
     _setPaymentLoadingState();
 
     if (useDefaultWallet) {
@@ -1145,13 +1056,6 @@ class WalletsManagerCubit extends Cubit<WalletsManagerState>
           onSuccess,
           onFailure,
           removeSuccess,
-        );
-      } else if (selectedWallet is AlbyConnectModel) {
-        await _processAlbyPayment(
-          selectedWallet,
-          invoice,
-          onSuccess,
-          onFailure,
         );
       } else {
         final message = mainContext.t.errorUsingWallet.capitalizeFirst();
@@ -1206,32 +1110,6 @@ class WalletsManagerCubit extends Cubit<WalletsManagerState>
     }
   }
 
-  Future<void> _processAlbyPayment(
-    AlbyConnectModel wallet,
-    MapEntry<String, Event?> invoice,
-    Function() onSuccess,
-    Function(String)? onFailure,
-  ) async {
-    final token = await checkAlbyWalletBeforeRequest(albyConnectModel: wallet);
-    if (token != null) {
-      final data = await HttpFunctionsRepository.sendAlbyPayment(
-        token: token,
-        invoice: invoice.key,
-      );
-
-      if (data.isNotEmpty) {
-        requestBalance();
-        onSuccess.call();
-      } else {
-        final message = mainContext.t.paymentFailedInvoice.capitalizeFirst();
-        _handlePaymentFailure(onFailure, message);
-      }
-    } else {
-      final message = mainContext.t.errorUsingWallet.capitalizeFirst();
-      _handlePaymentFailure(onFailure, message);
-    }
-  }
-
   void _handlePaymentFailure(Function(String)? onFailure, String message) {
     if (onFailure != null) {
       onFailure.call(message);
@@ -1253,6 +1131,8 @@ class WalletsManagerCubit extends Cubit<WalletsManagerState>
     }
 
     if (state.selectedWalletId.isEmpty) {
+      final message = mainContext.t.errorUsingWallet.capitalizeFirst();
+      _handlePaymentFailure(onFailure, message);
       return;
     }
 
@@ -1294,27 +1174,9 @@ class WalletsManagerCubit extends Cubit<WalletsManagerState>
           final message = mainContext.t.paymentFailedInvoice.capitalizeFirst();
           _handlePaymentFailure(onFailure, message);
         }
-      } else if (selectedWallet is AlbyConnectModel) {
-        final token = await checkAlbyWalletBeforeRequest(
-            albyConnectModel: selectedWallet);
-        if (token != null) {
-          final data = await HttpFunctionsRepository.sendAlbyPayment(
-            token: token,
-            invoice: invoice,
-          );
-
-          if (data.isNotEmpty) {
-            requestBalance();
-            onSuccess.call(data['preimage'] ?? '');
-          } else {
-            final message =
-                mainContext.t.paymentFailedInvoice.capitalizeFirst();
-            _handlePaymentFailure(onFailure, message);
-          }
-        } else {
-          final message = mainContext.t.errorUsingWallet.capitalizeFirst();
-          _handlePaymentFailure(onFailure, message);
-        }
+      } else {
+        final message = mainContext.t.errorUsingWallet.capitalizeFirst();
+        _handlePaymentFailure(onFailure, message);
       }
     }
 
@@ -1502,18 +1364,11 @@ class WalletsManagerCubit extends Cubit<WalletsManagerState>
 
     if (walletModel is NostrWalletConnectModel) {
       await _processNwcZapSplit(invoices, walletModel, invoicesList);
-    } else {
-      await _processAlbyZapSplit(
-        invoices,
-        walletModel as AlbyConnectModel,
-        invoicesList,
-      );
     }
 
     _handleZapSplitResults(
       invoicesList,
       invoices,
-      walletModel,
       onSuccess: onSuccess,
       onFailure: onFailure,
     );
@@ -1549,37 +1404,9 @@ class WalletsManagerCubit extends Cubit<WalletsManagerState>
     }
   }
 
-  Future<void> _processAlbyZapSplit(
-    List<String?> invoices,
-    AlbyConnectModel walletModel,
-    List<Map<String, dynamic>> invoicesList,
-  ) async {
-    final String? token = await checkAlbyWalletBeforeRequest(
-      albyConnectModel: walletModel,
-    );
-
-    if (token != null) {
-      for (int i = 0; i < invoices.length; i++) {
-        final String? invoice = invoices[i];
-        if (!StringUtil.isBlank(invoice)) {
-          final Map<String, dynamic> data =
-              await HttpFunctionsRepository.sendAlbyPayment(
-            token: token,
-            invoice: invoice!,
-          );
-
-          if (data.isNotEmpty) {
-            invoicesList.add(data);
-          }
-        }
-      }
-    }
-  }
-
   void _handleZapSplitResults(
     List<Map<String, dynamic>> invoicesList,
-    List<String?> invoices,
-    WalletModel walletModel, {
+    List<String?> invoices, {
     Function(String)? onSuccess,
     Function(String)? onFailure,
   }) {
@@ -1588,20 +1415,11 @@ class WalletsManagerCubit extends Cubit<WalletsManagerState>
 
     if (invoicesList.isNotEmpty) {
       for (final Map<String, dynamic> resp in invoicesList) {
-        if (walletModel is NostrWalletConnectModel) {
-          if (resp.isNotEmpty &&
-              resp['result'] != null &&
-              resp['result']['preimage'] != null) {
-            partiallyBeenZapped = true;
-            paidInvoices++;
-          }
-        } else {
-          if (resp.isNotEmpty &&
-              resp['payment_preimage'] != null &&
-              (resp['payment_preimage'] as String).isNotEmpty) {
-            partiallyBeenZapped = true;
-            paidInvoices++;
-          }
+        if (resp.isNotEmpty &&
+            resp['result'] != null &&
+            resp['result']['preimage'] != null) {
+          partiallyBeenZapped = true;
+          paidInvoices++;
         }
       }
 
@@ -1750,10 +1568,8 @@ class WalletsManagerCubit extends Cubit<WalletsManagerState>
       if (selectedWallet is NostrWalletConnectModel) {
         await _processNwcExternalInvoice(selectedWallet, invoice, onSuccess);
       } else {
-        await _processAlbyExternalInvoice(
-          selectedWallet as AlbyConnectModel,
-          invoice,
-          onSuccess,
+        BotToastUtils.showError(
+          mainContext.t.errorUsingWallet.capitalizeFirst(),
         );
       }
     } finally {
@@ -1782,29 +1598,6 @@ class WalletsManagerCubit extends Cubit<WalletsManagerState>
     } else {
       BotToastUtils.showError(
           mainContext.t.errorPayingInvoice.capitalizeFirst());
-    }
-  }
-
-  Future<void> _processAlbyExternalInvoice(
-    AlbyConnectModel wallet,
-    String invoice,
-    Function()? onSuccess,
-  ) async {
-    final token = await checkAlbyWalletBeforeRequest(albyConnectModel: wallet);
-
-    if (token != null) {
-      final data = await HttpFunctionsRepository.sendAlbyPayment(
-        token: token,
-        invoice: invoice,
-      );
-
-      if (data.isNotEmpty) {
-        onSuccess?.call();
-        BotToastUtils.showSuccess(mainContext.t.invoicePaid.capitalizeFirst());
-      } else {
-        BotToastUtils.showError(
-            mainContext.t.errorPayingInvoice.capitalizeFirst());
-      }
     }
   }
 
@@ -1941,13 +1734,7 @@ class WalletsManagerCubit extends Cubit<WalletsManagerState>
           onFailure,
         );
       } else {
-        await _processAlbyZap(
-          walletModel as AlbyConnectModel,
-          invoice,
-          sats,
-          onSuccess,
-          onFailure,
-        );
+        onFailure.call(mainContext.t.errorUsingWallet.capitalizeFirst());
       }
     } else {
       onFailure.call(mainContext.t.errorGeneratingInvoice.capitalizeFirst());
@@ -1990,31 +1777,6 @@ class WalletsManagerCubit extends Cubit<WalletsManagerState>
           : mainContext.t.errorSendingSats.capitalizeFirst();
 
       onFailure.call(errorMessage);
-    }
-  }
-
-  Future<void> _processAlbyZap(
-    AlbyConnectModel walletModel,
-    MapEntry<String, Event?> invoice,
-    num sats,
-    Function(String) onSuccess,
-    Function(String) onFailure,
-  ) async {
-    final token =
-        await checkAlbyWalletBeforeRequest(albyConnectModel: walletModel);
-
-    if (token != null) {
-      final data = await HttpFunctionsRepository.sendAlbyPayment(
-        token: token,
-        invoice: invoice.key,
-      );
-
-      if (data.isNotEmpty) {
-        pointsManagementCubit.sendZapsPoints(sats);
-        onSuccess.call(data['payment_preimage']);
-      } else {
-        onFailure.call(mainContext.t.errorSendingSats.capitalizeFirst());
-      }
     }
   }
 
@@ -2463,9 +2225,7 @@ class WalletsManagerCubit extends Cubit<WalletsManagerState>
     for (final item in globalWallets.entries) {
       updateGlobal[item.key] = item.value
           .map((wallet) {
-            if (wallet is AlbyConnectModel) {
-              return wallet.toMap();
-            } else if (wallet is NostrWalletConnectModel) {
+            if (wallet is NostrWalletConnectModel) {
               return wallet.toMap();
             }
             return null;
@@ -2498,6 +2258,7 @@ class WalletsManagerCubit extends Cubit<WalletsManagerState>
     _sub.cancel();
     _userStatusStream.cancel();
     _appLifeCycle?.cancel();
+    _albyNoticeTimer?.cancel();
     // wnc.dispose();
     return super.close();
   }

@@ -592,11 +592,7 @@ class _WalletAddressSheet extends StatelessWidget {
                 contentPadding: EdgeInsets.zero,
                 leading: SizedBox.square(
                   dimension: 20,
-                  child: SvgPicture.asset(
-                    wallet is AlbyConnectModel
-                        ? FeatureIcons.alby
-                        : FeatureIcons.nwc,
-                  ),
+                  child: SvgPicture.asset(FeatureIcons.nwc),
                 ),
                 title: Text(
                   wallet.lud16,

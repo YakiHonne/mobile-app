@@ -361,7 +361,6 @@ class PropertyWallets extends HookWidget {
       MapEntry<String, WalletModel> wallet, WalletsManagerState lState) {
     return Builder(
       builder: (context) {
-        final isAlby = wallet.value is AlbyConnectModel;
         bool linked = false;
 
         if (nostrRepository.currentMetadata.lud16.isNotEmpty) {
@@ -378,18 +377,11 @@ class PropertyWallets extends HookWidget {
           ),
           child: Row(
             children: [
-              if (wallet.value.kind == 1)
-                SvgPicture.asset(
-                  FeatureIcons.nwc,
-                  width: 20,
-                  height: 20,
-                )
-              else
-                SvgPicture.asset(
-                  FeatureIcons.alby,
-                  width: 20,
-                  height: 20,
-                ),
+              SvgPicture.asset(
+                FeatureIcons.nwc,
+                width: 20,
+                height: 20,
+              ),
               const SizedBox(
                 width: kDefaultPadding / 2,
               ),
@@ -447,7 +439,7 @@ class PropertyWallets extends HookWidget {
                   width: kDefaultPadding / 2,
                 ),
               ],
-              _pulldownButton(context, linked, wallet, isAlby),
+              _pulldownButton(context, linked, wallet),
             ],
           ),
         );
@@ -455,8 +447,8 @@ class PropertyWallets extends HookWidget {
     );
   }
 
-  FluidPullDownButton _pulldownButton(BuildContext context, bool linked,
-      MapEntry<String, WalletModel> wallet, bool isAlby) {
+  FluidPullDownButton _pulldownButton(
+      BuildContext context, bool linked, MapEntry<String, WalletModel> wallet) {
     return FluidPullDownButton(
       animationBuilder: (context, state, child) {
         return child;
@@ -525,53 +517,50 @@ class PropertyWallets extends HookWidget {
               color: Theme.of(context).primaryColorDark,
             ),
           ),
-          if (!isAlby) ...[
-            PullDownMenuItem(
-              title: context.t.copyNwc.capitalizeFirst(),
-              onTap: () {
-                final w = wallet.value as NostrWalletConnectModel;
+          PullDownMenuItem(
+            title: context.t.copyNwc.capitalizeFirst(),
+            onTap: () {
+              final w = wallet.value as NostrWalletConnectModel;
 
-                Clipboard.setData(
-                  ClipboardData(
-                    text: w.connectionString,
-                  ),
-                );
+              Clipboard.setData(
+                ClipboardData(
+                  text: w.connectionString,
+                ),
+              );
 
-                BotToastUtils.showSuccess(
-                  context.t.nwcCopied.capitalizeFirst(),
-                );
-              },
-              itemTheme: PullDownMenuItemTheme(
-                textStyle: textStyle,
-              ),
-              iconWidget: AppIcon(
-                FeatureIcons.copy,
-                size: 20,
-                color: Theme.of(context).primaryColorDark,
-              ),
+              BotToastUtils.showSuccess(
+                context.t.nwcCopied.capitalizeFirst(),
+              );
+            },
+            itemTheme: PullDownMenuItemTheme(
+              textStyle: textStyle,
             ),
-            PullDownMenuItem(
-              title: context.t.export.capitalizeFirst(),
-              onTap: () {
-                showBlurredModal(
-                  context:
-                      GlobalKeys.navigatorKey.currentState!.overlay!.context,
-                  isDismissable: false,
-                  view: ExportWalletOnCreation(
-                    wallet: wallet.value as NostrWalletConnectModel,
-                  ),
-                );
-              },
-              itemTheme: PullDownMenuItemTheme(
-                textStyle: textStyle,
-              ),
-              iconWidget: AppIcon(
-                FeatureIcons.export,
-                size: 20,
-                color: Theme.of(context).primaryColorDark,
-              ),
+            iconWidget: AppIcon(
+              FeatureIcons.copy,
+              size: 20,
+              color: Theme.of(context).primaryColorDark,
             ),
-          ],
+          ),
+          PullDownMenuItem(
+            title: context.t.export.capitalizeFirst(),
+            onTap: () {
+              showBlurredModal(
+                context: GlobalKeys.navigatorKey.currentState!.overlay!.context,
+                isDismissable: false,
+                view: ExportWalletOnCreation(
+                  wallet: wallet.value as NostrWalletConnectModel,
+                ),
+              );
+            },
+            itemTheme: PullDownMenuItemTheme(
+              textStyle: textStyle,
+            ),
+            iconWidget: AppIcon(
+              FeatureIcons.export,
+              size: 20,
+              color: Theme.of(context).primaryColorDark,
+            ),
+          ),
           PullDownMenuItem(
             title: context.t.deleteWallet.capitalizeFirst(),
             onTap: () {

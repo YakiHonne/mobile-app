@@ -564,8 +564,9 @@ class TranslationsHi extends Translations {
 	@override String get orUseYourWallet => 'या अपना वॉलेट उपयोग करें';
 	@override String get nostrWalletConnect => 'Nostr Wallet Connect';
 	@override String get nostrWalletConnectDesc => 'नेटिव Nostr वॉलेट कनेक्शन';
-	@override String get alby => 'Alby';
-	@override String get albyConnect => 'Alby कनेक्शन';
+	@override String get albyRemovedTitle => 'आपका Alby वॉलेट हटा दिया गया';
+	@override String get albyRemovedDesc => 'Alby ने वह लॉगिन बंद कर दिया है जिसका यह ऐप उपयोग करता था। आपके Alby खाते में कुछ नहीं बदला है। इसे यहाँ फिर से उपयोग करने के लिए, Alby Hub को Nostr Wallet Connect से जोड़ें।';
+	@override String get albyRemovedNowUsing => 'अभी उपयोग में';
 	@override String get walletDataNote => 'नोट: आपके वॉलेट से संबंधित सभी डेटा सुरक्षित रूप से स्थानीय रूप से संग्रहीत है और कभी ऐप से बाहर नहीं जाती.';
 	@override String get availableWallets => 'उपलब्ध वॉलेट्स';
 	@override String get noWalletLinkedToYouProfile => 'आपके पास आपके प्रोफाइल से लिंक्ड कोई वॉलेट नहीं है.';
@@ -721,7 +722,6 @@ class TranslationsHi extends Translations {
 	@override String get walletNameReserved => 'यह नाम आरक्षित है। कोई और आज़माएँ।';
 	@override String get walletNotLinked => 'वॉलेट लिंक नहीं किया जा सकता. अवैध लाइटनिंग पता';
 	@override String get invalidPairingSecret => 'अवैध पेयरिंग सीक्रेट';
-	@override String get errorSettingToken => 'टोकन सेट करने में त्रुटि';
 	@override String get nwcInitialized => 'Nostr Wallet Connect इनिशियलाइज्ड';
 	@override String get noWalletLinkedMessage => 'आपके पास कोई लिंक्ड वॉलेट नहीं है, क्या आप इसे लिंक करना चाहते हैं?';
 	@override String get errorUsingWallet => 'वॉलेट उपयोग करने में त्रुटि!';
@@ -3128,8 +3128,9 @@ extension on TranslationsHi {
 			'orUseYourWallet' => 'या अपना वॉलेट उपयोग करें',
 			'nostrWalletConnect' => 'Nostr Wallet Connect',
 			'nostrWalletConnectDesc' => 'नेटिव Nostr वॉलेट कनेक्शन',
-			'alby' => 'Alby',
-			'albyConnect' => 'Alby कनेक्शन',
+			'albyRemovedTitle' => 'आपका Alby वॉलेट हटा दिया गया',
+			'albyRemovedDesc' => 'Alby ने वह लॉगिन बंद कर दिया है जिसका यह ऐप उपयोग करता था। आपके Alby खाते में कुछ नहीं बदला है। इसे यहाँ फिर से उपयोग करने के लिए, Alby Hub को Nostr Wallet Connect से जोड़ें।',
+			'albyRemovedNowUsing' => 'अभी उपयोग में',
 			'walletDataNote' => 'नोट: आपके वॉलेट से संबंधित सभी डेटा सुरक्षित रूप से स्थानीय रूप से संग्रहीत है और कभी ऐप से बाहर नहीं जाती.',
 			'availableWallets' => 'उपलब्ध वॉलेट्स',
 			'noWalletLinkedToYouProfile' => 'आपके पास आपके प्रोफाइल से लिंक्ड कोई वॉलेट नहीं है.',
@@ -3285,7 +3286,6 @@ extension on TranslationsHi {
 			'walletNameReserved' => 'यह नाम आरक्षित है। कोई और आज़माएँ।',
 			'walletNotLinked' => 'वॉलेट लिंक नहीं किया जा सकता. अवैध लाइटनिंग पता',
 			'invalidPairingSecret' => 'अवैध पेयरिंग सीक्रेट',
-			'errorSettingToken' => 'टोकन सेट करने में त्रुटि',
 			'nwcInitialized' => 'Nostr Wallet Connect इनिशियलाइज्ड',
 			'noWalletLinkedMessage' => 'आपके पास कोई लिंक्ड वॉलेट नहीं है, क्या आप इसे लिंक करना चाहते हैं?',
 			'errorUsingWallet' => 'वॉलेट उपयोग करने में त्रुटि!',

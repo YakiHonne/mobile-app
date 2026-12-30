@@ -89,7 +89,6 @@ class WalletsManagerState extends Equatable {
   bool get hasValidBalance => balance > 0;
   WalletModel? get selectedWallet => wallets[selectedWalletId];
   bool get isNWCWallet => selectedWallet is NostrWalletConnectModel;
-  bool get isAlbyWallet => selectedWallet is AlbyConnectModel;
 
   WalletsManagerState copyWith({
     int? selectedIndex,

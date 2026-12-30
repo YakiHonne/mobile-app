@@ -412,8 +412,6 @@ const supportUsEnabled = false;
 const readers =
     'Readers shared extra details they thought people might find relevant.';
 
-const albyRedirectUri = 'https://yakihonne.com/lightning-wallet/alby';
-
 const nostrHighlights =
     '9a500dccc084a138330a1d1b2be0d5e86394624325d25084d3eca164e7ea698a';
 

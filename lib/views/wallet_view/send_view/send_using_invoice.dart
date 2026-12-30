@@ -5,7 +5,6 @@ import 'package:flutter_spinkit/flutter_spinkit.dart';
 import 'package:lucide_icons_flutter/lucide_icons.dart';
 
 import '../../../logic/wallets_manager_cubit/wallets_manager_cubit.dart';
-import '../../../models/wallet_model.dart';
 import '../../../routes/navigator.dart';
 import '../../../utils/bot_toast_util.dart';
 import '../../../utils/utils.dart';
@@ -190,7 +189,6 @@ class InternalWalletSelector extends StatelessWidget {
     return BlocBuilder<WalletsManagerCubit, WalletsManagerState>(
       builder: (context, state) {
         final wallet = state.wallets[state.selectedWalletId];
-        final isNwc = wallet is NostrWalletConnectModel;
         final walletId = wallet?.lud16 ?? 'wallet';
 
         return GestureDetector(
@@ -225,18 +223,11 @@ class InternalWalletSelector extends StatelessWidget {
                   width: 25,
                   height: 25,
                   child: Center(
-                    child: isNwc
-                        ? SvgPicture.asset(
-                            FeatureIcons.nwc,
-                            width: 20,
-                            height: 20,
-                          )
-                        : SvgPicture.asset(
-                            FeatureIcons.alby,
-                            width: 20,
-                            height: 20,
-                            fit: BoxFit.scaleDown,
-                          ),
+                    child: SvgPicture.asset(
+                      FeatureIcons.nwc,
+                      width: 20,
+                      height: 20,
+                    ),
                   ),
                 ),
                 const SizedBox(
