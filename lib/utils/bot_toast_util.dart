@@ -36,6 +36,9 @@ class BotToastUtils {
     );
   }
 
+  static Duration _durationOf(bool force) =>
+      Duration(seconds: force ? toastDuration * 2 : toastDuration);
+
   static void showError(String message, {bool force = false}) {
     if (!force && !_popupsEnabled) {
       return;
@@ -45,13 +48,14 @@ class BotToastUtils {
       FluidToast.show(
         message: message,
         type: FluidToastType.error,
-        duration: Duration(seconds: toastDuration),
+        duration: _durationOf(force),
+        showAll: force,
       );
       return;
     }
 
     BotToast.showText(
-      duration: Duration(seconds: toastDuration),
+      duration: _durationOf(force),
       text: message,
       contentColor: kRed,
       textStyle: const TextStyle(
@@ -86,8 +90,8 @@ class BotToastUtils {
     );
   }
 
-  static void showSuccess(String message) {
-    if (!_popupsEnabled) {
+  static void showSuccess(String message, {bool force = false}) {
+    if (!force && !_popupsEnabled) {
       return;
     }
 
@@ -95,14 +99,15 @@ class BotToastUtils {
       FluidToast.show(
         message: message,
         type: FluidToastType.success,
-        duration: Duration(seconds: toastDuration),
+        duration: _durationOf(force),
+        showAll: force,
       );
       return;
     }
 
     BotToast.showText(
       text: message,
-      duration: Duration(seconds: toastDuration),
+      duration: _durationOf(force),
       contentColor: kGreen,
       textStyle: const TextStyle(
         color: kWhite,
@@ -111,8 +116,8 @@ class BotToastUtils {
     );
   }
 
-  static void showWarning(String message) {
-    if (!_popupsEnabled) {
+  static void showWarning(String message, {bool force = false}) {
+    if (!force && !_popupsEnabled) {
       return;
     }
 
@@ -120,14 +125,15 @@ class BotToastUtils {
       FluidToast.show(
         message: message,
         type: FluidToastType.warning,
-        duration: Duration(seconds: toastDuration),
+        duration: _durationOf(force),
+        showAll: force,
       );
       return;
     }
 
     BotToast.showText(
       text: message,
-      duration: Duration(seconds: toastDuration),
+      duration: _durationOf(force),
       contentColor: kMainColor,
       textStyle: const TextStyle(
         color: kWhite,

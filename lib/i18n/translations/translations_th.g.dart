@@ -1289,16 +1289,20 @@ class TranslationsTh extends Translations {
 	@override String get redeemInProgress => 'กำลังแลกรหัส...';
 	@override String get redeemCodeDesc => 'ป้อนรหัสของคุณเพื่อแลก';
 	@override String get missingCode => 'รหัสหาย';
-	@override String get missingPubkey => 'pubkey หาย';
-	@override String get invalidPubkey => 'pubkey ไม่ถูกต้อง';
 	@override String get missingLightningAddress => 'ที่อยู่ Lightning หาย';
 	@override String get codeNotFound => 'ไม่พบรหัส';
 	@override String get redeemCodeRequired => 'รหัสแลกจำเป็น';
 	@override String get redeemCodeInvalid => 'รหัสแลกไม่ถูกต้อง';
 	@override String get codeBeingRedeemed => 'รหัสของคุณกำลังถูกแลก หากไม่สำเร็จ ลองอีกครั้งในเร็ว ๆ นี้';
 	@override String get redeemCodeSuccess => 'แลกรหัสสำเร็จ';
-	@override String get redeemFailed => 'ไม่สามารถแลกรหัสได้ ลองอีกครั้งในภายหลัง';
+	@override String get redeemFailed => 'ไม่สามารถแลกรหัสได้ ตรวจสอบกระเป๋าเงินของคุณ แล้วลองอีกครั้งในภายหลัง';
+	@override String get redeemPaused => 'การแลกรหัสหยุดชั่วคราว โปรดลองอีกครั้งในภายหลัง';
+	@override String get redeemLoginNeeded => 'เข้าสู่ระบบเพื่อแลกรหัสนี้ บัญชีแบบอ่านอย่างเดียวไม่สามารถแลกได้';
+	@override String get redeemUnconfirmed => 'ยังไม่ยืนยัน';
+	@override String get redeemUnconfirmedDesc => 'sats อาจถูกส่งไปแล้ว ตรวจสอบกระเป๋าเงินของคุณก่อนลองอีกครั้ง';
 	@override String get codeAlreadyRedeemed => 'รหัสถูกแลกแล้ว';
+	@override String get codeAlreadyRedeemedDesc => 'หากคุณเพิ่งลองใช้รหัสนี้ sats อาจมาถึงแล้ว ตรวจสอบกระเป๋าเงินของคุณ';
+	@override String get redeemTooManyWrongCodes => 'ใส่รหัสผิดหลายครั้งเกินไป โปรดลองอีกครั้งในหนึ่งชั่วโมง';
 	@override String satsEarned({required Object amount}) => '+${amount} sats ได้รับ';
 	@override String get selectReceivingWallet => 'เลือกกระเป๋าเงินรับ';
 	@override String get redeemCodeMessage => 'แลก sats ฟรีด้วยรหัสแลก YakiHonne — เพียงป้อนรหัสของคุณและเพิ่มยอดคงเหลือทันที';
@@ -2108,7 +2112,6 @@ class TranslationsTh extends Translations {
 	@override String get points_request_success => 'ขอรหัสแล้ว';
 	@override String get points_redeem_action => 'รับ sats';
 	@override String get points_ad_label => 'โปรโมต';
-	@override String get points_redeem_error => 'แลกรหัสไม่สำเร็จ';
 	@override String get points_request_error => 'ขอรหัสไม่สำเร็จ';
 	@override String get skip => 'ข้าม';
 	@override String get tourProfile => 'อัตลักษณ์ การตั้งค่า และบัญชีที่เชื่อมต่อของคุณอยู่ที่นี่';
@@ -3865,16 +3868,20 @@ extension on TranslationsTh {
 			'redeemInProgress' => 'กำลังแลกรหัส...',
 			'redeemCodeDesc' => 'ป้อนรหัสของคุณเพื่อแลก',
 			'missingCode' => 'รหัสหาย',
-			'missingPubkey' => 'pubkey หาย',
-			'invalidPubkey' => 'pubkey ไม่ถูกต้อง',
 			'missingLightningAddress' => 'ที่อยู่ Lightning หาย',
 			'codeNotFound' => 'ไม่พบรหัส',
 			'redeemCodeRequired' => 'รหัสแลกจำเป็น',
 			'redeemCodeInvalid' => 'รหัสแลกไม่ถูกต้อง',
 			'codeBeingRedeemed' => 'รหัสของคุณกำลังถูกแลก หากไม่สำเร็จ ลองอีกครั้งในเร็ว ๆ นี้',
 			'redeemCodeSuccess' => 'แลกรหัสสำเร็จ',
-			'redeemFailed' => 'ไม่สามารถแลกรหัสได้ ลองอีกครั้งในภายหลัง',
+			'redeemFailed' => 'ไม่สามารถแลกรหัสได้ ตรวจสอบกระเป๋าเงินของคุณ แล้วลองอีกครั้งในภายหลัง',
+			'redeemPaused' => 'การแลกรหัสหยุดชั่วคราว โปรดลองอีกครั้งในภายหลัง',
+			'redeemLoginNeeded' => 'เข้าสู่ระบบเพื่อแลกรหัสนี้ บัญชีแบบอ่านอย่างเดียวไม่สามารถแลกได้',
+			'redeemUnconfirmed' => 'ยังไม่ยืนยัน',
+			'redeemUnconfirmedDesc' => 'sats อาจถูกส่งไปแล้ว ตรวจสอบกระเป๋าเงินของคุณก่อนลองอีกครั้ง',
 			'codeAlreadyRedeemed' => 'รหัสถูกแลกแล้ว',
+			'codeAlreadyRedeemedDesc' => 'หากคุณเพิ่งลองใช้รหัสนี้ sats อาจมาถึงแล้ว ตรวจสอบกระเป๋าเงินของคุณ',
+			'redeemTooManyWrongCodes' => 'ใส่รหัสผิดหลายครั้งเกินไป โปรดลองอีกครั้งในหนึ่งชั่วโมง',
 			'satsEarned' => ({required Object amount}) => '+${amount} sats ได้รับ',
 			'selectReceivingWallet' => 'เลือกกระเป๋าเงินรับ',
 			'redeemCodeMessage' => 'แลก sats ฟรีด้วยรหัสแลก YakiHonne — เพียงป้อนรหัสของคุณและเพิ่มยอดคงเหลือทันที',
@@ -4147,16 +4154,16 @@ extension on TranslationsTh {
 			'followPacksDesc' => 'ตามหาแพ็กที่ใช้บน Nostr',
 			'starterPacks' => 'แพ็กเริ่มต้น',
 			'mediaPacks' => 'แพ็กสื่อ',
-			'noPacksFound' => 'ไม่พบแพ็ก',
-			'noPacksFoundDesc' => 'คุณยังไม่ได้ติดตามแพ็กใดเลย',
-			'browsePack' => 'เรียกดูแพ็ก',
-			'inThisPack' => ({required Object number}) => 'ในแพ็กนี้ (${number})',
 			_ => null,
 		};
 	}
 
 	dynamic _flatMapFunction$3(String path) {
 		return switch (path) {
+			'noPacksFound' => 'ไม่พบแพ็ก',
+			'noPacksFoundDesc' => 'คุณยังไม่ได้ติดตามแพ็กใดเลย',
+			'browsePack' => 'เรียกดูแพ็ก',
+			'inThisPack' => ({required Object number}) => 'ในแพ็กนี้ (${number})',
 			'community' => 'ชุมชน',
 			'packCreated' => 'สร้างแพ็กสำเร็จ',
 			'errorOnCreatingPack' => 'เกิดข้อผิดพลาดในการสร้างแพ็ก',
@@ -4665,16 +4672,16 @@ extension on TranslationsTh {
 			'pricing_toggle_store' => '🛍️ สโตร์',
 			'pricing_toggle_points' => '🏆 แต้ม',
 			'pricing_points_period' => 'แต้ม / เดือน',
-			'pricing_points_cost' => ({required Object points}) => '${points} แต้ม',
-			'pricing_redeem_with_points' => 'แลกด้วยแต้ม',
-			'pricing_points_not_eligible' => 'แต้มไม่เพียงพอ',
-			'pricing_points_success' => 'เปิดใช้งานการสมัครสมาชิกด้วยแต้มแล้ว',
 			_ => null,
 		};
 	}
 
 	dynamic _flatMapFunction$4(String path) {
 		return switch (path) {
+			'pricing_points_cost' => ({required Object points}) => '${points} แต้ม',
+			'pricing_redeem_with_points' => 'แลกด้วยแต้ม',
+			'pricing_points_not_eligible' => 'แต้มไม่เพียงพอ',
+			'pricing_points_success' => 'เปิดใช้งานการสมัครสมาชิกด้วยแต้มแล้ว',
 			'settings_payment_method_points' => 'แต้ม',
 			'points_pay_with_points' => 'จ่ายด้วยแต้ม',
 			'points_publish_success' => 'เผยแพร่โน้ตด้วยแต้มแล้ว',
@@ -4696,7 +4703,6 @@ extension on TranslationsTh {
 			'points_request_success' => 'ขอรหัสแล้ว',
 			'points_redeem_action' => 'รับ sats',
 			'points_ad_label' => 'โปรโมต',
-			'points_redeem_error' => 'แลกรหัสไม่สำเร็จ',
 			'points_request_error' => 'ขอรหัสไม่สำเร็จ',
 			'skip' => 'ข้าม',
 			'tourProfile' => 'อัตลักษณ์ การตั้งค่า และบัญชีที่เชื่อมต่อของคุณอยู่ที่นี่',

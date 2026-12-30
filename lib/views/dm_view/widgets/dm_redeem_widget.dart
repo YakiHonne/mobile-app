@@ -4,6 +4,7 @@ import 'package:flutter_hooks/flutter_hooks.dart';
 import 'package:flutter_spinkit/flutter_spinkit.dart';
 import 'package:lucide_icons_flutter/lucide_icons.dart';
 
+import '../../../models/redeem_result.dart';
 import '../../../utils/utils.dart';
 import '../../wallet_view/redeem_code_view/redeem_code_result.dart';
 
@@ -29,9 +30,9 @@ class DMRedeemWidget extends HookWidget {
   @override
   Widget build(BuildContext context) {
     final isLoading = useState(false);
-    final resultCode = useState<String?>(null);
-    final isDone = resultCode.value == 'codeRedeemed' ||
-        resultCode.value == 'codeAlreadyRedeemed';
+    final result = useState<RedeemResult?>(null);
+    final isDone = result.value?.isUsed ?? false;
+    final isRedeemed = result.value?.isRedeemed ?? false;
 
     return Container(
       width: isDesktopPlatform ? double.infinity : 70.w,
@@ -83,18 +84,17 @@ class DMRedeemWidget extends HookWidget {
                 Icon(
                   LucideIcons.circleCheck,
                   size: 16,
-                  color: resultCode.value == 'codeRedeemed'
-                      ? kGreen
-                      : Theme.of(context).highlightColor,
+                  color:
+                      isRedeemed ? kGreen : Theme.of(context).highlightColor,
                 ),
                 Flexible(
                   child: Text(
-                    resultCode.value == 'codeRedeemed'
+                    isRedeemed
                         ? context.t.points_code_redeemed
                         : context.t.codeAlreadyRedeemed,
                     style: Theme.of(context).textTheme.labelMedium!.copyWith(
                           fontWeight: FontWeight.w700,
-                          color: resultCode.value == 'codeRedeemed'
+                          color: isRedeemed
                               ? kGreen
                               : Theme.of(context).highlightColor,
                         ),
@@ -116,20 +116,23 @@ class DMRedeemWidget extends HookWidget {
                       onPressed: () async {
                         isLoading.value = true;
                         final res = await walletManagerCubit.redeemCode(code);
+                        if (!context.mounted) {
+                          return;
+                        }
                         isLoading.value = false;
-
-                        resultCode.value = res['resultCode'] as String;
+                        result.value = res;
                       },
                       child: Text(context.t.redeem),
                     ),
             ),
-          if (resultCode.value != null && !isDone)
+          if (result.value != null && !isRedeemed)
             Text(
-              redeemResultMessage(context, resultCode.value!),
-              style: Theme.of(context)
-                  .textTheme
-                  .labelMedium!
-                  .copyWith(color: kRed),
+              redeemResultMessage(context, result.value!.status),
+              style: Theme.of(context).textTheme.labelMedium!.copyWith(
+                    color: result.value!.isUnsure
+                        ? Theme.of(context).highlightColor
+                        : kRed,
+                  ),
             ),
         ],
       ),

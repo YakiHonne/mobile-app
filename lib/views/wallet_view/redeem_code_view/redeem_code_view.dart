@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_hooks/flutter_hooks.dart';
 import 'package:flutter_spinkit/flutter_spinkit.dart';
 
+import '../../../models/redeem_result.dart';
 import '../../../utils/utils.dart';
 import '../../widgets/dotted_container.dart';
 import '../../widgets/modal_sheet_container.dart';
@@ -15,7 +16,7 @@ class RedeemCodeView extends HookWidget {
   Widget build(BuildContext context) {
     final type = useState(RedeemCodeStatus.options);
     final isQrCode = useState(isMobilePlatform);
-    final resultData = useState<Map<String, dynamic>>({});
+    final result = useState(const RedeemResult(RedeemStatus.missingCode));
     final redeemCode = useTextEditingController();
     final code = useState('');
 
@@ -36,7 +37,7 @@ class RedeemCodeView extends HookWidget {
                 context: context,
                 type: type,
                 isQrCode: isQrCode,
-                resultData: resultData,
+                result: result,
                 redeemCode: redeemCode,
                 code: code,
                 onSwitchToOptions: () {
@@ -46,11 +47,13 @@ class RedeemCodeView extends HookWidget {
                   if (type.value == RedeemCodeStatus.options) {
                     type.value = RedeemCodeStatus.loading;
 
-                    resultData.value = await walletManagerCubit.redeemCode(
-                      code.value,
-                    );
+                    final res = await walletManagerCubit.redeemCode(code.value);
+                    if (!context.mounted) {
+                      return;
+                    }
+                    result.value = res;
 
-                    if (resultData.value['status'] == true) {
+                    if (res.isRedeemed) {
                       redeemCode.clear();
                       code.value = '';
                     }
@@ -71,7 +74,7 @@ class RedeemCodeView extends HookWidget {
     required ValueNotifier<RedeemCodeStatus> type,
     required ValueNotifier<bool> isQrCode,
     required ValueNotifier<String> code,
-    required ValueNotifier<Map<String, dynamic>> resultData,
+    required ValueNotifier<RedeemResult> result,
     required TextEditingController redeemCode,
     required Function() onRedeem,
     required Function() onSwitchToOptions,
@@ -89,7 +92,7 @@ class RedeemCodeView extends HookWidget {
       case RedeemCodeStatus.result:
         return _buildResultWidget(
           onSwitchToOptions: onSwitchToOptions,
-          data: resultData.value,
+          result: result.value,
         );
     }
   }
@@ -133,9 +136,12 @@ class RedeemCodeView extends HookWidget {
   }
 
   Widget _buildResultWidget({
-    required Map<String, dynamic> data,
+    required RedeemResult result,
     required Function() onSwitchToOptions,
   }) {
-    return RedeemCodeResults(onSwitchToOptions: onSwitchToOptions, data: data);
+    return RedeemCodeResults(
+      onSwitchToOptions: onSwitchToOptions,
+      result: result,
+    );
   }
 }

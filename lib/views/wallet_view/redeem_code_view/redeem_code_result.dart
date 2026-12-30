@@ -1,34 +1,31 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_hooks/flutter_hooks.dart';
 import 'package:lottie/lottie.dart';
+import 'package:lucide_icons_flutter/lucide_icons.dart';
 
+import '../../../models/redeem_result.dart';
 import '../../../utils/utils.dart';
 import '../send_zaps_view/send_tips_invoice.dart';
 
-/// Translated message for a redeem API result code.
-String redeemResultMessage(BuildContext context, String resultCode) {
-  switch (resultCode) {
-    case 'missingCode':
-      return context.t.missingCode.capitalizeFirst();
-    case 'missingPubkey':
-      return context.t.missingPubkey;
-    case 'invalidPubkey':
-      return context.t.invalidPubkey;
-    case 'missingLightningAddress':
-      return context.t.missingLightningAddress;
-    case 'invalidLightningAddress':
-      return context.t.invalidLightningAddress;
-    case 'codeNotFound':
-      return context.t.codeNotFound;
-    case 'codeBeingRedeemed':
-      return context.t.codeBeingRedeemed;
-    case 'codeAlreadyRedeemed':
-      return context.t.codeAlreadyRedeemed;
-    case 'codeRedeemed':
-      return context.t.redeemCodeSuccess;
-    default:
-      return context.t.redeemFailed;
-  }
+String redeemResultMessage(BuildContext context, RedeemStatus status) {
+  final t = context.t;
+  return switch (status) {
+    RedeemStatus.redeemed => t.redeemCodeSuccess,
+    RedeemStatus.missingCode => t.missingCode.capitalizeFirst(),
+    RedeemStatus.missingLightningAddress => t.missingLightningAddress,
+    RedeemStatus.invalidLightningAddress => t.invalidLightningAddress,
+    RedeemStatus.notFound => t.codeNotFound,
+    RedeemStatus.tooManyWrongCodes => t.redeemTooManyWrongCodes,
+    RedeemStatus.beingRedeemed => t.codeBeingRedeemed,
+    RedeemStatus.alreadyRedeemed => t.codeAlreadyRedeemedDesc,
+    RedeemStatus.refused => t.redeemFailed,
+    RedeemStatus.paused => t.redeemPaused,
+    RedeemStatus.loginNeeded => t.redeemLoginNeeded,
+    RedeemStatus.loginFailed => t.widgetApiLoggedOut,
+    RedeemStatus.busy => t.widgetApiBusy,
+    RedeemStatus.offline => t.widgetApiOffline,
+    RedeemStatus.unconfirmed => t.redeemUnconfirmedDesc,
+  };
 }
 
 /// Widget for displaying zap payment results (success or failure)
@@ -36,17 +33,15 @@ class RedeemCodeResults extends HookWidget {
   const RedeemCodeResults({
     super.key,
     required this.onSwitchToOptions,
-    required this.data,
+    required this.result,
   });
 
   final Function() onSwitchToOptions;
-  final Map<String, dynamic> data;
+  final RedeemResult result;
 
   @override
   Widget build(BuildContext context) {
-    final isSuccessful = data['status'] as bool;
-    final resultCode = data['resultCode'] as String;
-    final amount = data['amount'] as num?;
+    final isSuccessful = result.isRedeemed;
     final animationController = useAnimationController(
       upperBound: isSuccessful ? 0.70 : 1,
       duration: const Duration(milliseconds: 500),
@@ -59,29 +54,29 @@ class RedeemCodeResults extends HookWidget {
           child: FadeIn(
             child: isDesktopPlatform
                 ? SingleChildScrollView(
-                    child: _resultContent(context, isSuccessful, resultCode,
-                        amount, animationController))
-                : _resultContent(context, isSuccessful, resultCode, amount,
-                    animationController),
+                    child: _resultContent(context, animationController))
+                : _resultContent(context, animationController),
           ),
         ),
       ],
     );
   }
 
-  Widget _resultContent(BuildContext context, bool isSuccessful,
-      String resultCode, num? amount, AnimationController animationController) {
+  Widget _resultContent(
+      BuildContext context, AnimationController animationController) {
     return Column(
       mainAxisAlignment: MainAxisAlignment.center,
       spacing: kDefaultPadding,
       children: [
-        _buildAnimationIcon(isSuccessful, animationController),
-        _buildContent(
-          context: context,
-          result: isSuccessful,
-          resultCode: resultCode,
-          amount: amount,
-        ),
+        if (result.isUnsure)
+          Icon(
+            LucideIcons.circleAlert,
+            size: isDesktopPlatform ? 80 : 10.h,
+            color: Theme.of(context).primaryColor,
+          )
+        else
+          _buildAnimationIcon(result.isRedeemed, animationController),
+        _buildContent(context),
         const SizedBox(
           height: kToolbarHeight,
         ),
@@ -117,21 +112,24 @@ class RedeemCodeResults extends HookWidget {
   }
 
   /// Build success content layout
-  Widget _buildContent({
-    required BuildContext context,
-    required bool result,
-    required String resultCode,
-    required num? amount,
-  }) {
+  Widget _buildContent(BuildContext context) {
+    final amount = result.amount;
     return Column(
       mainAxisSize: MainAxisSize.min,
       spacing: kDefaultPadding / 4,
       children: [
         _buildContentTitle(
           context,
-          result ? context.t.congratulations : context.t.redeemingFailed,
+          switch (result.status) {
+            RedeemStatus.redeemed => context.t.congratulations,
+            RedeemStatus.alreadyRedeemed => context.t.codeAlreadyRedeemed,
+            RedeemStatus.unconfirmed ||
+            RedeemStatus.beingRedeemed =>
+              context.t.redeemUnconfirmed,
+            _ => context.t.redeemingFailed,
+          },
         ),
-        _buildContentMessage(context, resultCode),
+        _buildContentMessage(context),
         if (amount != null) _buildContentAmount(context, amount),
       ],
     );
@@ -157,9 +155,9 @@ class RedeemCodeResults extends HookWidget {
     );
   }
 
-  Widget _buildContentMessage(BuildContext context, String resultCode) {
+  Widget _buildContentMessage(BuildContext context) {
     return Text(
-      redeemResultMessage(context, resultCode),
+      redeemResultMessage(context, result.status),
       style: _getHighlightTextStyle(context),
       textAlign: TextAlign.center,
     );

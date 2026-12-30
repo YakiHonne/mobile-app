@@ -18,6 +18,7 @@ class FluidToast {
     required String message,
     required FluidToastType type,
     Duration duration = const Duration(seconds: 3),
+    bool showAll = false,
   }) {
     final overlay = GlobalKeys.navigatorKey.currentState?.overlay;
     if (overlay == null) {
@@ -40,6 +41,7 @@ class FluidToast {
         message: message,
         type: type,
         duration: duration,
+        showAll: showAll,
         onDismissed: () {
           if (_entry == entry) {
             _entry = null;
@@ -68,12 +70,14 @@ class _FluidToastWidget extends StatefulWidget {
     required this.message,
     required this.type,
     required this.duration,
+    required this.showAll,
     required this.onDismissed,
   });
 
   final String message;
   final FluidToastType type;
   final Duration duration;
+  final bool showAll;
   final VoidCallback onDismissed;
 
   @override
@@ -171,8 +175,9 @@ class _FluidToastWidgetState extends State<_FluidToastWidget>
                         child: Text(
                           widget.message,
                           style: Theme.of(context).textTheme.labelLarge,
-                          maxLines: 2,
-                          overflow: TextOverflow.ellipsis,
+                          maxLines: widget.showAll ? null : 2,
+                          overflow:
+                              widget.showAll ? null : TextOverflow.ellipsis,
                         ),
                       ),
                     ],

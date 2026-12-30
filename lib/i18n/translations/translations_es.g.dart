@@ -1289,16 +1289,20 @@ class TranslationsEs extends Translations {
 	@override String get redeemInProgress => 'Canjeando código en progreso...';
 	@override String get redeemCodeDesc => 'Ingresa tu código para canjearlo';
 	@override String get missingCode => 'Código faltante';
-	@override String get missingPubkey => 'Pubkey faltante';
-	@override String get invalidPubkey => 'Pubkey inválido';
 	@override String get missingLightningAddress => 'Dirección lightning faltante';
 	@override String get codeNotFound => 'Código no encontrado';
 	@override String get redeemCodeRequired => 'Código de canje requerido';
 	@override String get redeemCodeInvalid => 'Código de canje inválido';
 	@override String get codeBeingRedeemed => 'Tu código se está canjeando. Si no se completa exitosamente, inténtalo de nuevo pronto.';
 	@override String get redeemCodeSuccess => 'Código canjeado exitosamente';
-	@override String get redeemFailed => 'No se pudo canjear el código, inténtalo más tarde.';
+	@override String get redeemFailed => 'No se pudo canjear el código. Revisa tu billetera y luego inténtalo más tarde.';
+	@override String get redeemPaused => 'El canje está en pausa por ahora. Inténtalo más tarde.';
+	@override String get redeemLoginNeeded => 'Inicia sesión para canjear este código. Una cuenta de solo lectura no puede canjearlo.';
+	@override String get redeemUnconfirmed => 'Sin confirmar';
+	@override String get redeemUnconfirmedDesc => 'Es posible que los sats ya se hayan enviado. Revisa tu billetera antes de volver a intentarlo.';
 	@override String get codeAlreadyRedeemed => 'Código ya canjeado';
+	@override String get codeAlreadyRedeemedDesc => 'Si acabas de probar este código, es posible que los sats ya hayan llegado. Revisa tu billetera.';
+	@override String get redeemTooManyWrongCodes => 'Demasiados códigos incorrectos. Inténtalo de nuevo en una hora.';
 	@override String satsEarned({required Object amount}) => '+${amount} sats ganados.';
 	@override String get selectReceivingWallet => 'Selecciona billetera receptora';
 	@override String get redeemCodeMessage => 'Reclama sats gratis con códigos canjeables de YakiHonne — simplemente ingresa tu código y aumenta tu saldo instantáneamente.';
@@ -2108,7 +2112,6 @@ class TranslationsEs extends Translations {
 	@override String get points_request_success => 'Código solicitado';
 	@override String get points_redeem_action => 'Recibir sats';
 	@override String get points_ad_label => 'Promocionado';
-	@override String get points_redeem_error => 'No se pudo canjear el código';
 	@override String get points_request_error => 'No se pudo solicitar el código';
 	@override String get skip => 'Omitir';
 	@override String get tourProfile => 'Aquí están tu identidad, tus ajustes y tus cuentas conectadas.';
@@ -3865,16 +3868,20 @@ extension on TranslationsEs {
 			'redeemInProgress' => 'Canjeando código en progreso...',
 			'redeemCodeDesc' => 'Ingresa tu código para canjearlo',
 			'missingCode' => 'Código faltante',
-			'missingPubkey' => 'Pubkey faltante',
-			'invalidPubkey' => 'Pubkey inválido',
 			'missingLightningAddress' => 'Dirección lightning faltante',
 			'codeNotFound' => 'Código no encontrado',
 			'redeemCodeRequired' => 'Código de canje requerido',
 			'redeemCodeInvalid' => 'Código de canje inválido',
 			'codeBeingRedeemed' => 'Tu código se está canjeando. Si no se completa exitosamente, inténtalo de nuevo pronto.',
 			'redeemCodeSuccess' => 'Código canjeado exitosamente',
-			'redeemFailed' => 'No se pudo canjear el código, inténtalo más tarde.',
+			'redeemFailed' => 'No se pudo canjear el código. Revisa tu billetera y luego inténtalo más tarde.',
+			'redeemPaused' => 'El canje está en pausa por ahora. Inténtalo más tarde.',
+			'redeemLoginNeeded' => 'Inicia sesión para canjear este código. Una cuenta de solo lectura no puede canjearlo.',
+			'redeemUnconfirmed' => 'Sin confirmar',
+			'redeemUnconfirmedDesc' => 'Es posible que los sats ya se hayan enviado. Revisa tu billetera antes de volver a intentarlo.',
 			'codeAlreadyRedeemed' => 'Código ya canjeado',
+			'codeAlreadyRedeemedDesc' => 'Si acabas de probar este código, es posible que los sats ya hayan llegado. Revisa tu billetera.',
+			'redeemTooManyWrongCodes' => 'Demasiados códigos incorrectos. Inténtalo de nuevo en una hora.',
 			'satsEarned' => ({required Object amount}) => '+${amount} sats ganados.',
 			'selectReceivingWallet' => 'Selecciona billetera receptora',
 			'redeemCodeMessage' => 'Reclama sats gratis con códigos canjeables de YakiHonne — simplemente ingresa tu código y aumenta tu saldo instantáneamente.',
@@ -4147,16 +4154,16 @@ extension on TranslationsEs {
 			'followPacksDesc' => 'Explora y encuentra paquetes para usar en Nostr',
 			'starterPacks' => 'Paquetes de inicio',
 			'mediaPacks' => 'Paquetes de medios',
-			'noPacksFound' => 'No se encontraron paquetes',
-			'noPacksFoundDesc' => 'Aún no has seguido ningún paquete.',
-			'browsePack' => 'Explorar paquete',
-			'inThisPack' => ({required Object number}) => 'En este paquete (${number})',
 			_ => null,
 		};
 	}
 
 	dynamic _flatMapFunction$3(String path) {
 		return switch (path) {
+			'noPacksFound' => 'No se encontraron paquetes',
+			'noPacksFoundDesc' => 'Aún no has seguido ningún paquete.',
+			'browsePack' => 'Explorar paquete',
+			'inThisPack' => ({required Object number}) => 'En este paquete (${number})',
 			'community' => 'Comunidad',
 			'packCreated' => 'Paquete creado con éxito',
 			'errorOnCreatingPack' => 'Se produjo un error al crear el paquete',
@@ -4665,16 +4672,16 @@ extension on TranslationsEs {
 			'pricing_toggle_store' => '🛍️ Tienda',
 			'pricing_toggle_points' => '🏆 Puntos',
 			'pricing_points_period' => 'pts / mes',
-			'pricing_points_cost' => ({required Object points}) => '${points} puntos',
-			'pricing_redeem_with_points' => 'Canjear con puntos',
-			'pricing_points_not_eligible' => 'Puntos insuficientes',
-			'pricing_points_success' => 'Suscripción activada con puntos',
 			_ => null,
 		};
 	}
 
 	dynamic _flatMapFunction$4(String path) {
 		return switch (path) {
+			'pricing_points_cost' => ({required Object points}) => '${points} puntos',
+			'pricing_redeem_with_points' => 'Canjear con puntos',
+			'pricing_points_not_eligible' => 'Puntos insuficientes',
+			'pricing_points_success' => 'Suscripción activada con puntos',
 			'settings_payment_method_points' => 'Puntos',
 			'points_pay_with_points' => 'Pagar con puntos',
 			'points_publish_success' => 'Nota publicada con puntos',
@@ -4696,7 +4703,6 @@ extension on TranslationsEs {
 			'points_request_success' => 'Código solicitado',
 			'points_redeem_action' => 'Recibir sats',
 			'points_ad_label' => 'Promocionado',
-			'points_redeem_error' => 'No se pudo canjear el código',
 			'points_request_error' => 'No se pudo solicitar el código',
 			'skip' => 'Omitir',
 			'tourProfile' => 'Aquí están tu identidad, tus ajustes y tus cuentas conectadas.',

@@ -1289,16 +1289,20 @@ class TranslationsRu extends Translations {
 	@override String get redeemInProgress => 'Активация кода...';
 	@override String get redeemCodeDesc => 'Введите код для его активации';
 	@override String get missingCode => 'Код отсутствует';
-	@override String get missingPubkey => 'Отсутствует pubkey';
-	@override String get invalidPubkey => 'Некорректный pubkey';
 	@override String get missingLightningAddress => 'Отсутствует Lightning-адрес';
 	@override String get codeNotFound => 'Код не найден';
 	@override String get redeemCodeRequired => 'Требуется код активации';
 	@override String get redeemCodeInvalid => 'Некорректный код активации';
 	@override String get codeBeingRedeemed => 'Ваш код активируется. Если процесс не завершится, попробуйте снова через некоторое время.';
 	@override String get redeemCodeSuccess => 'Код успешно активирован';
-	@override String get redeemFailed => 'Не удалось активировать код, попробуйте позже.';
+	@override String get redeemFailed => 'Не удалось активировать код. Проверьте кошелёк, затем попробуйте позже.';
+	@override String get redeemPaused => 'Активация кодов сейчас приостановлена. Попробуйте позже.';
+	@override String get redeemLoginNeeded => 'Войдите, чтобы активировать этот код. С аккаунтом только для чтения это невозможно.';
+	@override String get redeemUnconfirmed => 'Не подтверждено';
+	@override String get redeemUnconfirmedDesc => 'Возможно, sats уже отправлены. Проверьте кошелёк, прежде чем пробовать снова.';
 	@override String get codeAlreadyRedeemed => 'Код уже был активирован';
+	@override String get codeAlreadyRedeemedDesc => 'Если вы только что пробовали этот код, sats могли уже прийти. Проверьте кошелёк.';
+	@override String get redeemTooManyWrongCodes => 'Слишком много неверных кодов. Попробуйте снова через час.';
 	@override String satsEarned({required Object amount}) => '+${amount} сатоши получено.';
 	@override String get selectReceivingWallet => 'Выберите кошелёк для получения';
 	@override String get redeemCodeMessage => 'Получайте бесплатные сатоши с кодами YakiHonne — просто введите код и мгновенно пополните баланс.';
@@ -2108,7 +2112,6 @@ class TranslationsRu extends Translations {
 	@override String get points_request_success => 'Код запрошен';
 	@override String get points_redeem_action => 'Получить sats';
 	@override String get points_ad_label => 'Реклама';
-	@override String get points_redeem_error => 'Не удалось использовать код';
 	@override String get points_request_error => 'Не удалось запросить код';
 	@override String get skip => 'Пропустить';
 	@override String get tourProfile => 'Здесь находятся ваша личность, настройки и подключённые аккаунты.';
@@ -3865,16 +3868,20 @@ extension on TranslationsRu {
 			'redeemInProgress' => 'Активация кода...',
 			'redeemCodeDesc' => 'Введите код для его активации',
 			'missingCode' => 'Код отсутствует',
-			'missingPubkey' => 'Отсутствует pubkey',
-			'invalidPubkey' => 'Некорректный pubkey',
 			'missingLightningAddress' => 'Отсутствует Lightning-адрес',
 			'codeNotFound' => 'Код не найден',
 			'redeemCodeRequired' => 'Требуется код активации',
 			'redeemCodeInvalid' => 'Некорректный код активации',
 			'codeBeingRedeemed' => 'Ваш код активируется. Если процесс не завершится, попробуйте снова через некоторое время.',
 			'redeemCodeSuccess' => 'Код успешно активирован',
-			'redeemFailed' => 'Не удалось активировать код, попробуйте позже.',
+			'redeemFailed' => 'Не удалось активировать код. Проверьте кошелёк, затем попробуйте позже.',
+			'redeemPaused' => 'Активация кодов сейчас приостановлена. Попробуйте позже.',
+			'redeemLoginNeeded' => 'Войдите, чтобы активировать этот код. С аккаунтом только для чтения это невозможно.',
+			'redeemUnconfirmed' => 'Не подтверждено',
+			'redeemUnconfirmedDesc' => 'Возможно, sats уже отправлены. Проверьте кошелёк, прежде чем пробовать снова.',
 			'codeAlreadyRedeemed' => 'Код уже был активирован',
+			'codeAlreadyRedeemedDesc' => 'Если вы только что пробовали этот код, sats могли уже прийти. Проверьте кошелёк.',
+			'redeemTooManyWrongCodes' => 'Слишком много неверных кодов. Попробуйте снова через час.',
 			'satsEarned' => ({required Object amount}) => '+${amount} сатоши получено.',
 			'selectReceivingWallet' => 'Выберите кошелёк для получения',
 			'redeemCodeMessage' => 'Получайте бесплатные сатоши с кодами YakiHonne — просто введите код и мгновенно пополните баланс.',
@@ -4147,16 +4154,16 @@ extension on TranslationsRu {
 			'followPacksDesc' => 'Ищите и находите пакеты для использования в Nostr',
 			'starterPacks' => 'Стартовые пакеты',
 			'mediaPacks' => 'Медиа пакеты',
-			'noPacksFound' => 'Пакеты не найдены',
-			'noPacksFoundDesc' => 'Вы еще не отслеживаете ни одного пакета.',
-			'browsePack' => 'Просмотр пакета',
-			'inThisPack' => ({required Object number}) => 'В этом пакете (${number})',
 			_ => null,
 		};
 	}
 
 	dynamic _flatMapFunction$3(String path) {
 		return switch (path) {
+			'noPacksFound' => 'Пакеты не найдены',
+			'noPacksFoundDesc' => 'Вы еще не отслеживаете ни одного пакета.',
+			'browsePack' => 'Просмотр пакета',
+			'inThisPack' => ({required Object number}) => 'В этом пакете (${number})',
 			'community' => 'Сообщество',
 			'packCreated' => 'Пакет успешно создан',
 			'errorOnCreatingPack' => 'Произошла ошибка при создании пакета',
@@ -4665,16 +4672,16 @@ extension on TranslationsRu {
 			'pricing_toggle_store' => '🛍️ Магазин',
 			'pricing_toggle_points' => '🏆 Баллы',
 			'pricing_points_period' => 'баллов / месяц',
-			'pricing_points_cost' => ({required Object points}) => '${points} баллов',
-			'pricing_redeem_with_points' => 'Обменять на баллы',
-			'pricing_points_not_eligible' => 'Недостаточно баллов',
-			'pricing_points_success' => 'Подписка активирована баллами',
 			_ => null,
 		};
 	}
 
 	dynamic _flatMapFunction$4(String path) {
 		return switch (path) {
+			'pricing_points_cost' => ({required Object points}) => '${points} баллов',
+			'pricing_redeem_with_points' => 'Обменять на баллы',
+			'pricing_points_not_eligible' => 'Недостаточно баллов',
+			'pricing_points_success' => 'Подписка активирована баллами',
 			'settings_payment_method_points' => 'Баллы',
 			'points_pay_with_points' => 'Оплатить баллами',
 			'points_publish_success' => 'Заметка опубликована за баллы',
@@ -4696,7 +4703,6 @@ extension on TranslationsRu {
 			'points_request_success' => 'Код запрошен',
 			'points_redeem_action' => 'Получить sats',
 			'points_ad_label' => 'Реклама',
-			'points_redeem_error' => 'Не удалось использовать код',
 			'points_request_error' => 'Не удалось запросить код',
 			'skip' => 'Пропустить',
 			'tourProfile' => 'Здесь находятся ваша личность, настройки и подключённые аккаунты.',

@@ -1289,16 +1289,20 @@ class TranslationsPt extends Translations {
 	@override String get redeemInProgress => 'Resgatando código em progresso...';
 	@override String get redeemCodeDesc => 'Digite seu código para resgatá-lo';
 	@override String get missingCode => 'Código ausente';
-	@override String get missingPubkey => 'Pubkey ausente';
-	@override String get invalidPubkey => 'Pubkey inválido';
 	@override String get missingLightningAddress => 'Endereço lightning ausente';
 	@override String get codeNotFound => 'Código não encontrado';
 	@override String get redeemCodeRequired => 'Código de resgate requerido';
 	@override String get redeemCodeInvalid => 'Código de resgate inválido';
 	@override String get codeBeingRedeemed => 'Seu código está sendo resgatado. Se não completar com sucesso, tente novamente em breve.';
 	@override String get redeemCodeSuccess => 'Código resgatado com sucesso';
-	@override String get redeemFailed => 'Não foi possível resgatar o código, tente mais tarde.';
+	@override String get redeemFailed => 'Não foi possível resgatar o código. Verifique sua carteira e tente mais tarde.';
+	@override String get redeemPaused => 'O resgate está pausado por enquanto. Tente novamente mais tarde.';
+	@override String get redeemLoginNeeded => 'Faça login para resgatar este código. Uma conta somente leitura não pode resgatá-lo.';
+	@override String get redeemUnconfirmed => 'Não confirmado';
+	@override String get redeemUnconfirmedDesc => 'Os sats podem já ter sido enviados. Verifique sua carteira antes de tentar novamente.';
 	@override String get codeAlreadyRedeemed => 'Código já resgatado';
+	@override String get codeAlreadyRedeemedDesc => 'Se você acabou de tentar este código, os sats podem ter chegado. Verifique sua carteira.';
+	@override String get redeemTooManyWrongCodes => 'Muitos códigos incorretos. Tente novamente em uma hora.';
 	@override String satsEarned({required Object amount}) => '+${amount} sats ganhos.';
 	@override String get selectReceivingWallet => 'Selecione carteira receptora';
 	@override String get redeemCodeMessage => 'Resgate sats grátis com códigos resgatáveis YakiHonne — simplesmente digite seu código e boost seu saldo instantaneamente.';
@@ -2108,7 +2112,6 @@ class TranslationsPt extends Translations {
 	@override String get points_request_success => 'Código solicitado';
 	@override String get points_redeem_action => 'Receber sats';
 	@override String get points_ad_label => 'Patrocinado';
-	@override String get points_redeem_error => 'Falha ao resgatar o código';
 	@override String get points_request_error => 'Falha ao solicitar o código';
 	@override String get skip => 'Pular';
 	@override String get tourProfile => 'Sua identidade, configurações e contas conectadas ficam aqui.';
@@ -3865,16 +3868,20 @@ extension on TranslationsPt {
 			'redeemInProgress' => 'Resgatando código em progresso...',
 			'redeemCodeDesc' => 'Digite seu código para resgatá-lo',
 			'missingCode' => 'Código ausente',
-			'missingPubkey' => 'Pubkey ausente',
-			'invalidPubkey' => 'Pubkey inválido',
 			'missingLightningAddress' => 'Endereço lightning ausente',
 			'codeNotFound' => 'Código não encontrado',
 			'redeemCodeRequired' => 'Código de resgate requerido',
 			'redeemCodeInvalid' => 'Código de resgate inválido',
 			'codeBeingRedeemed' => 'Seu código está sendo resgatado. Se não completar com sucesso, tente novamente em breve.',
 			'redeemCodeSuccess' => 'Código resgatado com sucesso',
-			'redeemFailed' => 'Não foi possível resgatar o código, tente mais tarde.',
+			'redeemFailed' => 'Não foi possível resgatar o código. Verifique sua carteira e tente mais tarde.',
+			'redeemPaused' => 'O resgate está pausado por enquanto. Tente novamente mais tarde.',
+			'redeemLoginNeeded' => 'Faça login para resgatar este código. Uma conta somente leitura não pode resgatá-lo.',
+			'redeemUnconfirmed' => 'Não confirmado',
+			'redeemUnconfirmedDesc' => 'Os sats podem já ter sido enviados. Verifique sua carteira antes de tentar novamente.',
 			'codeAlreadyRedeemed' => 'Código já resgatado',
+			'codeAlreadyRedeemedDesc' => 'Se você acabou de tentar este código, os sats podem ter chegado. Verifique sua carteira.',
+			'redeemTooManyWrongCodes' => 'Muitos códigos incorretos. Tente novamente em uma hora.',
 			'satsEarned' => ({required Object amount}) => '+${amount} sats ganhos.',
 			'selectReceivingWallet' => 'Selecione carteira receptora',
 			'redeemCodeMessage' => 'Resgate sats grátis com códigos resgatáveis YakiHonne — simplesmente digite seu código e boost seu saldo instantaneamente.',
@@ -4147,16 +4154,16 @@ extension on TranslationsPt {
 			'followPacksDesc' => 'Explore e encontre pacotes para usar no Nostr',
 			'starterPacks' => 'Pacotes de início',
 			'mediaPacks' => 'Pacotes de mídia',
-			'noPacksFound' => 'Nenhum pacote encontrado',
-			'noPacksFoundDesc' => 'Você ainda não segue nenhum pacote.',
-			'browsePack' => 'Navegar no pacote',
-			'inThisPack' => ({required Object number}) => 'Neste pacote (${number})',
 			_ => null,
 		};
 	}
 
 	dynamic _flatMapFunction$3(String path) {
 		return switch (path) {
+			'noPacksFound' => 'Nenhum pacote encontrado',
+			'noPacksFoundDesc' => 'Você ainda não segue nenhum pacote.',
+			'browsePack' => 'Navegar no pacote',
+			'inThisPack' => ({required Object number}) => 'Neste pacote (${number})',
 			'community' => 'Comunidade',
 			'packCreated' => 'Pacote criado com sucesso',
 			'errorOnCreatingPack' => 'Ocorreu um erro ao criar o pacote',
@@ -4665,16 +4672,16 @@ extension on TranslationsPt {
 			'pricing_toggle_store' => '🛍️ Loja',
 			'pricing_toggle_points' => '🏆 Pontos',
 			'pricing_points_period' => 'pts / mês',
-			'pricing_points_cost' => ({required Object points}) => '${points} pontos',
-			'pricing_redeem_with_points' => 'Resgatar com pontos',
-			'pricing_points_not_eligible' => 'Pontos insuficientes',
-			'pricing_points_success' => 'Assinatura ativada com pontos',
 			_ => null,
 		};
 	}
 
 	dynamic _flatMapFunction$4(String path) {
 		return switch (path) {
+			'pricing_points_cost' => ({required Object points}) => '${points} pontos',
+			'pricing_redeem_with_points' => 'Resgatar com pontos',
+			'pricing_points_not_eligible' => 'Pontos insuficientes',
+			'pricing_points_success' => 'Assinatura ativada com pontos',
 			'settings_payment_method_points' => 'Pontos',
 			'points_pay_with_points' => 'Pagar com pontos',
 			'points_publish_success' => 'Nota publicada com pontos',
@@ -4696,7 +4703,6 @@ extension on TranslationsPt {
 			'points_request_success' => 'Código solicitado',
 			'points_redeem_action' => 'Receber sats',
 			'points_ad_label' => 'Patrocinado',
-			'points_redeem_error' => 'Falha ao resgatar o código',
 			'points_request_error' => 'Falha ao solicitar o código',
 			'skip' => 'Pular',
 			'tourProfile' => 'Sua identidade, configurações e contas conectadas ficam aqui.',

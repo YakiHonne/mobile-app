@@ -3803,12 +3803,6 @@ class Translations implements BaseTranslations<AppLocale, Translations> {
 	/// en: 'Missing code'
 	String get missingCode => 'Missing code';
 
-	/// en: 'Missing pubkey'
-	String get missingPubkey => 'Missing pubkey';
-
-	/// en: 'Invalid pubkey'
-	String get invalidPubkey => 'Invalid pubkey';
-
 	/// en: 'Missing lightning address'
 	String get missingLightningAddress => 'Missing lightning address';
 
@@ -3827,11 +3821,29 @@ class Translations implements BaseTranslations<AppLocale, Translations> {
 	/// en: 'Code has been successfully redeemed'
 	String get redeemCodeSuccess => 'Code has been successfully redeemed';
 
-	/// en: 'Could not redeem the code, please try again later.'
-	String get redeemFailed => 'Could not redeem the code, please try again later.';
+	/// en: 'Could not redeem the code. Check your wallet, then try again later.'
+	String get redeemFailed => 'Could not redeem the code. Check your wallet, then try again later.';
+
+	/// en: 'Redeeming is paused for now. Please try again later.'
+	String get redeemPaused => 'Redeeming is paused for now. Please try again later.';
+
+	/// en: 'Log in to redeem this code. A read-only account can't redeem.'
+	String get redeemLoginNeeded => 'Log in to redeem this code. A read-only account can\'t redeem.';
+
+	/// en: 'Not confirmed'
+	String get redeemUnconfirmed => 'Not confirmed';
+
+	/// en: 'The sats may already have been sent. Check your wallet before you try again.'
+	String get redeemUnconfirmedDesc => 'The sats may already have been sent. Check your wallet before you try again.';
 
 	/// en: 'Code has already been redeemed'
 	String get codeAlreadyRedeemed => 'Code has already been redeemed';
+
+	/// en: 'If you just tried this code, the sats may have arrived. Check your wallet.'
+	String get codeAlreadyRedeemedDesc => 'If you just tried this code, the sats may have arrived. Check your wallet.';
+
+	/// en: 'Too many wrong codes. Please try again in an hour.'
+	String get redeemTooManyWrongCodes => 'Too many wrong codes. Please try again in an hour.';
 
 	/// en: '+{{amount}} sats earned.'
 	String satsEarned({required Object amount}) => '+${amount} sats earned.';
@@ -6277,9 +6289,6 @@ class Translations implements BaseTranslations<AppLocale, Translations> {
 
 	/// en: 'Promoted'
 	String get points_ad_label => 'Promoted';
-
-	/// en: 'Failed to redeem code'
-	String get points_redeem_error => 'Failed to redeem code';
 
 	/// en: 'Failed to request code'
 	String get points_request_error => 'Failed to request code';
@@ -8962,16 +8971,20 @@ extension on Translations {
 			'redeemInProgress' => 'Redeeming code in progress...',
 			'redeemCodeDesc' => 'Enter your code to redeem it',
 			'missingCode' => 'Missing code',
-			'missingPubkey' => 'Missing pubkey',
-			'invalidPubkey' => 'Invalid pubkey',
 			'missingLightningAddress' => 'Missing lightning address',
 			'codeNotFound' => 'Code not found',
 			'redeemCodeRequired' => 'Redeem code is required',
 			'redeemCodeInvalid' => 'Redeem code is invalid',
 			'codeBeingRedeemed' => 'Your code is being redeemed. If it doesn\'t complete successfully, please try again shortly.',
 			'redeemCodeSuccess' => 'Code has been successfully redeemed',
-			'redeemFailed' => 'Could not redeem the code, please try again later.',
+			'redeemFailed' => 'Could not redeem the code. Check your wallet, then try again later.',
+			'redeemPaused' => 'Redeeming is paused for now. Please try again later.',
+			'redeemLoginNeeded' => 'Log in to redeem this code. A read-only account can\'t redeem.',
+			'redeemUnconfirmed' => 'Not confirmed',
+			'redeemUnconfirmedDesc' => 'The sats may already have been sent. Check your wallet before you try again.',
 			'codeAlreadyRedeemed' => 'Code has already been redeemed',
+			'codeAlreadyRedeemedDesc' => 'If you just tried this code, the sats may have arrived. Check your wallet.',
+			'redeemTooManyWrongCodes' => 'Too many wrong codes. Please try again in an hour.',
 			'satsEarned' => ({required Object amount}) => '+${amount} sats earned.',
 			'selectReceivingWallet' => 'Select receiving wallet',
 			'redeemCodeMessage' => 'Claim free sats with YakiHonne redeemable codes — simply enter your code and boost your balance instantly.',
@@ -9240,16 +9253,16 @@ extension on Translations {
 			'ecashCreated' => 'eCash Created',
 			'toMint' => 'To Mint',
 			'toLightning' => 'To Lightning',
-			'payOrWithdraw' => 'Pay or Withdraw',
-			'withdraw' => 'Withdraw',
-			'ecash' => 'Ecash',
-			'lightningNetwork' => 'Lightning Network',
 			_ => null,
 		};
 	}
 
 	dynamic _flatMapFunction$3(String path) {
 		return switch (path) {
+			'payOrWithdraw' => 'Pay or Withdraw',
+			'withdraw' => 'Withdraw',
+			'ecash' => 'Ecash',
+			'lightningNetwork' => 'Lightning Network',
 			'lightningNetworkDesc' => 'Pay Lightning invoice or to lightning address',
 			'info' => 'Info',
 			'followPacks' => 'Follow packs',
@@ -9758,16 +9771,16 @@ extension on Translations {
 			'googleManageTitle' => 'Manage Google sign-in',
 			'googleManageDesc' => 'Recover your private key or unlink your account.',
 			'googleManageRecover' => 'Recover',
-			'googleManageRecoverDesc' => 'Reconstruct your private key from the shards held by operators.',
-			'googleManageUnlink' => 'Unlink',
-			'googleManageUnlinkDesc' => 'Remove this account from the central. Sign back in with your private key.',
-			'pricing_restore_purchases' => 'Restore purchases',
 			_ => null,
 		};
 	}
 
 	dynamic _flatMapFunction$4(String path) {
 		return switch (path) {
+			'googleManageRecoverDesc' => 'Reconstruct your private key from the shards held by operators.',
+			'googleManageUnlink' => 'Unlink',
+			'googleManageUnlinkDesc' => 'Remove this account from the central. Sign back in with your private key.',
+			'pricing_restore_purchases' => 'Restore purchases',
 			'pricing_manage_on_store' => 'Manage subscription',
 			'pricing_web_managed' => 'You have an active subscription managed at yakihonne.com. Visit there to change or cancel your plan.',
 			'sub_managed_via_web' => 'Your subscription is active.',
@@ -9799,7 +9812,6 @@ extension on Translations {
 			'points_request_success' => 'Code requested',
 			'points_redeem_action' => 'Receive Sats',
 			'points_ad_label' => 'Promoted',
-			'points_redeem_error' => 'Failed to redeem code',
 			'points_request_error' => 'Failed to request code',
 			'skip' => 'Skip',
 			'tourProfile' => 'Your identity, settings and connected accounts live here.',

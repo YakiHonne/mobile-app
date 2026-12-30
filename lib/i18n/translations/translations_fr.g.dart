@@ -1289,16 +1289,20 @@ class TranslationsFr extends Translations {
 	@override String get redeemInProgress => 'Réchange du code en cours...';
 	@override String get redeemCodeDesc => 'Entrez votre code pour le réchanger';
 	@override String get missingCode => 'Code manquant';
-	@override String get missingPubkey => 'Pubkey manquant';
-	@override String get invalidPubkey => 'Pubkey invalide';
 	@override String get missingLightningAddress => 'Adresse lightning manquante';
 	@override String get codeNotFound => 'Code non trouvé';
 	@override String get redeemCodeRequired => 'Code de rédemption requis';
 	@override String get redeemCodeInvalid => 'Code de rédemption invalide';
 	@override String get codeBeingRedeemed => 'Votre code est en cours de rédemption. Si cela ne se complète pas avec succès, veuillez réessayer bientôt.';
 	@override String get redeemCodeSuccess => 'Code réchangé avec succès';
-	@override String get redeemFailed => 'Impossible de réchanger le code, veuillez réessayer plus tard.';
+	@override String get redeemFailed => 'Impossible d\'échanger le code. Vérifiez votre portefeuille, puis réessayez plus tard.';
+	@override String get redeemPaused => 'L\'échange des codes est en pause pour le moment. Réessayez plus tard.';
+	@override String get redeemLoginNeeded => 'Connectez-vous pour échanger ce code. Un compte en lecture seule ne peut pas l\'échanger.';
+	@override String get redeemUnconfirmed => 'Non confirmé';
+	@override String get redeemUnconfirmedDesc => 'Les sats ont peut-être déjà été envoyés. Vérifiez votre portefeuille avant de réessayer.';
 	@override String get codeAlreadyRedeemed => 'Code déjà réchangé';
+	@override String get codeAlreadyRedeemedDesc => 'Si vous venez d\'essayer ce code, les sats sont peut-être arrivés. Vérifiez votre portefeuille.';
+	@override String get redeemTooManyWrongCodes => 'Trop de codes incorrects. Réessayez dans une heure.';
 	@override String satsEarned({required Object amount}) => '+${amount} sats gagnés.';
 	@override String get selectReceivingWallet => 'Sélectionnez le portefeuille récepteur';
 	@override String get redeemCodeMessage => 'Réclamez des sats gratuits avec les codes rédemption YakiHonne — entrez simplement votre code et boostez votre solde instantanément.';
@@ -2108,7 +2112,6 @@ class TranslationsFr extends Translations {
 	@override String get points_request_success => 'Code demandé';
 	@override String get points_redeem_action => 'Recevoir des sats';
 	@override String get points_ad_label => 'Sponsorisé';
-	@override String get points_redeem_error => 'Échec de l\'utilisation du code';
 	@override String get points_request_error => 'Échec de la demande de code';
 	@override String get skip => 'Passer';
 	@override String get tourProfile => 'Votre identité, vos paramètres et vos comptes connectés se trouvent ici.';
@@ -3865,16 +3868,20 @@ extension on TranslationsFr {
 			'redeemInProgress' => 'Réchange du code en cours...',
 			'redeemCodeDesc' => 'Entrez votre code pour le réchanger',
 			'missingCode' => 'Code manquant',
-			'missingPubkey' => 'Pubkey manquant',
-			'invalidPubkey' => 'Pubkey invalide',
 			'missingLightningAddress' => 'Adresse lightning manquante',
 			'codeNotFound' => 'Code non trouvé',
 			'redeemCodeRequired' => 'Code de rédemption requis',
 			'redeemCodeInvalid' => 'Code de rédemption invalide',
 			'codeBeingRedeemed' => 'Votre code est en cours de rédemption. Si cela ne se complète pas avec succès, veuillez réessayer bientôt.',
 			'redeemCodeSuccess' => 'Code réchangé avec succès',
-			'redeemFailed' => 'Impossible de réchanger le code, veuillez réessayer plus tard.',
+			'redeemFailed' => 'Impossible d\'échanger le code. Vérifiez votre portefeuille, puis réessayez plus tard.',
+			'redeemPaused' => 'L\'échange des codes est en pause pour le moment. Réessayez plus tard.',
+			'redeemLoginNeeded' => 'Connectez-vous pour échanger ce code. Un compte en lecture seule ne peut pas l\'échanger.',
+			'redeemUnconfirmed' => 'Non confirmé',
+			'redeemUnconfirmedDesc' => 'Les sats ont peut-être déjà été envoyés. Vérifiez votre portefeuille avant de réessayer.',
 			'codeAlreadyRedeemed' => 'Code déjà réchangé',
+			'codeAlreadyRedeemedDesc' => 'Si vous venez d\'essayer ce code, les sats sont peut-être arrivés. Vérifiez votre portefeuille.',
+			'redeemTooManyWrongCodes' => 'Trop de codes incorrects. Réessayez dans une heure.',
 			'satsEarned' => ({required Object amount}) => '+${amount} sats gagnés.',
 			'selectReceivingWallet' => 'Sélectionnez le portefeuille récepteur',
 			'redeemCodeMessage' => 'Réclamez des sats gratuits avec les codes rédemption YakiHonne — entrez simplement votre code et boostez votre solde instantanément.',
@@ -4147,16 +4154,16 @@ extension on TranslationsFr {
 			'followPacksDesc' => 'Explorez et trouvez des packs',
 			'starterPacks' => 'Packs de démarrage',
 			'mediaPacks' => 'Packs de médias',
-			'noPacksFound' => 'Aucun pack trouvé',
-			'noPacksFoundDesc' => 'Vous ne suivez encore aucun pack.',
-			'browsePack' => 'Parcourir le pack',
-			'inThisPack' => ({required Object number}) => 'Dans ce pack (${number})',
 			_ => null,
 		};
 	}
 
 	dynamic _flatMapFunction$3(String path) {
 		return switch (path) {
+			'noPacksFound' => 'Aucun pack trouvé',
+			'noPacksFoundDesc' => 'Vous ne suivez encore aucun pack.',
+			'browsePack' => 'Parcourir le pack',
+			'inThisPack' => ({required Object number}) => 'Dans ce pack (${number})',
 			'community' => 'Communauté',
 			'packCreated' => 'Pack créé avec succès',
 			'errorOnCreatingPack' => 'Une erreur s\'est produite lors de la création du pack',
@@ -4665,16 +4672,16 @@ extension on TranslationsFr {
 			'pricing_toggle_store' => '🛍️ Boutique',
 			'pricing_toggle_points' => '🏆 Points',
 			'pricing_points_period' => 'pts / mois',
-			'pricing_points_cost' => ({required Object points}) => '${points} points',
-			'pricing_redeem_with_points' => 'Échanger contre des points',
-			'pricing_points_not_eligible' => 'Points insuffisants',
-			'pricing_points_success' => 'Abonnement activé avec des points',
 			_ => null,
 		};
 	}
 
 	dynamic _flatMapFunction$4(String path) {
 		return switch (path) {
+			'pricing_points_cost' => ({required Object points}) => '${points} points',
+			'pricing_redeem_with_points' => 'Échanger contre des points',
+			'pricing_points_not_eligible' => 'Points insuffisants',
+			'pricing_points_success' => 'Abonnement activé avec des points',
 			'settings_payment_method_points' => 'Points',
 			'points_pay_with_points' => 'Payer avec des points',
 			'points_publish_success' => 'Note publiée avec des points',
@@ -4696,7 +4703,6 @@ extension on TranslationsFr {
 			'points_request_success' => 'Code demandé',
 			'points_redeem_action' => 'Recevoir des sats',
 			'points_ad_label' => 'Sponsorisé',
-			'points_redeem_error' => 'Échec de l\'utilisation du code',
 			'points_request_error' => 'Échec de la demande de code',
 			'skip' => 'Passer',
 			'tourProfile' => 'Votre identité, vos paramètres et vos comptes connectés se trouvent ici.',

@@ -1289,16 +1289,20 @@ class TranslationsHi extends Translations {
 	@override String get redeemInProgress => 'कोड रिडीमिंग प्रगति में...';
 	@override String get redeemCodeDesc => 'इसे रिडीम करने के लिए अपना कोड दर्ज करें';
 	@override String get missingCode => 'कोड गुम';
-	@override String get missingPubkey => 'pubkey गुम';
-	@override String get invalidPubkey => 'अवैध pubkey';
 	@override String get missingLightningAddress => 'लाइटनिंग पता गुम';
 	@override String get codeNotFound => 'कोड नहीं मिला';
 	@override String get redeemCodeRequired => 'रिडीम कोड आवश्यक';
 	@override String get redeemCodeInvalid => 'रिडीम कोड अवैध';
 	@override String get codeBeingRedeemed => 'आपका कोड रिडीम किया जा रहा है. अगर यह सफलतापूर्वक पूरा नहीं होता, तो कृपया जल्द ही फिर प्रयास करें.';
 	@override String get redeemCodeSuccess => 'कोड सफलतापूर्वक रिडीम किया गया';
-	@override String get redeemFailed => 'कोड रिडीम नहीं किया जा सका, बाद में फिर प्रयास करें.';
+	@override String get redeemFailed => 'कोड रिडीम नहीं किया जा सका. अपना वॉलेट देखें, फिर बाद में प्रयास करें.';
+	@override String get redeemPaused => 'कोड रिडीम करना अभी रुका हुआ है. कृपया बाद में फिर प्रयास करें.';
+	@override String get redeemLoginNeeded => 'यह कोड रिडीम करने के लिए लॉग इन करें. केवल पढ़ने वाले खाते से रिडीम नहीं किया जा सकता.';
+	@override String get redeemUnconfirmed => 'पुष्टि नहीं हुई';
+	@override String get redeemUnconfirmedDesc => 'हो सकता है कि sats पहले ही भेजे जा चुके हों. फिर प्रयास करने से पहले अपना वॉलेट देखें.';
 	@override String get codeAlreadyRedeemed => 'कोड पहले ही रिडीम किया गया';
+	@override String get codeAlreadyRedeemedDesc => 'अगर आपने अभी यह कोड आज़माया है, तो हो सकता है कि sats आ चुके हों. अपना वॉलेट देखें.';
+	@override String get redeemTooManyWrongCodes => 'बहुत अधिक गलत कोड. कृपया एक घंटे बाद फिर प्रयास करें.';
 	@override String satsEarned({required Object amount}) => '+${amount} सैट्स कमाए गए.';
 	@override String get selectReceivingWallet => 'प्राप्त करने वाला वॉलेट चुनें';
 	@override String get redeemCodeMessage => 'YakiHonne रिडीमेबल कोड्स से फ्री सैट्स क्लेम करें — बस अपना कोड दर्ज करें और अपना बैलेंस इंस्टेंटली बढ़ाएँ.';
@@ -2108,7 +2112,6 @@ class TranslationsHi extends Translations {
 	@override String get points_request_success => 'कोड का अनुरोध किया गया';
 	@override String get points_redeem_action => 'sats प्राप्त करें';
 	@override String get points_ad_label => 'प्रचारित';
-	@override String get points_redeem_error => 'कोड भुनाने में विफल';
 	@override String get points_request_error => 'कोड का अनुरोध करने में विफल';
 	@override String get skip => 'छोड़ें';
 	@override String get tourProfile => 'आपकी पहचान, सेटिंग्स और जुड़े हुए खाते यहाँ रहते हैं।';
@@ -3865,16 +3868,20 @@ extension on TranslationsHi {
 			'redeemInProgress' => 'कोड रिडीमिंग प्रगति में...',
 			'redeemCodeDesc' => 'इसे रिडीम करने के लिए अपना कोड दर्ज करें',
 			'missingCode' => 'कोड गुम',
-			'missingPubkey' => 'pubkey गुम',
-			'invalidPubkey' => 'अवैध pubkey',
 			'missingLightningAddress' => 'लाइटनिंग पता गुम',
 			'codeNotFound' => 'कोड नहीं मिला',
 			'redeemCodeRequired' => 'रिडीम कोड आवश्यक',
 			'redeemCodeInvalid' => 'रिडीम कोड अवैध',
 			'codeBeingRedeemed' => 'आपका कोड रिडीम किया जा रहा है. अगर यह सफलतापूर्वक पूरा नहीं होता, तो कृपया जल्द ही फिर प्रयास करें.',
 			'redeemCodeSuccess' => 'कोड सफलतापूर्वक रिडीम किया गया',
-			'redeemFailed' => 'कोड रिडीम नहीं किया जा सका, बाद में फिर प्रयास करें.',
+			'redeemFailed' => 'कोड रिडीम नहीं किया जा सका. अपना वॉलेट देखें, फिर बाद में प्रयास करें.',
+			'redeemPaused' => 'कोड रिडीम करना अभी रुका हुआ है. कृपया बाद में फिर प्रयास करें.',
+			'redeemLoginNeeded' => 'यह कोड रिडीम करने के लिए लॉग इन करें. केवल पढ़ने वाले खाते से रिडीम नहीं किया जा सकता.',
+			'redeemUnconfirmed' => 'पुष्टि नहीं हुई',
+			'redeemUnconfirmedDesc' => 'हो सकता है कि sats पहले ही भेजे जा चुके हों. फिर प्रयास करने से पहले अपना वॉलेट देखें.',
 			'codeAlreadyRedeemed' => 'कोड पहले ही रिडीम किया गया',
+			'codeAlreadyRedeemedDesc' => 'अगर आपने अभी यह कोड आज़माया है, तो हो सकता है कि sats आ चुके हों. अपना वॉलेट देखें.',
+			'redeemTooManyWrongCodes' => 'बहुत अधिक गलत कोड. कृपया एक घंटे बाद फिर प्रयास करें.',
 			'satsEarned' => ({required Object amount}) => '+${amount} सैट्स कमाए गए.',
 			'selectReceivingWallet' => 'प्राप्त करने वाला वॉलेट चुनें',
 			'redeemCodeMessage' => 'YakiHonne रिडीमेबल कोड्स से फ्री सैट्स क्लेम करें — बस अपना कोड दर्ज करें और अपना बैलेंस इंस्टेंटली बढ़ाएँ.',
@@ -4147,16 +4154,16 @@ extension on TranslationsHi {
 			'followPacksDesc' => 'Nostr पर उपयोग करने के लिए पैक खोजें और पाएं',
 			'starterPacks' => 'स्टार्टर पैक',
 			'mediaPacks' => 'मीडिया पैक',
-			'noPacksFound' => 'कोई पैक नहीं मिला',
-			'noPacksFoundDesc' => 'आपने अभी तक कोई पैक फॉलो नहीं किया है।',
-			'browsePack' => 'पैक ब्राउज़ करें',
-			'inThisPack' => ({required Object number}) => 'इस पैक में (${number})',
 			_ => null,
 		};
 	}
 
 	dynamic _flatMapFunction$3(String path) {
 		return switch (path) {
+			'noPacksFound' => 'कोई पैक नहीं मिला',
+			'noPacksFoundDesc' => 'आपने अभी तक कोई पैक फॉलो नहीं किया है।',
+			'browsePack' => 'पैक ब्राउज़ करें',
+			'inThisPack' => ({required Object number}) => 'इस पैक में (${number})',
 			'community' => 'समुदाय',
 			'packCreated' => 'पैक सफलतापूर्वक बनाया गया',
 			'errorOnCreatingPack' => 'पैक बनाते समय त्रुटि हुई',
@@ -4665,16 +4672,16 @@ extension on TranslationsHi {
 			'pricing_toggle_store' => '🛍️ स्टोर',
 			'pricing_toggle_points' => '🏆 पॉइंट',
 			'pricing_points_period' => 'पॉइंट / माह',
-			'pricing_points_cost' => ({required Object points}) => '${points} पॉइंट',
-			'pricing_redeem_with_points' => 'पॉइंट से भुनाएँ',
-			'pricing_points_not_eligible' => 'पर्याप्त पॉइंट नहीं',
-			'pricing_points_success' => 'पॉइंट से सदस्यता सक्रिय हो गई',
 			_ => null,
 		};
 	}
 
 	dynamic _flatMapFunction$4(String path) {
 		return switch (path) {
+			'pricing_points_cost' => ({required Object points}) => '${points} पॉइंट',
+			'pricing_redeem_with_points' => 'पॉइंट से भुनाएँ',
+			'pricing_points_not_eligible' => 'पर्याप्त पॉइंट नहीं',
+			'pricing_points_success' => 'पॉइंट से सदस्यता सक्रिय हो गई',
 			'settings_payment_method_points' => 'पॉइंट',
 			'points_pay_with_points' => 'पॉइंट से भुगतान करें',
 			'points_publish_success' => 'पॉइंट से नोट प्रकाशित हो गया',
@@ -4696,7 +4703,6 @@ extension on TranslationsHi {
 			'points_request_success' => 'कोड का अनुरोध किया गया',
 			'points_redeem_action' => 'sats प्राप्त करें',
 			'points_ad_label' => 'प्रचारित',
-			'points_redeem_error' => 'कोड भुनाने में विफल',
 			'points_request_error' => 'कोड का अनुरोध करने में विफल',
 			'skip' => 'छोड़ें',
 			'tourProfile' => 'आपकी पहचान, सेटिंग्स और जुड़े हुए खाते यहाँ रहते हैं।',

@@ -17,6 +17,7 @@ import '../../../routes/navigator.dart';
 import '../../../utils/bot_toast_util.dart';
 import '../../../utils/theme/custom/buttons_theme.dart';
 import '../../../utils/utils.dart';
+import '../../wallet_view/redeem_code_view/redeem_code_result.dart';
 import '../../widgets/buttons_containers_widgets.dart';
 import '../../widgets/dotted_container.dart';
 import '../../widgets/fluid_blur_container.dart';
@@ -184,30 +185,36 @@ class _UsageSectionState extends State<UsageSection> {
       return;
     }
     setState(() => _redeemingCode = code.code);
-    try {
-      await HttpFunctionsRepository.redeemPointsCode(
-        code: code.code,
-        lightningAddress: lightningAddress,
-      );
-      if (mounted) {
-        BotToastUtils.showSuccess(context.t.points_redeem_success);
-      }
-      await _loadCodes();
-    } on DioException catch (e) {
-      if (mounted) {
-        BotToastUtils.showError(
-          (e.response?.data as Map<String, dynamic>?)?['message'] as String? ??
-              context.t.points_redeem_error,
+    final result = await HttpFunctionsRepository.redeemCode(
+      code: code.code,
+      lightningAddress: lightningAddress,
+    );
+    if (result.mayBePaid) {
+      walletManagerCubit.requestBalance();
+    }
+    if (!mounted) {
+      return;
+    }
+    if (result.isRedeemed) {
+      BotToastUtils.showSuccess(context.t.points_redeem_success, force: true);
+    } else {
+      final message = redeemResultMessage(context, result.status);
+      if (result.isUnsure) {
+        BotToastUtils.showWarning(
+          result.isAlreadyRedeemed
+              ? '${context.t.codeAlreadyRedeemed}\n$message'
+              : message,
+          force: true,
         );
+      } else {
+        BotToastUtils.showError(message, force: true);
       }
-    } catch (_) {
-      if (mounted) {
-        BotToastUtils.showError(context.t.points_redeem_error);
-      }
-    } finally {
-      if (mounted) {
-        setState(() => _redeemingCode = null);
-      }
+    }
+    if (result.isUsed) {
+      await _loadCodes();
+    }
+    if (mounted) {
+      setState(() => _redeemingCode = null);
     }
   }
 

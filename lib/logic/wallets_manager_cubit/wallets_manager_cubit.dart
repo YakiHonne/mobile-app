@@ -20,6 +20,7 @@ import '../../models/app_models/diverse_functions.dart';
 import '../../models/article_model.dart';
 import '../../models/lightning_invoice_model.dart';
 import '../../models/points_system_models.dart';
+import '../../models/redeem_result.dart';
 import '../../models/wallet_model.dart';
 import '../../repositories/http_functions_repository.dart';
 import '../../repositories/nostr_functions_repository.dart';
@@ -2151,27 +2152,17 @@ class WalletsManagerCubit extends Cubit<WalletsManagerState>
   // UI STATE MANAGEMENT
   // =============================================================================
 
-  Future<Map<String, dynamic>> redeemCode(String code) async {
-    try {
-      final lightningAddress = getCurrentWalletLightningAddress();
+  Future<RedeemResult> redeemCode(String code) async {
+    final result = await HttpFunctionsRepository.redeemCode(
+      code: code,
+      lightningAddress: getCurrentWalletLightningAddress() ?? '',
+    );
 
-      final res = await HttpFunctionsRepository.redeemCode(
-        code: code,
-        pubkey: currentSigner?.getPublicKey() ?? '',
-        lightningAddress: lightningAddress ?? '',
-      );
-
-      if (res['status']) {
-        requestBalance();
-      }
-
-      return res;
-    } catch (_) {
-      return {
-        'status': false,
-        'resultCode': 'paymentFailed',
-      };
+    if (!isClosed && result.mayBePaid) {
+      requestBalance();
     }
+
+    return result;
   }
   // =============================================================================
   // UI STATE MANAGEMENT

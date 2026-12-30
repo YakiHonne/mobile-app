@@ -1289,16 +1289,20 @@ class TranslationsZh extends Translations {
 	@override String get redeemInProgress => '兑换码进行中...';
 	@override String get redeemCodeDesc => '输入您的码以兑换';
 	@override String get missingCode => '码缺失';
-	@override String get missingPubkey => 'pubkey缺失';
-	@override String get invalidPubkey => '无效pubkey';
 	@override String get missingLightningAddress => 'Lightning地址缺失';
 	@override String get codeNotFound => '码未找到';
 	@override String get redeemCodeRequired => '兑换码必需';
 	@override String get redeemCodeInvalid => '兑换码无效';
 	@override String get codeBeingRedeemed => '您的码正在兑换。如果未成功完成，请很快再试。';
 	@override String get redeemCodeSuccess => '码兑换成功';
-	@override String get redeemFailed => '无法兑换码，请稍后再试。';
+	@override String get redeemFailed => '无法兑换此码。请先查看您的钱包，稍后再试。';
+	@override String get redeemPaused => '兑换暂时停止，请稍后再试。';
+	@override String get redeemLoginNeeded => '请登录后兑换此码。只读账户无法兑换。';
+	@override String get redeemUnconfirmed => '尚未确认';
+	@override String get redeemUnconfirmedDesc => 'sats 可能已经发送。再次尝试前，请先查看您的钱包。';
 	@override String get codeAlreadyRedeemed => '码已兑换';
+	@override String get codeAlreadyRedeemedDesc => '如果您刚刚试过此兑换码，sats 可能已经到账。请查看您的钱包。';
+	@override String get redeemTooManyWrongCodes => '错误的兑换码过多，请一小时后再试。';
 	@override String satsEarned({required Object amount}) => '+${amount} sats赚取。';
 	@override String get selectReceivingWallet => '选择接收钱包';
 	@override String get redeemCodeMessage => '用YakiHonne可兑换码兑换免费sats — 只需输入您的码并即时提升余额。';
@@ -2108,7 +2112,6 @@ class TranslationsZh extends Translations {
 	@override String get points_request_success => '已申请兑换码';
 	@override String get points_redeem_action => '领取 sats';
 	@override String get points_ad_label => '推广';
-	@override String get points_redeem_error => '兑换码兑换失败';
 	@override String get points_request_error => '申请兑换码失败';
 	@override String get skip => '跳过';
 	@override String get tourProfile => '你的身份、设置和已连接的账号都在这里。';
@@ -3865,16 +3868,20 @@ extension on TranslationsZh {
 			'redeemInProgress' => '兑换码进行中...',
 			'redeemCodeDesc' => '输入您的码以兑换',
 			'missingCode' => '码缺失',
-			'missingPubkey' => 'pubkey缺失',
-			'invalidPubkey' => '无效pubkey',
 			'missingLightningAddress' => 'Lightning地址缺失',
 			'codeNotFound' => '码未找到',
 			'redeemCodeRequired' => '兑换码必需',
 			'redeemCodeInvalid' => '兑换码无效',
 			'codeBeingRedeemed' => '您的码正在兑换。如果未成功完成，请很快再试。',
 			'redeemCodeSuccess' => '码兑换成功',
-			'redeemFailed' => '无法兑换码，请稍后再试。',
+			'redeemFailed' => '无法兑换此码。请先查看您的钱包，稍后再试。',
+			'redeemPaused' => '兑换暂时停止，请稍后再试。',
+			'redeemLoginNeeded' => '请登录后兑换此码。只读账户无法兑换。',
+			'redeemUnconfirmed' => '尚未确认',
+			'redeemUnconfirmedDesc' => 'sats 可能已经发送。再次尝试前，请先查看您的钱包。',
 			'codeAlreadyRedeemed' => '码已兑换',
+			'codeAlreadyRedeemedDesc' => '如果您刚刚试过此兑换码，sats 可能已经到账。请查看您的钱包。',
+			'redeemTooManyWrongCodes' => '错误的兑换码过多，请一小时后再试。',
 			'satsEarned' => ({required Object amount}) => '+${amount} sats赚取。',
 			'selectReceivingWallet' => '选择接收钱包',
 			'redeemCodeMessage' => '用YakiHonne可兑换码兑换免费sats — 只需输入您的码并即时提升余额。',
@@ -4147,16 +4154,16 @@ extension on TranslationsZh {
 			'followPacksDesc' => '在Nostr上探索并寻找包',
 			'starterPacks' => '入门包',
 			'mediaPacks' => '媒体包',
-			'noPacksFound' => '未找到包',
-			'noPacksFoundDesc' => '您尚未关注任何包。',
-			'browsePack' => '浏览包',
-			'inThisPack' => ({required Object number}) => '在此包中 (${number})',
 			_ => null,
 		};
 	}
 
 	dynamic _flatMapFunction$3(String path) {
 		return switch (path) {
+			'noPacksFound' => '未找到包',
+			'noPacksFoundDesc' => '您尚未关注任何包。',
+			'browsePack' => '浏览包',
+			'inThisPack' => ({required Object number}) => '在此包中 (${number})',
 			'community' => '社区',
 			'packCreated' => '包创建成功',
 			'errorOnCreatingPack' => '创建包时出错',
@@ -4665,16 +4672,16 @@ extension on TranslationsZh {
 			'pricing_toggle_store' => '🛍️ 商店',
 			'pricing_toggle_points' => '🏆 积分',
 			'pricing_points_period' => '积分 / 月',
-			'pricing_points_cost' => ({required Object points}) => '${points} 积分',
-			'pricing_redeem_with_points' => '用积分兑换',
-			'pricing_points_not_eligible' => '积分不足',
-			'pricing_points_success' => '已使用积分启用订阅',
 			_ => null,
 		};
 	}
 
 	dynamic _flatMapFunction$4(String path) {
 		return switch (path) {
+			'pricing_points_cost' => ({required Object points}) => '${points} 积分',
+			'pricing_redeem_with_points' => '用积分兑换',
+			'pricing_points_not_eligible' => '积分不足',
+			'pricing_points_success' => '已使用积分启用订阅',
 			'settings_payment_method_points' => '积分',
 			'points_pay_with_points' => '用积分支付',
 			'points_publish_success' => '已使用积分发布笔记',
@@ -4696,7 +4703,6 @@ extension on TranslationsZh {
 			'points_request_success' => '已申请兑换码',
 			'points_redeem_action' => '领取 sats',
 			'points_ad_label' => '推广',
-			'points_redeem_error' => '兑换码兑换失败',
 			'points_request_error' => '申请兑换码失败',
 			'skip' => '跳过',
 			'tourProfile' => '你的身份、设置和已连接的账号都在这里。',

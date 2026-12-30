@@ -1289,16 +1289,20 @@ class TranslationsJa extends Translations {
 	@override String get redeemInProgress => 'コード交換中...';
 	@override String get redeemCodeDesc => '交換するためコード入力';
 	@override String get missingCode => 'コード欠落';
-	@override String get missingPubkey => 'pubkey欠落';
-	@override String get invalidPubkey => '無効pubkey';
 	@override String get missingLightningAddress => 'Lightningアドレス欠落';
 	@override String get codeNotFound => 'コード見つかりません';
 	@override String get redeemCodeRequired => '交換コード必須';
 	@override String get redeemCodeInvalid => '交換コード無効';
 	@override String get codeBeingRedeemed => 'コード交換中。成功しなければ再試行してください。';
 	@override String get redeemCodeSuccess => 'コード交換成功';
-	@override String get redeemFailed => 'コード交換不可、後ほど再試行。';
+	@override String get redeemFailed => 'コードを交換できませんでした。ウォレットを確認してから、後でもう一度お試しください。';
+	@override String get redeemPaused => 'コードの交換は現在停止中です。後でもう一度お試しください。';
+	@override String get redeemLoginNeeded => 'このコードを交換するにはログインしてください。読み取り専用アカウントでは交換できません。';
+	@override String get redeemUnconfirmed => '未確認';
+	@override String get redeemUnconfirmedDesc => 'satsはすでに送信されている可能性があります。もう一度試す前にウォレットを確認してください。';
 	@override String get codeAlreadyRedeemed => 'コード既に交換済み';
+	@override String get codeAlreadyRedeemedDesc => 'このコードを試したばかりの場合、satsはすでに届いている可能性があります。ウォレットを確認してください。';
+	@override String get redeemTooManyWrongCodes => '間違ったコードが多すぎます。1時間後にもう一度お試しください。';
 	@override String satsEarned({required Object amount}) => '+${amount} sats稼ぎ。';
 	@override String get selectReceivingWallet => '受信ウォレット選択';
 	@override String get redeemCodeMessage => 'YakiHonne交換可能コードで無料sats請求 — コード入力で即時残高ブースト。';
@@ -2108,7 +2112,6 @@ class TranslationsJa extends Translations {
 	@override String get points_request_success => 'コードをリクエストしました';
 	@override String get points_redeem_action => 'satsを受け取る';
 	@override String get points_ad_label => 'PR';
-	@override String get points_redeem_error => 'コードを引き換えられませんでした';
 	@override String get points_request_error => 'コードをリクエストできませんでした';
 	@override String get skip => 'スキップ';
 	@override String get tourProfile => 'あなたのアイデンティティ、設定、連携アカウントはここにあります。';
@@ -3865,16 +3868,20 @@ extension on TranslationsJa {
 			'redeemInProgress' => 'コード交換中...',
 			'redeemCodeDesc' => '交換するためコード入力',
 			'missingCode' => 'コード欠落',
-			'missingPubkey' => 'pubkey欠落',
-			'invalidPubkey' => '無効pubkey',
 			'missingLightningAddress' => 'Lightningアドレス欠落',
 			'codeNotFound' => 'コード見つかりません',
 			'redeemCodeRequired' => '交換コード必須',
 			'redeemCodeInvalid' => '交換コード無効',
 			'codeBeingRedeemed' => 'コード交換中。成功しなければ再試行してください。',
 			'redeemCodeSuccess' => 'コード交換成功',
-			'redeemFailed' => 'コード交換不可、後ほど再試行。',
+			'redeemFailed' => 'コードを交換できませんでした。ウォレットを確認してから、後でもう一度お試しください。',
+			'redeemPaused' => 'コードの交換は現在停止中です。後でもう一度お試しください。',
+			'redeemLoginNeeded' => 'このコードを交換するにはログインしてください。読み取り専用アカウントでは交換できません。',
+			'redeemUnconfirmed' => '未確認',
+			'redeemUnconfirmedDesc' => 'satsはすでに送信されている可能性があります。もう一度試す前にウォレットを確認してください。',
 			'codeAlreadyRedeemed' => 'コード既に交換済み',
+			'codeAlreadyRedeemedDesc' => 'このコードを試したばかりの場合、satsはすでに届いている可能性があります。ウォレットを確認してください。',
+			'redeemTooManyWrongCodes' => '間違ったコードが多すぎます。1時間後にもう一度お試しください。',
 			'satsEarned' => ({required Object amount}) => '+${amount} sats稼ぎ。',
 			'selectReceivingWallet' => '受信ウォレット選択',
 			'redeemCodeMessage' => 'YakiHonne交換可能コードで無料sats請求 — コード入力で即時残高ブースト。',
@@ -4147,16 +4154,16 @@ extension on TranslationsJa {
 			'followPacksDesc' => 'Nostr用パックを見つける',
 			'starterPacks' => 'スターターパック',
 			'mediaPacks' => 'メディアパック',
-			'noPacksFound' => 'パックが見つかりません',
-			'noPacksFoundDesc' => 'まだパックをフォローしていません。',
-			'browsePack' => 'パックを見る',
-			'inThisPack' => ({required Object number}) => 'このパック内 (${number})',
 			_ => null,
 		};
 	}
 
 	dynamic _flatMapFunction$3(String path) {
 		return switch (path) {
+			'noPacksFound' => 'パックが見つかりません',
+			'noPacksFoundDesc' => 'まだパックをフォローしていません。',
+			'browsePack' => 'パックを見る',
+			'inThisPack' => ({required Object number}) => 'このパック内 (${number})',
 			'community' => 'コミュニティ',
 			'packCreated' => 'パックを作成しました',
 			'errorOnCreatingPack' => 'パックの作成中にエラーが発生しました',
@@ -4665,16 +4672,16 @@ extension on TranslationsJa {
 			'pricing_toggle_store' => '🛍️ ストア',
 			'pricing_toggle_points' => '🏆 ポイント',
 			'pricing_points_period' => 'pts / 月',
-			'pricing_points_cost' => ({required Object points}) => '${points} ポイント',
-			'pricing_redeem_with_points' => 'ポイントで交換',
-			'pricing_points_not_eligible' => 'ポイントが足りません',
-			'pricing_points_success' => 'ポイントでサブスクリプションを有効にしました',
 			_ => null,
 		};
 	}
 
 	dynamic _flatMapFunction$4(String path) {
 		return switch (path) {
+			'pricing_points_cost' => ({required Object points}) => '${points} ポイント',
+			'pricing_redeem_with_points' => 'ポイントで交換',
+			'pricing_points_not_eligible' => 'ポイントが足りません',
+			'pricing_points_success' => 'ポイントでサブスクリプションを有効にしました',
 			'settings_payment_method_points' => 'ポイント',
 			'points_pay_with_points' => 'ポイントで支払う',
 			'points_publish_success' => 'ポイントでノートを公開しました',
@@ -4696,7 +4703,6 @@ extension on TranslationsJa {
 			'points_request_success' => 'コードをリクエストしました',
 			'points_redeem_action' => 'satsを受け取る',
 			'points_ad_label' => 'PR',
-			'points_redeem_error' => 'コードを引き換えられませんでした',
 			'points_request_error' => 'コードをリクエストできませんでした',
 			'skip' => 'スキップ',
 			'tourProfile' => 'あなたのアイデンティティ、設定、連携アカウントはここにあります。',

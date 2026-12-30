@@ -1289,16 +1289,20 @@ class TranslationsAr extends Translations {
 	@override String get redeemInProgress => 'جاري استبدال الكود...';
 	@override String get redeemCodeDesc => 'أدخل كودك لاستبداله';
 	@override String get missingCode => 'كود مفقود';
-	@override String get missingPubkey => 'pubkey مفقود';
-	@override String get invalidPubkey => 'pubkey غير صالح';
 	@override String get missingLightningAddress => 'عنوان Lightning مفقود';
 	@override String get codeNotFound => 'الكود غير موجود';
 	@override String get redeemCodeRequired => 'كود الاستبدال مطلوب';
 	@override String get redeemCodeInvalid => 'كود الاستبدال غير صالح';
 	@override String get codeBeingRedeemed => 'كودك يتم استبداله. إذا لم يتم بنجاح، يرجى المحاولة مرة أخرى قريبًا.';
 	@override String get redeemCodeSuccess => 'تم استبدال الكود بنجاح';
-	@override String get redeemFailed => 'تعذر استبدال الكود، يرجى المحاولة لاحقًا.';
+	@override String get redeemFailed => 'تعذر استبدال الكود. تحقق من محفظتك، ثم حاول لاحقًا.';
+	@override String get redeemPaused => 'استبدال الأكواد متوقف حاليًا. يرجى المحاولة لاحقًا.';
+	@override String get redeemLoginNeeded => 'سجّل الدخول لاستبدال هذا الكود. لا يمكن الاستبدال بحساب للقراءة فقط.';
+	@override String get redeemUnconfirmed => 'لم يتم التأكيد';
+	@override String get redeemUnconfirmedDesc => 'ربما تم إرسال الساتوشي بالفعل. تحقق من محفظتك قبل المحاولة مرة أخرى.';
 	@override String get codeAlreadyRedeemed => 'تم استبدال الكود بالفعل';
+	@override String get codeAlreadyRedeemedDesc => 'إذا كنت قد جرّبت هذا الكود للتو، فربما وصلت الساتوشي. تحقق من محفظتك.';
+	@override String get redeemTooManyWrongCodes => 'عدد كبير جدًا من الأكواد الخاطئة. يرجى المحاولة بعد ساعة.';
 	@override String satsEarned({required Object amount}) => '+${amount} ساتوشي مكسب.';
 	@override String get selectReceivingWallet => 'اختر محفظة الاستلام';
 	@override String get redeemCodeMessage => 'ادعي ساتوشي مجاني بكودات YakiHonne القابلة للاستبدال — أدخل كودك فقط وزد رصيدك فورًا.';
@@ -2108,7 +2112,6 @@ class TranslationsAr extends Translations {
 	@override String get points_request_success => 'تم طلب الرمز';
 	@override String get points_redeem_action => 'استلام الساتوشي';
 	@override String get points_ad_label => 'مُروَّج';
-	@override String get points_redeem_error => 'تعذّر استبدال الرمز';
 	@override String get points_request_error => 'تعذّر طلب الرمز';
 	@override String get skip => 'تخطي';
 	@override String get tourProfile => 'هويتك وإعداداتك وحساباتك المتصلة موجودة هنا.';
@@ -3865,16 +3868,20 @@ extension on TranslationsAr {
 			'redeemInProgress' => 'جاري استبدال الكود...',
 			'redeemCodeDesc' => 'أدخل كودك لاستبداله',
 			'missingCode' => 'كود مفقود',
-			'missingPubkey' => 'pubkey مفقود',
-			'invalidPubkey' => 'pubkey غير صالح',
 			'missingLightningAddress' => 'عنوان Lightning مفقود',
 			'codeNotFound' => 'الكود غير موجود',
 			'redeemCodeRequired' => 'كود الاستبدال مطلوب',
 			'redeemCodeInvalid' => 'كود الاستبدال غير صالح',
 			'codeBeingRedeemed' => 'كودك يتم استبداله. إذا لم يتم بنجاح، يرجى المحاولة مرة أخرى قريبًا.',
 			'redeemCodeSuccess' => 'تم استبدال الكود بنجاح',
-			'redeemFailed' => 'تعذر استبدال الكود، يرجى المحاولة لاحقًا.',
+			'redeemFailed' => 'تعذر استبدال الكود. تحقق من محفظتك، ثم حاول لاحقًا.',
+			'redeemPaused' => 'استبدال الأكواد متوقف حاليًا. يرجى المحاولة لاحقًا.',
+			'redeemLoginNeeded' => 'سجّل الدخول لاستبدال هذا الكود. لا يمكن الاستبدال بحساب للقراءة فقط.',
+			'redeemUnconfirmed' => 'لم يتم التأكيد',
+			'redeemUnconfirmedDesc' => 'ربما تم إرسال الساتوشي بالفعل. تحقق من محفظتك قبل المحاولة مرة أخرى.',
 			'codeAlreadyRedeemed' => 'تم استبدال الكود بالفعل',
+			'codeAlreadyRedeemedDesc' => 'إذا كنت قد جرّبت هذا الكود للتو، فربما وصلت الساتوشي. تحقق من محفظتك.',
+			'redeemTooManyWrongCodes' => 'عدد كبير جدًا من الأكواد الخاطئة. يرجى المحاولة بعد ساعة.',
 			'satsEarned' => ({required Object amount}) => '+${amount} ساتوشي مكسب.',
 			'selectReceivingWallet' => 'اختر محفظة الاستلام',
 			'redeemCodeMessage' => 'ادعي ساتوشي مجاني بكودات YakiHonne القابلة للاستبدال — أدخل كودك فقط وزد رصيدك فورًا.',
@@ -4147,16 +4154,16 @@ extension on TranslationsAr {
 			'followPacksDesc' => 'استكشف واعثر على حزم لاستخدامها على Nostr',
 			'starterPacks' => 'حزم البداية',
 			'mediaPacks' => 'حزم الوسائط',
-			'noPacksFound' => 'لم يتم العثور على حزم',
-			'noPacksFoundDesc' => 'لم تتابع أي حزم بعد.',
-			'browsePack' => 'تصفح الحزمة',
-			'inThisPack' => ({required Object number}) => 'في هذه الحزمة (${number})',
 			_ => null,
 		};
 	}
 
 	dynamic _flatMapFunction$3(String path) {
 		return switch (path) {
+			'noPacksFound' => 'لم يتم العثور على حزم',
+			'noPacksFoundDesc' => 'لم تتابع أي حزم بعد.',
+			'browsePack' => 'تصفح الحزمة',
+			'inThisPack' => ({required Object number}) => 'في هذه الحزمة (${number})',
 			'community' => 'المجتمع',
 			'packCreated' => 'تم إنشاء الحزمة بنجاح',
 			'errorOnCreatingPack' => 'حدث خطأ أثناء إنشاء الحزمة',
@@ -4665,16 +4672,16 @@ extension on TranslationsAr {
 			'pricing_toggle_store' => '🛍️ المتجر',
 			'pricing_toggle_points' => '🏆 النقاط',
 			'pricing_points_period' => 'نقطة / شهريًا',
-			'pricing_points_cost' => ({required Object points}) => '${points} نقطة',
-			'pricing_redeem_with_points' => 'الاستبدال بالنقاط',
-			'pricing_points_not_eligible' => 'النقاط غير كافية',
-			'pricing_points_success' => 'تم تفعيل الاشتراك بالنقاط',
 			_ => null,
 		};
 	}
 
 	dynamic _flatMapFunction$4(String path) {
 		return switch (path) {
+			'pricing_points_cost' => ({required Object points}) => '${points} نقطة',
+			'pricing_redeem_with_points' => 'الاستبدال بالنقاط',
+			'pricing_points_not_eligible' => 'النقاط غير كافية',
+			'pricing_points_success' => 'تم تفعيل الاشتراك بالنقاط',
 			'settings_payment_method_points' => 'النقاط',
 			'points_pay_with_points' => 'الدفع بالنقاط',
 			'points_publish_success' => 'تم نشر الملاحظة بالنقاط',
@@ -4696,7 +4703,6 @@ extension on TranslationsAr {
 			'points_request_success' => 'تم طلب الرمز',
 			'points_redeem_action' => 'استلام الساتوشي',
 			'points_ad_label' => 'مُروَّج',
-			'points_redeem_error' => 'تعذّر استبدال الرمز',
 			'points_request_error' => 'تعذّر طلب الرمز',
 			'skip' => 'تخطي',
 			'tourProfile' => 'هويتك وإعداداتك وحساباتك المتصلة موجودة هنا.',

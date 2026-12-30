@@ -116,11 +116,12 @@ class RedeemCodeOptions extends HookWidget {
               code.value = value;
             },
             validator: (value) {
-              if (value == null || value.isEmpty) {
+              final typed = value?.trim() ?? '';
+              if (typed.isEmpty) {
                 return context.t.redeemCodeRequired;
               }
 
-              if (!value.startsWith('YR-')) {
+              if (!typed.startsWith('YR-')) {
                 return context.t.redeemCodeInvalid;
               }
 
@@ -222,7 +223,6 @@ class RedeemCodeOptions extends HookWidget {
             code.value.isEmpty;
 
         if (setCode) {
-          lg.i(res);
           code.value = res;
           onRedeem();
         }

@@ -284,14 +284,9 @@ void main() {
             (status, {'message': 'busy'}),
           ];
         }
-        expect(
-          await statusOf(
-            () => HttpFunctionsRepository.redeemPointsCode(
-              code: 'c',
-              lightningAddress: 'a@b.c',
-            ),
-          ),
-          status,
+        await HttpFunctionsRepository.redeemCode(
+          code: 'c',
+          lightningAddress: 'a@b.c',
         );
         expect(
           await statusOf(
@@ -310,14 +305,9 @@ void main() {
     ]) {
       test('a ${type.name}', () async {
         server.failures['/api/v1/points/codes/redeem'] = [type];
-        expect(
-          await statusOf(
-            () => HttpFunctionsRepository.redeemPointsCode(
-              code: 'c',
-              lightningAddress: 'a@b.c',
-            ),
-          ),
-          isNull,
+        await HttpFunctionsRepository.redeemCode(
+          code: 'c',
+          lightningAddress: 'a@b.c',
         );
         expect(server.requests, hasLength(1));
       });
@@ -330,14 +320,9 @@ void main() {
       server.onLogin = () => server.failures['/api/v1/points/codes/redeem'] = [
             DioExceptionType.receiveTimeout,
           ];
-      expect(
-        await statusOf(
-          () => HttpFunctionsRepository.redeemPointsCode(
-            code: 'c',
-            lightningAddress: 'a@b.c',
-          ),
-        ),
-        isNull,
+      await HttpFunctionsRepository.redeemCode(
+        code: 'c',
+        lightningAddress: 'a@b.c',
       );
       expect(server.paths, [
         '/api/v1/points/codes/redeem',

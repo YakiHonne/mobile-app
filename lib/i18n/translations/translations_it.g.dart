@@ -1289,16 +1289,20 @@ class TranslationsIt extends Translations {
 	@override String get redeemInProgress => 'Riscatto codice in corso...';
 	@override String get redeemCodeDesc => 'Inserisci tuo codice per riscattarlo';
 	@override String get missingCode => 'Codice mancante';
-	@override String get missingPubkey => 'Pubkey mancante';
-	@override String get invalidPubkey => 'Pubkey invalido';
 	@override String get missingLightningAddress => 'Indirizzo lightning mancante';
 	@override String get codeNotFound => 'Codice non trovato';
 	@override String get redeemCodeRequired => 'Codice riscatto richiesto';
 	@override String get redeemCodeInvalid => 'Codice riscatto invalido';
 	@override String get codeBeingRedeemed => 'Tuo codice viene riscattato. Se non completa con successo, riprova presto.';
 	@override String get redeemCodeSuccess => 'Codice riscattato con successo';
-	@override String get redeemFailed => 'Impossibile riscattare codice, riprova più tardi.';
+	@override String get redeemFailed => 'Impossibile riscattare il codice. Controlla il tuo portafoglio, poi riprova più tardi.';
+	@override String get redeemPaused => 'Il riscatto è in pausa per ora. Riprova più tardi.';
+	@override String get redeemLoginNeeded => 'Accedi per riscattare questo codice. Un account in sola lettura non può riscattarlo.';
+	@override String get redeemUnconfirmed => 'Non confermato';
+	@override String get redeemUnconfirmedDesc => 'I sats potrebbero essere già stati inviati. Controlla il tuo portafoglio prima di riprovare.';
 	@override String get codeAlreadyRedeemed => 'Codice già riscattato';
+	@override String get codeAlreadyRedeemedDesc => 'Se hai appena provato questo codice, i sats potrebbero essere arrivati. Controlla il tuo portafoglio.';
+	@override String get redeemTooManyWrongCodes => 'Troppi codici errati. Riprova tra un\'ora.';
 	@override String satsEarned({required Object amount}) => '+${amount} sats guadagnati.';
 	@override String get selectReceivingWallet => 'Seleziona portafoglio ricevente';
 	@override String get redeemCodeMessage => 'Riscatta sats gratis con codici riscattabili YakiHonne — inserisci semplicemente tuo codice e boost tuo saldo istantaneamente.';
@@ -2108,7 +2112,6 @@ class TranslationsIt extends Translations {
 	@override String get points_request_success => 'Codice richiesto';
 	@override String get points_redeem_action => 'Ricevi sats';
 	@override String get points_ad_label => 'Sponsorizzato';
-	@override String get points_redeem_error => 'Impossibile riscattare il codice';
 	@override String get points_request_error => 'Impossibile richiedere il codice';
 	@override String get skip => 'Salta';
 	@override String get tourProfile => 'Qui trovi la tua identità, le impostazioni e gli account collegati.';
@@ -3865,16 +3868,20 @@ extension on TranslationsIt {
 			'redeemInProgress' => 'Riscatto codice in corso...',
 			'redeemCodeDesc' => 'Inserisci tuo codice per riscattarlo',
 			'missingCode' => 'Codice mancante',
-			'missingPubkey' => 'Pubkey mancante',
-			'invalidPubkey' => 'Pubkey invalido',
 			'missingLightningAddress' => 'Indirizzo lightning mancante',
 			'codeNotFound' => 'Codice non trovato',
 			'redeemCodeRequired' => 'Codice riscatto richiesto',
 			'redeemCodeInvalid' => 'Codice riscatto invalido',
 			'codeBeingRedeemed' => 'Tuo codice viene riscattato. Se non completa con successo, riprova presto.',
 			'redeemCodeSuccess' => 'Codice riscattato con successo',
-			'redeemFailed' => 'Impossibile riscattare codice, riprova più tardi.',
+			'redeemFailed' => 'Impossibile riscattare il codice. Controlla il tuo portafoglio, poi riprova più tardi.',
+			'redeemPaused' => 'Il riscatto è in pausa per ora. Riprova più tardi.',
+			'redeemLoginNeeded' => 'Accedi per riscattare questo codice. Un account in sola lettura non può riscattarlo.',
+			'redeemUnconfirmed' => 'Non confermato',
+			'redeemUnconfirmedDesc' => 'I sats potrebbero essere già stati inviati. Controlla il tuo portafoglio prima di riprovare.',
 			'codeAlreadyRedeemed' => 'Codice già riscattato',
+			'codeAlreadyRedeemedDesc' => 'Se hai appena provato questo codice, i sats potrebbero essere arrivati. Controlla il tuo portafoglio.',
+			'redeemTooManyWrongCodes' => 'Troppi codici errati. Riprova tra un\'ora.',
 			'satsEarned' => ({required Object amount}) => '+${amount} sats guadagnati.',
 			'selectReceivingWallet' => 'Seleziona portafoglio ricevente',
 			'redeemCodeMessage' => 'Riscatta sats gratis con codici riscattabili YakiHonne — inserisci semplicemente tuo codice e boost tuo saldo istantaneamente.',
@@ -4147,16 +4154,16 @@ extension on TranslationsIt {
 			'followPacksDesc' => 'Esplora e trova pacchetti da usare su Nostr',
 			'starterPacks' => 'Pacchetti iniziali',
 			'mediaPacks' => 'Pacchetti multimediali',
-			'noPacksFound' => 'Nessun pacchetto trovato',
-			'noPacksFoundDesc' => 'Non hai ancora seguito alcun pacchetto.',
-			'browsePack' => 'Sfoglia pacchetto',
-			'inThisPack' => ({required Object number}) => 'In questo pacchetto (${number})',
 			_ => null,
 		};
 	}
 
 	dynamic _flatMapFunction$3(String path) {
 		return switch (path) {
+			'noPacksFound' => 'Nessun pacchetto trovato',
+			'noPacksFoundDesc' => 'Non hai ancora seguito alcun pacchetto.',
+			'browsePack' => 'Sfoglia pacchetto',
+			'inThisPack' => ({required Object number}) => 'In questo pacchetto (${number})',
 			'community' => 'Comunità',
 			'packCreated' => 'Pacchetto creato con successo',
 			'errorOnCreatingPack' => 'Si è verificato un errore durante la creazione del pacchetto',
@@ -4665,16 +4672,16 @@ extension on TranslationsIt {
 			'pricing_toggle_store' => '🛍️ Store',
 			'pricing_toggle_points' => '🏆 Punti',
 			'pricing_points_period' => 'pt / mese',
-			'pricing_points_cost' => ({required Object points}) => '${points} punti',
-			'pricing_redeem_with_points' => 'Riscatta con i punti',
-			'pricing_points_not_eligible' => 'Punti insufficienti',
-			'pricing_points_success' => 'Abbonamento attivato con i punti',
 			_ => null,
 		};
 	}
 
 	dynamic _flatMapFunction$4(String path) {
 		return switch (path) {
+			'pricing_points_cost' => ({required Object points}) => '${points} punti',
+			'pricing_redeem_with_points' => 'Riscatta con i punti',
+			'pricing_points_not_eligible' => 'Punti insufficienti',
+			'pricing_points_success' => 'Abbonamento attivato con i punti',
 			'settings_payment_method_points' => 'Punti',
 			'points_pay_with_points' => 'Paga con i punti',
 			'points_publish_success' => 'Nota pubblicata con i punti',
@@ -4696,7 +4703,6 @@ extension on TranslationsIt {
 			'points_request_success' => 'Codice richiesto',
 			'points_redeem_action' => 'Ricevi sats',
 			'points_ad_label' => 'Sponsorizzato',
-			'points_redeem_error' => 'Impossibile riscattare il codice',
 			'points_request_error' => 'Impossibile richiedere il codice',
 			'skip' => 'Salta',
 			'tourProfile' => 'Qui trovi la tua identità, le impostazioni e gli account collegati.',

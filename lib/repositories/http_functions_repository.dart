@@ -6,7 +6,6 @@ import 'package:deepl_dart/deepl_dart.dart';
 import 'package:dio/dio.dart';
 import 'package:dio_cookie_manager/dio_cookie_manager.dart';
 import 'package:flutter/foundation.dart';
-import 'package:flutter_dotenv/flutter_dotenv.dart';
 import 'package:nostr_core_enhanced/cashu/models/mint_info.dart';
 import 'package:nostr_core_enhanced/models/models.dart';
 import 'package:nostr_core_enhanced/nostr/nostr.dart';
@@ -21,6 +20,7 @@ import '../models/app_models/pricing_plan_model.dart';
 import '../models/creator_subscription_models.dart';
 import '../models/paid_note.dart';
 import '../models/points_system_models.dart';
+import '../models/redeem_result.dart';
 import '../models/smart_widgets_components.dart';
 import '../models/subscription_models.dart';
 import '../models/widget_api_error.dart';
@@ -42,6 +42,7 @@ class HttpFunctionsRepository {
   static const _kSendTimeout = Duration(seconds: 15);
   static const _kWalletCreateTimeout = Duration(seconds: 30);
   static const _kWidgetApiTimeout = Duration(seconds: 60);
+  static const _kRedeemTimeout = Duration(seconds: 90);
   static const _kLogoutTimeout = Duration(seconds: 3);
 
   // ==================================================
@@ -327,51 +328,54 @@ class HttpFunctionsRepository {
   // REDEEM CODE
   // ==================================================
 
-  static Future<Map<String, dynamic>> redeemCode({
+  static final _redeeming = <String, Future<RedeemResult>>{};
+
+  static Future<RedeemResult> redeemCode({
     required String code,
-    required String pubkey,
     required String lightningAddress,
   }) async {
+    final cleanCode = code.trim();
+    final address = lightningAddress.trim();
+    if (!canSign()) {
+      return const RedeemResult(RedeemStatus.loginNeeded);
+    }
+    if (cleanCode.isEmpty) {
+      return const RedeemResult(RedeemStatus.missingCode);
+    }
+    if (address.isEmpty) {
+      return const RedeemResult(RedeemStatus.missingLightningAddress);
+    }
+
+    final key = '${currentSigner!.getPublicKey()}:$cleanCode';
+    final running = _redeeming[key];
+    if (running != null) {
+      return running;
+    }
+    final answer = _sendRedeem(cleanCode, address);
+    _redeeming[key] = answer;
     try {
-      final dio = Dio(
-        BaseOptions(
-          headers: {
-            'x-api-key': dotenv.env['YAKIHONNE_REDEEM'],
-          },
-        ),
-      );
-
-      final resp = await dio.post(
-        'https://api.yakihonne.com/code/redeem',
-        data: {
-          'code': code,
-          'pubkey': pubkey,
-          'lightning_address': lightningAddress,
-        },
-      );
-
-      if (resp.statusCode == 200 && resp.data != null) {
-        final statusCode = resp.data['statusCode'];
-
-        return {
-          'status': statusCode == 'codeRedeemed',
-          'resultCode': statusCode,
-          'amount': resp.data['amount'],
-        };
-      } else {
-        return {
-          'status': false,
-          'resultCode': 'paymentFailed',
-        };
-      }
-    } catch (e) {
-      lg.i(e);
-      return {
-        'status': false,
-        'resultCode': 'paymentFailed',
-      };
+      return await answer;
+    } finally {
+      _redeeming.remove(key);
     }
   }
+
+  static Future<RedeemResult> _sendRedeem(String code, String address) async {
+    try {
+      final dio = await getDio();
+      final resp = await dio.post(
+        '${apiUrl}points/codes/redeem',
+        data: {'code': code, 'lightning_address': address},
+        options: Options(receiveTimeout: _kRedeemTimeout),
+      );
+      return RedeemResult.fromAnswer(resp.data);
+    } catch (e) {
+      final result = RedeemResult.fromError(e);
+      lg.i('[redeem] not redeemed: ${result.status.name}');
+      return result;
+    }
+  }
+
   // ==================================================
   // SMART WIDGET METHODS
   // ==================================================
@@ -1449,16 +1453,6 @@ class HttpFunctionsRepository {
 
   static Future<void> requestRedeemCode() async {
     await post('${apiUrl}points/codes/request', {});
-  }
-
-  static Future<void> redeemPointsCode({
-    required String code,
-    required String lightningAddress,
-  }) async {
-    await post('${apiUrl}points/codes/redeem', {
-      'code': code,
-      'lightning_address': lightningAddress,
-    });
   }
 
   // ==================================================
