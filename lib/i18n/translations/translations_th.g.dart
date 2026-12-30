@@ -2588,6 +2588,33 @@ class TranslationsTh extends Translations {
 	@override String get notifTopicsDesc => 'เลือกเฉพาะสิ่งที่คุณต้องการ คุณสามารถเปลี่ยนได้ภายหลังในการตั้งค่าการแจ้งเตือน';
 	@override String get notifTurnOn => 'เปิด';
 	@override String get pushRegistrationFailed => 'การแจ้งเตือนยังส่งมาถึงโทรศัพท์เครื่องนี้ไม่ได้ YakiHonne จะพยายามต่อไป จำเป็นต้องมีบริการ Google Play';
+	@override String get saveKeyTitle => 'บันทึกคีย์ลับของคุณ';
+	@override String get saveKeyDesc => 'คีย์นี้คือบัญชีของคุณ หากทำหาย จะไม่มีใครกู้คืนให้ได้ แม้แต่ YakiHonne';
+	@override String get saveKeyHint => 'อย่าแชร์คีย์นี้กับใคร คุณดูได้ภายหลังในการตั้งค่า, กุญแจ';
+	@override String get saveKeyDone => 'บันทึกแล้ว';
+	@override String get saveKeyLater => 'ภายหลัง';
+	@override String get saveKeyFile => 'บันทึกไฟล์';
+	@override String get saveKeyCopy => 'คัดลอกคีย์';
+	@override String get saveKeyAll => 'บันทึกทั้งหมดในไฟล์เดียว';
+	@override String get saveKeySaved => 'เสร็จแล้ว โปรดเก็บไฟล์ไว้ในที่ปลอดภัย';
+	@override String get saveKeyFailed => 'ไฟล์ไม่ได้ถูกบันทึก';
+	@override String get logoutKeyTitle => 'บันทึกคีย์ก่อนออกจากระบบ';
+	@override String get logoutKeysTitle => 'บันทึกคีย์ทั้งหมดก่อนออกจากระบบ';
+	@override String get logoutKeyDesc => 'การออกจากระบบจะลบคีย์ลับออกจากอุปกรณ์นี้ หากไม่มีคีย์ คุณจะกู้คืนบัญชีนี้ไม่ได้';
+	@override String get logoutKeysDesc => 'คีย์ลับเหล่านี้จะถูกลบออกจากอุปกรณ์นี้ หากไม่มีคีย์ คุณจะกู้คืนบัญชีเหล่านี้ไม่ได้';
+	@override String get logoutWalletsTitle => 'บันทึกกระเป๋าเงินก่อนออกจากระบบ';
+	@override String get logoutKeySaved => 'ฉันบันทึกคีย์ลับแล้ว';
+	@override String get logoutKeysSaved => 'ฉันบันทึกคีย์ลับทั้งหมดแล้ว';
+	@override String get logoutWalletsSaved => 'ฉันบันทึกกระเป๋าเงินแล้ว';
+	@override String get logoutTitle => 'ออกจากระบบหรือไม่';
+	@override String get logoutAllAction => 'ออกจากระบบทั้งหมด';
+	@override String get logoutHasKey => 'คีย์ลับ';
+	@override String logoutWalletCount({required Object count}) => 'กระเป๋าเงิน: ${count}';
+	@override String logoutSignsWith({required Object name}) => 'ลงนามด้วย ${name}';
+	@override String get logoutViewOnly => 'ดูอย่างเดียว';
+	@override String logoutExternalDesc({required Object name}) => 'คีย์ลับของคุณไม่ได้อยู่ในอุปกรณ์นี้ คุณเข้าสู่ระบบอีกครั้งด้วย ${name} ได้';
+	@override String get logoutViewOnlyDesc => 'บัญชีนี้ดูได้อย่างเดียว คีย์ลับไม่ได้อยู่ในอุปกรณ์นี้';
+	@override String get logoutNoKeysDesc => 'คีย์ลับของบัญชีเหล่านี้ไม่ได้อยู่ในอุปกรณ์นี้';
 }
 
 /// The flat map containing all translations for locale <th>.
@@ -2601,7 +2628,8 @@ extension on TranslationsTh {
 			?? _flatMapFunction$1(path)
 			?? _flatMapFunction$2(path)
 			?? _flatMapFunction$3(path)
-			?? _flatMapFunction$4(path);
+			?? _flatMapFunction$4(path)
+			?? _flatMapFunction$5(path);
 	}
 
 	dynamic _flatMapFunction$0(String path) {
@@ -5179,6 +5207,39 @@ extension on TranslationsTh {
 			'notifTopicsDesc' => 'เลือกเฉพาะสิ่งที่คุณต้องการ คุณสามารถเปลี่ยนได้ภายหลังในการตั้งค่าการแจ้งเตือน',
 			'notifTurnOn' => 'เปิด',
 			'pushRegistrationFailed' => 'การแจ้งเตือนยังส่งมาถึงโทรศัพท์เครื่องนี้ไม่ได้ YakiHonne จะพยายามต่อไป จำเป็นต้องมีบริการ Google Play',
+			'saveKeyTitle' => 'บันทึกคีย์ลับของคุณ',
+			'saveKeyDesc' => 'คีย์นี้คือบัญชีของคุณ หากทำหาย จะไม่มีใครกู้คืนให้ได้ แม้แต่ YakiHonne',
+			'saveKeyHint' => 'อย่าแชร์คีย์นี้กับใคร คุณดูได้ภายหลังในการตั้งค่า, กุญแจ',
+			'saveKeyDone' => 'บันทึกแล้ว',
+			'saveKeyLater' => 'ภายหลัง',
+			'saveKeyFile' => 'บันทึกไฟล์',
+			'saveKeyCopy' => 'คัดลอกคีย์',
+			'saveKeyAll' => 'บันทึกทั้งหมดในไฟล์เดียว',
+			'saveKeySaved' => 'เสร็จแล้ว โปรดเก็บไฟล์ไว้ในที่ปลอดภัย',
+			'saveKeyFailed' => 'ไฟล์ไม่ได้ถูกบันทึก',
+			'logoutKeyTitle' => 'บันทึกคีย์ก่อนออกจากระบบ',
+			_ => null,
+		};
+	}
+
+	dynamic _flatMapFunction$5(String path) {
+		return switch (path) {
+			'logoutKeysTitle' => 'บันทึกคีย์ทั้งหมดก่อนออกจากระบบ',
+			'logoutKeyDesc' => 'การออกจากระบบจะลบคีย์ลับออกจากอุปกรณ์นี้ หากไม่มีคีย์ คุณจะกู้คืนบัญชีนี้ไม่ได้',
+			'logoutKeysDesc' => 'คีย์ลับเหล่านี้จะถูกลบออกจากอุปกรณ์นี้ หากไม่มีคีย์ คุณจะกู้คืนบัญชีเหล่านี้ไม่ได้',
+			'logoutWalletsTitle' => 'บันทึกกระเป๋าเงินก่อนออกจากระบบ',
+			'logoutKeySaved' => 'ฉันบันทึกคีย์ลับแล้ว',
+			'logoutKeysSaved' => 'ฉันบันทึกคีย์ลับทั้งหมดแล้ว',
+			'logoutWalletsSaved' => 'ฉันบันทึกกระเป๋าเงินแล้ว',
+			'logoutTitle' => 'ออกจากระบบหรือไม่',
+			'logoutAllAction' => 'ออกจากระบบทั้งหมด',
+			'logoutHasKey' => 'คีย์ลับ',
+			'logoutWalletCount' => ({required Object count}) => 'กระเป๋าเงิน: ${count}',
+			'logoutSignsWith' => ({required Object name}) => 'ลงนามด้วย ${name}',
+			'logoutViewOnly' => 'ดูอย่างเดียว',
+			'logoutExternalDesc' => ({required Object name}) => 'คีย์ลับของคุณไม่ได้อยู่ในอุปกรณ์นี้ คุณเข้าสู่ระบบอีกครั้งด้วย ${name} ได้',
+			'logoutViewOnlyDesc' => 'บัญชีนี้ดูได้อย่างเดียว คีย์ลับไม่ได้อยู่ในอุปกรณ์นี้',
+			'logoutNoKeysDesc' => 'คีย์ลับของบัญชีเหล่านี้ไม่ได้อยู่ในอุปกรณ์นี้',
 			_ => null,
 		};
 	}

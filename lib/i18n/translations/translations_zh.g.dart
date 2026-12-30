@@ -2588,6 +2588,33 @@ class TranslationsZh extends Translations {
 	@override String get notifTopicsDesc => '只选择您需要的内容。之后可以在通知设置中更改。';
 	@override String get notifTurnOn => '开启';
 	@override String get pushRegistrationFailed => '通知暂时无法送达此手机。YakiHonne 会继续尝试。需要 Google Play 服务。';
+	@override String get saveKeyTitle => '保存您的私钥';
+	@override String get saveKeyDesc => '这个密钥就是您的账户。如果丢失,没有人能帮您找回,YakiHonne 也不能。';
+	@override String get saveKeyHint => '切勿分享。之后您可以在“设置”的“密钥”中找到它。';
+	@override String get saveKeyDone => '我已保存';
+	@override String get saveKeyLater => '稍后';
+	@override String get saveKeyFile => '保存文件';
+	@override String get saveKeyCopy => '复制密钥';
+	@override String get saveKeyAll => '全部保存到一个文件';
+	@override String get saveKeySaved => '完成。请妥善保管文件。';
+	@override String get saveKeyFailed => '文件未保存。';
+	@override String get logoutKeyTitle => '退出登录前请保存密钥';
+	@override String get logoutKeysTitle => '退出登录前请保存所有密钥';
+	@override String get logoutKeyDesc => '退出登录会从此设备删除私钥。没有它,您将无法找回此账户。';
+	@override String get logoutKeysDesc => '这些私钥将从此设备删除。没有它们,您将无法找回这些账户。';
+	@override String get logoutWalletsTitle => '退出登录前请保存钱包';
+	@override String get logoutKeySaved => '我已保存私钥';
+	@override String get logoutKeysSaved => '我已保存所有私钥';
+	@override String get logoutWalletsSaved => '我已保存钱包';
+	@override String get logoutTitle => '要退出登录吗?';
+	@override String get logoutAllAction => '全部退出';
+	@override String get logoutHasKey => '私钥';
+	@override String logoutWalletCount({required Object count}) => '钱包:${count}';
+	@override String logoutSignsWith({required Object name}) => '使用 ${name} 签名';
+	@override String get logoutViewOnly => '仅查看';
+	@override String logoutExternalDesc({required Object name}) => '您的私钥不在此设备上。您可以使用 ${name} 重新登录。';
+	@override String get logoutViewOnlyDesc => '此账户仅供查看。它的私钥不在此设备上。';
+	@override String get logoutNoKeysDesc => '这些账户的私钥不在此设备上。';
 }
 
 /// The flat map containing all translations for locale <zh>.
@@ -2601,7 +2628,8 @@ extension on TranslationsZh {
 			?? _flatMapFunction$1(path)
 			?? _flatMapFunction$2(path)
 			?? _flatMapFunction$3(path)
-			?? _flatMapFunction$4(path);
+			?? _flatMapFunction$4(path)
+			?? _flatMapFunction$5(path);
 	}
 
 	dynamic _flatMapFunction$0(String path) {
@@ -5179,6 +5207,39 @@ extension on TranslationsZh {
 			'notifTopicsDesc' => '只选择您需要的内容。之后可以在通知设置中更改。',
 			'notifTurnOn' => '开启',
 			'pushRegistrationFailed' => '通知暂时无法送达此手机。YakiHonne 会继续尝试。需要 Google Play 服务。',
+			'saveKeyTitle' => '保存您的私钥',
+			'saveKeyDesc' => '这个密钥就是您的账户。如果丢失,没有人能帮您找回,YakiHonne 也不能。',
+			'saveKeyHint' => '切勿分享。之后您可以在“设置”的“密钥”中找到它。',
+			'saveKeyDone' => '我已保存',
+			'saveKeyLater' => '稍后',
+			'saveKeyFile' => '保存文件',
+			'saveKeyCopy' => '复制密钥',
+			'saveKeyAll' => '全部保存到一个文件',
+			'saveKeySaved' => '完成。请妥善保管文件。',
+			'saveKeyFailed' => '文件未保存。',
+			'logoutKeyTitle' => '退出登录前请保存密钥',
+			_ => null,
+		};
+	}
+
+	dynamic _flatMapFunction$5(String path) {
+		return switch (path) {
+			'logoutKeysTitle' => '退出登录前请保存所有密钥',
+			'logoutKeyDesc' => '退出登录会从此设备删除私钥。没有它,您将无法找回此账户。',
+			'logoutKeysDesc' => '这些私钥将从此设备删除。没有它们,您将无法找回这些账户。',
+			'logoutWalletsTitle' => '退出登录前请保存钱包',
+			'logoutKeySaved' => '我已保存私钥',
+			'logoutKeysSaved' => '我已保存所有私钥',
+			'logoutWalletsSaved' => '我已保存钱包',
+			'logoutTitle' => '要退出登录吗?',
+			'logoutAllAction' => '全部退出',
+			'logoutHasKey' => '私钥',
+			'logoutWalletCount' => ({required Object count}) => '钱包:${count}',
+			'logoutSignsWith' => ({required Object name}) => '使用 ${name} 签名',
+			'logoutViewOnly' => '仅查看',
+			'logoutExternalDesc' => ({required Object name}) => '您的私钥不在此设备上。您可以使用 ${name} 重新登录。',
+			'logoutViewOnlyDesc' => '此账户仅供查看。它的私钥不在此设备上。',
+			'logoutNoKeysDesc' => '这些账户的私钥不在此设备上。',
 			_ => null,
 		};
 	}

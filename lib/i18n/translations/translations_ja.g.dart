@@ -2588,6 +2588,33 @@ class TranslationsJa extends Translations {
 	@override String get notifTopicsDesc => '必要なものだけを選んでください。あとで通知設定から変更できます。';
 	@override String get notifTurnOn => 'オンにする';
 	@override String get pushRegistrationFailed => 'この端末にはまだ通知が届きません。YakiHonneは引き続き試行します。Google Play開発者サービスが必要です。';
+	@override String get saveKeyTitle => '秘密鍵を保存してください';
+	@override String get saveKeyDesc => 'この鍵があなたのアカウントです。なくすと誰にも復元できません。YakiHonne にもできません。';
+	@override String get saveKeyHint => '誰にも教えないでください。後で「設定」の「キー」で確認できます。';
+	@override String get saveKeyDone => '保存しました';
+	@override String get saveKeyLater => '後で';
+	@override String get saveKeyFile => 'ファイルを保存';
+	@override String get saveKeyCopy => '鍵をコピー';
+	@override String get saveKeyAll => 'すべてを1つのファイルに保存';
+	@override String get saveKeySaved => '完了しました。ファイルは安全な場所に保管してください。';
+	@override String get saveKeyFailed => 'ファイルは保存されませんでした。';
+	@override String get logoutKeyTitle => 'ログアウトする前に鍵を保存してください';
+	@override String get logoutKeysTitle => 'ログアウトする前にすべての鍵を保存してください';
+	@override String get logoutKeyDesc => 'ログアウトすると、この端末から秘密鍵が削除されます。鍵がないと、このアカウントは取り戻せません。';
+	@override String get logoutKeysDesc => 'これらの秘密鍵はこの端末から削除されます。鍵がないと、これらのアカウントは取り戻せません。';
+	@override String get logoutWalletsTitle => 'ログアウトする前にウォレットを保存してください';
+	@override String get logoutKeySaved => '秘密鍵を保存しました';
+	@override String get logoutKeysSaved => 'すべての秘密鍵を保存しました';
+	@override String get logoutWalletsSaved => 'ウォレットを保存しました';
+	@override String get logoutTitle => 'ログアウトしますか?';
+	@override String get logoutAllAction => 'すべてログアウト';
+	@override String get logoutHasKey => '秘密鍵';
+	@override String logoutWalletCount({required Object count}) => 'ウォレット: ${count}';
+	@override String logoutSignsWith({required Object name}) => '${name} で署名';
+	@override String get logoutViewOnly => '閲覧のみ';
+	@override String logoutExternalDesc({required Object name}) => '秘密鍵はこの端末にありません。${name} でもう一度ログインできます。';
+	@override String get logoutViewOnlyDesc => 'このアカウントは閲覧のみです。秘密鍵はこの端末にありません。';
+	@override String get logoutNoKeysDesc => 'これらのアカウントの秘密鍵はこの端末にありません。';
 }
 
 /// The flat map containing all translations for locale <ja>.
@@ -2601,7 +2628,8 @@ extension on TranslationsJa {
 			?? _flatMapFunction$1(path)
 			?? _flatMapFunction$2(path)
 			?? _flatMapFunction$3(path)
-			?? _flatMapFunction$4(path);
+			?? _flatMapFunction$4(path)
+			?? _flatMapFunction$5(path);
 	}
 
 	dynamic _flatMapFunction$0(String path) {
@@ -5179,6 +5207,39 @@ extension on TranslationsJa {
 			'notifTopicsDesc' => '必要なものだけを選んでください。あとで通知設定から変更できます。',
 			'notifTurnOn' => 'オンにする',
 			'pushRegistrationFailed' => 'この端末にはまだ通知が届きません。YakiHonneは引き続き試行します。Google Play開発者サービスが必要です。',
+			'saveKeyTitle' => '秘密鍵を保存してください',
+			'saveKeyDesc' => 'この鍵があなたのアカウントです。なくすと誰にも復元できません。YakiHonne にもできません。',
+			'saveKeyHint' => '誰にも教えないでください。後で「設定」の「キー」で確認できます。',
+			'saveKeyDone' => '保存しました',
+			'saveKeyLater' => '後で',
+			'saveKeyFile' => 'ファイルを保存',
+			'saveKeyCopy' => '鍵をコピー',
+			'saveKeyAll' => 'すべてを1つのファイルに保存',
+			'saveKeySaved' => '完了しました。ファイルは安全な場所に保管してください。',
+			'saveKeyFailed' => 'ファイルは保存されませんでした。',
+			'logoutKeyTitle' => 'ログアウトする前に鍵を保存してください',
+			_ => null,
+		};
+	}
+
+	dynamic _flatMapFunction$5(String path) {
+		return switch (path) {
+			'logoutKeysTitle' => 'ログアウトする前にすべての鍵を保存してください',
+			'logoutKeyDesc' => 'ログアウトすると、この端末から秘密鍵が削除されます。鍵がないと、このアカウントは取り戻せません。',
+			'logoutKeysDesc' => 'これらの秘密鍵はこの端末から削除されます。鍵がないと、これらのアカウントは取り戻せません。',
+			'logoutWalletsTitle' => 'ログアウトする前にウォレットを保存してください',
+			'logoutKeySaved' => '秘密鍵を保存しました',
+			'logoutKeysSaved' => 'すべての秘密鍵を保存しました',
+			'logoutWalletsSaved' => 'ウォレットを保存しました',
+			'logoutTitle' => 'ログアウトしますか?',
+			'logoutAllAction' => 'すべてログアウト',
+			'logoutHasKey' => '秘密鍵',
+			'logoutWalletCount' => ({required Object count}) => 'ウォレット: ${count}',
+			'logoutSignsWith' => ({required Object name}) => '${name} で署名',
+			'logoutViewOnly' => '閲覧のみ',
+			'logoutExternalDesc' => ({required Object name}) => '秘密鍵はこの端末にありません。${name} でもう一度ログインできます。',
+			'logoutViewOnlyDesc' => 'このアカウントは閲覧のみです。秘密鍵はこの端末にありません。',
+			'logoutNoKeysDesc' => 'これらのアカウントの秘密鍵はこの端末にありません。',
 			_ => null,
 		};
 	}

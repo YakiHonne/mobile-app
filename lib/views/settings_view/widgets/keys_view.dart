@@ -6,13 +6,14 @@ import 'package:flutter/services.dart';
 import 'package:flutter_hooks/flutter_hooks.dart';
 import 'package:lucide_icons_flutter/lucide_icons.dart';
 import 'package:nostr_core_enhanced/nostr/nostr.dart';
-import 'package:open_filex/open_filex.dart';
 
+import '../../../common/account_backup.dart';
 import '../../../utils/bot_toast_util.dart';
 import '../../../utils/utils.dart';
 import '../../widgets/app_icon.dart';
 import '../../widgets/dotted_container.dart';
 import '../../widgets/fluid_scaffold.dart';
+import '../../widgets/secret_key_card.dart';
 import 'google_manage_sheet.dart';
 import 'settings_text.dart';
 
@@ -120,7 +121,7 @@ class KeysView extends HookWidget {
           const SizedBox(
             height: kDefaultPadding,
           ),
-          _textButton(context),
+          if (!isUsingSigner && secKey.isNotEmpty) _textButton(context),
           if (settingsCubit.privateKeyIndex != null &&
               settingsCubit
                   .isExternalGoogle(settingsCubit.privateKeyIndex!)) ...[
@@ -213,16 +214,13 @@ class KeysView extends HookWidget {
 
   TextButton _textButton(BuildContext context) {
     return TextButton(
-      onPressed: () async {
-        final res = await exportKeysToUserDirectory(
-          publicKey: pubkey,
+      onPressed: () => saveBackup([
+        AccountBackup(
+          pubkey: pubkey,
+          signer: AppSigner.nSec,
           secretKey: secKey,
-        );
-
-        if (res == ResultType.noAppToOpen) {
-          BotToastUtils.showError(context.t.noApp);
-        }
-      },
+        ),
+      ]),
       child: Text(
         context.t.exportKeys,
         style: Theme.of(context).textTheme.labelLarge!.copyWith(

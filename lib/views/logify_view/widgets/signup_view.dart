@@ -7,6 +7,7 @@ import 'package:lottie/lottie.dart';
 
 import '../../../logic/logify_cubit/logify_cubit.dart';
 import '../../../utils/utils.dart';
+import '../../widgets/secret_key_card.dart';
 import 'signup_appbar.dart';
 import 'signup_interests.dart';
 import 'signup_metadata.dart';
@@ -23,6 +24,9 @@ class SignupView extends HookWidget {
 
   final PageController controller;
   final Function()? onPop;
+
+  static const _pages = 6;
+  static const _keyPage = 4;
 
   @override
   Widget build(BuildContext context) {
@@ -109,7 +113,7 @@ class SignupView extends HookWidget {
     return Row(
       mainAxisAlignment: MainAxisAlignment.center,
       children: List.generate(
-        5,
+        _pages,
         (index) => AnimatedContainer(
           margin: const EdgeInsets.only(right: 5.0),
           duration: const Duration(milliseconds: 300),
@@ -132,35 +136,54 @@ class SignupView extends HookWidget {
       BuildContext context,
       GlobalKey<FormState> formKey,
       PageController childController) {
+    final isKeyPage = currentIndex.value == _keyPage;
+
+    void onNext() {
+      FocusManager.instance.primaryFocus?.unfocus();
+      if (currentIndex.value == _pages - 1) {
+        context.read<LogifyCubit>().setupAccount(
+              onSuccess: onPop ??
+                  () {
+                    Navigator.pop(context);
+                  },
+            );
+      } else if (currentIndex.value != 0 || formKey.currentState!.validate()) {
+        currentIndex.value++;
+        childController.animateToPage(
+          currentIndex.value,
+          duration: const Duration(milliseconds: 300),
+          curve: Curves.easeInOut,
+        );
+      }
+    }
+
     return SizedBox(
       width: double.infinity,
       child: AbsorbPointer(
         absorbing: state.isSettingAccount,
-        child: TextButton(
-          onPressed: () {
-            FocusManager.instance.primaryFocus?.unfocus();
-            if (currentIndex.value == 4) {
-              context.read<LogifyCubit>().setupAccount(
-                    onSuccess: onPop ??
-                        () {
-                          Navigator.pop(context);
-                        },
-                  );
-            } else if (currentIndex.value != 0 ||
-                formKey.currentState!.validate()) {
-              childController.nextPage(
-                duration: const Duration(milliseconds: 300),
-                curve: Curves.easeInOut,
-              );
-
-              currentIndex.value++;
-            }
-          },
-          child: Text(
-            currentIndex.value == 4
-                ? context.t.letsGetStarted.capitalizeFirst()
-                : context.t.next.capitalizeFirst(),
-          ),
+        child: Row(
+          spacing: kDefaultPadding / 2,
+          children: [
+            if (isKeyPage)
+              Expanded(
+                child: OutlinedButton(
+                  onPressed: onNext,
+                  child: Text(context.t.saveKeyLater),
+                ),
+              ),
+            Expanded(
+              child: TextButton(
+                onPressed: onNext,
+                child: Text(
+                  isKeyPage
+                      ? context.t.saveKeyDone
+                      : currentIndex.value == _pages - 1
+                          ? context.t.letsGetStarted.capitalizeFirst()
+                          : context.t.next.capitalizeFirst(),
+                ),
+              ),
+            ),
+          ],
         ),
       ),
     );
@@ -182,6 +205,10 @@ class SignupView extends HookWidget {
             const SignupPacks(),
             const SignupInterestsAndFollowings(),
             const SignupWallet(),
+            Padding(
+              padding: const EdgeInsets.symmetric(horizontal: kDefaultPadding),
+              child: SecretKeyStep(account: state.backup),
+            ),
             const SignupPreview(),
           ],
         ),

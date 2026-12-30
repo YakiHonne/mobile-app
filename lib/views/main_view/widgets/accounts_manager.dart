@@ -7,24 +7,23 @@ import 'package:flutter_scroll_shadow/flutter_scroll_shadow.dart';
 import 'package:flutter_slidable/flutter_slidable.dart';
 import 'package:nostr_core_enhanced/nostr/event_signer/keychain.dart';
 
+import '../../../common/account_backup.dart';
 import '../../../logic/main_cubit/main_cubit.dart';
 import '../../../logic/settings_cubit/settings_cubit.dart';
 import '../../../logic/wallets_manager_cubit/wallets_manager_cubit.dart';
-import '../../../models/wallet_model.dart';
 import '../../../routes/navigator.dart';
 import '../../../utils/utils.dart';
 import '../../logify_view/logify_view.dart';
-import '../../wallet_view/widgets/export_wallets.dart';
 import '../../widgets/app_icon.dart';
 import '../../widgets/custom_icon_buttons.dart';
 import '../../widgets/data_providers.dart';
 import '../../widgets/dotted_container.dart';
 import '../../widgets/modal_sheet_container.dart';
-import '../../widgets/modal_with_blur.dart';
 import '../../widgets/nip05_component.dart';
 import '../../widgets/profile_picture.dart';
 import '../../widgets/tag_container.dart';
 import 'drawer_view.dart';
+import 'logout_sheet.dart';
 
 /// Constants for the AccountManager
 class _AccountManagerConstants {
@@ -152,7 +151,7 @@ class AccountManager extends HookWidget {
     return Slidable(
       key: ValueKey(selectedKey),
       endActionPane:
-          _buildSlidableActions(context, selectedIndex, accountData.pubkey),
+          _buildSlidableActions(context, selectedIndex),
       child: accountItem,
     );
   }
@@ -189,7 +188,6 @@ class AccountManager extends HookWidget {
   ActionPane _buildSlidableActions(
     BuildContext context,
     int selectedIndex,
-    String pubkey,
   ) {
     return ActionPane(
       motion: const DrawerMotion(),
@@ -198,7 +196,7 @@ class AccountManager extends HookWidget {
         Expanded(
           child: GestureDetector(
             onTap: () =>
-                _handleSlidableDisconnect(context, selectedIndex, pubkey),
+                _handleSlidableDisconnect(context, selectedIndex),
             child: _buildSlidableDeleteButton(),
           ),
         ),
@@ -251,7 +249,17 @@ class AccountManager extends HookWidget {
   }
 
   /// Handles account disconnection
-  void _handleAccountDisconnect(BuildContext context, int selectedIndex) {
+  Future<void> _handleAccountDisconnect(
+    BuildContext context,
+    int selectedIndex,
+  ) async {
+    if (!await confirmLogout(
+      context,
+      [AccountBackup.ofIndex(selectedIndex)],
+    )) {
+      return;
+    }
+
     settingsCubit.onLogoutTap(
       selectedIndex,
       onPop: () {
@@ -262,26 +270,23 @@ class AccountManager extends HookWidget {
     );
   }
 
-  /// Handles slidable disconnect action with wallet check
-  void _handleSlidableDisconnect(
+  Future<void> _handleSlidableDisconnect(
     BuildContext context,
     int selectedIndex,
-    String pubkey,
-  ) {
-    void disconnect() {
-      settingsCubit.onLogoutTap(
-        selectedIndex,
-        onPop: () => context.read<MainCubit>().updateIndex(MainViews.leading),
-      );
+  ) async {
+    final mainCubit = context.read<MainCubit>();
+
+    if (!await confirmLogout(
+      context,
+      [AccountBackup.ofIndex(selectedIndex)],
+    )) {
+      return;
     }
 
-    final isCurrentSigner = currentSigner?.getPublicKey() == pubkey;
-    final wallets = walletManagerCubit.getUserWallets(
-      isCurrentSigner,
-      pubkey: isCurrentSigner ? null : pubkey,
+    settingsCubit.onLogoutTap(
+      selectedIndex,
+      onPop: () => mainCubit.updateIndex(MainViews.leading),
     );
-
-    _handleWalletExportOrDisconnect(context, wallets, disconnect);
   }
 
   /// Handles adding a new account
@@ -290,43 +295,19 @@ class AccountManager extends HookWidget {
   }
 
   /// Handles logging out all accounts
-  void _handleLogoutAll(BuildContext context) {
-    Future<void> disconnectAll() async {
-      if (!await settingsCubit.onAllLogout()) {
-        return;
-      }
-
-      if (context.mounted) {
-        context.read<MainCubit>().setDefault();
-        context.read<WalletsManagerCubit>().deleteWalletConfiguration();
-        Navigator.of(context).popUntil((route) => route.isFirst);
-        if (scaffoldContext.mounted) {
-          Scaffold.maybeOf(scaffoldContext)?.closeDrawer();
-        }
-      }
+  Future<void> _handleLogoutAll(BuildContext context) async {
+    if (!await confirmLogout(context, AccountBackup.all(), isAll: true) ||
+        !await settingsCubit.onAllLogout()) {
+      return;
     }
 
-    final wallets = walletManagerCubit.getUserWallets(false);
-    _handleWalletExportOrDisconnect(context, wallets, disconnectAll);
-  }
-
-  /// Handles wallet export or direct disconnect based on wallet presence
-  void _handleWalletExportOrDisconnect(
-    BuildContext context,
-    Map<String, List<NostrWalletConnectModel>> wallets,
-    VoidCallback disconnectCallback,
-  ) {
-    if (wallets.isNotEmpty) {
-      showBlurredModal(
-        context: context,
-        isDismissable: false,
-        view: ExportWalletOnLoginOut(
-          onLogout: disconnectCallback,
-          wallets: wallets,
-        ),
-      );
-    } else {
-      disconnectCallback();
+    if (context.mounted) {
+      context.read<MainCubit>().setDefault();
+      context.read<WalletsManagerCubit>().deleteWalletConfiguration();
+      Navigator.of(context).popUntil((route) => route.isFirst);
+      if (scaffoldContext.mounted) {
+        Scaffold.maybeOf(scaffoldContext)?.closeDrawer();
+      }
     }
   }
 
@@ -557,7 +538,7 @@ class AccountManagerItemComponent extends HookWidget {
       height: 22,
       child: isCurrent
           ? CustomIconButton(
-              onClicked: () => _handleCurrentAccountLogout(context),
+              onClicked: onDisconnect,
               icon: FeatureIcons.log,
               size: _AccountManagerConstants.radioButtonSize,
               vd: -4,
@@ -565,23 +546,5 @@ class AccountManagerItemComponent extends HookWidget {
             )
           : const SizedBox.shrink(),
     );
-  }
-
-  /// Handles logout for the current account with wallet check
-  void _handleCurrentAccountLogout(BuildContext context) {
-    final wallets = walletManagerCubit.getUserWallets(true);
-
-    if (wallets.isNotEmpty) {
-      showBlurredModal(
-        context: context,
-        isDismissable: false,
-        view: ExportWalletOnLoginOut(
-          onLogout: onDisconnect,
-          wallets: wallets,
-        ),
-      );
-    } else {
-      onDisconnect();
-    }
   }
 }

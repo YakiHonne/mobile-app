@@ -7687,6 +7687,87 @@ class Translations implements BaseTranslations<AppLocale, Translations> {
 
 	/// en: 'Notifications can't reach this phone yet. YakiHonne will keep trying. Google Play services are needed.'
 	String get pushRegistrationFailed => 'Notifications can\'t reach this phone yet. YakiHonne will keep trying. Google Play services are needed.';
+
+	/// en: 'Save your secret key'
+	String get saveKeyTitle => 'Save your secret key';
+
+	/// en: 'This key is your account. If you lose it, nobody can give it back, not even YakiHonne.'
+	String get saveKeyDesc => 'This key is your account. If you lose it, nobody can give it back, not even YakiHonne.';
+
+	/// en: 'Never share it. You can find it later in Settings, Keys.'
+	String get saveKeyHint => 'Never share it. You can find it later in Settings, Keys.';
+
+	/// en: 'I saved it'
+	String get saveKeyDone => 'I saved it';
+
+	/// en: 'Later'
+	String get saveKeyLater => 'Later';
+
+	/// en: 'Save file'
+	String get saveKeyFile => 'Save file';
+
+	/// en: 'Copy key'
+	String get saveKeyCopy => 'Copy key';
+
+	/// en: 'Save all in one file'
+	String get saveKeyAll => 'Save all in one file';
+
+	/// en: 'Done. Keep the file in a safe place.'
+	String get saveKeySaved => 'Done. Keep the file in a safe place.';
+
+	/// en: 'The file was not saved.'
+	String get saveKeyFailed => 'The file was not saved.';
+
+	/// en: 'Save your key before you log out'
+	String get logoutKeyTitle => 'Save your key before you log out';
+
+	/// en: 'Save your keys before you log out'
+	String get logoutKeysTitle => 'Save your keys before you log out';
+
+	/// en: 'Logging out deletes the secret key from this device. Without it, you can't get this account back.'
+	String get logoutKeyDesc => 'Logging out deletes the secret key from this device. Without it, you can\'t get this account back.';
+
+	/// en: 'These secret keys will be deleted from this device. Without them, you can't get these accounts back.'
+	String get logoutKeysDesc => 'These secret keys will be deleted from this device. Without them, you can\'t get these accounts back.';
+
+	/// en: 'Save your wallets before you log out'
+	String get logoutWalletsTitle => 'Save your wallets before you log out';
+
+	/// en: 'I have saved my secret key'
+	String get logoutKeySaved => 'I have saved my secret key';
+
+	/// en: 'I have saved my secret keys'
+	String get logoutKeysSaved => 'I have saved my secret keys';
+
+	/// en: 'I have saved my wallets'
+	String get logoutWalletsSaved => 'I have saved my wallets';
+
+	/// en: 'Log out?'
+	String get logoutTitle => 'Log out?';
+
+	/// en: 'Log out of all'
+	String get logoutAllAction => 'Log out of all';
+
+	/// en: 'Secret key'
+	String get logoutHasKey => 'Secret key';
+
+	/// en: 'Wallets: {{count}}'
+	String logoutWalletCount({required Object count}) => 'Wallets: ${count}';
+
+	/// en: 'Signs with {{name}}'
+	String logoutSignsWith({required Object name}) => 'Signs with ${name}';
+
+	/// en: 'View only'
+	String get logoutViewOnly => 'View only';
+
+	/// en: 'Your secret key is not on this device. You can log in again with {{name}}.'
+	String logoutExternalDesc({required Object name}) => 'Your secret key is not on this device. You can log in again with ${name}.';
+
+	/// en: 'This account is view only. Its secret key is not on this device.'
+	String get logoutViewOnlyDesc => 'This account is view only. Its secret key is not on this device.';
+
+	/// en: 'The secret keys of these accounts are not on this device.'
+	String get logoutNoKeysDesc => 'The secret keys of these accounts are not on this device.';
 }
 
 /// The flat map containing all translations for locale <en>.
@@ -7700,7 +7781,8 @@ extension on Translations {
 			?? _flatMapFunction$1(path)
 			?? _flatMapFunction$2(path)
 			?? _flatMapFunction$3(path)
-			?? _flatMapFunction$4(path);
+			?? _flatMapFunction$4(path)
+			?? _flatMapFunction$5(path);
 	}
 
 	dynamic _flatMapFunction$0(String path) {
@@ -10278,6 +10360,39 @@ extension on Translations {
 			'notifTopicsDesc' => 'Choose only what you want. You can change this later in the notification settings.',
 			'notifTurnOn' => 'Turn on',
 			'pushRegistrationFailed' => 'Notifications can\'t reach this phone yet. YakiHonne will keep trying. Google Play services are needed.',
+			'saveKeyTitle' => 'Save your secret key',
+			'saveKeyDesc' => 'This key is your account. If you lose it, nobody can give it back, not even YakiHonne.',
+			'saveKeyHint' => 'Never share it. You can find it later in Settings, Keys.',
+			'saveKeyDone' => 'I saved it',
+			'saveKeyLater' => 'Later',
+			'saveKeyFile' => 'Save file',
+			'saveKeyCopy' => 'Copy key',
+			'saveKeyAll' => 'Save all in one file',
+			'saveKeySaved' => 'Done. Keep the file in a safe place.',
+			'saveKeyFailed' => 'The file was not saved.',
+			'logoutKeyTitle' => 'Save your key before you log out',
+			_ => null,
+		};
+	}
+
+	dynamic _flatMapFunction$5(String path) {
+		return switch (path) {
+			'logoutKeysTitle' => 'Save your keys before you log out',
+			'logoutKeyDesc' => 'Logging out deletes the secret key from this device. Without it, you can\'t get this account back.',
+			'logoutKeysDesc' => 'These secret keys will be deleted from this device. Without them, you can\'t get these accounts back.',
+			'logoutWalletsTitle' => 'Save your wallets before you log out',
+			'logoutKeySaved' => 'I have saved my secret key',
+			'logoutKeysSaved' => 'I have saved my secret keys',
+			'logoutWalletsSaved' => 'I have saved my wallets',
+			'logoutTitle' => 'Log out?',
+			'logoutAllAction' => 'Log out of all',
+			'logoutHasKey' => 'Secret key',
+			'logoutWalletCount' => ({required Object count}) => 'Wallets: ${count}',
+			'logoutSignsWith' => ({required Object name}) => 'Signs with ${name}',
+			'logoutViewOnly' => 'View only',
+			'logoutExternalDesc' => ({required Object name}) => 'Your secret key is not on this device. You can log in again with ${name}.',
+			'logoutViewOnlyDesc' => 'This account is view only. Its secret key is not on this device.',
+			'logoutNoKeysDesc' => 'The secret keys of these accounts are not on this device.',
 			_ => null,
 		};
 	}

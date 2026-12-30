@@ -4,8 +4,6 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_scroll_shadow/flutter_scroll_shadow.dart';
-import 'package:nostr_core_enhanced/nostr/nostr.dart';
-import 'package:open_filex/open_filex.dart';
 
 import '../../../logic/logify_cubit/logify_cubit.dart';
 import '../../../utils/bot_toast_util.dart';
@@ -63,80 +61,70 @@ class SignupPreview extends StatelessWidget {
       ),
     );
 
-    components.add(
-      const SizedBox(
-        height: kDefaultPadding,
-      ),
-    );
-
-    components.add(
-      Container(
-        padding: const EdgeInsets.all(kDefaultPadding / 2),
-        decoration: BoxDecoration(
-          color: Theme.of(context).cardColor,
-          borderRadius: BorderRadius.circular(kDefaultPadding / 2),
+    if (onExport != null) {
+      components.add(
+        const SizedBox(
+          height: kDefaultPadding,
         ),
-        child: Row(
-          children: [
-            AppIcon(
-              FeatureIcons.keys,
-              size: 30,
-              color: Theme.of(context).primaryColorDark,
-            ),
-            const SizedBox(
-              width: kDefaultPadding / 2,
-            ),
-            Expanded(
-              child: Text(
-                context.read<LogifyCubit>().state.wallet.isEmpty
-                    ? context.t.secKeyDesc.capitalizeFirst()
-                    : context.t.secKeyWalletDesc.capitalizeFirst(),
-                style: Theme.of(context).textTheme.labelMedium!.copyWith(
-                      height: 1.5,
-                      fontWeight: FontWeight.w600,
-                    ),
+      );
+
+      components.add(
+        Container(
+          padding: const EdgeInsets.all(kDefaultPadding / 2),
+          decoration: BoxDecoration(
+            color: Theme.of(context).cardColor,
+            borderRadius: BorderRadius.circular(kDefaultPadding / 2),
+          ),
+          child: Row(
+            children: [
+              AppIcon(
+                FeatureIcons.keys,
+                size: 30,
+                color: Theme.of(context).primaryColorDark,
               ),
-            ),
-          ],
+              const SizedBox(
+                width: kDefaultPadding / 2,
+              ),
+              Expanded(
+                child: Text(
+                  context.read<LogifyCubit>().state.wallet.isEmpty
+                      ? context.t.secKeyDesc.capitalizeFirst()
+                      : context.t.secKeyWalletDesc.capitalizeFirst(),
+                  style: Theme.of(context).textTheme.labelMedium!.copyWith(
+                        height: 1.5,
+                        fontWeight: FontWeight.w600,
+                      ),
+                ),
+              ),
+            ],
+          ),
         ),
-      ),
-    );
+      );
 
-    components.add(
-      const SizedBox(
-        height: kDefaultPadding / 2,
-      ),
-    );
+      components.add(
+        const SizedBox(
+          height: kDefaultPadding / 2,
+        ),
+      );
 
-    components.add(
-      BlocBuilder<LogifyCubit, LogifyState>(
-        builder: (context, state) {
-          return TextButton(
-            onPressed: onExport ??
-                () async {
-                  final res = await exportKeysToUserDirectory(
-                    publicKey: Keychain.getPublicKey(state.private),
-                    secretKey: state.private,
-                  );
-
-                  if (res == ResultType.noAppToOpen) {
-                    BotToastUtils.showError(context.t.noApp);
-                  }
-                },
-            style: TextButton.styleFrom(
-              backgroundBuilder: (_, __, child) => child!,
-              backgroundColor: kGreen,
-            ),
-            child: Text(
-              onExport != null
-                  ? context.t.exportCredentials
-                  : context.t.exportKeys,
-              style: Theme.of(context).textTheme.labelLarge,
-            ),
-          );
-        },
-      ),
-    );
+      components.add(
+        BlocBuilder<LogifyCubit, LogifyState>(
+          builder: (context, state) {
+            return TextButton(
+              onPressed: onExport,
+              style: TextButton.styleFrom(
+                backgroundBuilder: (_, __, child) => child!,
+                backgroundColor: kGreen,
+              ),
+              child: Text(
+                context.t.exportCredentials,
+                style: Theme.of(context).textTheme.labelLarge,
+              ),
+            );
+          },
+        ),
+      );
+    }
 
     return BlocBuilder<LogifyCubit, LogifyState>(
       builder: (context, state) {

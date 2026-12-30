@@ -12,6 +12,7 @@ import 'package:nostr_core_enhanced/nostr/event_signer/remote_event_signer.dart'
 import 'package:nostr_core_enhanced/nostr/nostr.dart';
 import 'package:nostr_core_enhanced/utils/utils.dart';
 
+import '../common/account_backup.dart';
 import '../common/notifications/notification_helper.dart';
 import '../common/notifications/push_core.dart';
 import '../logic/main_cubit/main_cubit.dart';
@@ -33,6 +34,7 @@ import '../utils/bot_toast_util.dart';
 import '../utils/topics.dart';
 import '../utils/utils.dart';
 import '../views/main_view/widgets/detail_pane.dart';
+import '../views/main_view/widgets/logout_sheet.dart';
 import '../views/widgets/response_snackbar.dart';
 import 'http_functions_repository.dart';
 import 'nostr_functions_repository.dart';
@@ -514,13 +516,14 @@ class NostrDataRepository {
           if (gc.mounted) {
             showCupertinoAccountDeletedDialogue(
               context: mainCubit.context,
-              onClicked: () {
-                settingsCubit.onLogoutTap(
-                  index,
-                  onPop: () {
-                    YNavigator.pop(gc);
-                  },
-                );
+              onClicked: () async {
+                YNavigator.pop(gc);
+                if (await confirmLogout(
+                  mainCubit.context,
+                  [AccountBackup.ofIndex(index)],
+                )) {
+                  settingsCubit.onLogoutTap(index, onPop: () {});
+                }
               },
             );
           }

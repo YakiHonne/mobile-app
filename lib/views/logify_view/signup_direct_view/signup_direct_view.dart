@@ -3,18 +3,16 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_hooks/flutter_hooks.dart';
 import 'package:lottie/lottie.dart';
-import 'package:nostr_core_enhanced/nostr/nostr.dart';
 import 'package:nostr_core_enhanced/utils/string_utils.dart';
-import 'package:open_filex/open_filex.dart';
 
 import '../../../logic/logify_cubit/logify_cubit.dart';
 import '../../../routes/navigator.dart';
-import '../../../utils/bot_toast_util.dart';
 import '../../../utils/utils.dart';
 import '../../widgets/app_icon.dart';
 import '../../widgets/custom_icon_buttons.dart';
 import '../../widgets/fluid_scaffold.dart';
 import '../../widgets/keyboard_shift.dart';
+import '../../widgets/secret_key_card.dart';
 import '../widgets/signup_preview.dart';
 
 class LogifyDirectView extends HookWidget {
@@ -476,30 +474,7 @@ class SignupViewDirect extends HookWidget {
     return FadeIn(
       child: SignupPreview(
         removePadding: true,
-        onExport: () async {
-          final isWalletAvailable =
-              context.read<LogifyCubit>().state.wallet.isNotEmpty;
-
-          if (isWalletAvailable) {
-            final wallets = walletManagerCubit.getUserWallets(true);
-
-            final res = await exportWalletToUserDirectory(wallets);
-            if (res == ResultType.noAppToOpen) {
-              BotToastUtils.showError(context.t.noApp);
-            }
-          } else {
-            final res = await exportKeysToUserDirectory(
-              publicKey: Keychain.getPublicKey(
-                state.private,
-              ),
-              secretKey: state.private,
-            );
-
-            if (res == ResultType.noAppToOpen) {
-              BotToastUtils.showError(context.t.noApp);
-            }
-          }
-        },
+        onExport: () => saveBackup([state.backup]),
       ),
     );
   }

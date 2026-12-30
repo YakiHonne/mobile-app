@@ -6,6 +6,7 @@ import 'package:lucide_icons_flutter/lucide_icons.dart';
 import 'package:nostr_core_enhanced/nostr/zaps/zap.dart';
 import 'package:pull_down_button/pull_down_button.dart';
 
+import '../../../common/account_backup.dart';
 import '../../../common/common_regex.dart';
 import '../../../logic/properties_cubit/properties_cubit.dart';
 import '../../../logic/wallets_manager_cubit/wallets_manager_cubit.dart';
@@ -24,6 +25,7 @@ import '../../widgets/fluid_scaffold.dart';
 import '../../widgets/fluid_switch.dart';
 import '../../widgets/modal_with_blur.dart';
 import '../../widgets/response_snackbar.dart';
+import '../../widgets/secret_key_card.dart';
 import 'settings_text.dart';
 import 'zaps_configurations.dart';
 
@@ -342,11 +344,10 @@ class PropertyWallets extends HookWidget {
               width: double.infinity,
               child: TextButton(
                 onPressed: () {
-                  final wallets = walletManagerCubit.getUserWallets(
-                    true,
-                  );
-
-                  exportWalletToUserDirectory(wallets);
+                  final index = settingsCubit.privateKeyIndex;
+                  if (index != null) {
+                    saveBackup([AccountBackup.ofIndex(index)]);
+                  }
                 },
                 child: Text(context.t.export),
               ),

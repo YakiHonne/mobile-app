@@ -26,6 +26,7 @@ import '../../widgets/fluid_blur_container.dart';
 import '../../widgets/fluid_glass_tab_bar.dart';
 import '../../widgets/keyboard_shift.dart';
 import '../../widgets/modal_with_blur.dart';
+import '../../widgets/secret_key_card.dart';
 import 'google_login_sheet.dart';
 import 'login_mesh_background.dart';
 import 'signup_packs.dart';
@@ -54,7 +55,7 @@ class FluidLogifyView extends HookWidget {
   Widget build(BuildContext context) {
     final authView = useState(_AuthView.login);
     final loginStep = useState(_LoginStep.options);
-    final signupStep = useState(0); // 0=profile,1=packs,2=wallet,3=allset
+    final signupStep = useState(0); // see _SignupBody
     final tabCtrl = useTabController(initialLength: 2);
 
     void switchToLogin() {
@@ -885,8 +886,9 @@ class _SignupBody extends HookWidget {
   final ValueNotifier<int> step;
   final Function()? onPop;
 
-  // Steps: 0=Profile, 1=Packs, 2=Wallet, 3=All set
-  static const int _totalSteps = 4;
+  // Steps: 0=Profile, 1=Packs, 2=Wallet, 3=Secret key, 4=All set
+  static const int _totalSteps = 5;
+  static const int _keyStep = 3;
   static const int _lastStep = _totalSteps - 1;
 
   @override
@@ -935,9 +937,12 @@ class _SignupBody extends HookWidget {
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
             // ── Step rail ──────────────────────────────────────────────
-            _SignupRail(
-              currentStep: step.value,
-              totalSteps: _totalSteps,
+            FittedBox(
+              fit: BoxFit.scaleDown,
+              child: _SignupRail(
+                currentStep: step.value,
+                totalSteps: _totalSteps,
+              ),
             ),
             const SizedBox(height: kDefaultPadding / 1.5),
             // ── Step body ──────────────────────────────────────────────
@@ -963,6 +968,7 @@ class _SignupBody extends HookWidget {
                       ),
                     ],
                   ),
+                  SecretKeyStep(account: state.backup),
                   const _SignupAllSetStep(),
                 ],
               ),
@@ -1076,6 +1082,13 @@ class _SignupBody extends HookWidget {
           ),
           const SizedBox(width: kDefaultPadding / 2),
         ],
+        if (step.value == _keyStep) ...[
+          OutlinedButton(
+            onPressed: () => step.value++,
+            child: Text(context.t.saveKeyLater),
+          ),
+          const SizedBox(width: kDefaultPadding / 2),
+        ],
         Expanded(
           child: TextButton(
             onPressed: () {
@@ -1096,7 +1109,10 @@ class _SignupBody extends HookWidget {
             child: Text(
               step.value == _lastStep
                   ? context.t.letsGetStarted.capitalizeFirst()
-                  : context.t.next.capitalizeFirst(),
+                  : step.value == _keyStep
+                      ? context.t.saveKeyDone
+                      : context.t.next.capitalizeFirst(),
+              textAlign: TextAlign.center,
             ),
           ),
         ),

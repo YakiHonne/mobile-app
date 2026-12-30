@@ -44,6 +44,12 @@ class LogifyState extends Equatable {
         isSettingAccount,
       ];
 
+  AccountBackup get backup => AccountBackup.ofNewAccount(
+        secretKey: private,
+        lightningAddress: lightningAddress,
+        walletLink: wallet,
+      );
+
   LogifyState copyWith({
     bool? refresh,
     String? name,

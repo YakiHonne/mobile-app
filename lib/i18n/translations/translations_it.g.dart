@@ -2588,6 +2588,33 @@ class TranslationsIt extends Translations {
 	@override String get notifTopicsDesc => 'Scegli solo ciò che vuoi. Puoi modificarlo in seguito nelle impostazioni delle notifiche.';
 	@override String get notifTurnOn => 'Attiva';
 	@override String get pushRegistrationFailed => 'Le notifiche non possono ancora arrivare su questo telefono. YakiHonne continuerà a provare. Sono necessari i servizi Google Play.';
+	@override String get saveKeyTitle => 'Salva la tua chiave segreta';
+	@override String get saveKeyDesc => 'Questa chiave è il tuo account. Se la perdi, nessuno può restituirtela, nemmeno YakiHonne.';
+	@override String get saveKeyHint => 'Non condividerla mai. Puoi ritrovarla in Impostazioni, Chiavi.';
+	@override String get saveKeyDone => 'L\'ho salvata';
+	@override String get saveKeyLater => 'Più tardi';
+	@override String get saveKeyFile => 'Salva file';
+	@override String get saveKeyCopy => 'Copia chiave';
+	@override String get saveKeyAll => 'Salva tutto in un file';
+	@override String get saveKeySaved => 'Fatto. Conserva il file in un posto sicuro.';
+	@override String get saveKeyFailed => 'Il file non è stato salvato.';
+	@override String get logoutKeyTitle => 'Salva la chiave prima di uscire';
+	@override String get logoutKeysTitle => 'Salva le chiavi prima di uscire';
+	@override String get logoutKeyDesc => 'Uscendo, la chiave segreta viene eliminata da questo dispositivo. Senza, non puoi recuperare questo account.';
+	@override String get logoutKeysDesc => 'Queste chiavi segrete saranno eliminate da questo dispositivo. Senza, non puoi recuperare questi account.';
+	@override String get logoutWalletsTitle => 'Salva i portafogli prima di uscire';
+	@override String get logoutKeySaved => 'Ho salvato la mia chiave segreta';
+	@override String get logoutKeysSaved => 'Ho salvato le mie chiavi segrete';
+	@override String get logoutWalletsSaved => 'Ho salvato i miei portafogli';
+	@override String get logoutTitle => 'Uscire?';
+	@override String get logoutAllAction => 'Esci da tutti';
+	@override String get logoutHasKey => 'Chiave segreta';
+	@override String logoutWalletCount({required Object count}) => 'Portafogli: ${count}';
+	@override String logoutSignsWith({required Object name}) => 'Firma con ${name}';
+	@override String get logoutViewOnly => 'Sola lettura';
+	@override String logoutExternalDesc({required Object name}) => 'La tua chiave segreta non è su questo dispositivo. Puoi accedere di nuovo con ${name}.';
+	@override String get logoutViewOnlyDesc => 'Questo account è in sola lettura. La sua chiave segreta non è su questo dispositivo.';
+	@override String get logoutNoKeysDesc => 'Le chiavi segrete di questi account non sono su questo dispositivo.';
 }
 
 /// The flat map containing all translations for locale <it>.
@@ -2601,7 +2628,8 @@ extension on TranslationsIt {
 			?? _flatMapFunction$1(path)
 			?? _flatMapFunction$2(path)
 			?? _flatMapFunction$3(path)
-			?? _flatMapFunction$4(path);
+			?? _flatMapFunction$4(path)
+			?? _flatMapFunction$5(path);
 	}
 
 	dynamic _flatMapFunction$0(String path) {
@@ -5179,6 +5207,39 @@ extension on TranslationsIt {
 			'notifTopicsDesc' => 'Scegli solo ciò che vuoi. Puoi modificarlo in seguito nelle impostazioni delle notifiche.',
 			'notifTurnOn' => 'Attiva',
 			'pushRegistrationFailed' => 'Le notifiche non possono ancora arrivare su questo telefono. YakiHonne continuerà a provare. Sono necessari i servizi Google Play.',
+			'saveKeyTitle' => 'Salva la tua chiave segreta',
+			'saveKeyDesc' => 'Questa chiave è il tuo account. Se la perdi, nessuno può restituirtela, nemmeno YakiHonne.',
+			'saveKeyHint' => 'Non condividerla mai. Puoi ritrovarla in Impostazioni, Chiavi.',
+			'saveKeyDone' => 'L\'ho salvata',
+			'saveKeyLater' => 'Più tardi',
+			'saveKeyFile' => 'Salva file',
+			'saveKeyCopy' => 'Copia chiave',
+			'saveKeyAll' => 'Salva tutto in un file',
+			'saveKeySaved' => 'Fatto. Conserva il file in un posto sicuro.',
+			'saveKeyFailed' => 'Il file non è stato salvato.',
+			'logoutKeyTitle' => 'Salva la chiave prima di uscire',
+			_ => null,
+		};
+	}
+
+	dynamic _flatMapFunction$5(String path) {
+		return switch (path) {
+			'logoutKeysTitle' => 'Salva le chiavi prima di uscire',
+			'logoutKeyDesc' => 'Uscendo, la chiave segreta viene eliminata da questo dispositivo. Senza, non puoi recuperare questo account.',
+			'logoutKeysDesc' => 'Queste chiavi segrete saranno eliminate da questo dispositivo. Senza, non puoi recuperare questi account.',
+			'logoutWalletsTitle' => 'Salva i portafogli prima di uscire',
+			'logoutKeySaved' => 'Ho salvato la mia chiave segreta',
+			'logoutKeysSaved' => 'Ho salvato le mie chiavi segrete',
+			'logoutWalletsSaved' => 'Ho salvato i miei portafogli',
+			'logoutTitle' => 'Uscire?',
+			'logoutAllAction' => 'Esci da tutti',
+			'logoutHasKey' => 'Chiave segreta',
+			'logoutWalletCount' => ({required Object count}) => 'Portafogli: ${count}',
+			'logoutSignsWith' => ({required Object name}) => 'Firma con ${name}',
+			'logoutViewOnly' => 'Sola lettura',
+			'logoutExternalDesc' => ({required Object name}) => 'La tua chiave segreta non è su questo dispositivo. Puoi accedere di nuovo con ${name}.',
+			'logoutViewOnlyDesc' => 'Questo account è in sola lettura. La sua chiave segreta non è su questo dispositivo.',
+			'logoutNoKeysDesc' => 'Le chiavi segrete di questi account non sono su questo dispositivo.',
 			_ => null,
 		};
 	}

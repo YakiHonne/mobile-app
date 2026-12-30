@@ -14,6 +14,7 @@ import 'package:nostr_core_enhanced/utils/utils.dart';
 import 'package:share_handler/share_handler.dart';
 
 // Local imports
+import '../../common/account_backup.dart';
 import '../../common/browser_highlight_share.dart';
 import '../../common/community_links.dart';
 import '../../common/external_highlight_link.dart';
@@ -198,6 +199,7 @@ class MainCubit extends Cubit<MainState> {
   Future<void> _showStartupNotices() async {
     await checkCurrentVersionNews();
     await _walletInitialization;
+    unawaited(AccountBackup.cleanUp());
     await WidgetsBinding.instance.endOfFrame;
 
     if (context.mounted && !isClosed) {

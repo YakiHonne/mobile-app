@@ -2588,6 +2588,33 @@ class TranslationsFr extends Translations {
 	@override String get notifTopicsDesc => 'Choisissez uniquement ce que vous voulez. Vous pourrez le modifier plus tard dans les paramètres de notification.';
 	@override String get notifTurnOn => 'Activer';
 	@override String get pushRegistrationFailed => 'Les notifications ne peuvent pas encore arriver sur ce téléphone. YakiHonne continuera d\'essayer. Les services Google Play sont nécessaires.';
+	@override String get saveKeyTitle => 'Sauvegardez votre clé secrète';
+	@override String get saveKeyDesc => 'Cette clé est votre compte. Si vous la perdez, personne ne peut vous la rendre, pas même YakiHonne.';
+	@override String get saveKeyHint => 'Ne la partagez jamais. Vous la retrouverez dans Paramètres, Clés.';
+	@override String get saveKeyDone => 'Je l\'ai sauvegardée';
+	@override String get saveKeyLater => 'Plus tard';
+	@override String get saveKeyFile => 'Enregistrer';
+	@override String get saveKeyCopy => 'Copier la clé';
+	@override String get saveKeyAll => 'Tout enregistrer dans un fichier';
+	@override String get saveKeySaved => 'C\'est fait. Gardez le fichier en lieu sûr.';
+	@override String get saveKeyFailed => 'Le fichier n\'a pas été enregistré.';
+	@override String get logoutKeyTitle => 'Sauvegardez votre clé avant de vous déconnecter';
+	@override String get logoutKeysTitle => 'Sauvegardez vos clés avant de vous déconnecter';
+	@override String get logoutKeyDesc => 'La déconnexion supprime la clé secrète de cet appareil. Sans elle, vous ne pourrez pas récupérer ce compte.';
+	@override String get logoutKeysDesc => 'Ces clés secrètes seront supprimées de cet appareil. Sans elles, vous ne pourrez pas récupérer ces comptes.';
+	@override String get logoutWalletsTitle => 'Sauvegardez vos portefeuilles avant de vous déconnecter';
+	@override String get logoutKeySaved => 'J\'ai sauvegardé ma clé secrète';
+	@override String get logoutKeysSaved => 'J\'ai sauvegardé mes clés secrètes';
+	@override String get logoutWalletsSaved => 'J\'ai sauvegardé mes portefeuilles';
+	@override String get logoutTitle => 'Se déconnecter ?';
+	@override String get logoutAllAction => 'Tout déconnecter';
+	@override String get logoutHasKey => 'Clé secrète';
+	@override String logoutWalletCount({required Object count}) => 'Portefeuilles : ${count}';
+	@override String logoutSignsWith({required Object name}) => 'Signe avec ${name}';
+	@override String get logoutViewOnly => 'Lecture seule';
+	@override String logoutExternalDesc({required Object name}) => 'Votre clé secrète n\'est pas sur cet appareil. Vous pouvez vous reconnecter avec ${name}.';
+	@override String get logoutViewOnlyDesc => 'Ce compte est en lecture seule. Sa clé secrète n\'est pas sur cet appareil.';
+	@override String get logoutNoKeysDesc => 'Les clés secrètes de ces comptes ne sont pas sur cet appareil.';
 }
 
 /// The flat map containing all translations for locale <fr>.
@@ -2601,7 +2628,8 @@ extension on TranslationsFr {
 			?? _flatMapFunction$1(path)
 			?? _flatMapFunction$2(path)
 			?? _flatMapFunction$3(path)
-			?? _flatMapFunction$4(path);
+			?? _flatMapFunction$4(path)
+			?? _flatMapFunction$5(path);
 	}
 
 	dynamic _flatMapFunction$0(String path) {
@@ -5179,6 +5207,39 @@ extension on TranslationsFr {
 			'notifTopicsDesc' => 'Choisissez uniquement ce que vous voulez. Vous pourrez le modifier plus tard dans les paramètres de notification.',
 			'notifTurnOn' => 'Activer',
 			'pushRegistrationFailed' => 'Les notifications ne peuvent pas encore arriver sur ce téléphone. YakiHonne continuera d\'essayer. Les services Google Play sont nécessaires.',
+			'saveKeyTitle' => 'Sauvegardez votre clé secrète',
+			'saveKeyDesc' => 'Cette clé est votre compte. Si vous la perdez, personne ne peut vous la rendre, pas même YakiHonne.',
+			'saveKeyHint' => 'Ne la partagez jamais. Vous la retrouverez dans Paramètres, Clés.',
+			'saveKeyDone' => 'Je l\'ai sauvegardée',
+			'saveKeyLater' => 'Plus tard',
+			'saveKeyFile' => 'Enregistrer',
+			'saveKeyCopy' => 'Copier la clé',
+			'saveKeyAll' => 'Tout enregistrer dans un fichier',
+			'saveKeySaved' => 'C\'est fait. Gardez le fichier en lieu sûr.',
+			'saveKeyFailed' => 'Le fichier n\'a pas été enregistré.',
+			'logoutKeyTitle' => 'Sauvegardez votre clé avant de vous déconnecter',
+			_ => null,
+		};
+	}
+
+	dynamic _flatMapFunction$5(String path) {
+		return switch (path) {
+			'logoutKeysTitle' => 'Sauvegardez vos clés avant de vous déconnecter',
+			'logoutKeyDesc' => 'La déconnexion supprime la clé secrète de cet appareil. Sans elle, vous ne pourrez pas récupérer ce compte.',
+			'logoutKeysDesc' => 'Ces clés secrètes seront supprimées de cet appareil. Sans elles, vous ne pourrez pas récupérer ces comptes.',
+			'logoutWalletsTitle' => 'Sauvegardez vos portefeuilles avant de vous déconnecter',
+			'logoutKeySaved' => 'J\'ai sauvegardé ma clé secrète',
+			'logoutKeysSaved' => 'J\'ai sauvegardé mes clés secrètes',
+			'logoutWalletsSaved' => 'J\'ai sauvegardé mes portefeuilles',
+			'logoutTitle' => 'Se déconnecter ?',
+			'logoutAllAction' => 'Tout déconnecter',
+			'logoutHasKey' => 'Clé secrète',
+			'logoutWalletCount' => ({required Object count}) => 'Portefeuilles : ${count}',
+			'logoutSignsWith' => ({required Object name}) => 'Signe avec ${name}',
+			'logoutViewOnly' => 'Lecture seule',
+			'logoutExternalDesc' => ({required Object name}) => 'Votre clé secrète n\'est pas sur cet appareil. Vous pouvez vous reconnecter avec ${name}.',
+			'logoutViewOnlyDesc' => 'Ce compte est en lecture seule. Sa clé secrète n\'est pas sur cet appareil.',
+			'logoutNoKeysDesc' => 'Les clés secrètes de ces comptes ne sont pas sur cet appareil.',
 			_ => null,
 		};
 	}

@@ -10,14 +10,12 @@ import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:flutter_file_saver/flutter_file_saver.dart';
 import 'package:flutter_hooks/flutter_hooks.dart';
 import 'package:image_picker/image_picker.dart';
 import 'package:intl/intl.dart' as intl;
 import 'package:nostr_core_enhanced/models/metadata.dart';
 import 'package:nostr_core_enhanced/nostr/nostr.dart';
 import 'package:nostr_core_enhanced/utils/utils.dart';
-import 'package:open_filex/open_filex.dart';
 import 'package:path_provider/path_provider.dart';
 import 'package:responsive_framework/responsive_framework.dart';
 import 'package:share_plus/share_plus.dart';
@@ -35,7 +33,6 @@ import '../../models/picture_model.dart';
 import '../../models/smart_widgets_components.dart';
 import '../../models/video_model.dart';
 import '../../models/vote_model.dart';
-import '../../models/wallet_model.dart';
 import '../../repositories/nostr_functions_repository.dart';
 import '../../routes/navigator.dart';
 import '../../utils/bot_toast_util.dart';
@@ -452,123 +449,6 @@ Future<void> openApp({
     },
     backgroundColor: Theme.of(context).scaffoldBackgroundColor,
   );
-}
-
-Future<String> _getOpenableFilePath(
-  String originalPath,
-  String fileName,
-  String fileContent,
-) async {
-  if (!Platform.isIOS) {
-    return originalPath;
-  }
-
-  try {
-    // Try copying original file to Documents directory
-    final originalFile = File(originalPath);
-    if (originalFile.existsSync()) {
-      final documentsDir = await getApplicationDocumentsDirectory();
-      final documentsPath = '${documentsDir.path}/$fileName';
-      await originalFile.copy(documentsPath);
-      return documentsPath;
-    }
-  } catch (e) {
-    lg.w('Failed to copy original file: $e');
-  }
-
-  // Fallback: create new file in Documents directory
-  final Directory documentsDir = await getApplicationDocumentsDirectory();
-  final String documentsPath = '${documentsDir.path}/$fileName';
-  final File file = File(documentsPath);
-  await file.writeAsString(fileContent);
-  return documentsPath;
-}
-
-Future<ResultType> exportWalletToUserDirectory(
-  Map<String, List<NostrWalletConnectModel>> wallets,
-) async {
-  try {
-    const fileName = 'wallet.txt';
-
-    String fileContent =
-        'Important: Store this information securely. If you lose it, recovery may not be possible. Keep it private and protected at all times';
-    fileContent = '$fileContent\n-----\n';
-
-    for (final entry in wallets.entries) {
-      if (entry.key.isNotEmpty) {
-        fileContent =
-            '${fileContent}Wallets for: ${Nip19.encodePubkey(entry.key)}';
-
-        final sk = settingsCubit.getSecretKey(entry.key);
-
-        if (sk != null) {
-          fileContent = '$fileContent\nSecret key: ${Nip19.encodePrivkey(sk)}';
-        }
-
-        fileContent = '$fileContent\n-----\n';
-      }
-
-      for (final wallet in entry.value) {
-        fileContent =
-            '${fileContent}Address: ${wallet.lud16}\nNWC secret: ${wallet.connectionString}';
-        fileContent = '$fileContent\n-----------\n';
-      }
-    }
-
-    final path = await FlutterFileSaver().writeFileAsString(
-      fileName: fileName,
-      data: fileContent,
-    );
-
-    if (Platform.isMacOS) {
-      return ResultType.done;
-    }
-
-    final openablePath = await _getOpenableFilePath(
-      path,
-      fileName,
-      fileContent,
-    );
-
-    return (await OpenFilex.open(openablePath)).type;
-  } catch (e) {
-    lg.i(e);
-    return ResultType.error;
-  }
-}
-
-Future<ResultType> exportKeysToUserDirectory({
-  required String publicKey,
-  required String secretKey,
-}) async {
-  try {
-    const fileName = 'keys.txt';
-    String fileContent =
-        'Important: Store this information securely. If you lose it, recovery may not be possible. Keep it private and protected at all times';
-    fileContent = '$fileContent\n-----\n';
-    fileContent = 'Public key: ${Nip19.encodePubkey(publicKey)}';
-    fileContent = '$fileContent\nSecret key: ${Nip19.encodePrivkey(secretKey)}';
-
-    final path = await FlutterFileSaver().writeFileAsString(
-      fileName: fileName,
-      data: fileContent,
-    );
-
-    if (Platform.isMacOS) {
-      return ResultType.done;
-    }
-
-    final openablePath = await _getOpenableFilePath(
-      path,
-      fileName,
-      fileContent,
-    );
-
-    return (await OpenFilex.open(openablePath)).type;
-  } catch (e) {
-    lg.i(e);
-    return ResultType.error;
-  }
 }
 
 Future<void> setMuteStatus({

@@ -2588,6 +2588,33 @@ class TranslationsEs extends Translations {
 	@override String get notifTopicsDesc => 'Elige solo lo que quieras. Puedes cambiarlo más tarde en los ajustes de notificaciones.';
 	@override String get notifTurnOn => 'Activar';
 	@override String get pushRegistrationFailed => 'Las notificaciones aún no pueden llegar a este teléfono. YakiHonne seguirá intentándolo. Se necesitan los servicios de Google Play.';
+	@override String get saveKeyTitle => 'Guarda tu clave secreta';
+	@override String get saveKeyDesc => 'Esta clave es tu cuenta. Si la pierdes, nadie puede devolvértela, ni siquiera YakiHonne.';
+	@override String get saveKeyHint => 'No la compartas nunca. Puedes encontrarla después en Ajustes, Claves.';
+	@override String get saveKeyDone => 'Ya la guardé';
+	@override String get saveKeyLater => 'Más tarde';
+	@override String get saveKeyFile => 'Guardar archivo';
+	@override String get saveKeyCopy => 'Copiar clave';
+	@override String get saveKeyAll => 'Guardar todo en un archivo';
+	@override String get saveKeySaved => 'Listo. Conserva el archivo en un lugar seguro.';
+	@override String get saveKeyFailed => 'El archivo no se guardó.';
+	@override String get logoutKeyTitle => 'Guarda tu clave antes de cerrar sesión';
+	@override String get logoutKeysTitle => 'Guarda tus claves antes de cerrar sesión';
+	@override String get logoutKeyDesc => 'Al cerrar sesión se elimina la clave secreta de este dispositivo. Sin ella no podrás recuperar esta cuenta.';
+	@override String get logoutKeysDesc => 'Estas claves secretas se eliminarán de este dispositivo. Sin ellas no podrás recuperar estas cuentas.';
+	@override String get logoutWalletsTitle => 'Guarda tus billeteras antes de cerrar sesión';
+	@override String get logoutKeySaved => 'He guardado mi clave secreta';
+	@override String get logoutKeysSaved => 'He guardado mis claves secretas';
+	@override String get logoutWalletsSaved => 'He guardado mis billeteras';
+	@override String get logoutTitle => '¿Cerrar sesión?';
+	@override String get logoutAllAction => 'Cerrar todas las sesiones';
+	@override String get logoutHasKey => 'Clave secreta';
+	@override String logoutWalletCount({required Object count}) => 'Billeteras: ${count}';
+	@override String logoutSignsWith({required Object name}) => 'Firma con ${name}';
+	@override String get logoutViewOnly => 'Solo lectura';
+	@override String logoutExternalDesc({required Object name}) => 'Tu clave secreta no está en este dispositivo. Puedes volver a iniciar sesión con ${name}.';
+	@override String get logoutViewOnlyDesc => 'Esta cuenta es de solo lectura. Su clave secreta no está en este dispositivo.';
+	@override String get logoutNoKeysDesc => 'Las claves secretas de estas cuentas no están en este dispositivo.';
 }
 
 /// The flat map containing all translations for locale <es>.
@@ -2601,7 +2628,8 @@ extension on TranslationsEs {
 			?? _flatMapFunction$1(path)
 			?? _flatMapFunction$2(path)
 			?? _flatMapFunction$3(path)
-			?? _flatMapFunction$4(path);
+			?? _flatMapFunction$4(path)
+			?? _flatMapFunction$5(path);
 	}
 
 	dynamic _flatMapFunction$0(String path) {
@@ -5179,6 +5207,39 @@ extension on TranslationsEs {
 			'notifTopicsDesc' => 'Elige solo lo que quieras. Puedes cambiarlo más tarde en los ajustes de notificaciones.',
 			'notifTurnOn' => 'Activar',
 			'pushRegistrationFailed' => 'Las notificaciones aún no pueden llegar a este teléfono. YakiHonne seguirá intentándolo. Se necesitan los servicios de Google Play.',
+			'saveKeyTitle' => 'Guarda tu clave secreta',
+			'saveKeyDesc' => 'Esta clave es tu cuenta. Si la pierdes, nadie puede devolvértela, ni siquiera YakiHonne.',
+			'saveKeyHint' => 'No la compartas nunca. Puedes encontrarla después en Ajustes, Claves.',
+			'saveKeyDone' => 'Ya la guardé',
+			'saveKeyLater' => 'Más tarde',
+			'saveKeyFile' => 'Guardar archivo',
+			'saveKeyCopy' => 'Copiar clave',
+			'saveKeyAll' => 'Guardar todo en un archivo',
+			'saveKeySaved' => 'Listo. Conserva el archivo en un lugar seguro.',
+			'saveKeyFailed' => 'El archivo no se guardó.',
+			'logoutKeyTitle' => 'Guarda tu clave antes de cerrar sesión',
+			_ => null,
+		};
+	}
+
+	dynamic _flatMapFunction$5(String path) {
+		return switch (path) {
+			'logoutKeysTitle' => 'Guarda tus claves antes de cerrar sesión',
+			'logoutKeyDesc' => 'Al cerrar sesión se elimina la clave secreta de este dispositivo. Sin ella no podrás recuperar esta cuenta.',
+			'logoutKeysDesc' => 'Estas claves secretas se eliminarán de este dispositivo. Sin ellas no podrás recuperar estas cuentas.',
+			'logoutWalletsTitle' => 'Guarda tus billeteras antes de cerrar sesión',
+			'logoutKeySaved' => 'He guardado mi clave secreta',
+			'logoutKeysSaved' => 'He guardado mis claves secretas',
+			'logoutWalletsSaved' => 'He guardado mis billeteras',
+			'logoutTitle' => '¿Cerrar sesión?',
+			'logoutAllAction' => 'Cerrar todas las sesiones',
+			'logoutHasKey' => 'Clave secreta',
+			'logoutWalletCount' => ({required Object count}) => 'Billeteras: ${count}',
+			'logoutSignsWith' => ({required Object name}) => 'Firma con ${name}',
+			'logoutViewOnly' => 'Solo lectura',
+			'logoutExternalDesc' => ({required Object name}) => 'Tu clave secreta no está en este dispositivo. Puedes volver a iniciar sesión con ${name}.',
+			'logoutViewOnlyDesc' => 'Esta cuenta es de solo lectura. Su clave secreta no está en este dispositivo.',
+			'logoutNoKeysDesc' => 'Las claves secretas de estas cuentas no están en este dispositivo.',
 			_ => null,
 		};
 	}

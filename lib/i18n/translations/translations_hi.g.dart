@@ -2588,6 +2588,33 @@ class TranslationsHi extends Translations {
 	@override String get notifTopicsDesc => 'केवल वही चुनें जो आप चाहते हैं। आप इसे बाद में सूचना सेटिंग में बदल सकते हैं।';
 	@override String get notifTurnOn => 'चालू करें';
 	@override String get pushRegistrationFailed => 'सूचनाएँ अभी इस फ़ोन तक नहीं पहुँच सकतीं। YakiHonne कोशिश करता रहेगा। Google Play सेवाएँ ज़रूरी हैं।';
+	@override String get saveKeyTitle => 'अपनी गुप्त कुंजी सहेजें';
+	@override String get saveKeyDesc => 'यह कुंजी ही आपका खाता है। इसे खोने पर कोई इसे वापस नहीं दे सकता, YakiHonne भी नहीं।';
+	@override String get saveKeyHint => 'इसे कभी साझा न करें। यह बाद में सेटिंग्स में, कुंजियाँ के अंदर मिलेगी।';
+	@override String get saveKeyDone => 'मैंने सहेज ली';
+	@override String get saveKeyLater => 'बाद में';
+	@override String get saveKeyFile => 'फ़ाइल सहेजें';
+	@override String get saveKeyCopy => 'कुंजी कॉपी करें';
+	@override String get saveKeyAll => 'सब एक फ़ाइल में सहेजें';
+	@override String get saveKeySaved => 'हो गया। फ़ाइल को सुरक्षित जगह रखें।';
+	@override String get saveKeyFailed => 'फ़ाइल सहेजी नहीं गई।';
+	@override String get logoutKeyTitle => 'लॉग आउट से पहले अपनी कुंजी सहेजें';
+	@override String get logoutKeysTitle => 'लॉग आउट से पहले अपनी कुंजियाँ सहेजें';
+	@override String get logoutKeyDesc => 'लॉग आउट करने पर गुप्त कुंजी इस डिवाइस से हट जाती है। इसके बिना आप यह खाता वापस नहीं पा सकते।';
+	@override String get logoutKeysDesc => 'ये गुप्त कुंजियाँ इस डिवाइस से हट जाएँगी। इनके बिना आप ये खाते वापस नहीं पा सकते।';
+	@override String get logoutWalletsTitle => 'लॉग आउट से पहले अपने वॉलेट सहेजें';
+	@override String get logoutKeySaved => 'मैंने अपनी गुप्त कुंजी सहेज ली है';
+	@override String get logoutKeysSaved => 'मैंने अपनी गुप्त कुंजियाँ सहेज ली हैं';
+	@override String get logoutWalletsSaved => 'मैंने अपने वॉलेट सहेज लिए हैं';
+	@override String get logoutTitle => 'लॉग आउट करें?';
+	@override String get logoutAllAction => 'सभी से लॉग आउट करें';
+	@override String get logoutHasKey => 'गुप्त कुंजी';
+	@override String logoutWalletCount({required Object count}) => 'वॉलेट: ${count}';
+	@override String logoutSignsWith({required Object name}) => '${name} से हस्ताक्षर';
+	@override String get logoutViewOnly => 'केवल देखने के लिए';
+	@override String logoutExternalDesc({required Object name}) => 'आपकी गुप्त कुंजी इस डिवाइस पर नहीं है। आप ${name} से फिर लॉग इन कर सकते हैं।';
+	@override String get logoutViewOnlyDesc => 'यह खाता केवल देखने के लिए है। इसकी गुप्त कुंजी इस डिवाइस पर नहीं है।';
+	@override String get logoutNoKeysDesc => 'इन खातों की गुप्त कुंजियाँ इस डिवाइस पर नहीं हैं।';
 }
 
 /// The flat map containing all translations for locale <hi>.
@@ -2601,7 +2628,8 @@ extension on TranslationsHi {
 			?? _flatMapFunction$1(path)
 			?? _flatMapFunction$2(path)
 			?? _flatMapFunction$3(path)
-			?? _flatMapFunction$4(path);
+			?? _flatMapFunction$4(path)
+			?? _flatMapFunction$5(path);
 	}
 
 	dynamic _flatMapFunction$0(String path) {
@@ -5179,6 +5207,39 @@ extension on TranslationsHi {
 			'notifTopicsDesc' => 'केवल वही चुनें जो आप चाहते हैं। आप इसे बाद में सूचना सेटिंग में बदल सकते हैं।',
 			'notifTurnOn' => 'चालू करें',
 			'pushRegistrationFailed' => 'सूचनाएँ अभी इस फ़ोन तक नहीं पहुँच सकतीं। YakiHonne कोशिश करता रहेगा। Google Play सेवाएँ ज़रूरी हैं।',
+			'saveKeyTitle' => 'अपनी गुप्त कुंजी सहेजें',
+			'saveKeyDesc' => 'यह कुंजी ही आपका खाता है। इसे खोने पर कोई इसे वापस नहीं दे सकता, YakiHonne भी नहीं।',
+			'saveKeyHint' => 'इसे कभी साझा न करें। यह बाद में सेटिंग्स में, कुंजियाँ के अंदर मिलेगी।',
+			'saveKeyDone' => 'मैंने सहेज ली',
+			'saveKeyLater' => 'बाद में',
+			'saveKeyFile' => 'फ़ाइल सहेजें',
+			'saveKeyCopy' => 'कुंजी कॉपी करें',
+			'saveKeyAll' => 'सब एक फ़ाइल में सहेजें',
+			'saveKeySaved' => 'हो गया। फ़ाइल को सुरक्षित जगह रखें।',
+			'saveKeyFailed' => 'फ़ाइल सहेजी नहीं गई।',
+			'logoutKeyTitle' => 'लॉग आउट से पहले अपनी कुंजी सहेजें',
+			_ => null,
+		};
+	}
+
+	dynamic _flatMapFunction$5(String path) {
+		return switch (path) {
+			'logoutKeysTitle' => 'लॉग आउट से पहले अपनी कुंजियाँ सहेजें',
+			'logoutKeyDesc' => 'लॉग आउट करने पर गुप्त कुंजी इस डिवाइस से हट जाती है। इसके बिना आप यह खाता वापस नहीं पा सकते।',
+			'logoutKeysDesc' => 'ये गुप्त कुंजियाँ इस डिवाइस से हट जाएँगी। इनके बिना आप ये खाते वापस नहीं पा सकते।',
+			'logoutWalletsTitle' => 'लॉग आउट से पहले अपने वॉलेट सहेजें',
+			'logoutKeySaved' => 'मैंने अपनी गुप्त कुंजी सहेज ली है',
+			'logoutKeysSaved' => 'मैंने अपनी गुप्त कुंजियाँ सहेज ली हैं',
+			'logoutWalletsSaved' => 'मैंने अपने वॉलेट सहेज लिए हैं',
+			'logoutTitle' => 'लॉग आउट करें?',
+			'logoutAllAction' => 'सभी से लॉग आउट करें',
+			'logoutHasKey' => 'गुप्त कुंजी',
+			'logoutWalletCount' => ({required Object count}) => 'वॉलेट: ${count}',
+			'logoutSignsWith' => ({required Object name}) => '${name} से हस्ताक्षर',
+			'logoutViewOnly' => 'केवल देखने के लिए',
+			'logoutExternalDesc' => ({required Object name}) => 'आपकी गुप्त कुंजी इस डिवाइस पर नहीं है। आप ${name} से फिर लॉग इन कर सकते हैं।',
+			'logoutViewOnlyDesc' => 'यह खाता केवल देखने के लिए है। इसकी गुप्त कुंजी इस डिवाइस पर नहीं है।',
+			'logoutNoKeysDesc' => 'इन खातों की गुप्त कुंजियाँ इस डिवाइस पर नहीं हैं।',
 			_ => null,
 		};
 	}

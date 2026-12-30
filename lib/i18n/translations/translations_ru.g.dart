@@ -2588,6 +2588,33 @@ class TranslationsRu extends Translations {
 	@override String get notifTopicsDesc => 'Выберите только то, что вам нужно. Это можно изменить позже в настройках уведомлений.';
 	@override String get notifTurnOn => 'Включить';
 	@override String get pushRegistrationFailed => 'Уведомления пока не могут приходить на этот телефон. YakiHonne продолжит попытки. Нужны сервисы Google Play.';
+	@override String get saveKeyTitle => 'Сохраните секретный ключ';
+	@override String get saveKeyDesc => 'Этот ключ — ваш аккаунт. Если вы его потеряете, никто не сможет его вернуть, даже YakiHonne.';
+	@override String get saveKeyHint => 'Никому его не показывайте. Позже его можно найти в разделе «Настройки», «Ключи».';
+	@override String get saveKeyDone => 'Я сохранил(а)';
+	@override String get saveKeyLater => 'Позже';
+	@override String get saveKeyFile => 'Сохранить файл';
+	@override String get saveKeyCopy => 'Скопировать ключ';
+	@override String get saveKeyAll => 'Сохранить всё в один файл';
+	@override String get saveKeySaved => 'Готово. Храните файл в надёжном месте.';
+	@override String get saveKeyFailed => 'Файл не сохранён.';
+	@override String get logoutKeyTitle => 'Сохраните ключ перед выходом';
+	@override String get logoutKeysTitle => 'Сохраните ключи перед выходом';
+	@override String get logoutKeyDesc => 'При выходе секретный ключ удаляется с этого устройства. Без него вы не сможете вернуть этот аккаунт.';
+	@override String get logoutKeysDesc => 'Эти секретные ключи будут удалены с этого устройства. Без них вы не сможете вернуть эти аккаунты.';
+	@override String get logoutWalletsTitle => 'Сохраните кошельки перед выходом';
+	@override String get logoutKeySaved => 'Я сохранил(а) секретный ключ';
+	@override String get logoutKeysSaved => 'Я сохранил(а) секретные ключи';
+	@override String get logoutWalletsSaved => 'Я сохранил(а) кошельки';
+	@override String get logoutTitle => 'Выйти?';
+	@override String get logoutAllAction => 'Выйти из всех';
+	@override String get logoutHasKey => 'Секретный ключ';
+	@override String logoutWalletCount({required Object count}) => 'Кошельки: ${count}';
+	@override String logoutSignsWith({required Object name}) => 'Подпись через ${name}';
+	@override String get logoutViewOnly => 'Только просмотр';
+	@override String logoutExternalDesc({required Object name}) => 'Вашего секретного ключа нет на этом устройстве. Вы можете снова войти через ${name}.';
+	@override String get logoutViewOnlyDesc => 'Этот аккаунт только для просмотра. Его секретного ключа нет на этом устройстве.';
+	@override String get logoutNoKeysDesc => 'Секретных ключей этих аккаунтов нет на этом устройстве.';
 }
 
 /// The flat map containing all translations for locale <ru>.
@@ -2601,7 +2628,8 @@ extension on TranslationsRu {
 			?? _flatMapFunction$1(path)
 			?? _flatMapFunction$2(path)
 			?? _flatMapFunction$3(path)
-			?? _flatMapFunction$4(path);
+			?? _flatMapFunction$4(path)
+			?? _flatMapFunction$5(path);
 	}
 
 	dynamic _flatMapFunction$0(String path) {
@@ -5179,6 +5207,39 @@ extension on TranslationsRu {
 			'notifTopicsDesc' => 'Выберите только то, что вам нужно. Это можно изменить позже в настройках уведомлений.',
 			'notifTurnOn' => 'Включить',
 			'pushRegistrationFailed' => 'Уведомления пока не могут приходить на этот телефон. YakiHonne продолжит попытки. Нужны сервисы Google Play.',
+			'saveKeyTitle' => 'Сохраните секретный ключ',
+			'saveKeyDesc' => 'Этот ключ — ваш аккаунт. Если вы его потеряете, никто не сможет его вернуть, даже YakiHonne.',
+			'saveKeyHint' => 'Никому его не показывайте. Позже его можно найти в разделе «Настройки», «Ключи».',
+			'saveKeyDone' => 'Я сохранил(а)',
+			'saveKeyLater' => 'Позже',
+			'saveKeyFile' => 'Сохранить файл',
+			'saveKeyCopy' => 'Скопировать ключ',
+			'saveKeyAll' => 'Сохранить всё в один файл',
+			'saveKeySaved' => 'Готово. Храните файл в надёжном месте.',
+			'saveKeyFailed' => 'Файл не сохранён.',
+			'logoutKeyTitle' => 'Сохраните ключ перед выходом',
+			_ => null,
+		};
+	}
+
+	dynamic _flatMapFunction$5(String path) {
+		return switch (path) {
+			'logoutKeysTitle' => 'Сохраните ключи перед выходом',
+			'logoutKeyDesc' => 'При выходе секретный ключ удаляется с этого устройства. Без него вы не сможете вернуть этот аккаунт.',
+			'logoutKeysDesc' => 'Эти секретные ключи будут удалены с этого устройства. Без них вы не сможете вернуть эти аккаунты.',
+			'logoutWalletsTitle' => 'Сохраните кошельки перед выходом',
+			'logoutKeySaved' => 'Я сохранил(а) секретный ключ',
+			'logoutKeysSaved' => 'Я сохранил(а) секретные ключи',
+			'logoutWalletsSaved' => 'Я сохранил(а) кошельки',
+			'logoutTitle' => 'Выйти?',
+			'logoutAllAction' => 'Выйти из всех',
+			'logoutHasKey' => 'Секретный ключ',
+			'logoutWalletCount' => ({required Object count}) => 'Кошельки: ${count}',
+			'logoutSignsWith' => ({required Object name}) => 'Подпись через ${name}',
+			'logoutViewOnly' => 'Только просмотр',
+			'logoutExternalDesc' => ({required Object name}) => 'Вашего секретного ключа нет на этом устройстве. Вы можете снова войти через ${name}.',
+			'logoutViewOnlyDesc' => 'Этот аккаунт только для просмотра. Его секретного ключа нет на этом устройстве.',
+			'logoutNoKeysDesc' => 'Секретных ключей этих аккаунтов нет на этом устройстве.',
 			_ => null,
 		};
 	}

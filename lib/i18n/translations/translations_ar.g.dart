@@ -2588,6 +2588,33 @@ class TranslationsAr extends Translations {
 	@override String get notifTopicsDesc => 'اختر ما تريده فقط. يمكنك تغيير ذلك لاحقًا في إعدادات الإشعارات.';
 	@override String get notifTurnOn => 'تفعيل';
 	@override String get pushRegistrationFailed => 'لا يمكن للإشعارات الوصول إلى هذا الهاتف بعد. سيواصل YakiHonne المحاولة. يلزم وجود خدمات Google Play.';
+	@override String get saveKeyTitle => 'احفظ مفتاحك السري';
+	@override String get saveKeyDesc => 'هذا المفتاح هو حسابك. إذا فقدته فلن يستطيع أحد إعادته إليك، ولا حتى YakiHonne.';
+	@override String get saveKeyHint => 'لا تشاركه أبدًا. يمكنك العثور عليه لاحقًا في الإعدادات، المفاتيح.';
+	@override String get saveKeyDone => 'لقد حفظته';
+	@override String get saveKeyLater => 'لاحقًا';
+	@override String get saveKeyFile => 'حفظ الملف';
+	@override String get saveKeyCopy => 'نسخ المفتاح';
+	@override String get saveKeyAll => 'حفظ الكل في ملف واحد';
+	@override String get saveKeySaved => 'تم. احتفظ بالملف في مكان آمن.';
+	@override String get saveKeyFailed => 'لم يتم حفظ الملف.';
+	@override String get logoutKeyTitle => 'احفظ مفتاحك قبل تسجيل الخروج';
+	@override String get logoutKeysTitle => 'احفظ مفاتيحك قبل تسجيل الخروج';
+	@override String get logoutKeyDesc => 'تسجيل الخروج يحذف المفتاح السري من هذا الجهاز. بدونه لا يمكنك استعادة هذا الحساب.';
+	@override String get logoutKeysDesc => 'سيتم حذف هذه المفاتيح السرية من هذا الجهاز. بدونها لا يمكنك استعادة هذه الحسابات.';
+	@override String get logoutWalletsTitle => 'احفظ محافظك قبل تسجيل الخروج';
+	@override String get logoutKeySaved => 'لقد حفظت مفتاحي السري';
+	@override String get logoutKeysSaved => 'لقد حفظت مفاتيحي السرية';
+	@override String get logoutWalletsSaved => 'لقد حفظت محافظي';
+	@override String get logoutTitle => 'تسجيل الخروج؟';
+	@override String get logoutAllAction => 'تسجيل الخروج من الكل';
+	@override String get logoutHasKey => 'مفتاح سري';
+	@override String logoutWalletCount({required Object count}) => 'المحافظ: ${count}';
+	@override String logoutSignsWith({required Object name}) => 'يوقّع باستخدام ${name}';
+	@override String get logoutViewOnly => 'للعرض فقط';
+	@override String logoutExternalDesc({required Object name}) => 'مفتاحك السري ليس على هذا الجهاز. يمكنك تسجيل الدخول مجددًا باستخدام ${name}.';
+	@override String get logoutViewOnlyDesc => 'هذا الحساب للعرض فقط. مفتاحه السري ليس على هذا الجهاز.';
+	@override String get logoutNoKeysDesc => 'المفاتيح السرية لهذه الحسابات ليست على هذا الجهاز.';
 }
 
 /// The flat map containing all translations for locale <ar>.
@@ -2601,7 +2628,8 @@ extension on TranslationsAr {
 			?? _flatMapFunction$1(path)
 			?? _flatMapFunction$2(path)
 			?? _flatMapFunction$3(path)
-			?? _flatMapFunction$4(path);
+			?? _flatMapFunction$4(path)
+			?? _flatMapFunction$5(path);
 	}
 
 	dynamic _flatMapFunction$0(String path) {
@@ -5179,6 +5207,39 @@ extension on TranslationsAr {
 			'notifTopicsDesc' => 'اختر ما تريده فقط. يمكنك تغيير ذلك لاحقًا في إعدادات الإشعارات.',
 			'notifTurnOn' => 'تفعيل',
 			'pushRegistrationFailed' => 'لا يمكن للإشعارات الوصول إلى هذا الهاتف بعد. سيواصل YakiHonne المحاولة. يلزم وجود خدمات Google Play.',
+			'saveKeyTitle' => 'احفظ مفتاحك السري',
+			'saveKeyDesc' => 'هذا المفتاح هو حسابك. إذا فقدته فلن يستطيع أحد إعادته إليك، ولا حتى YakiHonne.',
+			'saveKeyHint' => 'لا تشاركه أبدًا. يمكنك العثور عليه لاحقًا في الإعدادات، المفاتيح.',
+			'saveKeyDone' => 'لقد حفظته',
+			'saveKeyLater' => 'لاحقًا',
+			'saveKeyFile' => 'حفظ الملف',
+			'saveKeyCopy' => 'نسخ المفتاح',
+			'saveKeyAll' => 'حفظ الكل في ملف واحد',
+			'saveKeySaved' => 'تم. احتفظ بالملف في مكان آمن.',
+			'saveKeyFailed' => 'لم يتم حفظ الملف.',
+			'logoutKeyTitle' => 'احفظ مفتاحك قبل تسجيل الخروج',
+			_ => null,
+		};
+	}
+
+	dynamic _flatMapFunction$5(String path) {
+		return switch (path) {
+			'logoutKeysTitle' => 'احفظ مفاتيحك قبل تسجيل الخروج',
+			'logoutKeyDesc' => 'تسجيل الخروج يحذف المفتاح السري من هذا الجهاز. بدونه لا يمكنك استعادة هذا الحساب.',
+			'logoutKeysDesc' => 'سيتم حذف هذه المفاتيح السرية من هذا الجهاز. بدونها لا يمكنك استعادة هذه الحسابات.',
+			'logoutWalletsTitle' => 'احفظ محافظك قبل تسجيل الخروج',
+			'logoutKeySaved' => 'لقد حفظت مفتاحي السري',
+			'logoutKeysSaved' => 'لقد حفظت مفاتيحي السرية',
+			'logoutWalletsSaved' => 'لقد حفظت محافظي',
+			'logoutTitle' => 'تسجيل الخروج؟',
+			'logoutAllAction' => 'تسجيل الخروج من الكل',
+			'logoutHasKey' => 'مفتاح سري',
+			'logoutWalletCount' => ({required Object count}) => 'المحافظ: ${count}',
+			'logoutSignsWith' => ({required Object name}) => 'يوقّع باستخدام ${name}',
+			'logoutViewOnly' => 'للعرض فقط',
+			'logoutExternalDesc' => ({required Object name}) => 'مفتاحك السري ليس على هذا الجهاز. يمكنك تسجيل الدخول مجددًا باستخدام ${name}.',
+			'logoutViewOnlyDesc' => 'هذا الحساب للعرض فقط. مفتاحه السري ليس على هذا الجهاز.',
+			'logoutNoKeysDesc' => 'المفاتيح السرية لهذه الحسابات ليست على هذا الجهاز.',
 			_ => null,
 		};
 	}

@@ -2588,6 +2588,33 @@ class TranslationsPt extends Translations {
 	@override String get notifTopicsDesc => 'Escolha apenas o que quiser. Você pode mudar isso depois nas configurações de notificações.';
 	@override String get notifTurnOn => 'Ativar';
 	@override String get pushRegistrationFailed => 'As notificações ainda não conseguem chegar a este telefone. O YakiHonne continuará tentando. É necessário ter os serviços do Google Play.';
+	@override String get saveKeyTitle => 'Salve sua chave secreta';
+	@override String get saveKeyDesc => 'Esta chave é a sua conta. Se você a perder, ninguém pode devolvê-la, nem mesmo o YakiHonne.';
+	@override String get saveKeyHint => 'Nunca a compartilhe. Você pode encontrá-la depois em Configurações, Chaves.';
+	@override String get saveKeyDone => 'Já salvei';
+	@override String get saveKeyLater => 'Mais tarde';
+	@override String get saveKeyFile => 'Salvar arquivo';
+	@override String get saveKeyCopy => 'Copiar chave';
+	@override String get saveKeyAll => 'Salvar tudo em um arquivo';
+	@override String get saveKeySaved => 'Pronto. Guarde o arquivo em um lugar seguro.';
+	@override String get saveKeyFailed => 'O arquivo não foi salvo.';
+	@override String get logoutKeyTitle => 'Salve sua chave antes de sair';
+	@override String get logoutKeysTitle => 'Salve suas chaves antes de sair';
+	@override String get logoutKeyDesc => 'Sair apaga a chave secreta deste dispositivo. Sem ela, você não consegue recuperar esta conta.';
+	@override String get logoutKeysDesc => 'Estas chaves secretas serão apagadas deste dispositivo. Sem elas, você não consegue recuperar estas contas.';
+	@override String get logoutWalletsTitle => 'Salve suas carteiras antes de sair';
+	@override String get logoutKeySaved => 'Salvei minha chave secreta';
+	@override String get logoutKeysSaved => 'Salvei minhas chaves secretas';
+	@override String get logoutWalletsSaved => 'Salvei minhas carteiras';
+	@override String get logoutTitle => 'Sair da conta?';
+	@override String get logoutAllAction => 'Sair de todas';
+	@override String get logoutHasKey => 'Chave secreta';
+	@override String logoutWalletCount({required Object count}) => 'Carteiras: ${count}';
+	@override String logoutSignsWith({required Object name}) => 'Assina com ${name}';
+	@override String get logoutViewOnly => 'Somente leitura';
+	@override String logoutExternalDesc({required Object name}) => 'Sua chave secreta não está neste dispositivo. Você pode entrar de novo com ${name}.';
+	@override String get logoutViewOnlyDesc => 'Esta conta é somente leitura. A chave secreta dela não está neste dispositivo.';
+	@override String get logoutNoKeysDesc => 'As chaves secretas destas contas não estão neste dispositivo.';
 }
 
 /// The flat map containing all translations for locale <pt>.
@@ -2601,7 +2628,8 @@ extension on TranslationsPt {
 			?? _flatMapFunction$1(path)
 			?? _flatMapFunction$2(path)
 			?? _flatMapFunction$3(path)
-			?? _flatMapFunction$4(path);
+			?? _flatMapFunction$4(path)
+			?? _flatMapFunction$5(path);
 	}
 
 	dynamic _flatMapFunction$0(String path) {
@@ -5179,6 +5207,39 @@ extension on TranslationsPt {
 			'notifTopicsDesc' => 'Escolha apenas o que quiser. Você pode mudar isso depois nas configurações de notificações.',
 			'notifTurnOn' => 'Ativar',
 			'pushRegistrationFailed' => 'As notificações ainda não conseguem chegar a este telefone. O YakiHonne continuará tentando. É necessário ter os serviços do Google Play.',
+			'saveKeyTitle' => 'Salve sua chave secreta',
+			'saveKeyDesc' => 'Esta chave é a sua conta. Se você a perder, ninguém pode devolvê-la, nem mesmo o YakiHonne.',
+			'saveKeyHint' => 'Nunca a compartilhe. Você pode encontrá-la depois em Configurações, Chaves.',
+			'saveKeyDone' => 'Já salvei',
+			'saveKeyLater' => 'Mais tarde',
+			'saveKeyFile' => 'Salvar arquivo',
+			'saveKeyCopy' => 'Copiar chave',
+			'saveKeyAll' => 'Salvar tudo em um arquivo',
+			'saveKeySaved' => 'Pronto. Guarde o arquivo em um lugar seguro.',
+			'saveKeyFailed' => 'O arquivo não foi salvo.',
+			'logoutKeyTitle' => 'Salve sua chave antes de sair',
+			_ => null,
+		};
+	}
+
+	dynamic _flatMapFunction$5(String path) {
+		return switch (path) {
+			'logoutKeysTitle' => 'Salve suas chaves antes de sair',
+			'logoutKeyDesc' => 'Sair apaga a chave secreta deste dispositivo. Sem ela, você não consegue recuperar esta conta.',
+			'logoutKeysDesc' => 'Estas chaves secretas serão apagadas deste dispositivo. Sem elas, você não consegue recuperar estas contas.',
+			'logoutWalletsTitle' => 'Salve suas carteiras antes de sair',
+			'logoutKeySaved' => 'Salvei minha chave secreta',
+			'logoutKeysSaved' => 'Salvei minhas chaves secretas',
+			'logoutWalletsSaved' => 'Salvei minhas carteiras',
+			'logoutTitle' => 'Sair da conta?',
+			'logoutAllAction' => 'Sair de todas',
+			'logoutHasKey' => 'Chave secreta',
+			'logoutWalletCount' => ({required Object count}) => 'Carteiras: ${count}',
+			'logoutSignsWith' => ({required Object name}) => 'Assina com ${name}',
+			'logoutViewOnly' => 'Somente leitura',
+			'logoutExternalDesc' => ({required Object name}) => 'Sua chave secreta não está neste dispositivo. Você pode entrar de novo com ${name}.',
+			'logoutViewOnlyDesc' => 'Esta conta é somente leitura. A chave secreta dela não está neste dispositivo.',
+			'logoutNoKeysDesc' => 'As chaves secretas destas contas não estão neste dispositivo.',
 			_ => null,
 		};
 	}
