@@ -27,6 +27,7 @@ class LogifyView extends HookWidget {
 
     final scaffold = fluid
         ? GlassScaffold(
+            resizeToAvoidBottomInset: false,
             body: FluidLogifyView(
               onPop: onPop,
             ),

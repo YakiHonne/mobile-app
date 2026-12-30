@@ -24,6 +24,7 @@ import '../../widgets/buttons_containers_widgets.dart';
 import '../../widgets/content_manager/add_discover_filter.dart';
 import '../../widgets/fluid_blur_container.dart';
 import '../../widgets/fluid_glass_tab_bar.dart';
+import '../../widgets/keyboard_shift.dart';
 import '../../widgets/modal_with_blur.dart';
 import 'google_login_sheet.dart';
 import 'login_mesh_background.dart';
@@ -103,7 +104,7 @@ class FluidLogifyView extends HookWidget {
 
     final availableHeight = MediaQuery.of(context).size.height -
         MediaQuery.of(context).padding.top -
-        MediaQuery.of(context).padding.bottom -
+        MediaQuery.of(context).viewPadding.bottom -
         kDefaultPadding * 4;
 
     // Brand copy sits beside the card only when there is room for both; on a
@@ -206,55 +207,61 @@ class FluidLogifyView extends HookWidget {
     );
 
     return SafeArea(
+      maintainBottomViewPadding: true,
       child: Padding(
         padding: const EdgeInsets.symmetric(horizontal: kDefaultPadding),
         child: Stack(
           children: [
             const LoginMeshBackground(),
-            Column(
-              children: [
-                Expanded(
-                  child: isWide
-                      ? Row(
-                          children: [
-                            const Expanded(child: _LoginBrandColumn()),
-                            Expanded(child: Center(child: card)),
-                          ],
-                        )
-                      : Center(child: card),
-                ),
-                const SizedBox(height: kDefaultPadding / 2),
-                GestureDetector(
-                  onTap: () => onPop?.call() ?? YNavigator.pop(context),
-                  behavior: HitTestBehavior.translucent,
-                  child: Row(
-                    mainAxisSize: MainAxisSize.min,
-                    children: [
-                      Text(
-                        currentSigner == null
-                            ? context.t.continueAsGuest.capitalizeFirst()
-                            : context.t.cancel.capitalizeFirst(),
-                        style: Theme.of(context).textTheme.labelLarge!.copyWith(
-                              color: currentSigner == null ? kWhite : kRed,
-                            ),
-                        textAlign: TextAlign.center,
-                      ),
-                      if (currentSigner == null) ...[
-                        const SizedBox(width: kDefaultPadding / 2),
-                        const RotatedBox(
-                          quarterTurns: 1,
-                          child: AppIcon(
-                            FeatureIcons.arrowUp,
-                            size: 20,
-                            color: kWhite,
-                          ),
-                        ),
-                      ],
-                    ],
+            KeyboardShift(
+              child: Column(
+                children: [
+                  Expanded(
+                    child: isWide
+                        ? Row(
+                            children: [
+                              const Expanded(child: _LoginBrandColumn()),
+                              Expanded(child: Center(child: card)),
+                            ],
+                          )
+                        : Center(child: card),
                   ),
-                ),
-                const SizedBox(height: kDefaultPadding),
-              ],
+                  const SizedBox(height: kDefaultPadding / 2),
+                  GestureDetector(
+                    onTap: () => onPop?.call() ?? YNavigator.pop(context),
+                    behavior: HitTestBehavior.translucent,
+                    child: Row(
+                      mainAxisSize: MainAxisSize.min,
+                      children: [
+                        Text(
+                          currentSigner == null
+                              ? context.t.continueAsGuest.capitalizeFirst()
+                              : context.t.cancel.capitalizeFirst(),
+                          style: Theme.of(context)
+                              .textTheme
+                              .labelLarge!
+                              .copyWith(
+                                color: currentSigner == null ? kWhite : kRed,
+                              ),
+                          textAlign: TextAlign.center,
+                        ),
+                        if (currentSigner == null) ...[
+                          const SizedBox(width: kDefaultPadding / 2),
+                          const RotatedBox(
+                            quarterTurns: 1,
+                            child: AppIcon(
+                              FeatureIcons.arrowUp,
+                              size: 20,
+                              color: kWhite,
+                            ),
+                          ),
+                        ],
+                      ],
+                    ),
+                  ),
+                  const SizedBox(height: kDefaultPadding),
+                ],
+              ),
             ),
           ],
         ),

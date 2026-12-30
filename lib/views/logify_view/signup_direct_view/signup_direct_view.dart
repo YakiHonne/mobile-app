@@ -14,6 +14,7 @@ import '../../../utils/utils.dart';
 import '../../widgets/app_icon.dart';
 import '../../widgets/custom_icon_buttons.dart';
 import '../../widgets/fluid_scaffold.dart';
+import '../../widgets/keyboard_shift.dart';
 import '../widgets/signup_preview.dart';
 
 class LogifyDirectView extends HookWidget {
@@ -152,6 +153,7 @@ class LoginDirectView extends HookWidget {
     );
 
     return FluidScaffold(
+      resizeToAvoidBottomInset: false,
       leading: Center(
         child: CustomIconButton(
           onClicked: () {
@@ -183,9 +185,12 @@ class LoginDirectView extends HookWidget {
         // top: false — the inset already includes the status bar.
         child: SafeArea(
           top: false,
-          child: Column(
-            mainAxisAlignment: MainAxisAlignment.center,
-            children: components,
+          maintainBottomViewPadding: true,
+          child: KeyboardShift(
+            child: Column(
+              mainAxisAlignment: MainAxisAlignment.center,
+              children: components,
+            ),
           ),
         ),
       ),
