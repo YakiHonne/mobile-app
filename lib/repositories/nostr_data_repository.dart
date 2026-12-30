@@ -1182,13 +1182,12 @@ class NostrDataRepository {
   // CLEANUP AND LOGOUT
   // =============================================================================
 
-  Future<void> clearData() async {
-    if (currentSigner is RemoteEventSigner) {
-      NotificationHelper.sharedInstance.logout();
-    } else {
-      await NotificationHelper.sharedInstance.logout();
-    }
+  Future<void> clearData() =>
+      NotificationHelper.sharedInstance.whileLeaving(_clearData);
+
+  Future<void> _clearData() async {
     await PushCore.sharedInstance.disable();
+    await NotificationHelper.sharedInstance.logout();
     unawaited(communitiesRepository.onSignerChanged());
 
     bookmarksLists.clear();

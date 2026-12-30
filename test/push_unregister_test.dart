@@ -193,15 +193,66 @@ void main() {
     });
   });
 
-  test('iPhone only asks for its own permission', () async {
-    core = PushCore.forTest(isIOS: true);
-    await core.setup();
-    await core.disable();
-    currentSigner = null;
-    await core.skipIfUnused();
-    expect(apnCalls, ['requestNotificationPermission']);
-    expect(phone.calls, isEmpty);
-    expect(phone.isListening, isNull);
+  group('iPhone', () {
+    const start = 'requestNotificationPermission';
+    const stop = 'stopNotifications';
+
+    setUp(() => core = PushCore.forTest(isIOS: true));
+
+    tearDown(() {
+      expect(phone.calls, isEmpty);
+      expect(phone.isListening, isNull);
+    });
+
+    test('stops push by itself, and starts it again', () async {
+      await core.setup();
+      await core.disable();
+      await core.setup();
+      expect(apnCalls, [start, stop, start]);
+    });
+
+    test('a refusal does not stop the logout', () async {
+      messenger.setMockMethodCallHandler(
+        apnChannel,
+        (_) async => throw PlatformException(code: 'refused'),
+      );
+      await core.disable();
+    });
+
+    test('stays on at start for an account with push on', () async {
+      await core.skipIfUnused();
+      expect(apnCalls, isEmpty);
+    });
+
+    test('stops at start when push is off', () async {
+      nostrRepository.currentAppCustomization!.enablePushNotification = false;
+      await core.skipIfUnused();
+      expect(apnCalls, [stop]);
+    });
+
+    test('stops at start for a view only account', () async {
+      currentSigner = Bip340EventSigner(null, Keychain.generate().public);
+      await core.skipIfUnused();
+      expect(apnCalls, [stop]);
+    });
+
+    test('stops at start when signed out', () async {
+      FlutterSecureStorage.setMockInitialValues({'private_keys_map': '{}'});
+      currentSigner = null;
+      await core.skipIfUnused();
+      expect(apnCalls, [stop]);
+    });
+
+    for (final keys in [null, '{"0":"key"}']) {
+      test('stays on when the account did not load, $keys', () async {
+        FlutterSecureStorage.setMockInitialValues({
+          if (keys != null) 'private_keys_map': keys,
+        });
+        currentSigner = null;
+        await core.skipIfUnused();
+        expect(apnCalls, isEmpty);
+      });
+    }
   });
 
   test('desktop calls nothing', () async {

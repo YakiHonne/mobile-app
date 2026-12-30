@@ -10,6 +10,7 @@ import '../../models/app_models/diverse_functions.dart';
 import '../../utils/utils.dart';
 import 'grouped_notifications.dart';
 import 'local_notification_manager.dart';
+import 'notification_helper.dart';
 import 'notification_tap.dart';
 import 'push_registration.dart';
 import 'up_functions.dart';
@@ -41,7 +42,8 @@ class PushCore {
 
   /// Initializes push handling depending on the platform.
   Future<void> setup() async {
-    if (_isSetup && !registration.isFailing.value) {
+    if (NotificationHelper.sharedInstance.isLeaving ||
+        (_isSetup && !registration.isFailing.value)) {
       return;
     }
 
@@ -76,8 +78,10 @@ class PushCore {
     final isUsed = canSign() &&
         (nostrRepository.currentAppCustomization?.enablePushNotification ??
             false);
-    if (_isAndroid && !isUsed) {
-      await GroupedNotifications.setListening(false);
+    if ((_isAndroid || _isIOS) && !isUsed) {
+      if (_isAndroid) {
+        await GroupedNotifications.setListening(false);
+      }
       if (currentSigner != null ||
           await localDatabaseRepository.getKeysMap() == '{}') {
         await _unregister();
@@ -95,9 +99,13 @@ class PushCore {
 
   Future<void> _unregister() async {
     try {
-      await UPFunctions.unregister();
+      if (_isIOS) {
+        await _channel.invokeMethod('stopNotifications');
+      } else {
+        await UPFunctions.unregister();
+      }
     } catch (e) {
-      lg.e('Error unregistering UnifiedPush: $e');
+      lg.e('Error unregistering push notifications: $e');
     }
   }
 
@@ -116,10 +124,10 @@ class PushCore {
     }
     registration.stop();
 
-    if (_isAndroid) {
-      if (!wasSetup && runningSetup == null) {
-        await GroupedNotifications.setListening(false);
-      }
+    if (_isAndroid && !wasSetup && runningSetup == null) {
+      await GroupedNotifications.setListening(false);
+    }
+    if (_isAndroid || _isIOS) {
       await _unregister();
     }
   }

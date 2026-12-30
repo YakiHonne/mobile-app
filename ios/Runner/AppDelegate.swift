@@ -9,6 +9,10 @@ import Security
     private var pendingNotification: [AnyHashable: Any]? = nil
     private var pendingToken: String? = nil
     private var isDartListening = false
+    private var isPushStopped: Bool {
+        get { UserDefaults.standard.bool(forKey: "pushStopped") }
+        set { UserDefaults.standard.set(newValue, forKey: "pushStopped") }
+    }
 
     override func application(
         _ application: UIApplication,
@@ -32,9 +36,15 @@ import Security
         channel?.setMethodCallHandler { [weak self] (call, result) in
             switch call.method {
             case "requestNotificationPermission":
+                self?.isPushStopped = false
                 self?.registerForPushNotifications()
                 result(true)
                 self?.deliverPendingMessages()
+            case "stopNotifications":
+                self?.isPushStopped = true
+                self?.pendingToken = nil
+                UIApplication.shared.unregisterForRemoteNotifications()
+                result(true)
             default:
                 result(FlutterMethodNotImplemented)
             }
@@ -163,8 +173,10 @@ import Security
                 return
             }
             if granted {
-                DispatchQueue.main.async {
-                    UIApplication.shared.registerForRemoteNotifications()
+                DispatchQueue.main.async { [weak self] in
+                    if self?.isPushStopped == false {
+                        UIApplication.shared.registerForRemoteNotifications()
+                    }
                 }
             }
         }
@@ -186,7 +198,6 @@ import Security
 
     override func application(_ application: UIApplication, didRegisterForRemoteNotificationsWithDeviceToken deviceToken: Data) {
         let token = deviceToken.map { String(format: "%02.2hhx", arguments: [$0]) }.joined()
-        print("Received APN token: \(token)")
         if isDartListening {
             channel?.invokeMethod("onAPNToken", arguments: token)
         } else {

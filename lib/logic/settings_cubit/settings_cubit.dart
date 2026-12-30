@@ -678,7 +678,12 @@ class SettingsCubit extends Cubit<SettingsState> {
     removeKey(index);
 
     if (oldIndex == index) {
-      await nostrRepository.clearData();
+      final stopLoading = BotToastUtils.showLoading();
+      try {
+        await nostrRepository.clearData();
+      } finally {
+        stopLoading.call();
+      }
 
       if (keyMap.isNotEmpty) {
         privateKeyIndex = int.tryParse(keyMap.keys.first);

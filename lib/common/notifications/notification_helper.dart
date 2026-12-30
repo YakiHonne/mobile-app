@@ -51,6 +51,19 @@ class NotificationHelper {
   DateTime? _failedAt;
   Future<void>? _registering;
 
+  static const _logoutSendTicks = 4;
+  int _turn = 0;
+  int _leaving = 0;
+  String? _removedPubkey;
+
+  bool get isLeaving => _leaving > 0;
+
+  @visibleForTesting
+  static const defaultLogoutLimit = Duration(seconds: 10);
+
+  @visibleForTesting
+  Duration logoutLimit = defaultLogoutLimit;
+
   @visibleForTesting
   Future<Event?> Function(String receiver, String content)? encodeContent;
 
@@ -93,7 +106,7 @@ class NotificationHelper {
 
     timer = Timer.periodic(
       const Duration(minutes: 3),
-      (Timer t) => unawaited(_heartBeat()),
+      (Timer t) => unawaited(heartBeat()),
     );
   }
 
@@ -116,15 +129,17 @@ class NotificationHelper {
     String receiver,
     String content,
   ) async {
+    final signer = currentSigner;
+
     try {
-      final enContent = await currentSigner!.encrypt04(content, receiver);
+      final enContent = await signer!.encrypt04(content, receiver);
       final tags = Nip4.toTags(receiver, '', null);
 
       if (enContent == null) {
         return null;
       }
 
-      if (currentSigner is AmberEventSigner) {
+      if (signer is AmberEventSigner) {
         forwardedToAmber = true;
       }
 
@@ -132,10 +147,10 @@ class NotificationHelper {
         kind: EventKind.PUSH_CONFIG,
         tags: tags,
         content: enContent,
-        signer: currentSigner,
+        signer: signer,
       );
 
-      if (currentSigner is AmberEventSigner) {
+      if (signer is AmberEventSigner) {
         await Future.delayed(const Duration(seconds: 1));
       }
 
@@ -148,7 +163,7 @@ class NotificationHelper {
     }
   }
 
-  Future<void> _heartBeat() async {
+  Future<void> heartBeat() async {
     if (!isPushNotificationEnabled()) {
       _stopHeartBeat();
       return;
@@ -163,15 +178,12 @@ class NotificationHelper {
     }
 
     _heartBeatInFlight = true;
+    final turn = _turn;
     try {
       final map = {'online': 1};
       final event = await _encode(serverPubkey, jsonEncode(map));
-      if (event != null && isPushNotificationEnabled()) {
-        await NostrFunctionsRepository.sendEvent(
-          event: event,
-          setProgress: false,
-          relyOnUnsentEvents: false,
-        );
+      if (event != null && turn == _turn && isPushNotificationEnabled()) {
+        await (sendRegistration ?? _send)(event);
       }
     } finally {
       _heartBeatInFlight = false;
@@ -180,7 +192,7 @@ class NotificationHelper {
 
   Future<void> setOffline() async {
     _stopHeartBeat();
-    if (!isPushNotificationEnabled()) {
+    if (isLeaving || !isPushNotificationEnabled()) {
       return;
     }
 
@@ -192,11 +204,7 @@ class NotificationHelper {
       );
 
       if (event != null) {
-        final isSuccessful = await NostrFunctionsRepository.sendEvent(
-          event: event,
-          setProgress: false,
-          relyOnUnsentEvents: false,
-        );
+        final isSuccessful = await (sendRegistration ?? _send)(event);
 
         lg.i(isSuccessful
             ? 'Notification event sent successfully'
@@ -205,34 +213,71 @@ class NotificationHelper {
     }
   }
 
+  Future<void> whileLeaving(Future<void> Function() leave) async {
+    _leaving++;
+    try {
+      await leave();
+    } finally {
+      _leaving--;
+    }
+  }
+
+  void _dropUnsentOf(String? pubkey) {
+    if (unSendNotification?.pubkey == pubkey) {
+      unSendNotification = null;
+    }
+  }
+
   Future<bool> logout() async {
     _stopHeartBeat();
+    final token = deviceId;
     deviceId = '';
     configuredPubkey = null;
     _wanted = null;
     _lastRegistered = null;
 
-    if (canSign()) {
-      final map = {'online': 0, 'deviceId': ''};
-      unSendNotification = null;
-      final event = await _encode(serverPubkey, jsonEncode(map));
-
-      if (event != null) {
-        unSendNotification = event;
-        final isSuccessful = await NostrFunctionsRepository.sendEvent(
-          event: event,
-          setProgress: false,
-          timeout: 4,
-          relyOnUnsentEvents: false,
-        );
-        if (isSuccessful && identical(unSendNotification, event)) {
-          unSendNotification = null;
-        }
-        return isSuccessful;
-      }
+    if (token.isEmpty) {
+      return false;
     }
 
-    return false;
+    final turn = ++_turn;
+    _removedPubkey = currentSigner?.getPublicKey();
+    _dropUnsentOf(_removedPubkey);
+
+    if (!canSign()) {
+      return false;
+    }
+
+    final removal = (encodeContent ?? _encode)(
+      serverPubkey,
+      jsonEncode({'online': 0, 'removeDevice': token}),
+    ).then((event) => _sendRemoval(event, turn));
+
+    return removal.timeout(
+      logoutLimit,
+      onTimeout: () {
+        if (turn == _turn) {
+          forwardedToAmber = false;
+        }
+        return false;
+      },
+    );
+  }
+
+  Future<bool> _sendRemoval(Event? event, int turn) async {
+    if (event == null || turn != _turn) {
+      return false;
+    }
+
+    if (configuredPubkey == null) {
+      unSendNotification = event;
+    }
+    final isSuccessful = await (sendRegistration?.call(event) ??
+        _send(event, timeout: _logoutSendTicks));
+    if (isSuccessful && identical(unSendNotification, event)) {
+      unSendNotification = null;
+    }
+    return isSuccessful;
   }
 
   @visibleForTesting
@@ -245,12 +290,15 @@ class NotificationHelper {
     String deviceId,
     List<int> kinds,
   ) async {
-    if (!isPushNotificationEnabled() || serverPubkey.isEmpty) {
+    if (isLeaving || !isPushNotificationEnabled() || serverPubkey.isEmpty) {
       return;
     }
 
     this.deviceId = deviceId;
     configuredPubkey = currentSigner?.getPublicKey();
+    if (configuredPubkey == _removedPubkey) {
+      _turn++;
+    }
 
     final registration = _Registration(
       pubkey: configuredPubkey ?? '',
@@ -272,7 +320,7 @@ class NotificationHelper {
     }
 
     _wanted = registration;
-    unSendNotification = null;
+    _dropUnsentOf(configuredPubkey);
     await init();
     await (_registering ??=
         _registerWanted().whenComplete(() => _registering = null));
@@ -339,9 +387,11 @@ class NotificationHelper {
     }
   }
 
-  static Future<bool> _send(Event event) => NostrFunctionsRepository.sendEvent(
+  static Future<bool> _send(Event event, {int? timeout}) =>
+      NostrFunctionsRepository.sendEvent(
         event: event,
         setProgress: false,
+        timeout: timeout,
         relyOnUnsentEvents: false,
       );
 }
