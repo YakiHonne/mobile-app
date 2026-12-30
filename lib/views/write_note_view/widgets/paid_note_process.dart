@@ -67,7 +67,13 @@ class PaidNoteProcess extends HookWidget {
     });
   }
 
+  bool _hasPayment(BuildContext context) =>
+      context.read<WriteNoteCubit>().state.paymentStatus == 'paid';
+
   void _goBack(BuildContext context, ValueNotifier<_SheetView> view) {
+    if (_hasPayment(context)) {
+      return;
+    }
     context.read<WalletsManagerCubit>().resetInvoice();
     context.read<WriteNoteCubit>().resetVerification();
     view.value = _SheetView.initial;
@@ -196,7 +202,7 @@ class PaidNoteProcess extends HookWidget {
     BuildContext context,
     ValueNotifier<_SheetView> view,
   ) {
-    final canGoBack = view.value != _SheetView.initial;
+    final canGoBack = view.value != _SheetView.initial && !_hasPayment(context);
     final title = switch (view.value) {
       _SheetView.initial => context.t.payPublish,
       _SheetView.invoice => context.t.invoice,
@@ -430,7 +436,9 @@ class PaidNoteProcess extends HookWidget {
         showSpinner = true;
         label = context.t.paidNotePublishing;
       case PaidNoteVerification.awaitingConfirm:
-        label = context.t.invoiceNotPayed.capitalizeFirst();
+        label = state.paymentStatus == 'paid'
+            ? context.t.checkPaymentStatus
+            : context.t.invoiceNotPayed.capitalizeFirst();
       case PaidNoteVerification.published:
       case PaidNoteVerification.idle:
         return const SizedBox.shrink();

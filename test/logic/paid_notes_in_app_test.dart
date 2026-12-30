@@ -1,3 +1,4 @@
+import 'dart:async';
 import 'dart:convert';
 
 import 'package:bot_toast/bot_toast.dart';
@@ -5,6 +6,7 @@ import 'package:dio/dio.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:lucide_icons_flutter/lucide_icons.dart';
 import 'package:nostr_core_enhanced/db/nostr_cache_manager.dart';
 import 'package:nostr_core_enhanced/models/app_shared_settings.dart';
 import 'package:nostr_core_enhanced/models/models.dart';
@@ -182,6 +184,7 @@ class _Wallets extends Cubit<WalletsManagerState>
   _Wallets() : super(_WalletState());
 
   final invoices = <(int, String)>[];
+  Function(String)? fail;
 
   @override
   void resetInvoice() {}
@@ -198,8 +201,10 @@ class _Wallets extends Cubit<WalletsManagerState>
     Function(String)? onSuccess,
     List<List<String>>? extraTags,
     List<String> receiptRelays = const [],
-  }) async =>
-      invoices.add((sats, comment));
+  }) async {
+    invoices.add((sats, comment));
+    fail = onFailure;
+  }
 
   @override
   dynamic noSuchMethod(Invocation invocation) => super.noSuchMethod(invocation);
@@ -543,6 +548,98 @@ void main() {
     });
   });
 
+  group('after the payment stream says paid', () {
+    late WriteNoteCubit cubit;
+    late Event note;
+    late List<FakeAnswer> statuses;
+
+    List<RequestOptions> statusCalls() => server.requests
+        .where((r) => r.uri.path == '/api/v1/paid-notes/status/${note.id}')
+        .toList();
+
+    setUp(() {
+      note = _note('mine');
+      statuses = [];
+      cubit = WriteNoteCubit(null, isMention: false, isQuote: false)
+        ..toBeSubmittedEvent = note
+        ..relays = const [];
+      addTearDown(cubit.close);
+      server
+        ..openPaths.addAll([
+          '/api/v1/paid-notes/payment-stream/${note.id}',
+          '/api/v1/paid-notes/status/${note.id}',
+        ])
+        ..respond = (request) => request.uri.path.contains('payment-stream')
+            ? (
+                status: 200,
+                body: 'data: {"status":"paid"}\n\n',
+                headers: const <String, String>{},
+              )
+            : statuses.length > 1
+                ? statuses.removeAt(0)
+                : statuses.single;
+    });
+
+    Future<List<PaidNoteVerification>> verify() async {
+      final steps = <PaidNoteVerification>[];
+      final sub = cubit.stream.listen((s) => steps.add(s.verification));
+      await runZonedGuarded(cubit.verifyAndPublish, (_, __) {});
+      await sub.cancel();
+      return steps;
+    }
+
+    test('it is published only after the author is confirmed', () async {
+      statuses = [
+        answerOf(200, {'status': 'paid'}),
+      ];
+
+      unawaited(verify());
+      await cubit.stream
+          .firstWhere((s) => s.verification == PaidNoteVerification.publishing);
+
+      expect(statusCalls().single.uri.queryParameters, {'author': _friend});
+    });
+
+    test('a payment in another name is not published', () async {
+      statuses = [
+        answerOf(200, {'status': 'unpaid'}),
+      ];
+
+      expect(await verify(), isNot(contains(PaidNoteVerification.publishing)));
+      expect(cubit.state.verification, PaidNoteVerification.awaitingConfirm);
+      expect(cubit.state.paymentStatus, 'paid');
+      expect(statusCalls(), hasLength(3));
+    });
+
+    test('a busy or broken answer is asked again', () async {
+      statuses = [
+        answerOf(429, {'message': 'Too many requests'}),
+        (status: 200, body: '"broken', headers: const <String, String>{}),
+        answerOf(200, {'status': 'paid'}),
+      ];
+
+      unawaited(verify());
+      await cubit.stream
+          .firstWhere((s) => s.verification == PaidNoteVerification.publishing);
+
+      expect(statusCalls(), hasLength(3));
+    });
+
+    test('closing the sheet meanwhile publishes nothing', () async {
+      statuses = [
+        answerOf(200, {'status': 'unpaid'}),
+        answerOf(200, {'status': 'paid'}),
+      ];
+
+      final steps = verify();
+      await cubit.stream.firstWhere((s) => s.paymentStatus == 'paid');
+      cubit.resetVerification();
+
+      expect(await steps, isNot(contains(PaidNoteVerification.publishing)));
+      expect(cubit.state.verification, PaidNoteVerification.idle);
+    });
+  });
+
   group('the payment sheet', () {
     Future<_Wallets> open(WidgetTester tester, Event note) async {
       const pathStream = '/api/v1/paid-notes/payment-stream/';
@@ -577,6 +674,48 @@ void main() {
       );
       return wallets;
     }
+
+    testWidgets('a payment that was seen never leads to a second one',
+        (tester) async {
+      final note = _note('mine', pubkey: me);
+      final wallets = await open(tester, note);
+      const api = '/api/v1/paid-notes';
+      server
+        ..openPaths.add('$api/status/${note.id}')
+        ..respond = (request) => request.uri.path.contains('payment-stream')
+            ? (
+                status: 200,
+                body: 'data: {"status":"paid"}\n\n',
+                headers: const <String, String>{},
+              )
+            : answerOf(200, {'status': 'unpaid'});
+      await tester.tap(find.text('⚡ Sats'));
+      await tester.pump(const Duration(milliseconds: 300));
+
+      await tester.runAsync(() async {
+        await tester.tap(find.text('Get invoice'));
+        await Future<void>.delayed(const Duration(milliseconds: 2600));
+      });
+      await tester.pump();
+      wallets.fail!('wallet error');
+      await tester.pump();
+
+      void expectOnlyCheck() {
+        expect(find.byIcon(LucideIcons.chevronLeft), findsNothing);
+        expect(find.text('Get invoice'), findsNothing);
+        expect(find.textContaining("didn't pay"), findsNothing);
+        expect(find.text('Check Payment Status'), findsNWidgets(2));
+      }
+
+      expectOnlyCheck();
+
+      await tester.runAsync(() async {
+        await tester.tap(find.text('Check Payment Status').last);
+        await Future<void>.delayed(const Duration(milliseconds: 200));
+      });
+      await tester.pump();
+      expectOnlyCheck();
+    });
 
     testWidgets('my own note can be paid with points', (tester) async {
       await open(tester, _note('mine', pubkey: me));

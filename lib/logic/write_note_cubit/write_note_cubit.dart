@@ -43,6 +43,9 @@ class WriteNoteCubit extends Cubit<WriteNoteState> {
           ),
         );
 
+  static const _statusAttempts = 3;
+  static const _statusRetryDelay = Duration(seconds: 1);
+
   Event? toBeSubmittedEvent;
   DateTime? scheduledPaid;
   List<String>? relays;
@@ -412,8 +415,9 @@ class WriteNoteCubit extends Cubit<WriteNoteState> {
       paymentStatus: '',
     ));
 
-    final isChecked = await HttpFunctionsRepository.waitForPaidNotePayment(
-      toBeSubmittedEvent!.id,
+    final note = toBeSubmittedEvent!;
+    final hasPayment = await HttpFunctionsRepository.waitForPaidNotePayment(
+      note.id,
       cancelToken: token,
       onEvent: (status) {
         if (!isClosed &&
@@ -423,6 +427,7 @@ class WriteNoteCubit extends Cubit<WriteNoteState> {
         }
       },
     );
+    final isChecked = hasPayment && await _isPaidByAuthor(note, token);
 
     // A reset or a newer run superseded this one — drop the stale result.
     if (!identical(token, _verificationToken)) {
@@ -439,6 +444,24 @@ class WriteNoteCubit extends Cubit<WriteNoteState> {
     }
 
     await publishVerifiedNote();
+  }
+
+  Future<bool> _isPaidByAuthor(Event note, CancelToken token) async {
+    for (var attempt = 0; attempt < _statusAttempts; attempt++) {
+      if (attempt > 0) {
+        await Future<void>.delayed(_statusRetryDelay);
+      }
+      if (!identical(token, _verificationToken)) {
+        return false;
+      }
+      final isPaid = await HttpFunctionsRepository.getPaidNoteStatus(
+        (id: note.id, pubkey: note.pubkey),
+      );
+      if (isPaid) {
+        return true;
+      }
+    }
+    return false;
   }
 
   /// Cancels any in-flight SSE wait and clears the verification state. Used
@@ -472,9 +495,10 @@ class WriteNoteCubit extends Cubit<WriteNoteState> {
       return;
     }
 
+    final hasPayment = state.paymentStatus == 'paid';
     emit(state.copyWith(
       verification: PaidNoteVerification.verifying,
-      paymentStatus: '',
+      paymentStatus: hasPayment ? 'paid' : '',
     ));
 
     final isPaid = await HttpFunctionsRepository.getPaidNoteStatus(
@@ -483,9 +507,11 @@ class WriteNoteCubit extends Cubit<WriteNoteState> {
 
     if (!isPaid) {
       if (!isClosed) {
-        BotToastUtils.showError(
-          t.invoiceNotPayed.capitalizeFirst(),
-        );
+        if (!hasPayment) {
+          BotToastUtils.showError(
+            t.invoiceNotPayed.capitalizeFirst(),
+          );
+        }
         emit(state.copyWith(
           verification: PaidNoteVerification.awaitingConfirm,
         ));

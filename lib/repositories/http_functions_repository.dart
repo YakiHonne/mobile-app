@@ -1592,12 +1592,16 @@ class HttpFunctionsRepository {
 
   /// One-shot status check: GET /paid-notes/status/:note_id
   static Future<bool> getPaidNoteStatus(PaidClaim note) async {
-    final res = await get(
-      '${apiUrl}paid-notes/status/${note.id}',
-      {'author': note.pubkey},
-    );
-
-    return res?['status'] == 'paid';
+    try {
+      final res = await get(
+        '${apiUrl}paid-notes/status/${note.id}',
+        {'author': note.pubkey},
+      );
+      return res?['status'] == 'paid';
+    } catch (e) {
+      lg.i('[paid notes] status not read: ${e.runtimeType}');
+      return false;
+    }
   }
 
   static Future<ResponseBody?> _openPaidNoteStream(
