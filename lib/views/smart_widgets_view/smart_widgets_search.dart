@@ -331,6 +331,7 @@ class GetInspiredState extends State<GetInspired> {
         },
         buildWhen: (previous, current) =>
             previous.messages != current.messages ||
+            previous.aiErrorMessage != current.aiErrorMessage ||
             previous.isAiLoading != current.isAiLoading,
         builder: (context, state) {
           // Initialize animation state for existing messages when view is first built
@@ -373,7 +374,13 @@ class GetInspiredState extends State<GetInspired> {
               // ... rest remains the same
               _isAiLoading(context, state),
               _aiErrorMessage(state, context),
-              const SizedBox(height: 120),
+              SizedBox(
+                height: isFluid()
+                    ? 120 +
+                        MediaQuery.of(context).padding.bottom +
+                        kBottomNavigationBarHeight
+                    : 120,
+              ),
             ],
           );
         },

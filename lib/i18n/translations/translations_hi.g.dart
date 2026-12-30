@@ -1200,7 +1200,13 @@ class TranslationsHi extends Translations {
 	@override String get dmRelayTitle => 'प्राइवेट मैसेज रिले कॉन्फिगर नहीं किए गए!';
 	@override String get dmRelayDesc => 'तदनुसार अपनी रिले सूची अपडेट करें.';
 	@override String get youFollow => 'आप फॉलो करते हैं';
-	@override String get quotaLimit => 'आपने अपनी दैनिक कोटा सीमा पार कर ली है';
+	@override String get widgetAiQuota => 'आपने आज के अपने सभी प्रश्न उपयोग कर लिए हैं। कल फिर से प्रयास करें।';
+	@override String get widgetAiTooLong => 'यह टेक्स्ट बहुत लंबा है। अधिकतम 4,000 अक्षर उपयोग करें।';
+	@override String get widgetSearchQuota => 'आपने आज की अपनी सभी विजेट खोजें उपयोग कर ली हैं। कल फिर से प्रयास करें।';
+	@override String get widgetApiBusy => 'बहुत अधिक अनुरोध। एक मिनट रुकें, फिर से प्रयास करें।';
+	@override String get widgetApiLoggedOut => 'आपके लॉगिन की पुष्टि नहीं हो सकी। एक मिनट में फिर से प्रयास करें।';
+	@override String get widgetApiOffline => 'सर्वर तक नहीं पहुँचा जा सका। अपना कनेक्शन जाँचें, फिर से प्रयास करें।';
+	@override String get widgetApiServer => 'सर्वर उत्तर नहीं दे सका। बाद में फिर से प्रयास करें।';
 	@override String get alwaysUseExternal => 'हमेशा एक्सटर्नल वॉलेट Zap उपयोग करें';
 	@override String get alwaysUseExternalDesc => 'सभी Zap ट्रांजेक्शन के लिए YakiHonne की इनबिल्ट वॉलेट के बजाय एक्सटर्नल लाइटनिंग वॉलेट ऐप उपयोग करें.';
 	@override String get unreachableExternalWallet => 'एक्सटर्नल वॉलेट पहुंच योग्य नहीं';
@@ -3770,7 +3776,13 @@ extension on TranslationsHi {
 			'dmRelayTitle' => 'प्राइवेट मैसेज रिले कॉन्फिगर नहीं किए गए!',
 			'dmRelayDesc' => 'तदनुसार अपनी रिले सूची अपडेट करें.',
 			'youFollow' => 'आप फॉलो करते हैं',
-			'quotaLimit' => 'आपने अपनी दैनिक कोटा सीमा पार कर ली है',
+			'widgetAiQuota' => 'आपने आज के अपने सभी प्रश्न उपयोग कर लिए हैं। कल फिर से प्रयास करें।',
+			'widgetAiTooLong' => 'यह टेक्स्ट बहुत लंबा है। अधिकतम 4,000 अक्षर उपयोग करें।',
+			'widgetSearchQuota' => 'आपने आज की अपनी सभी विजेट खोजें उपयोग कर ली हैं। कल फिर से प्रयास करें।',
+			'widgetApiBusy' => 'बहुत अधिक अनुरोध। एक मिनट रुकें, फिर से प्रयास करें।',
+			'widgetApiLoggedOut' => 'आपके लॉगिन की पुष्टि नहीं हो सकी। एक मिनट में फिर से प्रयास करें।',
+			'widgetApiOffline' => 'सर्वर तक नहीं पहुँचा जा सका। अपना कनेक्शन जाँचें, फिर से प्रयास करें।',
+			'widgetApiServer' => 'सर्वर उत्तर नहीं दे सका। बाद में फिर से प्रयास करें।',
 			'alwaysUseExternal' => 'हमेशा एक्सटर्नल वॉलेट Zap उपयोग करें',
 			'alwaysUseExternalDesc' => 'सभी Zap ट्रांजेक्शन के लिए YakiHonne की इनबिल्ट वॉलेट के बजाय एक्सटर्नल लाइटनिंग वॉलेट ऐप उपयोग करें.',
 			'unreachableExternalWallet' => 'एक्सटर्नल वॉलेट पहुंच योग्य नहीं',
@@ -4139,18 +4151,18 @@ extension on TranslationsHi {
 			'noPacksFoundDesc' => 'आपने अभी तक कोई पैक फॉलो नहीं किया है।',
 			'browsePack' => 'पैक ब्राउज़ करें',
 			'inThisPack' => ({required Object number}) => 'इस पैक में (${number})',
-			'community' => 'समुदाय',
-			'packCreated' => 'पैक सफलतापूर्वक बनाया गया',
-			'errorOnCreatingPack' => 'पैक बनाते समय त्रुटि हुई',
-			'errorOnUpdatingPack' => 'पैक अपडेट करते समय त्रुटि हुई',
-			'clonePack' => 'पैक क्लोन करें',
-			'addPack' => 'पैक जोड़ें',
 			_ => null,
 		};
 	}
 
 	dynamic _flatMapFunction$3(String path) {
 		return switch (path) {
+			'community' => 'समुदाय',
+			'packCreated' => 'पैक सफलतापूर्वक बनाया गया',
+			'errorOnCreatingPack' => 'पैक बनाते समय त्रुटि हुई',
+			'errorOnUpdatingPack' => 'पैक अपडेट करते समय त्रुटि हुई',
+			'clonePack' => 'पैक क्लोन करें',
+			'addPack' => 'पैक जोड़ें',
 			'updatePack' => 'पैक अपडेट करें',
 			'peopleCount' => ({required Object number}) => 'लोग (${number})',
 			'peopleCountDesc' => 'इस पैक में लोगों की संख्या',
@@ -4657,18 +4669,18 @@ extension on TranslationsHi {
 			'pricing_redeem_with_points' => 'पॉइंट से भुनाएँ',
 			'pricing_points_not_eligible' => 'पर्याप्त पॉइंट नहीं',
 			'pricing_points_success' => 'पॉइंट से सदस्यता सक्रिय हो गई',
-			'settings_payment_method_points' => 'पॉइंट',
-			'points_pay_with_points' => 'पॉइंट से भुगतान करें',
-			'points_publish_success' => 'पॉइंट से नोट प्रकाशित हो गया',
-			'points_insufficient' => 'पर्याप्त पॉइंट नहीं',
-			'points_insufficient_code' => 'रिडीम कोड बनाने के लिए आपके उपलब्ध पॉइंट पर्याप्त नहीं हैं',
-			'points_request_login' => 'रिडीम कोड बनाने के लिए अपने Yaki Chest में लॉग इन करें',
 			_ => null,
 		};
 	}
 
 	dynamic _flatMapFunction$4(String path) {
 		return switch (path) {
+			'settings_payment_method_points' => 'पॉइंट',
+			'points_pay_with_points' => 'पॉइंट से भुगतान करें',
+			'points_publish_success' => 'पॉइंट से नोट प्रकाशित हो गया',
+			'points_insufficient' => 'पर्याप्त पॉइंट नहीं',
+			'points_insufficient_code' => 'रिडीम कोड बनाने के लिए आपके उपलब्ध पॉइंट पर्याप्त नहीं हैं',
+			'points_request_login' => 'रिडीम कोड बनाने के लिए अपने Yaki Chest में लॉग इन करें',
 			'points_request_limit' => 'अभी आप रिडीम कोड बनाने की सीमा तक पहुँच चुके हैं',
 			'points_redeem_codes' => 'रिडीम कोड',
 			'points_request_code' => 'कोड का अनुरोध करें',

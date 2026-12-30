@@ -13,6 +13,7 @@ class SmartWidgetSearchState extends Equatable {
   final bool isAiLoading;
   final List<AiChatMessage> messages;
   final String aiErrorMessage;
+  final String dvmErrorMessage;
 
   const SmartWidgetSearchState({
     required this.widgets,
@@ -26,6 +27,7 @@ class SmartWidgetSearchState extends Equatable {
     required this.isAiLoading,
     required this.messages,
     required this.aiErrorMessage,
+    required this.dvmErrorMessage,
   });
 
   @override
@@ -41,6 +43,7 @@ class SmartWidgetSearchState extends Equatable {
         dvmWidgets,
         messages,
         aiErrorMessage,
+        dvmErrorMessage,
       ];
 
   SmartWidgetSearchState copyWith({
@@ -55,6 +58,7 @@ class SmartWidgetSearchState extends Equatable {
     bool? isAiLoading,
     List<AiChatMessage>? messages,
     String? aiErrorMessage,
+    String? dvmErrorMessage,
   }) {
     return SmartWidgetSearchState(
       widgets: widgets ?? this.widgets,
@@ -68,6 +72,7 @@ class SmartWidgetSearchState extends Equatable {
       isAiLoading: isAiLoading ?? this.isAiLoading,
       messages: messages ?? this.messages,
       aiErrorMessage: aiErrorMessage ?? this.aiErrorMessage,
+      dvmErrorMessage: dvmErrorMessage ?? this.dvmErrorMessage,
     );
   }
 }

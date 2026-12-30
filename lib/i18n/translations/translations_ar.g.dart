@@ -1200,7 +1200,13 @@ class TranslationsAr extends Translations {
 	@override String get dmRelayTitle => 'ترحيلات الرسائل الخاصة غير مهيأة!';
 	@override String get dmRelayDesc => 'قم بتحديث قائمة الترحيلات وفقًا لذلك.';
 	@override String get youFollow => 'أنت تتابع';
-	@override String get quotaLimit => 'لقد تجاوزت حد الكمية اليومي';
+	@override String get widgetAiQuota => 'لقد استخدمت كل أسئلتك لهذا اليوم. حاول مرة أخرى غداً.';
+	@override String get widgetAiTooLong => 'هذا النص طويل جداً. استخدم 4000 حرف كحد أقصى.';
+	@override String get widgetSearchQuota => 'لقد استخدمت كل عمليات البحث عن الودجيتات لهذا اليوم. حاول مرة أخرى غداً.';
+	@override String get widgetApiBusy => 'طلبات كثيرة جداً. انتظر دقيقة ثم حاول مرة أخرى.';
+	@override String get widgetApiLoggedOut => 'تعذّر تأكيد تسجيل دخولك. حاول مرة أخرى بعد دقيقة.';
+	@override String get widgetApiOffline => 'لا يمكن الوصول إلى الخادم. تحقق من اتصالك ثم حاول مرة أخرى.';
+	@override String get widgetApiServer => 'لم يتمكن الخادم من الرد. حاول مرة أخرى لاحقاً.';
 	@override String get alwaysUseExternal => 'استخدم دائمًا زابات المحفظة الخارجية';
 	@override String get alwaysUseExternalDesc => 'استخدم تطبيق محفظة Lightning خارجي بدلاً من محفظة YakiHonne المدمجة لجميع معاملات الزاب.';
 	@override String get unreachableExternalWallet => 'محفظة خارجية غير قابلة للوصول';
@@ -3770,7 +3776,13 @@ extension on TranslationsAr {
 			'dmRelayTitle' => 'ترحيلات الرسائل الخاصة غير مهيأة!',
 			'dmRelayDesc' => 'قم بتحديث قائمة الترحيلات وفقًا لذلك.',
 			'youFollow' => 'أنت تتابع',
-			'quotaLimit' => 'لقد تجاوزت حد الكمية اليومي',
+			'widgetAiQuota' => 'لقد استخدمت كل أسئلتك لهذا اليوم. حاول مرة أخرى غداً.',
+			'widgetAiTooLong' => 'هذا النص طويل جداً. استخدم 4000 حرف كحد أقصى.',
+			'widgetSearchQuota' => 'لقد استخدمت كل عمليات البحث عن الودجيتات لهذا اليوم. حاول مرة أخرى غداً.',
+			'widgetApiBusy' => 'طلبات كثيرة جداً. انتظر دقيقة ثم حاول مرة أخرى.',
+			'widgetApiLoggedOut' => 'تعذّر تأكيد تسجيل دخولك. حاول مرة أخرى بعد دقيقة.',
+			'widgetApiOffline' => 'لا يمكن الوصول إلى الخادم. تحقق من اتصالك ثم حاول مرة أخرى.',
+			'widgetApiServer' => 'لم يتمكن الخادم من الرد. حاول مرة أخرى لاحقاً.',
 			'alwaysUseExternal' => 'استخدم دائمًا زابات المحفظة الخارجية',
 			'alwaysUseExternalDesc' => 'استخدم تطبيق محفظة Lightning خارجي بدلاً من محفظة YakiHonne المدمجة لجميع معاملات الزاب.',
 			'unreachableExternalWallet' => 'محفظة خارجية غير قابلة للوصول',
@@ -4139,18 +4151,18 @@ extension on TranslationsAr {
 			'noPacksFoundDesc' => 'لم تتابع أي حزم بعد.',
 			'browsePack' => 'تصفح الحزمة',
 			'inThisPack' => ({required Object number}) => 'في هذه الحزمة (${number})',
-			'community' => 'المجتمع',
-			'packCreated' => 'تم إنشاء الحزمة بنجاح',
-			'errorOnCreatingPack' => 'حدث خطأ أثناء إنشاء الحزمة',
-			'errorOnUpdatingPack' => 'حدث خطأ أثناء تحديث الحزمة',
-			'clonePack' => 'تكرار الحزمة',
-			'addPack' => 'إضافة حزمة',
 			_ => null,
 		};
 	}
 
 	dynamic _flatMapFunction$3(String path) {
 		return switch (path) {
+			'community' => 'المجتمع',
+			'packCreated' => 'تم إنشاء الحزمة بنجاح',
+			'errorOnCreatingPack' => 'حدث خطأ أثناء إنشاء الحزمة',
+			'errorOnUpdatingPack' => 'حدث خطأ أثناء تحديث الحزمة',
+			'clonePack' => 'تكرار الحزمة',
+			'addPack' => 'إضافة حزمة',
 			'updatePack' => 'تحديث الحزمة',
 			'peopleCount' => ({required Object number}) => 'الأشخاص (${number})',
 			'peopleCountDesc' => 'عدد الأشخاص في هذه الحزمة',
@@ -4657,18 +4669,18 @@ extension on TranslationsAr {
 			'pricing_redeem_with_points' => 'الاستبدال بالنقاط',
 			'pricing_points_not_eligible' => 'النقاط غير كافية',
 			'pricing_points_success' => 'تم تفعيل الاشتراك بالنقاط',
-			'settings_payment_method_points' => 'النقاط',
-			'points_pay_with_points' => 'الدفع بالنقاط',
-			'points_publish_success' => 'تم نشر الملاحظة بالنقاط',
-			'points_insufficient' => 'النقاط غير كافية',
-			'points_insufficient_code' => 'نقاطك المتاحة غير كافية لإنشاء رمز استبدال',
-			'points_request_login' => 'سجّل الدخول إلى Yaki Chest لإنشاء رمز استبدال',
 			_ => null,
 		};
 	}
 
 	dynamic _flatMapFunction$4(String path) {
 		return switch (path) {
+			'settings_payment_method_points' => 'النقاط',
+			'points_pay_with_points' => 'الدفع بالنقاط',
+			'points_publish_success' => 'تم نشر الملاحظة بالنقاط',
+			'points_insufficient' => 'النقاط غير كافية',
+			'points_insufficient_code' => 'نقاطك المتاحة غير كافية لإنشاء رمز استبدال',
+			'points_request_login' => 'سجّل الدخول إلى Yaki Chest لإنشاء رمز استبدال',
 			'points_request_limit' => 'لقد وصلت إلى حد إنشاء رموز الاستبدال في الوقت الحالي',
 			'points_redeem_codes' => 'رموز الاستبدال',
 			'points_request_code' => 'طلب رمز',

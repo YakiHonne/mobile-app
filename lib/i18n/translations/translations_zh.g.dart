@@ -1200,7 +1200,13 @@ class TranslationsZh extends Translations {
 	@override String get dmRelayTitle => 'DM中继未配置！';
 	@override String get dmRelayDesc => '相应更新您的中继列表。';
 	@override String get youFollow => '您关注';
-	@override String get quotaLimit => '您已超过每日配额限制';
+	@override String get widgetAiQuota => '您今天的提问次数已用完。请明天再试。';
+	@override String get widgetAiTooLong => '文字太长。最多可输入 4,000 个字符。';
+	@override String get widgetSearchQuota => '您今天的部件搜索次数已用完。请明天再试。';
+	@override String get widgetApiBusy => '请求过多。请等待一分钟后再试。';
+	@override String get widgetApiLoggedOut => '无法确认您的登录状态。请一分钟后再试。';
+	@override String get widgetApiOffline => '无法连接服务器。请检查网络连接后再试。';
+	@override String get widgetApiServer => '服务器无法回应。请稍后再试。';
 	@override String get alwaysUseExternal => '始终使用外部钱包zap';
 	@override String get alwaysUseExternalDesc => '为所有zap交易使用外部Lightning钱包app而不是YakiHonne内置钱包。';
 	@override String get unreachableExternalWallet => '外部钱包不可达';
@@ -3770,7 +3776,13 @@ extension on TranslationsZh {
 			'dmRelayTitle' => 'DM中继未配置！',
 			'dmRelayDesc' => '相应更新您的中继列表。',
 			'youFollow' => '您关注',
-			'quotaLimit' => '您已超过每日配额限制',
+			'widgetAiQuota' => '您今天的提问次数已用完。请明天再试。',
+			'widgetAiTooLong' => '文字太长。最多可输入 4,000 个字符。',
+			'widgetSearchQuota' => '您今天的部件搜索次数已用完。请明天再试。',
+			'widgetApiBusy' => '请求过多。请等待一分钟后再试。',
+			'widgetApiLoggedOut' => '无法确认您的登录状态。请一分钟后再试。',
+			'widgetApiOffline' => '无法连接服务器。请检查网络连接后再试。',
+			'widgetApiServer' => '服务器无法回应。请稍后再试。',
 			'alwaysUseExternal' => '始终使用外部钱包zap',
 			'alwaysUseExternalDesc' => '为所有zap交易使用外部Lightning钱包app而不是YakiHonne内置钱包。',
 			'unreachableExternalWallet' => '外部钱包不可达',
@@ -4139,18 +4151,18 @@ extension on TranslationsZh {
 			'noPacksFoundDesc' => '您尚未关注任何包。',
 			'browsePack' => '浏览包',
 			'inThisPack' => ({required Object number}) => '在此包中 (${number})',
-			'community' => '社区',
-			'packCreated' => '包创建成功',
-			'errorOnCreatingPack' => '创建包时出错',
-			'errorOnUpdatingPack' => '更新包时出错',
-			'clonePack' => '克隆包',
-			'addPack' => '添加包',
 			_ => null,
 		};
 	}
 
 	dynamic _flatMapFunction$3(String path) {
 		return switch (path) {
+			'community' => '社区',
+			'packCreated' => '包创建成功',
+			'errorOnCreatingPack' => '创建包时出错',
+			'errorOnUpdatingPack' => '更新包时出错',
+			'clonePack' => '克隆包',
+			'addPack' => '添加包',
 			'updatePack' => '更新包',
 			'peopleCount' => ({required Object number}) => '人 (${number})',
 			'peopleCountDesc' => '此包中的人数',
@@ -4657,18 +4669,18 @@ extension on TranslationsZh {
 			'pricing_redeem_with_points' => '用积分兑换',
 			'pricing_points_not_eligible' => '积分不足',
 			'pricing_points_success' => '已使用积分启用订阅',
-			'settings_payment_method_points' => '积分',
-			'points_pay_with_points' => '用积分支付',
-			'points_publish_success' => '已使用积分发布笔记',
-			'points_insufficient' => '积分不足',
-			'points_insufficient_code' => '你的可用积分不足以创建兑换码',
-			'points_request_login' => '登录你的 Yaki Chest 以创建兑换码',
 			_ => null,
 		};
 	}
 
 	dynamic _flatMapFunction$4(String path) {
 		return switch (path) {
+			'settings_payment_method_points' => '积分',
+			'points_pay_with_points' => '用积分支付',
+			'points_publish_success' => '已使用积分发布笔记',
+			'points_insufficient' => '积分不足',
+			'points_insufficient_code' => '你的可用积分不足以创建兑换码',
+			'points_request_login' => '登录你的 Yaki Chest 以创建兑换码',
 			'points_request_limit' => '你已达到当前创建兑换码的上限',
 			'points_redeem_codes' => '兑换码',
 			'points_request_code' => '申请兑换码',

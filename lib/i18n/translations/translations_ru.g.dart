@@ -1200,7 +1200,13 @@ class TranslationsRu extends Translations {
 	@override String get dmRelayTitle => 'Релеи личных сообщений не настроены!';
 	@override String get dmRelayDesc => 'Обновите список релеев соответственно.';
 	@override String get youFollow => 'Вы подписаны';
-	@override String get quotaLimit => 'Вы превысили дневной лимит квоты';
+	@override String get widgetAiQuota => 'Вы использовали все вопросы на сегодня. Попробуйте снова завтра.';
+	@override String get widgetAiTooLong => 'Этот текст слишком длинный. Используйте не более 4000 символов.';
+	@override String get widgetSearchQuota => 'Вы использовали все поиски виджетов на сегодня. Попробуйте снова завтра.';
+	@override String get widgetApiBusy => 'Слишком много запросов. Подождите минуту и попробуйте снова.';
+	@override String get widgetApiLoggedOut => 'Не удалось подтвердить ваш вход. Попробуйте снова через минуту.';
+	@override String get widgetApiOffline => 'Сервер недоступен. Проверьте подключение и попробуйте снова.';
+	@override String get widgetApiServer => 'Сервер не смог ответить. Попробуйте позже.';
 	@override String get alwaysUseExternal => 'Всегда использовать внешний кошелёк для запов';
 	@override String get alwaysUseExternalDesc => 'Использовать внешнее приложение Lightning-кошелька вместо встроенного кошелька YakiHonne для всех транзакций запов.';
 	@override String get unreachableExternalWallet => 'Недоступный внешний кошелёк';
@@ -3770,7 +3776,13 @@ extension on TranslationsRu {
 			'dmRelayTitle' => 'Релеи личных сообщений не настроены!',
 			'dmRelayDesc' => 'Обновите список релеев соответственно.',
 			'youFollow' => 'Вы подписаны',
-			'quotaLimit' => 'Вы превысили дневной лимит квоты',
+			'widgetAiQuota' => 'Вы использовали все вопросы на сегодня. Попробуйте снова завтра.',
+			'widgetAiTooLong' => 'Этот текст слишком длинный. Используйте не более 4000 символов.',
+			'widgetSearchQuota' => 'Вы использовали все поиски виджетов на сегодня. Попробуйте снова завтра.',
+			'widgetApiBusy' => 'Слишком много запросов. Подождите минуту и попробуйте снова.',
+			'widgetApiLoggedOut' => 'Не удалось подтвердить ваш вход. Попробуйте снова через минуту.',
+			'widgetApiOffline' => 'Сервер недоступен. Проверьте подключение и попробуйте снова.',
+			'widgetApiServer' => 'Сервер не смог ответить. Попробуйте позже.',
 			'alwaysUseExternal' => 'Всегда использовать внешний кошелёк для запов',
 			'alwaysUseExternalDesc' => 'Использовать внешнее приложение Lightning-кошелька вместо встроенного кошелька YakiHonne для всех транзакций запов.',
 			'unreachableExternalWallet' => 'Недоступный внешний кошелёк',
@@ -4139,18 +4151,18 @@ extension on TranslationsRu {
 			'noPacksFoundDesc' => 'Вы еще не отслеживаете ни одного пакета.',
 			'browsePack' => 'Просмотр пакета',
 			'inThisPack' => ({required Object number}) => 'В этом пакете (${number})',
-			'community' => 'Сообщество',
-			'packCreated' => 'Пакет успешно создан',
-			'errorOnCreatingPack' => 'Произошла ошибка при создании пакета',
-			'errorOnUpdatingPack' => 'Произошла ошибка при обновлении пакета',
-			'clonePack' => 'Клонировать пакет',
-			'addPack' => 'Добавить пакет',
 			_ => null,
 		};
 	}
 
 	dynamic _flatMapFunction$3(String path) {
 		return switch (path) {
+			'community' => 'Сообщество',
+			'packCreated' => 'Пакет успешно создан',
+			'errorOnCreatingPack' => 'Произошла ошибка при создании пакета',
+			'errorOnUpdatingPack' => 'Произошла ошибка при обновлении пакета',
+			'clonePack' => 'Клонировать пакет',
+			'addPack' => 'Добавить пакет',
 			'updatePack' => 'Обновить пакет',
 			'peopleCount' => ({required Object number}) => 'Люди (${number})',
 			'peopleCountDesc' => 'Количество людей в этом пакете',
@@ -4657,18 +4669,18 @@ extension on TranslationsRu {
 			'pricing_redeem_with_points' => 'Обменять на баллы',
 			'pricing_points_not_eligible' => 'Недостаточно баллов',
 			'pricing_points_success' => 'Подписка активирована баллами',
-			'settings_payment_method_points' => 'Баллы',
-			'points_pay_with_points' => 'Оплатить баллами',
-			'points_publish_success' => 'Заметка опубликована за баллы',
-			'points_insufficient' => 'Недостаточно баллов',
-			'points_insufficient_code' => 'Доступных баллов недостаточно для создания кода на вывод',
-			'points_request_login' => 'Войдите в свой Yaki Chest, чтобы создать код на вывод',
 			_ => null,
 		};
 	}
 
 	dynamic _flatMapFunction$4(String path) {
 		return switch (path) {
+			'settings_payment_method_points' => 'Баллы',
+			'points_pay_with_points' => 'Оплатить баллами',
+			'points_publish_success' => 'Заметка опубликована за баллы',
+			'points_insufficient' => 'Недостаточно баллов',
+			'points_insufficient_code' => 'Доступных баллов недостаточно для создания кода на вывод',
+			'points_request_login' => 'Войдите в свой Yaki Chest, чтобы создать код на вывод',
 			'points_request_limit' => 'Вы достигли лимита создания кодов на вывод на данный момент',
 			'points_redeem_codes' => 'Коды на вывод',
 			'points_request_code' => 'Запросить код',

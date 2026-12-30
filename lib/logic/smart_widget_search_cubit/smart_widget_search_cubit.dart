@@ -6,6 +6,7 @@ import 'package:nostr_core_enhanced/utils/utils.dart';
 
 import '../../models/ai_chat_model.dart';
 import '../../models/smart_widgets_components.dart';
+import '../../models/widget_api_error.dart';
 import '../../repositories/http_functions_repository.dart';
 import '../../repositories/nostr_functions_repository.dart';
 import '../../utils/utils.dart';
@@ -27,6 +28,7 @@ class SmartWidgetSearchCubit extends Cubit<SmartWidgetSearchState> {
             messages: [],
             dvmState: UpdatingState.idle,
             aiErrorMessage: '',
+            dvmErrorMessage: '',
           ),
         ) {
     init();
@@ -61,6 +63,9 @@ class SmartWidgetSearchCubit extends Cubit<SmartWidgetSearchState> {
   }
 
   late StreamSubscription smartWidgetsBookmarks;
+  bool _isListLoading = false;
+  bool _isSearchLoading = false;
+  int _searches = 0;
 
   Future<void> init() async {
     loadBookmarks();
@@ -92,6 +97,9 @@ class SmartWidgetSearchCubit extends Cubit<SmartWidgetSearchState> {
     bool isAdding = false,
     bool isTools = true,
   }) async {
+    if (!isAdding) {
+      _isListLoading = true;
+    }
     emit(
       state.copyWith(
         isAddingLoading: isAdding ? UpdatingState.progress : null,
@@ -127,12 +135,15 @@ class SmartWidgetSearchCubit extends Cubit<SmartWidgetSearchState> {
       },
     );
 
+    if (!isAdding) {
+      _isListLoading = false;
+    }
     if (!isClosed) {
       emit(
         state.copyWith(
           isAddingLoading:
               sws.isNotEmpty ? UpdatingState.success : UpdatingState.idle,
-          isSmartWidgetLoading: false,
+          isSmartWidgetLoading: _isSearchLoading,
           widgets: [...state.widgets, ...sws],
           apps: {...state.apps, ...apps},
         ),
@@ -178,85 +189,104 @@ class SmartWidgetSearchCubit extends Cubit<SmartWidgetSearchState> {
   }
 
   void clearSearch() {
+    _searches++;
+    _isSearchLoading = false;
     if (!isClosed) {
       emit(
         state.copyWith(
           dvmSearch: '',
+          isSmartWidgetLoading: _isListLoading,
         ),
       );
     }
   }
 
   Future<void> getSmartWidgetThroughDvm(String search) async {
-    if (!isClosed) {
-      emit(
-        state.copyWith(
-          dvmSearch: search,
-          isSmartWidgetLoading: true,
-        ),
-      );
+    final query = search.trim();
+    if (query.isEmpty) {
+      return;
     }
 
-    final sws = await HttpFunctionsRepository.getDvmSmartWidgets(search);
+    final id = ++_searches;
+    _isSearchLoading = true;
+    _emit(
+      dvmSearch: query,
+      isSmartWidgetLoading: true,
+      dvmErrorMessage: '',
+    );
 
-    if (!isClosed) {
-      emit(
-        state.copyWith(
-          dvmWidgets: sws,
-          isSmartWidgetLoading: false,
-        ),
-      );
+    final (:widgets, :error) =
+        await HttpFunctionsRepository.getDvmSmartWidgets(query);
+    if (id != _searches) {
+      return;
     }
+
+    _isSearchLoading = false;
+    _emit(
+      dvmWidgets: widgets,
+      isSmartWidgetLoading: false,
+      dvmErrorMessage: _errorMessage(error, quota: t.widgetSearchQuota),
+    );
   }
 
   Future<void> sendSmartWidgetChatMessage({
     required String search,
-    required Function() onDone,
+    required void Function() onSent,
   }) async {
+    final question = search.trim();
+    if (question.isEmpty || state.isAiLoading) {
+      return;
+    }
+    if (question.length > HttpFunctionsRepository.kAiQuestionLimit) {
+      _emit(aiErrorMessage: t.widgetAiTooLong);
+      return;
+    }
+
     _emit(
       isAiLoading: true,
+      aiErrorMessage: '',
       messages: [
         ...state.messages,
         AiChatMessage(
-          content: search,
+          content: question,
           isCurrentUser: true,
           createdAt: DateTime.now(),
           id: uuid.v4(),
         ),
       ],
     );
+    onSent();
 
-    final response = await HttpFunctionsRepository.getAiChatResponse(search);
+    final (:message, :error) =
+        await HttpFunctionsRepository.getAiChatResponse(question);
 
     _emit(
       isAiLoading: false,
-      messages: response.key
+      messages: message != null
           ? [
               ...state.messages,
               AiChatMessage(
-                content: response.value,
+                content: message,
                 isCurrentUser: false,
                 createdAt: DateTime.now(),
                 id: uuid.v4(),
               ),
             ]
           : null,
-      aiErrorMessage: response.key ? '' : getAiErrorMessage(response.value),
+      aiErrorMessage: _errorMessage(error, quota: t.widgetAiQuota),
     );
   }
 
-  String getAiErrorMessage(String messageKey) {
-    String message = '';
-
-    switch (messageKey) {
-      case 'QuotaLimit':
-        message = t.quotaLimit.capitalizeFirst();
-      default:
-        message = t.quotaLimit.capitalizeFirst();
-    }
-
-    return message;
-  }
+  String _errorMessage(WidgetApiError? error, {required String quota}) =>
+      switch (error) {
+        null => '',
+        WidgetApiError.quota => quota,
+        WidgetApiError.busy => t.widgetApiBusy,
+        WidgetApiError.tooLong => t.widgetAiTooLong,
+        WidgetApiError.loggedOut => t.widgetApiLoggedOut,
+        WidgetApiError.offline => t.widgetApiOffline,
+        WidgetApiError.server => t.widgetApiServer,
+      };
 
   void removeAiErrorMessage() {
     _emit(
@@ -276,6 +306,7 @@ class SmartWidgetSearchCubit extends Cubit<SmartWidgetSearchState> {
     bool? isAiLoading,
     List<AiChatMessage>? messages,
     String? aiErrorMessage,
+    String? dvmErrorMessage,
   }) {
     if (!isClosed) {
       emit(
@@ -291,6 +322,7 @@ class SmartWidgetSearchCubit extends Cubit<SmartWidgetSearchState> {
           isAiLoading: isAiLoading,
           messages: messages,
           aiErrorMessage: aiErrorMessage,
+          dvmErrorMessage: dvmErrorMessage,
         ),
       );
     }

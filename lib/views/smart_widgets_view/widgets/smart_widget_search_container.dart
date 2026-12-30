@@ -23,25 +23,29 @@ class SmartWidgetSearchContainer extends HookWidget {
   Widget build(BuildContext context) {
     final isSendingEnabled = useState(false);
     final onSearch = useCallback(() {
-      if (isSearchEnabled.value) {
-        context.read<SmartWidgetSearchCubit>().getSmartWidgetThroughDvm(
-              searchController.text,
-            );
-
-        searchController.clear();
-        isSendingEnabled.value = true;
-      } else {
-        doIfCanSign(
-          func: () {
-            context.read<SmartWidgetSearchCubit>().sendSmartWidgetChatMessage(
-                  search: searchController.text,
-                  onDone: () {},
-                );
-            searchController.clear();
-          },
-          context: context,
-        );
+      if (searchController.text.trim().isEmpty) {
+        return;
       }
+      doIfCanSign(
+        func: () {
+          final cubit = context.read<SmartWidgetSearchCubit>();
+          void clear() {
+            searchController.clear();
+            isSendingEnabled.value = false;
+          }
+
+          if (isSearchEnabled.value) {
+            cubit.getSmartWidgetThroughDvm(searchController.text);
+            clear();
+          } else {
+            cubit.sendSmartWidgetChatMessage(
+              search: searchController.text,
+              onSent: clear,
+            );
+          }
+        },
+        context: context,
+      );
     });
 
     final child = Container(

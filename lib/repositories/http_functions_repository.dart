@@ -22,6 +22,7 @@ import '../models/creator_subscription_models.dart';
 import '../models/points_system_models.dart';
 import '../models/smart_widgets_components.dart';
 import '../models/subscription_models.dart';
+import '../models/widget_api_error.dart';
 import '../utils/utils.dart';
 import 'api_session.dart';
 
@@ -39,6 +40,7 @@ class HttpFunctionsRepository {
   static const _kReceiveTimeout = Duration(seconds: 15);
   static const _kSendTimeout = Duration(seconds: 15);
   static const _kWalletCreateTimeout = Duration(seconds: 30);
+  static const _kWidgetApiTimeout = Duration(seconds: 60);
   static const _kLogoutTimeout = Duration(seconds: 3);
 
   // ==================================================
@@ -373,39 +375,52 @@ class HttpFunctionsRepository {
   // SMART WIDGET METHODS
   // ==================================================
 
-  static Future<List<SmartWidget>> getDvmSmartWidgets(String search) async {
-    final dio = await getDio();
-
-    try {
-      final resp = await dio.post(
-        'https://yakihonne.com/api/v1/dvm-query',
-        data: {'message': search},
-      );
-
-      if (resp.statusCode == 200 && resp.data != null) {
-        try {
-          final details = List.from(resp.data);
-
-          return details.map(
-            (e) {
-              return SmartWidget.fromEvent(Event.fromJson(e));
-            },
-          ).toList();
-        } catch (e) {
-          lg.i(e);
-          return [];
-        }
-      } else {
-        return [];
-      }
-    } on DioException catch (ex) {
-      lg.i(ex);
-      if (kDebugMode) {
-        print(ex.error);
-      }
+  static Future<({List<SmartWidget> widgets, WidgetApiError? error})>
+      getDvmSmartWidgets(String search) async {
+    if (!canSign()) {
+      return (widgets: <SmartWidget>[], error: WidgetApiError.loggedOut);
     }
 
-    return [];
+    try {
+      final dio = await getDio();
+      final resp = await dio.post(
+        '${apiUrl}dvm-query',
+        data: {'message': search},
+        options: Options(receiveTimeout: _kWidgetApiTimeout),
+      );
+
+      final events = resp.data as List;
+      final widgets = <SmartWidget>[];
+      for (final event in events) {
+        try {
+          widgets.add(SmartWidget.fromEvent(Event.fromJson(event)));
+        } catch (e) {
+          lg.i('[widgets] unreadable widget: ${e.runtimeType}');
+        }
+      }
+
+      return (
+        widgets: widgets,
+        error: widgets.isEmpty && events.isNotEmpty
+            ? WidgetApiError.server
+            : null,
+      );
+    } catch (e) {
+      return (
+        widgets: <SmartWidget>[],
+        error: _widgetApiError('search', e),
+      );
+    }
+  }
+
+  static WidgetApiError _widgetApiError(String call, Object e) {
+    final error = WidgetApiError.of(e);
+    final status = e is DioException ? e.response?.statusCode : null;
+    lg.i(
+      '[widgets] $call failed: ${error.name} status=$status '
+      'type=${e is DioException ? e.type.name : e.runtimeType}',
+    );
+    return error;
   }
 
   static Future<AppSmartWidget?> getAppSmartWidget(String url) async {
@@ -558,66 +573,34 @@ class HttpFunctionsRepository {
   // AI CHAT METHODS
   // ==================================================
 
-  static Future<MapEntry<bool, String>> getAiChatResponse(
-    String message,
+  static const kAiQuestionLimit = 4000;
+
+  static Future<({String? message, WidgetApiError? error})> getAiChatResponse(
+    String question,
   ) async {
-    final dio = await getDio();
+    if (!canSign()) {
+      return (message: null, error: WidgetApiError.loggedOut);
+    }
+    if (question.length > kAiQuestionLimit) {
+      return (message: null, error: WidgetApiError.tooLong);
+    }
 
     try {
-      final secret = dotenv.env['REACT_APP_CHECKER_SEC'] ?? '';
-      final pubkey = dotenv.env['REACT_APP_CHECKER_PUBKEY'] ?? '';
-      final userPubkey = currentSigner?.getPublicKey() ?? '';
-
-      final keys = Keychain(secret);
-      final signer = Bip340EventSigner(secret, keys.public);
-
-      final content = jsonEncode({
-        'pubkey': userPubkey,
-        'sent_at': DateTime.now().toSecondsSinceEpoch(),
-      });
-
-      final password = (await signer.encrypt44(content, pubkey))!;
-
+      final dio = await getDio();
       final resp = await dio.post(
-        'https://yakiai.yakihonne.com/api/v1/ai',
-        data: {'input': message},
-        options: Options(
-          headers: {
-            'Authorization': password,
-          },
-        ),
+        '${apiUrl}smart-widgets/ai',
+        data: {'input': question},
+        options: Options(receiveTimeout: _kWidgetApiTimeout),
       );
 
-      if (resp.statusCode == 200 && resp.data != null) {
-        try {
-          return MapEntry(
-            resp.data['status'] ?? false,
-            resp.data['message'] ?? '',
-          );
-        } catch (e) {
-          lg.i(e);
-          return const MapEntry(
-            false,
-            'error',
-          );
-        }
-      } else {
-        return const MapEntry(
-          false,
-          'error',
-        );
+      final message = _decodeResponseMap(resp.data)?['message'];
+      if (message is String && message.trim().isNotEmpty) {
+        return (message: message, error: null);
       }
-    } on DioException catch (ex) {
-      lg.i(ex.response);
-
-      if (kDebugMode) {
-        print(ex.error);
-      }
-
-      return const MapEntry(
-        false,
-        'error',
-      );
+      lg.i('[widgets] unreadable answer: ${resp.data.runtimeType}');
+      return (message: null, error: WidgetApiError.server);
+    } catch (e) {
+      return (message: null, error: _widgetApiError('assistant', e));
     }
   }
 

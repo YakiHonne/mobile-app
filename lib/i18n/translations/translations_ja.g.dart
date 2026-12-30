@@ -1200,7 +1200,13 @@ class TranslationsJa extends Translations {
 	@override String get dmRelayTitle => 'DMリレー未構成！';
 	@override String get dmRelayDesc => 'リレーリストを更新してください。';
 	@override String get youFollow => 'フォロー中';
-	@override String get quotaLimit => '日次クォータ制限超過';
+	@override String get widgetAiQuota => '本日の質問回数をすべて使い切りました。明日もう一度お試しください。';
+	@override String get widgetAiTooLong => 'テキストが長すぎます。4,000文字以内にしてください。';
+	@override String get widgetSearchQuota => '本日のウィジェット検索回数をすべて使い切りました。明日もう一度お試しください。';
+	@override String get widgetApiBusy => 'リクエストが多すぎます。1分待ってからもう一度お試しください。';
+	@override String get widgetApiLoggedOut => 'ログインを確認できませんでした。1分後にもう一度お試しください。';
+	@override String get widgetApiOffline => 'サーバーに接続できません。接続を確認してからもう一度お試しください。';
+	@override String get widgetApiServer => 'サーバーが応答できませんでした。後でもう一度お試しください。';
 	@override String get alwaysUseExternal => '常に外部ウォレットZap使用';
 	@override String get alwaysUseExternalDesc => 'すべてのZap取引のためYakiHonne内蔵ウォレットではなく外部Lightningウォレットアプリ使用。';
 	@override String get unreachableExternalWallet => '外部ウォレット到達不可';
@@ -3770,7 +3776,13 @@ extension on TranslationsJa {
 			'dmRelayTitle' => 'DMリレー未構成！',
 			'dmRelayDesc' => 'リレーリストを更新してください。',
 			'youFollow' => 'フォロー中',
-			'quotaLimit' => '日次クォータ制限超過',
+			'widgetAiQuota' => '本日の質問回数をすべて使い切りました。明日もう一度お試しください。',
+			'widgetAiTooLong' => 'テキストが長すぎます。4,000文字以内にしてください。',
+			'widgetSearchQuota' => '本日のウィジェット検索回数をすべて使い切りました。明日もう一度お試しください。',
+			'widgetApiBusy' => 'リクエストが多すぎます。1分待ってからもう一度お試しください。',
+			'widgetApiLoggedOut' => 'ログインを確認できませんでした。1分後にもう一度お試しください。',
+			'widgetApiOffline' => 'サーバーに接続できません。接続を確認してからもう一度お試しください。',
+			'widgetApiServer' => 'サーバーが応答できませんでした。後でもう一度お試しください。',
 			'alwaysUseExternal' => '常に外部ウォレットZap使用',
 			'alwaysUseExternalDesc' => 'すべてのZap取引のためYakiHonne内蔵ウォレットではなく外部Lightningウォレットアプリ使用。',
 			'unreachableExternalWallet' => '外部ウォレット到達不可',
@@ -4139,18 +4151,18 @@ extension on TranslationsJa {
 			'noPacksFoundDesc' => 'まだパックをフォローしていません。',
 			'browsePack' => 'パックを見る',
 			'inThisPack' => ({required Object number}) => 'このパック内 (${number})',
-			'community' => 'コミュニティ',
-			'packCreated' => 'パックを作成しました',
-			'errorOnCreatingPack' => 'パックの作成中にエラーが発生しました',
-			'errorOnUpdatingPack' => 'パックの更新中にエラーが発生しました',
-			'clonePack' => 'パックを複製',
-			'addPack' => 'パックを追加',
 			_ => null,
 		};
 	}
 
 	dynamic _flatMapFunction$3(String path) {
 		return switch (path) {
+			'community' => 'コミュニティ',
+			'packCreated' => 'パックを作成しました',
+			'errorOnCreatingPack' => 'パックの作成中にエラーが発生しました',
+			'errorOnUpdatingPack' => 'パックの更新中にエラーが発生しました',
+			'clonePack' => 'パックを複製',
+			'addPack' => 'パックを追加',
 			'updatePack' => 'パックを更新',
 			'peopleCount' => ({required Object number}) => 'ユーザー (${number})',
 			'peopleCountDesc' => 'このパックの人数',
@@ -4657,18 +4669,18 @@ extension on TranslationsJa {
 			'pricing_redeem_with_points' => 'ポイントで交換',
 			'pricing_points_not_eligible' => 'ポイントが足りません',
 			'pricing_points_success' => 'ポイントでサブスクリプションを有効にしました',
-			'settings_payment_method_points' => 'ポイント',
-			'points_pay_with_points' => 'ポイントで支払う',
-			'points_publish_success' => 'ポイントでノートを公開しました',
-			'points_insufficient' => 'ポイントが足りません',
-			'points_insufficient_code' => '利用可能なポイントでは引き換えコードを作成できません',
-			'points_request_login' => 'Yaki Chestにログインして引き換えコードを作成してください',
 			_ => null,
 		};
 	}
 
 	dynamic _flatMapFunction$4(String path) {
 		return switch (path) {
+			'settings_payment_method_points' => 'ポイント',
+			'points_pay_with_points' => 'ポイントで支払う',
+			'points_publish_success' => 'ポイントでノートを公開しました',
+			'points_insufficient' => 'ポイントが足りません',
+			'points_insufficient_code' => '利用可能なポイントでは引き換えコードを作成できません',
+			'points_request_login' => 'Yaki Chestにログインして引き換えコードを作成してください',
 			'points_request_limit' => '現在、引き換えコードの作成上限に達しています',
 			'points_redeem_codes' => '引き換えコード',
 			'points_request_code' => 'コードをリクエスト',

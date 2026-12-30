@@ -1200,7 +1200,13 @@ class TranslationsTh extends Translations {
 	@override String get dmRelayTitle => 'รีเลย์ DM ไม่ได้กำหนดค่า!';
 	@override String get dmRelayDesc => 'อัปเดตรายการรีเลย์ของคุณตามนั้น';
 	@override String get youFollow => 'คุณติดตาม';
-	@override String get quotaLimit => 'คุณเกินขีดจำกัดโควต้ารายวันของคุณ';
+	@override String get widgetAiQuota => 'คุณใช้คำถามของวันนี้ครบแล้ว ลองอีกครั้งพรุ่งนี้';
+	@override String get widgetAiTooLong => 'ข้อความนี้ยาวเกินไป ใช้ได้ไม่เกิน 4,000 ตัวอักษร';
+	@override String get widgetSearchQuota => 'คุณใช้การค้นหาวิดเจ็ตของวันนี้ครบแล้ว ลองอีกครั้งพรุ่งนี้';
+	@override String get widgetApiBusy => 'มีคำขอมากเกินไป รอสักหนึ่งนาทีแล้วลองอีกครั้ง';
+	@override String get widgetApiLoggedOut => 'ไม่สามารถยืนยันการเข้าสู่ระบบของคุณได้ ลองอีกครั้งในอีกหนึ่งนาที';
+	@override String get widgetApiOffline => 'ไม่สามารถเชื่อมต่อเซิร์ฟเวอร์ได้ ตรวจสอบการเชื่อมต่อแล้วลองอีกครั้ง';
+	@override String get widgetApiServer => 'เซิร์ฟเวอร์ไม่สามารถตอบได้ ลองอีกครั้งภายหลัง';
 	@override String get alwaysUseExternal => 'ใช้ Zap กระเป๋าเงินภายนอกเสมอ';
 	@override String get alwaysUseExternalDesc => 'ใช้แอปกระเป๋าเงิน Lightning ภายนอกแทนกระเป๋าเงินในตัว YakiHonne สำหรับธุรกรรม Zap ทั้งหมด';
 	@override String get unreachableExternalWallet => 'กระเป๋าเงินภายนอกเข้าถึงไม่ได้';
@@ -3770,7 +3776,13 @@ extension on TranslationsTh {
 			'dmRelayTitle' => 'รีเลย์ DM ไม่ได้กำหนดค่า!',
 			'dmRelayDesc' => 'อัปเดตรายการรีเลย์ของคุณตามนั้น',
 			'youFollow' => 'คุณติดตาม',
-			'quotaLimit' => 'คุณเกินขีดจำกัดโควต้ารายวันของคุณ',
+			'widgetAiQuota' => 'คุณใช้คำถามของวันนี้ครบแล้ว ลองอีกครั้งพรุ่งนี้',
+			'widgetAiTooLong' => 'ข้อความนี้ยาวเกินไป ใช้ได้ไม่เกิน 4,000 ตัวอักษร',
+			'widgetSearchQuota' => 'คุณใช้การค้นหาวิดเจ็ตของวันนี้ครบแล้ว ลองอีกครั้งพรุ่งนี้',
+			'widgetApiBusy' => 'มีคำขอมากเกินไป รอสักหนึ่งนาทีแล้วลองอีกครั้ง',
+			'widgetApiLoggedOut' => 'ไม่สามารถยืนยันการเข้าสู่ระบบของคุณได้ ลองอีกครั้งในอีกหนึ่งนาที',
+			'widgetApiOffline' => 'ไม่สามารถเชื่อมต่อเซิร์ฟเวอร์ได้ ตรวจสอบการเชื่อมต่อแล้วลองอีกครั้ง',
+			'widgetApiServer' => 'เซิร์ฟเวอร์ไม่สามารถตอบได้ ลองอีกครั้งภายหลัง',
 			'alwaysUseExternal' => 'ใช้ Zap กระเป๋าเงินภายนอกเสมอ',
 			'alwaysUseExternalDesc' => 'ใช้แอปกระเป๋าเงิน Lightning ภายนอกแทนกระเป๋าเงินในตัว YakiHonne สำหรับธุรกรรม Zap ทั้งหมด',
 			'unreachableExternalWallet' => 'กระเป๋าเงินภายนอกเข้าถึงไม่ได้',
@@ -4139,18 +4151,18 @@ extension on TranslationsTh {
 			'noPacksFoundDesc' => 'คุณยังไม่ได้ติดตามแพ็กใดเลย',
 			'browsePack' => 'เรียกดูแพ็ก',
 			'inThisPack' => ({required Object number}) => 'ในแพ็กนี้ (${number})',
-			'community' => 'ชุมชน',
-			'packCreated' => 'สร้างแพ็กสำเร็จ',
-			'errorOnCreatingPack' => 'เกิดข้อผิดพลาดในการสร้างแพ็ก',
-			'errorOnUpdatingPack' => 'เกิดข้อผิดพลาดในการอัปเดตแพ็ก',
-			'clonePack' => 'โคลนแพ็ก',
-			'addPack' => 'เพิ่มแพ็ก',
 			_ => null,
 		};
 	}
 
 	dynamic _flatMapFunction$3(String path) {
 		return switch (path) {
+			'community' => 'ชุมชน',
+			'packCreated' => 'สร้างแพ็กสำเร็จ',
+			'errorOnCreatingPack' => 'เกิดข้อผิดพลาดในการสร้างแพ็ก',
+			'errorOnUpdatingPack' => 'เกิดข้อผิดพลาดในการอัปเดตแพ็ก',
+			'clonePack' => 'โคลนแพ็ก',
+			'addPack' => 'เพิ่มแพ็ก',
 			'updatePack' => 'อัปเดตแพ็ก',
 			'peopleCount' => ({required Object number}) => 'บุคคล (${number})',
 			'peopleCountDesc' => 'จำนวนคนในแพ็ก',
@@ -4657,18 +4669,18 @@ extension on TranslationsTh {
 			'pricing_redeem_with_points' => 'แลกด้วยแต้ม',
 			'pricing_points_not_eligible' => 'แต้มไม่เพียงพอ',
 			'pricing_points_success' => 'เปิดใช้งานการสมัครสมาชิกด้วยแต้มแล้ว',
-			'settings_payment_method_points' => 'แต้ม',
-			'points_pay_with_points' => 'จ่ายด้วยแต้ม',
-			'points_publish_success' => 'เผยแพร่โน้ตด้วยแต้มแล้ว',
-			'points_insufficient' => 'แต้มไม่เพียงพอ',
-			'points_insufficient_code' => 'แต้มที่คุณมีไม่เพียงพอสำหรับสร้างรหัสแลกรับ',
-			'points_request_login' => 'เข้าสู่ระบบ Yaki Chest ของคุณเพื่อสร้างรหัสแลกรับ',
 			_ => null,
 		};
 	}
 
 	dynamic _flatMapFunction$4(String path) {
 		return switch (path) {
+			'settings_payment_method_points' => 'แต้ม',
+			'points_pay_with_points' => 'จ่ายด้วยแต้ม',
+			'points_publish_success' => 'เผยแพร่โน้ตด้วยแต้มแล้ว',
+			'points_insufficient' => 'แต้มไม่เพียงพอ',
+			'points_insufficient_code' => 'แต้มที่คุณมีไม่เพียงพอสำหรับสร้างรหัสแลกรับ',
+			'points_request_login' => 'เข้าสู่ระบบ Yaki Chest ของคุณเพื่อสร้างรหัสแลกรับ',
 			'points_request_limit' => 'ขณะนี้คุณสร้างรหัสแลกรับถึงขีดจำกัดแล้ว',
 			'points_redeem_codes' => 'รหัสแลกรับ',
 			'points_request_code' => 'ขอรหัส',

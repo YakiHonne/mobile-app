@@ -3536,8 +3536,26 @@ class Translations implements BaseTranslations<AppLocale, Translations> {
 	/// en: 'You follow'
 	String get youFollow => 'You follow';
 
-	/// en: 'You have exceeded your daily quota limit'
-	String get quotaLimit => 'You have exceeded your daily quota limit';
+	/// en: 'You've used all your questions for today. Try again tomorrow.'
+	String get widgetAiQuota => 'You\'ve used all your questions for today. Try again tomorrow.';
+
+	/// en: 'This text is too long. Use 4,000 characters at most.'
+	String get widgetAiTooLong => 'This text is too long. Use 4,000 characters at most.';
+
+	/// en: 'You've used all your widget searches for today. Try again tomorrow.'
+	String get widgetSearchQuota => 'You\'ve used all your widget searches for today. Try again tomorrow.';
+
+	/// en: 'Too many requests. Wait a minute, then try again.'
+	String get widgetApiBusy => 'Too many requests. Wait a minute, then try again.';
+
+	/// en: 'Your login couldn't be confirmed. Try again in a minute.'
+	String get widgetApiLoggedOut => 'Your login couldn\'t be confirmed. Try again in a minute.';
+
+	/// en: 'The server can't be reached. Check your connection, then try again.'
+	String get widgetApiOffline => 'The server can\'t be reached. Check your connection, then try again.';
+
+	/// en: 'The server couldn't answer. Try again later.'
+	String get widgetApiServer => 'The server couldn\'t answer. Try again later.';
 
 	/// en: 'Always use external wallet zaps'
 	String get alwaysUseExternal => 'Always use external wallet zaps';
@@ -8855,7 +8873,13 @@ extension on Translations {
 			'dmRelayTitle' => 'Private messages relays are not configured!',
 			'dmRelayDesc' => 'Update your relays list accordingly. ',
 			'youFollow' => 'You follow',
-			'quotaLimit' => 'You have exceeded your daily quota limit',
+			'widgetAiQuota' => 'You\'ve used all your questions for today. Try again tomorrow.',
+			'widgetAiTooLong' => 'This text is too long. Use 4,000 characters at most.',
+			'widgetSearchQuota' => 'You\'ve used all your widget searches for today. Try again tomorrow.',
+			'widgetApiBusy' => 'Too many requests. Wait a minute, then try again.',
+			'widgetApiLoggedOut' => 'Your login couldn\'t be confirmed. Try again in a minute.',
+			'widgetApiOffline' => 'The server can\'t be reached. Check your connection, then try again.',
+			'widgetApiServer' => 'The server couldn\'t answer. Try again later.',
 			'alwaysUseExternal' => 'Always use external wallet zaps',
 			'alwaysUseExternalDesc' => 'Use an external Lightning wallet app instead of YakiHonne\'s built-in wallet for all zap transactions.',
 			'unreachableExternalWallet' => 'Unreachable external wallet',
@@ -9220,18 +9244,18 @@ extension on Translations {
 			'withdraw' => 'Withdraw',
 			'ecash' => 'Ecash',
 			'lightningNetwork' => 'Lightning Network',
-			'lightningNetworkDesc' => 'Pay Lightning invoice or to lightning address',
-			'info' => 'Info',
-			'followPacks' => 'Follow packs',
-			'followPacksDesc' => 'Explore and find packs to use on Nostr',
-			'starterPacks' => 'Starter packs',
-			'mediaPacks' => 'Media packs',
 			_ => null,
 		};
 	}
 
 	dynamic _flatMapFunction$3(String path) {
 		return switch (path) {
+			'lightningNetworkDesc' => 'Pay Lightning invoice or to lightning address',
+			'info' => 'Info',
+			'followPacks' => 'Follow packs',
+			'followPacksDesc' => 'Explore and find packs to use on Nostr',
+			'starterPacks' => 'Starter packs',
+			'mediaPacks' => 'Media packs',
 			'noPacksFound' => 'No packs found',
 			'noPacksFoundDesc' => 'You haven\'t followed any packs yet.',
 			'browsePack' => 'Browse pack',
@@ -9738,18 +9762,18 @@ extension on Translations {
 			'googleManageUnlink' => 'Unlink',
 			'googleManageUnlinkDesc' => 'Remove this account from the central. Sign back in with your private key.',
 			'pricing_restore_purchases' => 'Restore purchases',
-			'pricing_manage_on_store' => 'Manage subscription',
-			'pricing_web_managed' => 'You have an active subscription managed at yakihonne.com. Visit there to change or cancel your plan.',
-			'sub_managed_via_web' => 'Your subscription is active.',
-			'pricing_toggle_store' => '🛍️ Store',
-			'pricing_toggle_points' => '🏆 Points',
-			'pricing_points_period' => 'pts / month',
 			_ => null,
 		};
 	}
 
 	dynamic _flatMapFunction$4(String path) {
 		return switch (path) {
+			'pricing_manage_on_store' => 'Manage subscription',
+			'pricing_web_managed' => 'You have an active subscription managed at yakihonne.com. Visit there to change or cancel your plan.',
+			'sub_managed_via_web' => 'Your subscription is active.',
+			'pricing_toggle_store' => '🛍️ Store',
+			'pricing_toggle_points' => '🏆 Points',
+			'pricing_points_period' => 'pts / month',
 			'pricing_points_cost' => ({required Object points}) => '${points} points',
 			'pricing_redeem_with_points' => 'Redeem with Points',
 			'pricing_points_not_eligible' => 'Not enough points',

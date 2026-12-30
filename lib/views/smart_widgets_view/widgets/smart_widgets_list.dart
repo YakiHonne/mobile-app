@@ -37,7 +37,10 @@ class SmartWidgetsList extends StatelessWidget {
                 vertical: kDefaultPadding,
               ),
               child: EmptyList(
-                description: context.t.noToolsAvailable.capitalizeFirst(),
+                description: state.dvmSearch.isNotEmpty &&
+                        state.dvmErrorMessage.isNotEmpty
+                    ? state.dvmErrorMessage
+                    : context.t.noToolsAvailable.capitalizeFirst(),
                 icon: FeatureIcons.menu,
               ),
             ),

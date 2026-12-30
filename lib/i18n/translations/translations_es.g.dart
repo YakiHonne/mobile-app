@@ -1200,7 +1200,13 @@ class TranslationsEs extends Translations {
 	@override String get dmRelayTitle => '¡Relays de mensajes privados no configurados!';
 	@override String get dmRelayDesc => 'Actualiza tu lista de relays en consecuencia.';
 	@override String get youFollow => 'Sigues';
-	@override String get quotaLimit => 'Has excedido tu límite de cuota diaria';
+	@override String get widgetAiQuota => 'Has usado todas tus preguntas de hoy. Inténtalo de nuevo mañana.';
+	@override String get widgetAiTooLong => 'Este texto es demasiado largo. Usa 4000 caracteres como máximo.';
+	@override String get widgetSearchQuota => 'Has usado todas tus búsquedas de widgets de hoy. Inténtalo de nuevo mañana.';
+	@override String get widgetApiBusy => 'Demasiadas solicitudes. Espera un minuto e inténtalo de nuevo.';
+	@override String get widgetApiLoggedOut => 'No se pudo confirmar tu inicio de sesión. Inténtalo de nuevo en un minuto.';
+	@override String get widgetApiOffline => 'No se puede acceder al servidor. Comprueba tu conexión e inténtalo de nuevo.';
+	@override String get widgetApiServer => 'El servidor no pudo responder. Inténtalo de nuevo más tarde.';
 	@override String get alwaysUseExternal => 'Siempre usar zaps de billetera externa';
 	@override String get alwaysUseExternalDesc => 'Usa una app de billetera Lightning externa en lugar de la billetera integrada de YakiHonne para todas las transacciones zap.';
 	@override String get unreachableExternalWallet => 'Billetera externa inaccesible';
@@ -3770,7 +3776,13 @@ extension on TranslationsEs {
 			'dmRelayTitle' => '¡Relays de mensajes privados no configurados!',
 			'dmRelayDesc' => 'Actualiza tu lista de relays en consecuencia.',
 			'youFollow' => 'Sigues',
-			'quotaLimit' => 'Has excedido tu límite de cuota diaria',
+			'widgetAiQuota' => 'Has usado todas tus preguntas de hoy. Inténtalo de nuevo mañana.',
+			'widgetAiTooLong' => 'Este texto es demasiado largo. Usa 4000 caracteres como máximo.',
+			'widgetSearchQuota' => 'Has usado todas tus búsquedas de widgets de hoy. Inténtalo de nuevo mañana.',
+			'widgetApiBusy' => 'Demasiadas solicitudes. Espera un minuto e inténtalo de nuevo.',
+			'widgetApiLoggedOut' => 'No se pudo confirmar tu inicio de sesión. Inténtalo de nuevo en un minuto.',
+			'widgetApiOffline' => 'No se puede acceder al servidor. Comprueba tu conexión e inténtalo de nuevo.',
+			'widgetApiServer' => 'El servidor no pudo responder. Inténtalo de nuevo más tarde.',
 			'alwaysUseExternal' => 'Siempre usar zaps de billetera externa',
 			'alwaysUseExternalDesc' => 'Usa una app de billetera Lightning externa en lugar de la billetera integrada de YakiHonne para todas las transacciones zap.',
 			'unreachableExternalWallet' => 'Billetera externa inaccesible',
@@ -4139,18 +4151,18 @@ extension on TranslationsEs {
 			'noPacksFoundDesc' => 'Aún no has seguido ningún paquete.',
 			'browsePack' => 'Explorar paquete',
 			'inThisPack' => ({required Object number}) => 'En este paquete (${number})',
-			'community' => 'Comunidad',
-			'packCreated' => 'Paquete creado con éxito',
-			'errorOnCreatingPack' => 'Se produjo un error al crear el paquete',
-			'errorOnUpdatingPack' => 'Se produjo un error al actualizar el paquete',
-			'clonePack' => 'Clonar paquete',
-			'addPack' => 'Agregar paquete',
 			_ => null,
 		};
 	}
 
 	dynamic _flatMapFunction$3(String path) {
 		return switch (path) {
+			'community' => 'Comunidad',
+			'packCreated' => 'Paquete creado con éxito',
+			'errorOnCreatingPack' => 'Se produjo un error al crear el paquete',
+			'errorOnUpdatingPack' => 'Se produjo un error al actualizar el paquete',
+			'clonePack' => 'Clonar paquete',
+			'addPack' => 'Agregar paquete',
 			'updatePack' => 'Actualizar paquete',
 			'peopleCount' => ({required Object number}) => 'Personas (${number})',
 			'peopleCountDesc' => 'Número de personas en este paquete',
@@ -4657,18 +4669,18 @@ extension on TranslationsEs {
 			'pricing_redeem_with_points' => 'Canjear con puntos',
 			'pricing_points_not_eligible' => 'Puntos insuficientes',
 			'pricing_points_success' => 'Suscripción activada con puntos',
-			'settings_payment_method_points' => 'Puntos',
-			'points_pay_with_points' => 'Pagar con puntos',
-			'points_publish_success' => 'Nota publicada con puntos',
-			'points_insufficient' => 'Puntos insuficientes',
-			'points_insufficient_code' => 'Tus puntos disponibles no son suficientes para crear un código de canje',
-			'points_request_login' => 'Inicia sesión en tu Yaki Chest para crear un código de canje',
 			_ => null,
 		};
 	}
 
 	dynamic _flatMapFunction$4(String path) {
 		return switch (path) {
+			'settings_payment_method_points' => 'Puntos',
+			'points_pay_with_points' => 'Pagar con puntos',
+			'points_publish_success' => 'Nota publicada con puntos',
+			'points_insufficient' => 'Puntos insuficientes',
+			'points_insufficient_code' => 'Tus puntos disponibles no son suficientes para crear un código de canje',
+			'points_request_login' => 'Inicia sesión en tu Yaki Chest para crear un código de canje',
 			'points_request_limit' => 'Has alcanzado el límite de creación de códigos de canje por ahora',
 			'points_redeem_codes' => 'Códigos de canje',
 			'points_request_code' => 'Solicitar código',
