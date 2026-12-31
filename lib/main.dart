@@ -91,6 +91,7 @@ void main(List<String> arguments) async {
       (options) => options
         ..dsn = dotenv.env['GLITCH_TIP_DSN']
         ..tracesSampleRate = 0.01
+        ..enablePrintBreadcrumbs = false
         ..enableAppHangTracking = false
         ..enableAutoSessionTracking = false
         ..beforeSend = (event, hint) {

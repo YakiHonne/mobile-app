@@ -284,7 +284,7 @@ class UrlTypeChecker {
       type = await HttpFunctionsRepository.getUrlType(url)
           .timeout(const Duration(seconds: 10));
     } catch (e) {
-      debugPrint('Error getting URL type for $url: $e');
+      debugPrint('Error getting URL type: ${e.runtimeType}');
 
       // Fallback to extension-based detection
       final extension = _getFileExtension(url);
