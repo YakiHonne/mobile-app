@@ -5,6 +5,7 @@ import 'package:flutter_hooks/flutter_hooks.dart';
 import 'package:nostr_core_enhanced/models/metadata.dart';
 
 import '../../../common/notifications/notification_topics.dart';
+import '../../../logic/cashu_wallet_manager_cubit/cashu_payment.dart';
 import '../../../logic/cashu_wallet_manager_cubit/cashu_wallet_manager_cubit.dart';
 import '../../../logic/wallets_manager_cubit/wallets_manager_cubit.dart';
 import '../../../routes/navigator.dart';
@@ -69,25 +70,29 @@ class CashuNutZapAmountView extends HookWidget {
         return;
       }
 
-      final success = await context.read<CashuWalletManagerCubit>().sendNutzap(
+      final status = await context.read<CashuWalletManagerCubit>().sendNutzap(
             pubkey: metadata.pubkey,
             amount: amount,
             mintUrl: selectedMintUrl.value,
             memo: memoController.text,
           );
 
-      if (success) {
+      final isPending = status == CashuPaymentStatus.pending;
+      if (status == CashuPaymentStatus.paid) {
         NotificationTopics.askLater();
       }
 
-      if (success && context.mounted) {
+      if (status != CashuPaymentStatus.failed && context.mounted) {
         YNavigator.pop(context); // Close search view
         YNavigator.pop(context); // Close send view
         YNavigator.presentPage(
           nostrRepository.ctx,
           (_) => CashuOperationSuccessView(
             amount: amount,
-            title: nostrRepository.ctx.t.nutZapSent,
+            title: isPending
+                ? nostrRepository.ctx.t.paymentPending
+                : nostrRepository.ctx.t.nutZapSent,
+            isPending: isPending,
             mintUrl: selectedMintUrl.value,
           ),
         );

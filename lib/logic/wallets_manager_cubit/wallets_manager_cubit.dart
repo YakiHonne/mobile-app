@@ -32,6 +32,8 @@ import '../../views/wallet_view/widgets/alby_removed_notice.dart';
 import '../../views/wallet_view/widgets/export_wallets.dart';
 import '../../views/widgets/modal_with_blur.dart';
 
+import 'nwc_payment.dart';
+
 part 'wallets_manager_state.dart';
 
 class WalletsManagerCubit extends Cubit<WalletsManagerState>
@@ -46,6 +48,7 @@ class WalletsManagerCubit extends Cubit<WalletsManagerState>
 
   static const String NWC_GET_BALANCE = 'get_balance';
   static const String NWC_PAY_INVOICE = 'pay_invoice';
+  static const String NWC_LOOKUP_INVOICE = 'lookup_invoice';
   static const String NWC_MULTI_PAY_INVOICE = 'multi_pay_invoice';
   static const String NWC_TRANSACTIONS_LIST = 'list_transactions';
   static const String NWC_MAKE_INVOICE = 'make_invoice';
@@ -71,11 +74,18 @@ class WalletsManagerCubit extends Cubit<WalletsManagerState>
   DateTime? _btcRatesFetchedAt;
   Future<void>? _btcRatesRequest;
   int index = -1;
+  final Map<String, int> _openRelays = {};
+  final Map<String, Future<void>> _connecting = {};
+  final Set<String> _checkedPayments = {};
+  Timer? _pendingPaymentsTimer;
   bool _albyNoticeOpen = false;
   bool _albyNoticeReady = false;
   Timer? _albyNoticeTimer;
 
   static const Duration _btcRatesFreshness = Duration(minutes: 30);
+  static const Duration _nwcWait = Duration(seconds: 20);
+  static const Duration _nwcPaymentWait = Duration(seconds: 60);
+  static const List<int> _pendingChecks = [5, 15, 30, 60, 120, 300];
 
   final AppLifecycleNotifier _appLifecycleNotifier = AppLifecycleNotifier();
 
@@ -116,6 +126,7 @@ class WalletsManagerCubit extends Cubit<WalletsManagerState>
       );
 
       _requestBalanceForSelectedWallet(wallets[selectedWalletId]);
+      watchPendingPayments();
     } catch (e) {
       _logError('Failed to initialize wallet cubit', e);
     }
@@ -957,6 +968,7 @@ class WalletsManagerCubit extends Cubit<WalletsManagerState>
     required String message,
     required Function() onSuccess,
     Function(String)? onFailure,
+    Function(String)? onPending,
     String? eventId,
     String? aTag,
     Metadata? user,
@@ -1013,6 +1025,7 @@ class WalletsManagerCubit extends Cubit<WalletsManagerState>
         removeSuccess: removeSuccess,
         user: user,
         onFailure: onFailure,
+        onPending: onPending,
       );
     }
   }
@@ -1023,6 +1036,8 @@ class WalletsManagerCubit extends Cubit<WalletsManagerState>
     Metadata? user,
     bool? removeSuccess,
     Function(String)? onFailure,
+    Function(String)? onPending,
+    Map<String, dynamic>? followUp,
     Function(bool)? onFinished,
     bool useDefaultWallet = false,
     String? walletId,
@@ -1057,6 +1072,8 @@ class WalletsManagerCubit extends Cubit<WalletsManagerState>
           invoice,
           onSuccess,
           onFailure,
+          onPending,
+          followUp,
           removeSuccess,
         );
       } else {
@@ -1079,27 +1096,26 @@ class WalletsManagerCubit extends Cubit<WalletsManagerState>
     MapEntry<String, Event?> invoice,
     Function() onSuccess,
     Function(String)? onFailure,
+    Function(String)? onPending,
+    Map<String, dynamic>? followUp,
     bool? removeSuccess,
   ) async {
     final ev = invoice.value;
-    final data = await performNwcAction(
-      jsonEncode({
-        'method': NWC_PAY_INVOICE,
-        'params': {
-          'invoice': invoice.key,
-          if (ev != null)
-            'metadata': {
+    final payment = await payNwcInvoice(
+      invoice.key,
+      wallet,
+      metadata: ev == null
+          ? null
+          : {
               'comment': ev.content,
               'zap_request': ev.toJson(),
             },
-        },
-      }),
-      wallet,
+      followUp: followUp,
     );
 
-    if (data['result'] != null &&
-        data['result']['preimage'] != null &&
-        (data['result']['preimage'] as String).isNotEmpty) {
+    if (payment.status == NwcPaymentStatus.pending) {
+      _handlePaymentPending(onPending);
+    } else if (payment.status == NwcPaymentStatus.paid) {
       if (removeSuccess == null) {
         BotToastUtils.showSuccess(
             mainContext.t.paymentSucceeded.capitalizeFirst());
@@ -1120,10 +1136,21 @@ class WalletsManagerCubit extends Cubit<WalletsManagerState>
     }
   }
 
+  void _handlePaymentPending(Function(String)? onPending) {
+    final message = mainContext.t.paymentPendingDesc;
+    if (onPending != null) {
+      onPending.call(message);
+    } else {
+      BotToastUtils.showWarning(message);
+    }
+  }
+
   Future<void> payInvoiceAndGetPreimage({
     required String invoice,
     required Function(String) onSuccess,
     Function(String)? onFailure,
+    Function(String)? onPending,
+    Map<String, dynamic>? followUp,
     bool useDefaultWallet = false,
   }) async {
     if (invoiceMillisats(invoice) == null) {
@@ -1157,20 +1184,16 @@ class WalletsManagerCubit extends Cubit<WalletsManagerState>
       final selectedWallet = state.wallets[state.selectedWalletId];
 
       if (selectedWallet is NostrWalletConnectModel) {
-        final data = await performNwcAction(
-          jsonEncode({
-            'method': NWC_PAY_INVOICE,
-            'params': {
-              'invoice': invoice,
-            },
-          }),
+        final payment = await payNwcInvoice(
+          invoice,
           selectedWallet,
+          followUp: followUp,
         );
 
-        if (data['result'] != null &&
-            data['result']['preimage'] != null &&
-            (data['result']['preimage'] as String).isNotEmpty) {
-          onSuccess.call(data['result']['preimage'] as String);
+        if (payment.status == NwcPaymentStatus.pending) {
+          _handlePaymentPending(onPending);
+        } else if (payment.status == NwcPaymentStatus.paid) {
+          onSuccess.call(payment.preimage);
           requestBalance();
         } else {
           final message = mainContext.t.paymentFailedInvoice.capitalizeFirst();
@@ -1310,6 +1333,7 @@ class WalletsManagerCubit extends Cubit<WalletsManagerState>
     required Function() onFinished,
     Function(String)? onSuccess,
     Function(String)? onFailure,
+    Function(String)? onPending,
     bool useDefaultWallet = false,
   }) {
     if (state.selectedWalletId.isNotEmpty && !useDefaultWallet) {
@@ -1322,6 +1346,7 @@ class WalletsManagerCubit extends Cubit<WalletsManagerState>
 
         handleInternalWalletZapSplit(
           onFailure: onFailure,
+          onPending: onPending,
           onSuccess: onSuccess,
           walletModel: selectedWallet,
         );
@@ -1357,22 +1382,24 @@ class WalletsManagerCubit extends Cubit<WalletsManagerState>
   Future<void> handleInternalWalletZapSplit({
     Function(String)? onSuccess,
     Function(String)? onFailure,
+    Function(String)? onPending,
     required WalletModel walletModel,
   }) async {
     _setZapSplitLoadingState();
 
     final invoices = state.invoices.values.toList();
-    final invoicesList = <Map<String, dynamic>>[];
+    final payments = <NwcPayment>[];
 
     if (walletModel is NostrWalletConnectModel) {
-      await _processNwcZapSplit(invoices, walletModel, invoicesList);
+      await _processNwcZapSplit(invoices, walletModel, payments);
     }
 
     _handleZapSplitResults(
-      invoicesList,
+      payments,
       invoices,
       onSuccess: onSuccess,
       onFailure: onFailure,
+      onPending: onPending,
     );
 
     _setZapSplitLoadingState(false);
@@ -1387,48 +1414,40 @@ class WalletsManagerCubit extends Cubit<WalletsManagerState>
   Future<void> _processNwcZapSplit(
     List<String?> invoices,
     NostrWalletConnectModel walletModel,
-    List<Map<String, dynamic>> invoicesList,
+    List<NwcPayment> payments,
   ) async {
     for (int i = 0; i < invoices.length; i++) {
       final String? invoice = invoices[i];
 
       if (!StringUtil.isBlank(invoice)) {
-        final data = await performNwcAction(
-          jsonEncode({
-            'method': NWC_PAY_INVOICE,
-            'params': {'invoice': invoice},
-          }),
-          walletModel,
-        );
-
-        invoicesList.add(data);
+        payments.add(await payNwcInvoice(invoice!, walletModel));
       }
     }
   }
 
   void _handleZapSplitResults(
-    List<Map<String, dynamic>> invoicesList,
+    List<NwcPayment> payments,
     List<String?> invoices, {
     Function(String)? onSuccess,
     Function(String)? onFailure,
+    Function(String)? onPending,
   }) {
-    bool partiallyBeenZapped = false;
-    int paidInvoices = 0;
+    if (payments.isNotEmpty) {
+      final paidInvoices =
+          payments.where((e) => e.status == NwcPaymentStatus.paid).length;
 
-    if (invoicesList.isNotEmpty) {
-      for (final Map<String, dynamic> resp in invoicesList) {
-        if (resp.isNotEmpty &&
-            resp['result'] != null &&
-            resp['result']['preimage'] != null) {
-          partiallyBeenZapped = true;
-          paidInvoices++;
+      if (payments.any((e) => e.status == NwcPaymentStatus.pending)) {
+        if (paidInvoices > 0) {
+          pointsManagementCubit.checkZapsToPoints(zapsToPoints: zapsToPoints);
         }
+        _handlePaymentPending(onPending);
+        return;
       }
 
       _showZapSplitResult(
         paidInvoices,
         invoices.length,
-        partiallyBeenZapped,
+        paidInvoices > 0,
         onSuccess: onSuccess,
         onFailure: onFailure,
       );
@@ -1584,17 +1603,11 @@ class WalletsManagerCubit extends Cubit<WalletsManagerState>
     String invoice,
     Function()? onSuccess,
   ) async {
-    final Map<String, dynamic> data = await performNwcAction(
-      jsonEncode({
-        'method': NWC_PAY_INVOICE,
-        'params': {'invoice': invoice}
-      }),
-      wallet,
-    );
+    final payment = await payNwcInvoice(invoice, wallet);
 
-    if (data.isNotEmpty &&
-        data['result'] != null &&
-        data['result']['preimage'] != null) {
+    if (payment.status == NwcPaymentStatus.pending) {
+      _handlePaymentPending(null);
+    } else if (payment.status == NwcPaymentStatus.paid) {
       onSuccess?.call();
       BotToastUtils.showSuccess(mainContext.t.invoicePaid.capitalizeFirst());
     } else {
@@ -1622,6 +1635,7 @@ class WalletsManagerCubit extends Cubit<WalletsManagerState>
     required Function(String) onFailure,
     required Function(String) onSuccess,
     required Function(bool) onFinished,
+    Function(String)? onPending,
     String? eventId,
     String? aTag,
     String? pollOption,
@@ -1646,6 +1660,11 @@ class WalletsManagerCubit extends Cubit<WalletsManagerState>
           aTag: aTag,
           onFailure: onFailure,
           onSuccess: onSuccess,
+          onPending: onPending ??
+              (message) {
+                BotToastUtils.showWarning(message);
+                onFinished(false);
+              },
           walletModel: selectedWallet,
           pollOption: pollOption,
           extraTags: extraTags,
@@ -1693,6 +1712,7 @@ class WalletsManagerCubit extends Cubit<WalletsManagerState>
     required WalletModel walletModel,
     required Function(String) onFailure,
     required Function(String) onSuccess,
+    Function(String)? onPending,
     String? eventId,
     String? aTag,
     String? pollOption,
@@ -1734,6 +1754,7 @@ class WalletsManagerCubit extends Cubit<WalletsManagerState>
           sats,
           onSuccess,
           onFailure,
+          onPending,
         );
       } else {
         onFailure.call(mainContext.t.errorUsingWallet.capitalizeFirst());
@@ -1757,28 +1778,20 @@ class WalletsManagerCubit extends Cubit<WalletsManagerState>
     num sats,
     Function(String) onSuccess,
     Function(String) onFailure,
+    Function(String)? onPending,
   ) async {
-    final data = await performNwcAction(
-      jsonEncode({
-        'method': NWC_PAY_INVOICE,
-        'params': {'invoice': invoice.key}
-      }),
-      walletModel,
-    );
+    final payment = await payNwcInvoice(invoice.key, walletModel);
 
-    if (data.isNotEmpty &&
-        data['result'] != null &&
-        data['result']['preimage'] != null) {
+    if (payment.status == NwcPaymentStatus.pending) {
+      _handlePaymentPending(onPending);
+    } else if (payment.status == NwcPaymentStatus.paid) {
       pointsManagementCubit.sendZapsPoints(sats);
       requestBalance();
       onSuccess.call(invoice.key.toLowerCase());
     } else {
-      final errorMessage = data.isNotEmpty && data['error'] != null
-          ? (data['error']?['message'] ??
-              mainContext.t.errorSendingSats.capitalizeFirst())
-          : mainContext.t.errorSendingSats.capitalizeFirst();
-
-      onFailure.call(errorMessage);
+      onFailure.call(
+        payment.message ?? mainContext.t.errorSendingSats.capitalizeFirst(),
+      );
     }
   }
 
@@ -2032,6 +2045,206 @@ class WalletsManagerCubit extends Cubit<WalletsManagerState>
   // NWC OPERATIONS
   // =============================================================================
 
+  Future<NwcPayment> payNwcInvoice(
+    String invoice,
+    NostrWalletConnectModel wallet, {
+    Map<String, dynamic>? metadata,
+    Map<String, dynamic>? followUp,
+  }) async {
+    final waiting = _pendingPayments();
+    if (waiting.any((e) => e.invoice == invoice)) {
+      return const NwcPayment(NwcPaymentStatus.pending);
+    }
+
+    final pending = PendingNwcPayment(
+      invoice: invoice,
+      walletId: wallet.id,
+      pubkey: currentSigner?.getPublicKey() ?? '',
+      createdAt: currentUnixTimestampSeconds(),
+      followUp: followUp,
+    );
+    await _savePendingPayments([...waiting, pending]);
+    _checkedPayments.add(invoice);
+
+    try {
+      var payment = await _requestNwcPayment(invoice, wallet, metadata);
+      if (pending.isGift &&
+          payment.status == NwcPaymentStatus.paid &&
+          payment.preimage.isEmpty) {
+        payment = const NwcPayment(NwcPaymentStatus.pending);
+      }
+
+      if (payment.status == NwcPaymentStatus.pending) {
+        watchPendingPayments();
+      } else {
+        await _removePendingPayment(invoice);
+      }
+      return payment;
+    } finally {
+      _checkedPayments.remove(invoice);
+    }
+  }
+
+  Future<NwcPayment> _requestNwcPayment(
+    String invoice,
+    NostrWalletConnectModel wallet,
+    Map<String, dynamic>? metadata,
+  ) async {
+    NwcPayment payment;
+    try {
+      payment = NwcPayment.fromAnswer(
+        await performNwcAction(
+          jsonEncode({
+            'method': NWC_PAY_INVOICE,
+            'params': {
+              'invoice': invoice,
+              if (metadata != null) 'metadata': metadata,
+            },
+          }),
+          wallet,
+        ),
+      );
+    } catch (e) {
+      _logError('Failed to read the answer to a payment', e.runtimeType);
+      payment = const NwcPayment(NwcPaymentStatus.pending, isCertain: false);
+    }
+
+    if (payment.isCertain) {
+      return payment;
+    }
+    final found = await lookupNwcPayment(invoice, wallet);
+    if (found == null ||
+        !found.isCertain && payment.status == NwcPaymentStatus.pending) {
+      return const NwcPayment(NwcPaymentStatus.pending);
+    }
+    return found.status == NwcPaymentStatus.failed &&
+            payment.status == NwcPaymentStatus.failed
+        ? payment
+        : found;
+  }
+
+  Future<NwcPayment?> lookupNwcPayment(
+    String invoice,
+    NostrWalletConnectModel wallet,
+  ) async {
+    try {
+      return NwcPayment.fromLookup(
+        await performNwcAction(
+          jsonEncode({
+            'method': NWC_LOOKUP_INVOICE,
+            'params': {'invoice': invoice},
+          }),
+          wallet,
+        ),
+      );
+    } catch (e) {
+      _logError('Failed to look up a payment', e.runtimeType);
+      return null;
+    }
+  }
+
+  Future<bool> _finishPaid(PendingNwcPayment waiting, String preimage) async {
+    final followUp = waiting.followUp;
+    if (followUp == null) {
+      return true;
+    }
+
+    try {
+      if (waiting.isGift) {
+        if (preimage.isEmpty) {
+          return false;
+        }
+        await dmsCubit.sendPaidGift(followUp, preimage, () {});
+        return true;
+      }
+      return await cashuWalletManagerCubit.completePaidDeposit(followUp);
+    } catch (e) {
+      _logError('Failed to finish a paid request', e.runtimeType);
+      return false;
+    }
+  }
+
+  List<PendingNwcPayment> _pendingPayments() => PendingNwcPayment.decode(
+        localDatabaseRepository.getPendingWalletPayments(),
+      );
+
+  Future<void> _savePendingPayments(List<PendingNwcPayment> payments) =>
+      localDatabaseRepository.setPendingWalletPayments(
+        PendingNwcPayment.encode(payments),
+      );
+
+  Future<void> _removePendingPayment(String invoice) => _savePendingPayments(
+        _pendingPayments().where((e) => e.invoice != invoice).toList(),
+      );
+
+  void stopWatchingPendingPayments() {
+    _pendingPaymentsTimer?.cancel();
+    _pendingPaymentsTimer = null;
+  }
+
+  void watchPendingPayments([int attempt = 0]) {
+    stopWatchingPendingPayments();
+    if (isClosed || _pendingPayments().isEmpty) {
+      return;
+    }
+
+    final index = attempt.clamp(0, _pendingChecks.length - 1);
+    _pendingPaymentsTimer = Timer(
+      Duration(seconds: _pendingChecks[index]),
+      () async {
+        await checkPendingPayments();
+        watchPendingPayments(attempt + 1);
+      },
+    );
+  }
+
+  Future<void> checkPendingPayments() async {
+    final now = currentUnixTimestampSeconds();
+    for (final waiting in _pendingPayments()) {
+      if (waiting.isTooOld(now)) {
+        await _removePendingPayment(waiting.invoice);
+        continue;
+      }
+
+      final wallet = state.wallets[waiting.walletId];
+      if (wallet is! NostrWalletConnectModel ||
+          waiting.pubkey != currentSigner?.getPublicKey() ||
+          !_checkedPayments.add(waiting.invoice)) {
+        continue;
+      }
+
+      try {
+        final payment = await lookupNwcPayment(waiting.invoice, wallet);
+        if (payment == null ||
+            payment.status == NwcPaymentStatus.pending ||
+            !payment.isCertain ||
+            waiting.pubkey != currentSigner?.getPublicKey()) {
+          continue;
+        }
+
+        if (payment.status == NwcPaymentStatus.paid &&
+            !await _finishPaid(waiting, payment.preimage)) {
+          continue;
+        }
+
+        await _removePendingPayment(waiting.invoice);
+
+        if (payment.status == NwcPaymentStatus.paid) {
+          BotToastUtils.showSuccess(
+            mainContext.t.paymentSucceeded.capitalizeFirst(),
+          );
+        } else {
+          BotToastUtils.showError(
+            mainContext.t.paymentFailed.capitalizeFirst(),
+          );
+        }
+        requestBalance();
+      } finally {
+        _checkedPayments.remove(waiting.invoice);
+      }
+    }
+  }
+
   Future<Map<String, dynamic>> performNwcAction(
     String request,
     NostrWalletConnectModel nostrWalletConnectModel,
@@ -2040,11 +2253,42 @@ class WalletsManagerCubit extends Cubit<WalletsManagerState>
         nostrWalletConnectModel.relays.isNotEmpty &&
         StringUtil.isNotBlank(nostrWalletConnectModel.secret)) {
       final relays = nostrWalletConnectModel.relays;
-      await wnc.closeConnect(relays);
+      final unused = relays.where((e) => (_openRelays[e] ?? 0) == 0).toList();
       for (final relay in relays) {
-        await wnc.connect(relay);
+        _openRelays[relay] = (_openRelays[relay] ?? 0) + 1;
+      }
+      if (unused.isNotEmpty) {
+        await wnc.closeConnect(unused);
+      }
+      for (final relay in relays) {
+        await (_connecting[relay] ??= wnc.connect(relay).whenComplete(() {
+          _connecting.remove(relay);
+        }));
       }
 
+      final event = await _nwcRequest(request, nostrWalletConnectModel);
+      if (event == null) {
+        closeConnections(relays: relays);
+        return <String, dynamic>{};
+      }
+
+      return getNWCData(
+        event,
+        nostrWalletConnectModel,
+        wait: (jsonDecode(request) as Map)['method'] == NWC_PAY_INVOICE
+            ? _nwcPaymentWait
+            : _nwcWait,
+      );
+    } else {
+      return <String, dynamic>{};
+    }
+  }
+
+  Future<Event?> _nwcRequest(
+    String request,
+    NostrWalletConnectModel nostrWalletConnectModel,
+  ) async {
+    try {
       final signer = Bip340EventSigner(
         nostrWalletConnectModel.secret,
         Keychain.getPublicKey(nostrWalletConnectModel.secret),
@@ -2059,23 +2303,28 @@ class WalletsManagerCubit extends Cubit<WalletsManagerState>
         <String>['p', nostrWalletConnectModel.walletPubkey],
       ];
 
-      final event = (await Event.genEvent(
+      final event = await Event.genEvent(
         kind: EventKind.NWC_REQUEST,
         tags: tags,
         content: encrypted,
         signer: signer,
-      ))!;
+      );
 
-      return getNWCData(event, nostrWalletConnectModel);
-    } else {
-      return <String, dynamic>{};
+      return event;
+    } catch (e) {
+      _logError('Failed to prepare a wallet request', e.runtimeType);
+      return null;
     }
   }
 
   Future<Map<String, dynamic>> getNWCData(
     Event toBeSentEvent,
-    NostrWalletConnectModel nostrWalletConnectModel,
-  ) async {
+    NostrWalletConnectModel nostrWalletConnectModel, {
+    Duration wait = _nwcWait,
+  }) async {
+    final isConnected = nostrWalletConnectModel.relays.any(
+      (relay) => wnc.connectStatus[relay] == 1,
+    );
     final completer = Completer<Map<String, dynamic>>();
 
     final filter = Filter(
@@ -2086,14 +2335,28 @@ class WalletsManagerCubit extends Cubit<WalletsManagerState>
     );
 
     Map<String, dynamic> data = <String, dynamic>{
-      'error': {'message': mainContext.t.errorSendingSats.capitalizeFirst()}
+      'error': {
+        'message': mainContext.t.errorSendingSats.capitalizeFirst(),
+        if (isConnected) 'code': nwcNoAnswer,
+      }
     };
+
+    if (!isConnected) {
+      closeConnections(relays: nostrWalletConnectModel.relays);
+      return data;
+    }
 
     final requestId = wnc.addSubscription(
       <Filter>[filter],
       nostrWalletConnectModel.relays,
       eventCallBack: (Event event, String relay) async {
-        if (event.kind == EventKind.NWC_RESPONSE) {
+        final isAnswer = event.kind == EventKind.NWC_RESPONSE &&
+            event.pubkey == nostrWalletConnectModel.walletPubkey &&
+            event.tags.any(
+              (tag) =>
+                  tag.length > 1 && tag[0] == 'e' && tag[1] == toBeSentEvent.id,
+            );
+        if (isAnswer) {
           final signer = Bip340EventSigner(
             nostrWalletConnectModel.secret,
             Keychain.getPublicKey(nostrWalletConnectModel.secret),
@@ -2124,7 +2387,7 @@ class WalletsManagerCubit extends Cubit<WalletsManagerState>
     );
 
     Timer.periodic(const Duration(milliseconds: 200), (Timer timer) {
-      if (timer.tick >= timerTicks * 10 || completer.isCompleted) {
+      if (timer.tick * 200 >= wait.inMilliseconds || completer.isCompleted) {
         timer.cancel();
 
         closeConnections(
@@ -2145,7 +2408,18 @@ class WalletsManagerCubit extends Cubit<WalletsManagerState>
     if (requestId != null) {
       wnc.closeRequests(<String>[requestId]);
     }
-    wnc.closeConnect(relays);
+
+    final unused = <String>[];
+    for (final relay in relays) {
+      final open = (_openRelays[relay] ?? 1) - 1;
+      _openRelays[relay] = open;
+      if (open == 0) {
+        unused.add(relay);
+      }
+    }
+    if (unused.isNotEmpty) {
+      wnc.closeConnect(unused);
+    }
   }
 
   // =============================================================================
@@ -2251,6 +2525,7 @@ class WalletsManagerCubit extends Cubit<WalletsManagerState>
     _userStatusStream.cancel();
     _appLifeCycle?.cancel();
     _albyNoticeTimer?.cancel();
+    stopWatchingPendingPayments();
     // wnc.dispose();
     return super.close();
   }

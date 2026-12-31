@@ -10,6 +10,7 @@ import 'package:numeral/numeral.dart';
 import 'package:qr_flutter/qr_flutter.dart';
 
 import '../../../common/nostr_features/zap_split_amounts.dart';
+import '../../../logic/cashu_wallet_manager_cubit/cashu_payment.dart';
 import '../../../logic/cashu_wallet_manager_cubit/cashu_wallet_manager_cubit.dart';
 import '../../../logic/wallets_manager_cubit/wallets_manager_cubit.dart';
 import '../../../models/app_models/extended_model.dart';
@@ -22,6 +23,7 @@ import '../../widgets/data_providers.dart';
 import '../../widgets/desktop_qr_bounds.dart';
 import '../../widgets/profile_picture.dart';
 import '../send_view/send_main_view.dart';
+import 'address_recipient.dart';
 import 'send_multi_wallet_selector.dart';
 
 /// Widget for setting zap amount with various input options and wallet selection
@@ -38,6 +40,8 @@ class SendAmountSet extends HookWidget {
     required this.onSuccess,
     required this.onFailure,
     required this.onInvoiceGenerated,
+    this.onPending,
+    this.recipientAddress,
     this.valMax,
     this.valMin,
     this.initialVal,
@@ -58,6 +62,8 @@ class SendAmountSet extends HookWidget {
   final Function(Map<String, dynamic>) onSuccess;
   final Function(String) onFailure;
   final Function(String) onInvoiceGenerated;
+  final Function(int amount)? onPending;
+  final String? recipientAddress;
   final num? valMax;
   final num? valMin;
   final num? initialVal;
@@ -159,6 +165,16 @@ class SendAmountSet extends HookWidget {
   Widget _buildHeader(BuildContext context, dynamic currentMetadata) {
     if (isZapSplit) {
       return _buildZapSplitHeader(context);
+    } else if (recipientAddress != null) {
+      return AddressRecipient(
+        address: recipientAddress!,
+        pubkey: metadata.pubkey,
+        personHeader: (picture) => _buildUserTransferHeader(
+          context,
+          currentMetadata,
+          picture,
+        ),
+      );
     } else if (metadata.pubkey.isNotEmpty) {
       return _buildUserTransferHeader(context, currentMetadata);
     }
@@ -178,7 +194,10 @@ class SendAmountSet extends HookWidget {
 
   /// Build user transfer header with profile pictures
   Widget _buildUserTransferHeader(
-      BuildContext context, dynamic currentMetadata) {
+    BuildContext context,
+    dynamic currentMetadata, [
+    String? recipientPicture,
+  ]) {
     return Container(
       padding: const EdgeInsets.all(kDefaultPadding / 3),
       margin: const EdgeInsets.symmetric(vertical: kDefaultPadding / 1.5),
@@ -189,7 +208,10 @@ class SendAmountSet extends HookWidget {
         children: [
           _buildProfilePicture(currentMetadata.picture, currentMetadata.pubkey),
           const SizedBox(width: 45, child: ArrowAnimation()),
-          _buildProfilePicture(metadata.picture, metadata.pubkey),
+          _buildProfilePicture(
+            recipientPicture ?? metadata.picture,
+            metadata.pubkey,
+          ),
         ],
       ),
     );
@@ -1074,6 +1096,8 @@ class SendAmountSet extends HookWidget {
             },
             onFailure: onFailure,
             onSuccess: (message) => onSuccess.call({'message': message}),
+            onPending: (_) =>
+                onPending?.call(int.tryParse(amount.value) ?? 0),
             useDefaultWallet: paymentMethod == ZapPaymentMethod.external,
           );
     }
@@ -1212,8 +1236,11 @@ class SendAmountSet extends HookWidget {
             amount: parsedAmount,
             message: comment,
           )
-          .then((success) {
-        if (success) {
+          .then((status) {
+        if (status == CashuPaymentStatus.pending) {
+          onPending?.call(parsedAmount);
+        }
+        if (status == CashuPaymentStatus.paid) {
           onSuccess.call({
             'preimage': '',
             'amount': parsedAmount,
@@ -1255,6 +1282,12 @@ class SendAmountSet extends HookWidget {
             },
             onFailure: (message) {
               onFailure.call(message);
+              if (!completer.isCompleted) {
+                completer.complete();
+              }
+            },
+            onPending: (_) {
+              onPending?.call(parsedAmount);
               if (!completer.isCompleted) {
                 completer.complete();
               }

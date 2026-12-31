@@ -28,6 +28,13 @@ class SendUsingInvoice extends HookWidget {
             await walletManagerCubit.sendUsingInvoice(
               invoice: MapEntry(invoice, null),
               removeSuccess: true,
+              onPending: (_) => YNavigator.pushReplacement(
+                context,
+                SendSuccessView(
+                  amount: getlnbcValue(invoice).toInt(),
+                  isPending: true,
+                ),
+              ),
               onSuccess: () {
                 final amount = getlnbcValue(invoice).toInt();
 

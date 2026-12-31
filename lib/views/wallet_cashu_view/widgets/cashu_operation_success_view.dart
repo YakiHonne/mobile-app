@@ -10,6 +10,7 @@ import '../../../routes/navigator.dart';
 import '../../../utils/bot_toast_util.dart';
 import '../../../utils/utils.dart'; // Ensure kWhite is available or import it
 import '../../settings_view/widgets/keys_view.dart';
+import '../../wallet_view/widgets/payment_pending.dart';
 import '../../widgets/dotted_container.dart';
 import '../../widgets/modal_sheet_container.dart';
 
@@ -20,35 +21,21 @@ class CashuOperationSuccessView extends StatelessWidget {
     required this.title,
     this.mintUrl,
     this.token,
+    this.isPending = false,
   });
 
   final int amount;
   final String title;
   final String? mintUrl;
   final String? token;
+  final bool isPending;
 
   @override
   Widget build(BuildContext context) {
     context.watch<WalletsManagerCubit>().state;
 
-    final closeButton = TextButton(
-      onPressed: () async {
-        YNavigator.popToRoot(context);
-      },
-      style: TextButton.styleFrom(
-        backgroundBuilder: (_, __, child) => child!,
-        backgroundColor: Theme.of(context).cardColor,
-        side: BorderSide(
-          color: Theme.of(context).dividerColor,
-          width: 0.5,
-        ),
-      ),
-      child: Text(
-        context.t.close.capitalizeFirst(),
-        style: Theme.of(context).textTheme.bodyMedium!.copyWith(
-              fontWeight: FontWeight.w600,
-            ),
-      ),
+    final closeButton = PaymentCloseButton(
+      onPressed: () => YNavigator.popToRoot(context),
     );
 
     final content = Column(
@@ -68,9 +55,13 @@ class CashuOperationSuccessView extends StatelessWidget {
                   spacing:
                       token != null ? kDefaultPadding / 2 : kDefaultPadding,
                   children: [
-                    _buildSuccessAnimation(),
-                    _buildAmountDetails(context),
-                    if (mintUrl != null)
+                    if (isPending)
+                      PaymentPending(amount: amount, hasTitle: false)
+                    else ...[
+                      _buildSuccessAnimation(),
+                      _buildAmountDetails(context),
+                    ],
+                    if (mintUrl != null && !isPending)
                       Column(
                         spacing: kDefaultPadding / 4,
                         children: [
@@ -99,10 +90,7 @@ class CashuOperationSuccessView extends StatelessWidget {
                 padding: EdgeInsets.only(
                   bottom: MediaQuery.of(context).padding.bottom,
                 ),
-                child: SizedBox(
-                  width: double.infinity,
-                  child: closeButton,
-                ),
+                child: closeButton,
               ),
             ],
           ),

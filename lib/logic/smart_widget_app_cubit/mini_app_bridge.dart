@@ -1,3 +1,4 @@
+import 'package:nostr_core_enhanced/nostr/nostr.dart';
 import 'package:nostr_core_enhanced/utils/utils.dart';
 
 String? miniAppOriginOf(String? url) {
@@ -9,6 +10,12 @@ String? miniAppOriginOf(String? url) {
     return null;
   }
   return uri.origin;
+}
+
+String miniAppPubkeyOf(Object? value) {
+  final text = value?.toString().trim() ?? '';
+  final pubkey = text.startsWith('npub1') ? Nip19.decodePubkey(text) : text;
+  return RegExp(r'^[0-9a-f]{64}$').hasMatch(pubkey) ? pubkey : '';
 }
 
 class MiniAppOriginGuard {

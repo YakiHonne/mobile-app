@@ -729,6 +729,19 @@ class TranslationsZh extends Translations {
 	@override String get submitValidInvoice => '确保提交有效发票';
 	@override String get paymentSucceeded => '支付成功';
 	@override String get paymentFailed => '支付失败';
+	@override String get paymentPending => '付款处理中';
+	@override String get paymentPendingDesc => '付款尚未得到回应。请勿重复付款：请先查看您的钱包。完成后我们会通知您。';
+	@override String get mintFeeAtMost => 'Mint 手续费上限';
+	@override String get totalAtMost => '总计上限';
+	@override String get mintFeeReturned => 'Mint 未用完的手续费会退还给您。';
+	@override String get mintFeeTooHigh => 'Mint 手续费过高';
+	@override String mintFeeTooHighDesc({required Object amount, required Object fee, required Object limit}) => '支付 ${amount} sats 最多需要 ${fee} sats 手续费。上限为 ${limit} sats。未支付任何款项。';
+	@override String get tryAnotherMint => '请尝试其他 Mint。';
+	@override String get youArePaying => '您正在支付给';
+	@override String miniAppRecipientWarning({required Object name}) => '小程序称这是给 ${name} 的，但此地址不在其个人资料中。';
+	@override String deleteMintTitle({required Object name}) => '删除 ${name}？';
+	@override String deleteMintBalanceDesc({required Object amount}) => '其中有 ${amount} sats。它们将从您的余额中移出，保留在“非活跃”标签页中。如需再次使用，请重新添加该 Mint。';
+	@override String get deleteMintEmptyDesc => '其中没有 sats。您可以随时重新添加。';
 	@override String get notEnoughBalance => '余额不足支付。';
 	@override String get permissionInvoiceNotGranted => '未授予支付发票权限。';
 	@override String get allUsersZapped => '所有用户已Zap！';
@@ -3330,6 +3343,19 @@ extension on TranslationsZh {
 			'submitValidInvoice' => '确保提交有效发票',
 			'paymentSucceeded' => '支付成功',
 			'paymentFailed' => '支付失败',
+			'paymentPending' => '付款处理中',
+			'paymentPendingDesc' => '付款尚未得到回应。请勿重复付款：请先查看您的钱包。完成后我们会通知您。',
+			'mintFeeAtMost' => 'Mint 手续费上限',
+			'totalAtMost' => '总计上限',
+			'mintFeeReturned' => 'Mint 未用完的手续费会退还给您。',
+			'mintFeeTooHigh' => 'Mint 手续费过高',
+			'mintFeeTooHighDesc' => ({required Object amount, required Object fee, required Object limit}) => '支付 ${amount} sats 最多需要 ${fee} sats 手续费。上限为 ${limit} sats。未支付任何款项。',
+			'tryAnotherMint' => '请尝试其他 Mint。',
+			'youArePaying' => '您正在支付给',
+			'miniAppRecipientWarning' => ({required Object name}) => '小程序称这是给 ${name} 的，但此地址不在其个人资料中。',
+			'deleteMintTitle' => ({required Object name}) => '删除 ${name}？',
+			'deleteMintBalanceDesc' => ({required Object amount}) => '其中有 ${amount} sats。它们将从您的余额中移出，保留在“非活跃”标签页中。如需再次使用，请重新添加该 Mint。',
+			'deleteMintEmptyDesc' => '其中没有 sats。您可以随时重新添加。',
 			'notEnoughBalance' => '余额不足支付。',
 			'permissionInvoiceNotGranted' => '未授予支付发票权限。',
 			'allUsersZapped' => '所有用户已Zap！',
@@ -3651,6 +3677,12 @@ extension on TranslationsZh {
 			'noVisibleReplies' => '没有可见回复',
 			'spamRepliesHiddenHint' => '疑似垃圾信息回复已在下方隐藏。',
 			'message' => '消息',
+			_ => null,
+		};
+	}
+
+	dynamic _flatMapFunction$2(String path) {
+		return switch (path) {
 			'chat' => '聊天',
 			'onlyLettersNumber' => '仅允许字母和数字',
 			'appCache' => 'app缓存',
@@ -3664,12 +3696,6 @@ extension on TranslationsZh {
 			'allTime' => '所有时间',
 			'oneMonth' => '1个月',
 			'threeMonths' => '3个月',
-			_ => null,
-		};
-	}
-
-	dynamic _flatMapFunction$2(String path) {
-		return switch (path) {
 			'sixMonths' => '6个月',
 			'oneYear' => '1年',
 			'defaultZapAmount' => '默认Zap金额',
@@ -4169,6 +4195,12 @@ extension on TranslationsZh {
 			'initializing' => '正在初始化',
 			'userNutZappedYou' => ({required Object name, required Object number}) => '${name} 向您发送了 ${number} sats 的 Nut Zap',
 			'noteDeletedSuccessfully' => '笔记删除成功',
+			_ => null,
+		};
+	}
+
+	dynamic _flatMapFunction$3(String path) {
+		return switch (path) {
 			'ecashCreated' => 'eCash 已创建',
 			'toMint' => '发送到 Mint',
 			'toLightning' => '发送到 Lightning',
@@ -4182,12 +4214,6 @@ extension on TranslationsZh {
 			'followPacksDesc' => '在Nostr上探索并寻找包',
 			'starterPacks' => '入门包',
 			'mediaPacks' => '媒体包',
-			_ => null,
-		};
-	}
-
-	dynamic _flatMapFunction$3(String path) {
-		return switch (path) {
 			'noPacksFound' => '未找到包',
 			'noPacksFoundDesc' => '您尚未关注任何包。',
 			'browsePack' => '浏览包',
@@ -4687,6 +4713,12 @@ extension on TranslationsZh {
 			'pomSigningInTitle' => '请稍候',
 			'pomSetupFailedTitle' => '出了点问题',
 			'pomWelcomeBack' => '欢迎回来',
+			_ => null,
+		};
+	}
+
+	dynamic _flatMapFunction$4(String path) {
+		return switch (path) {
 			'googleManageTitle' => '管理 Google 登录',
 			'googleManageDesc' => '恢复你的私钥或解除账户关联。',
 			'googleManageRecover' => '恢复',
@@ -4700,12 +4732,6 @@ extension on TranslationsZh {
 			'pricing_toggle_store' => '🛍️ 商店',
 			'pricing_toggle_points' => '🏆 积分',
 			'pricing_points_period' => '积分 / 月',
-			_ => null,
-		};
-	}
-
-	dynamic _flatMapFunction$4(String path) {
-		return switch (path) {
 			'pricing_points_cost' => ({required Object points}) => '${points} 积分',
 			'pricing_redeem_with_points' => '用积分兑换',
 			'pricing_points_not_eligible' => '积分不足',
@@ -5205,6 +5231,12 @@ extension on TranslationsZh {
 			'notifNewsDesc' => '向我发送 YakiHonne 新闻、功能更新和 Premium 优惠。您可以随时关闭。',
 			'notifTopicsTitle' => '您还想接收哪些内容？',
 			'notifTopicsDesc' => '只选择您需要的内容。之后可以在通知设置中更改。',
+			_ => null,
+		};
+	}
+
+	dynamic _flatMapFunction$5(String path) {
+		return switch (path) {
 			'notifTurnOn' => '开启',
 			'pushRegistrationFailed' => '通知暂时无法送达此手机。YakiHonne 会继续尝试。需要 Google Play 服务。',
 			'saveKeyTitle' => '保存您的私钥',
@@ -5218,12 +5250,6 @@ extension on TranslationsZh {
 			'saveKeySaved' => '完成。请妥善保管文件。',
 			'saveKeyFailed' => '文件未保存。',
 			'logoutKeyTitle' => '退出登录前请保存密钥',
-			_ => null,
-		};
-	}
-
-	dynamic _flatMapFunction$5(String path) {
-		return switch (path) {
 			'logoutKeysTitle' => '退出登录前请保存所有密钥',
 			'logoutKeyDesc' => '退出登录会从此设备删除私钥。没有它,您将无法找回此账户。',
 			'logoutKeysDesc' => '这些私钥将从此设备删除。没有它们,您将无法找回这些账户。',

@@ -78,6 +78,10 @@ class SendUsingLightningAddress extends HookWidget {
               message: message.value,
               user: metadata,
               removeSuccess: true,
+              onPending: (_) => YNavigator.pushReplacement(
+                context,
+                SendSuccessView(amount: t, isPending: true),
+              ),
               onSuccess: () {
                 YNavigator.pushReplacement(
                   context,

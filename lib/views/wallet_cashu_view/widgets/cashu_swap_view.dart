@@ -3,6 +3,7 @@ import 'package:flutter/services.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_hooks/flutter_hooks.dart';
 
+import '../../../logic/cashu_wallet_manager_cubit/cashu_payment.dart';
 import '../../../logic/cashu_wallet_manager_cubit/cashu_wallet_manager_cubit.dart';
 import '../../../logic/wallets_manager_cubit/wallets_manager_cubit.dart';
 import '../../../models/wallet_model.dart';
@@ -380,9 +381,9 @@ class CashuSwapView extends HookWidget {
               onClicked: () async {
                 HapticFeedback.mediumImpact();
                 if (isValidAmount) {
-                  bool success = false;
+                  final CashuPaymentStatus status;
                   if (toWallet != null) {
-                    success = await context
+                    status = await context
                         .read<CashuWalletManagerCubit>()
                         .payLightningAddress(
                           mintUrl: fromMintUrl.value,
@@ -390,7 +391,7 @@ class CashuSwapView extends HookWidget {
                           amount: int.parse(amountText),
                         );
                   } else {
-                    success = await context
+                    status = await context
                         .read<CashuWalletManagerCubit>()
                         .swapTokens(
                           fromMintUrl: fromMintUrl.value,
@@ -399,13 +400,17 @@ class CashuSwapView extends HookWidget {
                         );
                   }
 
-                  if (success && context.mounted) {
+                  final isPending = status == CashuPaymentStatus.pending;
+                  if (status != CashuPaymentStatus.failed && context.mounted) {
                     Navigator.pop(context);
                     YNavigator.presentPage(
                       nostrRepository.ctx,
                       (_) => CashuOperationSuccessView(
                         amount: int.parse(amountText),
-                        title: nostrRepository.ctx.t.swapSuccessful,
+                        title: isPending
+                            ? nostrRepository.ctx.t.paymentPending
+                            : nostrRepository.ctx.t.swapSuccessful,
+                        isPending: isPending,
                         mintUrl: toIdState.value,
                       ),
                     );

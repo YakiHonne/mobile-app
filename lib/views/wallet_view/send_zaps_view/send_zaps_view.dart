@@ -39,6 +39,7 @@ class SendZapsView extends HookWidget {
     this.successActionLabel,
     this.onSuccessAction,
     this.isZap = true,
+    this.recipientAddress,
   });
 
   final bool isZapSplit;
@@ -63,6 +64,7 @@ class SendZapsView extends HookWidget {
   final String? successActionLabel;
   final VoidCallback? onSuccessAction;
   final bool isZap;
+  final String? recipientAddress;
 
   @override
   Widget build(BuildContext context) {
@@ -195,6 +197,8 @@ class SendZapsView extends HookWidget {
       pollOption: pollOption,
       onSuccess: (data) => _handleAmountSuccess(data, type, resultData),
       onFailure: (message) => _handleFailure(message, type, resultData),
+      onPending: (amount) => _handlePending(amount, type, resultData),
+      recipientAddress: recipientAddress,
       onInvoiceGenerated: (invoice) =>
           _handleInvoiceGenerated(invoice, type, lnbcValue),
       valMax: valMax,
@@ -221,6 +225,7 @@ class SendZapsView extends HookWidget {
       onSwitchToSend:
           lnbc == null ? () => type.value = SendZapViewType.amount : null,
       onFailure: (message) => _handleFailure(message, type, resultData),
+      onPending: (amount) => _handlePending(amount, type, resultData),
       zapPaymentMethod: zapPaymentMethod,
       onSuccess: (amount) => _handleInvoiceSuccess(amount, type, resultData),
     );
@@ -276,6 +281,15 @@ class SendZapsView extends HookWidget {
 
     _suggestNotificationTopics();
     onSuccess?.call('', amount);
+    type.value = SendZapViewType.result;
+  }
+
+  void _handlePending(
+    int amount,
+    ValueNotifier<SendZapViewType> type,
+    ValueNotifier<Map<String, dynamic>> resultData,
+  ) {
+    resultData.value = {'pending': true, 'amount': amount};
     type.value = SendZapViewType.result;
   }
 

@@ -729,6 +729,19 @@ class TranslationsAr extends Translations {
 	@override String get submitValidInvoice => 'تأكد من إرسال فاتورة صالحة';
 	@override String get paymentSucceeded => 'تم الدفع بنجاح';
 	@override String get paymentFailed => 'فشل الدفع';
+	@override String get paymentPending => 'الدفعة قيد الانتظار';
+	@override String get paymentPendingDesc => 'لم يصل رد على الدفعة بعد. لا تدفع مرة أخرى: تحقق من محفظتك أولاً. سنخبرك عند اكتمالها.';
+	@override String get mintFeeAtMost => 'رسوم الـ mint كحد أقصى';
+	@override String get totalAtMost => 'الإجمالي كحد أقصى';
+	@override String get mintFeeReturned => 'ما لا يستخدمه الـ mint من الرسوم يعود إليك.';
+	@override String get mintFeeTooHigh => 'رسوم الـ mint مرتفعة جداً';
+	@override String mintFeeTooHighDesc({required Object fee, required Object amount, required Object limit}) => 'يطلب حتى ${fee} ساتس لدفع ${amount} ساتس. الحد هو ${limit} ساتس. لم يتم دفع أي شيء.';
+	@override String get tryAnotherMint => 'جرّب mint آخر.';
+	@override String get youArePaying => 'أنت تدفع إلى';
+	@override String miniAppRecipientWarning({required Object name}) => 'يقول التطبيق المصغر إن هذا لـ ${name}، لكن هذا العنوان غير موجود في ملفه الشخصي.';
+	@override String deleteMintTitle({required Object name}) => 'حذف ${name}؟';
+	@override String deleteMintBalanceDesc({required Object amount}) => 'يحتوي على ${amount} ساتس. ستخرج من رصيدك وتبقى في تبويب غير نشط. لاستخدامها مجدداً، أضف الـ mint من جديد.';
+	@override String get deleteMintEmptyDesc => 'لا يحتوي على أي ساتس. يمكنك إضافته مجدداً في أي وقت.';
 	@override String get notEnoughBalance => 'رصيد غير كافٍ للدفع.';
 	@override String get permissionInvoiceNotGranted => 'لم يتم منح إذن لدفع الفواتير.';
 	@override String get allUsersZapped => 'تم زاب جميع المستخدمين!';
@@ -3330,6 +3343,19 @@ extension on TranslationsAr {
 			'submitValidInvoice' => 'تأكد من إرسال فاتورة صالحة',
 			'paymentSucceeded' => 'تم الدفع بنجاح',
 			'paymentFailed' => 'فشل الدفع',
+			'paymentPending' => 'الدفعة قيد الانتظار',
+			'paymentPendingDesc' => 'لم يصل رد على الدفعة بعد. لا تدفع مرة أخرى: تحقق من محفظتك أولاً. سنخبرك عند اكتمالها.',
+			'mintFeeAtMost' => 'رسوم الـ mint كحد أقصى',
+			'totalAtMost' => 'الإجمالي كحد أقصى',
+			'mintFeeReturned' => 'ما لا يستخدمه الـ mint من الرسوم يعود إليك.',
+			'mintFeeTooHigh' => 'رسوم الـ mint مرتفعة جداً',
+			'mintFeeTooHighDesc' => ({required Object fee, required Object amount, required Object limit}) => 'يطلب حتى ${fee} ساتس لدفع ${amount} ساتس. الحد هو ${limit} ساتس. لم يتم دفع أي شيء.',
+			'tryAnotherMint' => 'جرّب mint آخر.',
+			'youArePaying' => 'أنت تدفع إلى',
+			'miniAppRecipientWarning' => ({required Object name}) => 'يقول التطبيق المصغر إن هذا لـ ${name}، لكن هذا العنوان غير موجود في ملفه الشخصي.',
+			'deleteMintTitle' => ({required Object name}) => 'حذف ${name}؟',
+			'deleteMintBalanceDesc' => ({required Object amount}) => 'يحتوي على ${amount} ساتس. ستخرج من رصيدك وتبقى في تبويب غير نشط. لاستخدامها مجدداً، أضف الـ mint من جديد.',
+			'deleteMintEmptyDesc' => 'لا يحتوي على أي ساتس. يمكنك إضافته مجدداً في أي وقت.',
 			'notEnoughBalance' => 'رصيد غير كافٍ للدفع.',
 			'permissionInvoiceNotGranted' => 'لم يتم منح إذن لدفع الفواتير.',
 			'allUsersZapped' => 'تم زاب جميع المستخدمين!',
@@ -3651,6 +3677,12 @@ extension on TranslationsAr {
 			'noVisibleReplies' => 'لا توجد ردود ظاهرة',
 			'spamRepliesHiddenHint' => 'تم إخفاء الردود التي قد تكون مزعجة أدناه.',
 			'message' => 'رسالة',
+			_ => null,
+		};
+	}
+
+	dynamic _flatMapFunction$2(String path) {
+		return switch (path) {
 			'chat' => 'دردشة',
 			'onlyLettersNumber' => 'مسموح بالحروف والأرقام فقط',
 			'appCache' => 'كاش التطبيق',
@@ -3664,12 +3696,6 @@ extension on TranslationsAr {
 			'allTime' => 'كل الوقت',
 			'oneMonth' => 'شهر واحد',
 			'threeMonths' => '3 أشهر',
-			_ => null,
-		};
-	}
-
-	dynamic _flatMapFunction$2(String path) {
-		return switch (path) {
 			'sixMonths' => '6 أشهر',
 			'oneYear' => 'سنة واحدة',
 			'defaultZapAmount' => 'مبلغ الزاب الافتراضي',
@@ -4169,6 +4195,12 @@ extension on TranslationsAr {
 			'initializing' => 'جاري التهيئة',
 			'userNutZappedYou' => ({required Object name, required Object number}) => '${name} أرسل لك nut zap بقيمة ${number} sats',
 			'noteDeletedSuccessfully' => 'تم حذف الملاحظة بنجاح',
+			_ => null,
+		};
+	}
+
+	dynamic _flatMapFunction$3(String path) {
+		return switch (path) {
 			'ecashCreated' => 'تم إنشاء eCash',
 			'toMint' => 'إلى Mint',
 			'toLightning' => 'إلى Lightning',
@@ -4182,12 +4214,6 @@ extension on TranslationsAr {
 			'followPacksDesc' => 'استكشف واعثر على حزم لاستخدامها على Nostr',
 			'starterPacks' => 'حزم البداية',
 			'mediaPacks' => 'حزم الوسائط',
-			_ => null,
-		};
-	}
-
-	dynamic _flatMapFunction$3(String path) {
-		return switch (path) {
 			'noPacksFound' => 'لم يتم العثور على حزم',
 			'noPacksFoundDesc' => 'لم تتابع أي حزم بعد.',
 			'browsePack' => 'تصفح الحزمة',
@@ -4687,6 +4713,12 @@ extension on TranslationsAr {
 			'pomSigningInTitle' => 'لحظة من فضلك',
 			'pomSetupFailedTitle' => 'حدث خطأ ما',
 			'pomWelcomeBack' => 'أهلاً بعودتك',
+			_ => null,
+		};
+	}
+
+	dynamic _flatMapFunction$4(String path) {
+		return switch (path) {
 			'googleManageTitle' => 'إدارة تسجيل الدخول بحساب Google',
 			'googleManageDesc' => 'استعد مفتاحك الخاص أو ألغِ ربط حسابك.',
 			'googleManageRecover' => 'استعادة',
@@ -4700,12 +4732,6 @@ extension on TranslationsAr {
 			'pricing_toggle_store' => '🛍️ المتجر',
 			'pricing_toggle_points' => '🏆 النقاط',
 			'pricing_points_period' => 'نقطة / شهريًا',
-			_ => null,
-		};
-	}
-
-	dynamic _flatMapFunction$4(String path) {
-		return switch (path) {
 			'pricing_points_cost' => ({required Object points}) => '${points} نقطة',
 			'pricing_redeem_with_points' => 'الاستبدال بالنقاط',
 			'pricing_points_not_eligible' => 'النقاط غير كافية',
@@ -5205,6 +5231,12 @@ extension on TranslationsAr {
 			'notifNewsDesc' => 'أرسل لي أخبار YakiHonne وتحديثات الميزات وعروض Premium. يمكنك إيقاف ذلك في أي وقت.',
 			'notifTopicsTitle' => 'ما الذي تود تلقيه أيضًا؟',
 			'notifTopicsDesc' => 'اختر ما تريده فقط. يمكنك تغيير ذلك لاحقًا في إعدادات الإشعارات.',
+			_ => null,
+		};
+	}
+
+	dynamic _flatMapFunction$5(String path) {
+		return switch (path) {
 			'notifTurnOn' => 'تفعيل',
 			'pushRegistrationFailed' => 'لا يمكن للإشعارات الوصول إلى هذا الهاتف بعد. سيواصل YakiHonne المحاولة. يلزم وجود خدمات Google Play.',
 			'saveKeyTitle' => 'احفظ مفتاحك السري',
@@ -5218,12 +5250,6 @@ extension on TranslationsAr {
 			'saveKeySaved' => 'تم. احتفظ بالملف في مكان آمن.',
 			'saveKeyFailed' => 'لم يتم حفظ الملف.',
 			'logoutKeyTitle' => 'احفظ مفتاحك قبل تسجيل الخروج',
-			_ => null,
-		};
-	}
-
-	dynamic _flatMapFunction$5(String path) {
-		return switch (path) {
 			'logoutKeysTitle' => 'احفظ مفاتيحك قبل تسجيل الخروج',
 			'logoutKeyDesc' => 'تسجيل الخروج يحذف المفتاح السري من هذا الجهاز. بدونه لا يمكنك استعادة هذا الحساب.',
 			'logoutKeysDesc' => 'سيتم حذف هذه المفاتيح السرية من هذا الجهاز. بدونها لا يمكنك استعادة هذه الحسابات.',

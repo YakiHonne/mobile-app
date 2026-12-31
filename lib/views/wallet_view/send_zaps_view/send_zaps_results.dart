@@ -1,7 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:lottie/lottie.dart';
 
+import '../../../routes/navigator.dart';
 import '../../../utils/utils.dart';
+import '../widgets/payment_pending.dart';
 import 'send_tips_invoice.dart';
 
 /// Widget for displaying zap payment results (success or failure)
@@ -23,6 +25,29 @@ class SendZapsResult extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    if (data['pending'] == true) {
+      return Column(
+        children: [
+          Expanded(
+            child: Center(
+              child: SingleChildScrollView(
+                child: FadeIn(child: PaymentPending(amount: data['amount'])),
+              ),
+            ),
+          ),
+          Padding(
+            padding: EdgeInsets.only(
+              bottom:
+                  MediaQuery.paddingOf(context).bottom + kDefaultPadding / 2,
+            ),
+            child: PaymentCloseButton(
+              onPressed: () => YNavigator.pop(context),
+            ),
+          ),
+        ],
+      );
+    }
+
     final isSuccess = data['success'] as bool;
 
     return Column(

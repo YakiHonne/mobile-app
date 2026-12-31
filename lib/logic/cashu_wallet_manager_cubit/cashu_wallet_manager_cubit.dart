@@ -5,11 +5,14 @@ import 'package:equatable/equatable.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_easyloading/flutter_easyloading.dart';
 import 'package:nostr_core_enhanced/cashu/api/cashu_api.dart';
+import 'package:nostr_core_enhanced/cashu/business/mint/mint_helper.dart';
 import 'package:nostr_core_enhanced/cashu/business/wallet/cashu_manager.dart';
 import 'package:nostr_core_enhanced/cashu/models/cashu_encoded_token.dart';
 import 'package:nostr_core_enhanced/cashu/models/cashu_spending_data.dart';
+import 'package:nostr_core_enhanced/cashu/models/invoice_listener.dart';
 import 'package:nostr_core_enhanced/cashu/models/mint_info.dart';
 import 'package:nostr_core_enhanced/cashu/models/mint_model.dart';
+import 'package:nostr_core_enhanced/cashu/utils/network/response.dart';
 import 'package:nostr_core_enhanced/models/metadata.dart';
 import 'package:nostr_core_enhanced/utils/enums.dart';
 import 'package:nostr_core_enhanced/utils/spider_util.dart';
@@ -25,10 +28,12 @@ import '../../repositories/http_functions_repository.dart';
 import '../../repositories/nostr_functions_repository.dart';
 import '../../utils/bot_toast_util.dart';
 import '../../utils/utils.dart';
+import 'cashu_payment.dart';
 
 part 'cashu_wallet_manager_state.dart';
 
-class CashuWalletManagerCubit extends Cubit<CashuWalletManagerState> {
+class CashuWalletManagerCubit extends Cubit<CashuWalletManagerState>
+    with CashuListener {
   CashuWalletManagerCubit()
       : super(const CashuWalletManagerState(
           activeMint: '',
@@ -38,7 +43,9 @@ class CashuWalletManagerCubit extends Cubit<CashuWalletManagerState> {
           recommendedMints: [],
           walletMints: [],
           isInitializing: true,
-        ));
+        )) {
+    cm.addListener(this);
+  }
 
   final cm = CashuManager.shared;
   final cashuApi = CashuAPI();
@@ -369,6 +376,11 @@ class CashuWalletManagerCubit extends Cubit<CashuWalletManagerState> {
         BotToastUtils.showError(t.mintUnavailable);
         return false;
       }
+
+      if (cm.wallet!.mints.contains(MintHelper.getMintURL(mintUrl))) {
+        cancel();
+        return true;
+      }
     }
 
     final isSuccess = await cashuApi.updateWalletMints(mintUrl);
@@ -472,7 +484,7 @@ class CashuWalletManagerCubit extends Cubit<CashuWalletManagerState> {
     }
   }
 
-  Future<bool> swapTokens({
+  Future<CashuPaymentStatus> swapTokens({
     required String fromMintUrl,
     required String toMintUrl,
     required int amount,
@@ -490,22 +502,8 @@ class CashuWalletManagerCubit extends Cubit<CashuWalletManagerState> {
 
     cancel();
 
-    if (!response.isSuccess) {
-      lg.i(response.errorMsg);
-      BotToastUtils.showError(response.errorMsg);
-      return false;
-    }
-
-    _emit(
-      state.copyWith(
-        mints: cm.mints,
-        balance: cashuApi.totalBalance(),
-        activeMintBalance: cm.mints[state.activeMint]?.balance ?? 0,
-        activeMint: state.activeMint,
-      ),
-    );
-
-    return true;
+    _refreshBalances();
+    return _paymentStatus(response);
   }
 
   Future<List<CashuSpendingData>> getHistory() async {
@@ -584,7 +582,7 @@ class CashuWalletManagerCubit extends Cubit<CashuWalletManagerState> {
         BotToastUtils.showSuccess(t.tokenRedeemed);
         return true;
       } else {
-        BotToastUtils.showError(response.errorMsg);
+        _showPaymentError(response);
         return false;
       }
     } catch (e) {
@@ -739,6 +737,16 @@ class CashuWalletManagerCubit extends Cubit<CashuWalletManagerState> {
       }
 
       bool isSuccessful = false;
+      bool isPending = false;
+      final amount = cashuApi.amountOfLightningInvoice(invoice);
+      final deposit = amount == null
+          ? null
+          : {
+              'type': 'deposit',
+              'mintUrl': state.activeMint,
+              'quote': quoteId,
+              'amount': amount,
+            };
 
       botUtilsLoadingProgressCubit.emitStatus(t.payingInvoice);
       await walletManagerCubit.sendUsingInvoice(
@@ -747,49 +755,27 @@ class CashuWalletManagerCubit extends Cubit<CashuWalletManagerState> {
         onSuccess: () {
           isSuccessful = true;
         },
+        onPending: (message) {
+          isPending = true;
+          BotToastUtils.showWarning(message);
+        },
+        followUp: deposit,
       );
 
       if (isSuccessful) {
-        // Payment successful
         BotToastUtils.showSuccess(t.paymentSucceeded);
-
-        // Get amount from invoice to complete deposit
-        final amount = cashuApi.amountOfLightningInvoice(invoice);
-
-        if (amount != null) {
-          await cashuApi.completeDeposit(
-            mintURL: state.activeMint,
-            quoteID: quoteId,
-            amount: amount,
-            onStatusUpdate: (status) {
-              botUtilsLoadingProgressCubit.emitStatus(actionsStatus(status));
-            },
-          );
-
-          // Refresh state
-          _emit(
-            state.copyWith(
-              mints: cm.mints,
-              balance: cashuApi.totalBalance(),
-              activeMintBalance: cm.mints[state.activeMint]?.balance ?? 0,
-              activeMint: state.activeMint,
-            ),
-          );
-
-          localDatabaseRepository.setUserActiveMint(
-            cm.pubkey,
-            state.activeMint,
-          );
+        if (deposit != null) {
+          await completePaidDeposit(deposit);
         }
-
         cancel();
-
         return true;
-      } else {
-        BotToastUtils.showError(t.paymentFailed);
-        cancel();
-        return false;
       }
+
+      if (!isPending) {
+        BotToastUtils.showError(t.paymentFailed);
+      }
+      cancel();
+      return false;
     } catch (e) {
       cancel();
       lg.e('Error paying with NWC: $e');
@@ -798,55 +784,169 @@ class CashuWalletManagerCubit extends Cubit<CashuWalletManagerState> {
     }
   }
 
-  Future<bool?> payInvoice({
-    required String invoice,
-    int? amount,
+  Future<bool> completePaidDeposit(Map<String, dynamic> deposit) async {
+    await ensureInitialized();
+    if (cm.pubkey != currentSigner?.getPublicKey()) {
+      return false;
+    }
+
+    final response = await cashuApi.completeDeposit(
+      mintURL: deposit['mintUrl'],
+      quoteID: deposit['quote'],
+      amount: deposit['amount'],
+      onStatusUpdate: (status) {
+        botUtilsLoadingProgressCubit.emitStatus(actionsStatus(status));
+      },
+    );
+    _refreshBalances();
+    return response.isSuccess;
+  }
+
+  Future<CashuPaymentRequest?> preparePayment({
+    String? invoice,
+    String? lightningAddress,
+    int amount = 0,
+    String? message,
     String? mintUrl,
   }) async {
     final mint = mintUrl ?? state.activeMint;
     if (mint.isEmpty) {
       BotToastUtils.showError(t.selectMint);
-      return false;
+      return null;
     }
 
-    if (invoiceMillisats(invoice) == null) {
+    if (invoice != null && invoiceMillisats(invoice) == null) {
       BotToastUtils.showError(t.invalidInvoice);
-      return false;
+      return null;
     }
 
     final cancel = BotToastUtils.showLoading();
 
     try {
-      final response = await cashuApi.payInvoice(
+      botUtilsLoadingProgressCubit.emitStatus(t.requestingMintQuote);
+      final toPay = invoice ??
+          await _invoiceOfAddress(lightningAddress ?? '', amount, message);
+      if (toPay == null) {
+        BotToastUtils.showError(t.errorGeneratingInvoice);
+        return null;
+      }
+
+      final response = await cashuApi.getPaymentQuote(
         mintURL: mint,
-        invoice: invoice,
+        invoice: toPay,
+      );
+      if (!response.isSuccess &&
+          response.code != ResponseCode.mintFeeTooHigh) {
+        _showPaymentError(response);
+        return null;
+      }
+
+      return CashuPaymentRequest(
+        invoice: toPay,
+        mintUrl: mint,
+        quote: response.data,
+        feeLimit: cashuApi.maximumMintFee(response.data.amount),
+      );
+    } catch (e) {
+      lg.e('Error preparing a Cashu payment: ${e.runtimeType}');
+      BotToastUtils.showError(t.errorGeneratingInvoice);
+      return null;
+    } finally {
+      cancel();
+    }
+  }
+
+  Future<String?> _invoiceOfAddress(
+    String address,
+    int amount,
+    String? message,
+  ) async {
+    final result = await genCheckedInvoice(
+      amount,
+      Metadata.empty().copyWith(lud16: address, lud06: address),
+      currentSigner!,
+      currentUserRelayList.reads,
+      comment: message?.isEmpty ?? true ? null : message,
+      removeNostrEvent: true,
+    );
+    final invoice = result?.key ?? '';
+    return invoice.isEmpty ? null : invoice;
+  }
+
+  Future<CashuPaymentStatus> confirmPayment(CashuPaymentRequest request) async {
+    final cancel = BotToastUtils.showLoading();
+
+    try {
+      final response = await cashuApi.payInvoice(
+        mintURL: request.mintUrl,
+        invoice: request.invoice,
+        quote: request.quote,
         onStatusUpdate: (status) {
           botUtilsLoadingProgressCubit.emitStatus(actionsStatus(status));
         },
       );
 
-      cancel();
-
-      if (!response.isSuccess) {
-        BotToastUtils.showError(response.errorMsg);
-        return false;
-      }
-
-      _emit(
-        state.copyWith(
-          mints: cm.mints,
-          balance: cashuApi.totalBalance(),
-          activeMintBalance: cm.mints[state.activeMint]?.balance ?? 0,
-          activeMint: state.activeMint,
-        ),
-      );
-
-      return true;
+      _refreshBalances();
+      return _paymentStatus(response);
     } catch (e) {
+      lg.e('Error paying with Cashu: ${e.runtimeType}');
+      BotToastUtils.showWarning(t.paymentPendingDesc);
+      return CashuPaymentStatus.pending;
+    } finally {
       cancel();
-      BotToastUtils.showError(e.toString());
-      return false;
     }
+  }
+
+  CashuPaymentStatus _paymentStatus(CashuResponse response) {
+    if (response.isSuccess) {
+      return CashuPaymentStatus.paid;
+    }
+    if (response.code == ResponseCode.paymentPending) {
+      return CashuPaymentStatus.pending;
+    }
+    _showPaymentError(response);
+    return CashuPaymentStatus.failed;
+  }
+
+  void _showPaymentError(CashuResponse response) {
+    if (response.code == ResponseCode.paymentPending) {
+      BotToastUtils.showWarning(t.paymentPendingDesc);
+    } else if (response.code == ResponseCode.mintFeeTooHigh) {
+      BotToastUtils.showError(t.mintFeeTooHigh);
+    } else {
+      BotToastUtils.showError(response.errorMsg);
+    }
+  }
+
+  void _refreshBalances() {
+    _emit(
+      state.copyWith(
+        mints: cm.mints,
+        balance: cashuApi.totalBalance(),
+        activeMintBalance: cm.mints[state.activeMint]?.balance ?? 0,
+      ),
+    );
+  }
+
+  @override
+  void handleBalanceChanged(IMint mint) => _refreshBalances();
+
+  @override
+  void handlePaymentCompleted(String paymentKey) {
+    _refreshBalances();
+    BotToastUtils.showSuccess(t.paymentSucceeded);
+  }
+
+  @override
+  void handlePaymentFailed(String paymentKey) {
+    _refreshBalances();
+    BotToastUtils.showError(t.paymentFailed);
+  }
+
+  @override
+  Future<void> close() {
+    cm.removeListener(this);
+    return super.close();
   }
 
   Future<String?> createToken({
@@ -933,7 +1033,7 @@ class CashuWalletManagerCubit extends Cubit<CashuWalletManagerState> {
     }
   }
 
-  Future<bool> sendNutzap({
+  Future<CashuPaymentStatus> sendNutzap({
     required String pubkey,
     required int amount,
     required String mintUrl,
@@ -956,99 +1056,47 @@ class CashuWalletManagerCubit extends Cubit<CashuWalletManagerState> {
 
       cancel();
 
+      _refreshBalances();
       if (response.isSuccess) {
-        // Update balance
-        _emit(
-          state.copyWith(
-            mints: cm.mints,
-            balance: cashuApi.totalBalance(),
-            activeMintBalance: cm.mints[state.activeMint]?.balance ?? 0,
-          ),
-        );
         BotToastUtils.showSuccess(t.paymentSucceeded);
-        return true;
-      } else {
-        BotToastUtils.showError(response.errorMsg);
-        return false;
       }
+      return _paymentStatus(response);
     } catch (e) {
       cancel();
       lg.e('Error sending NutZap: $e');
       BotToastUtils.showError(e.toString());
-      return false;
+      return CashuPaymentStatus.failed;
     }
   }
 
-  Future<bool> payLightningAddress({
+  Future<CashuPaymentStatus> payLightningAddress({
     required String lightningAddress,
     required int amount,
     String? mintUrl,
     String? message,
   }) async {
-    final mint = mintUrl ?? state.activeMint;
-    if (mint.isEmpty) {
-      BotToastUtils.showError(t.selectMint);
-      return false;
+    final request = await preparePayment(
+      lightningAddress: lightningAddress,
+      amount: amount,
+      mintUrl: mintUrl,
+      message: message,
+    );
+    if (request == null) {
+      return CashuPaymentStatus.failed;
     }
 
-    final cancel = BotToastUtils.showLoading();
-
-    try {
-      botUtilsLoadingProgressCubit.emitStatus(t.requestingMintQuote);
-
-      final relays = currentUserRelayList.reads;
-
-      final result = await genCheckedInvoice(
-        amount,
-        Metadata.empty().copyWith(
-          lud16: lightningAddress,
-          lud06: lightningAddress,
-        ),
-        currentSigner!,
-        relays,
-        comment: message?.isEmpty ?? true ? null : message,
-        removeNostrEvent: true,
-      );
-
-      if (result == null || result.key.isEmpty) {
-        cancel();
-        BotToastUtils.showError(t.errorGeneratingInvoice);
-        return false;
-      }
-
-      final invoice = result.key;
-
-      final response = await cashuApi.payInvoice(
-        mintURL: mint,
-        invoice: invoice,
-        onStatusUpdate: (status) {
-          botUtilsLoadingProgressCubit.emitStatus(actionsStatus(status));
-        },
-      );
-
-      cancel();
-
-      if (!response.isSuccess) {
-        BotToastUtils.showError(response.errorMsg);
-        return false;
-      }
-
-      _emit(
-        state.copyWith(
-          mints: cm.mints,
-          balance: cashuApi.totalBalance(),
-          activeMintBalance: cm.mints[state.activeMint]?.balance ?? 0,
-          activeMint: state.activeMint,
+    if (request.isFeeTooHigh) {
+      BotToastUtils.showError(
+        t.mintFeeTooHighDesc(
+          fee: request.quote.fee,
+          amount: request.quote.amount,
+          limit: request.feeLimit,
         ),
       );
-
-      return true;
-    } catch (e) {
-      cancel();
-      lg.e('Error paying lightning address: $e');
-      BotToastUtils.showError(e.toString());
-      return false;
+      return CashuPaymentStatus.failed;
     }
+
+    return confirmPayment(request);
   }
 
   Future<void> payNutZapSplit({
@@ -1081,6 +1129,7 @@ class CashuWalletManagerCubit extends Cubit<CashuWalletManagerState> {
       }
 
       bool allSuccess = true;
+      bool isPending = false;
       final List<String> failedRecipients = [];
 
       for (int i = 0; i < zapSplits.length; i++) {
@@ -1103,21 +1152,27 @@ class CashuWalletManagerCubit extends Cubit<CashuWalletManagerState> {
         }
 
         // Pay this recipient
-        final success = await payLightningAddress(
+        final status = await payLightningAddress(
           lightningAddress: lud16,
           amount: zapAmount,
           mintUrl: activeMintUrl,
         );
 
-        if (!success) {
+        if (status == CashuPaymentStatus.pending) {
+          isPending = true;
+        } else if (status == CashuPaymentStatus.failed) {
           failedRecipients.add(zap.pubkey.substring(0, 8));
           allSuccess = false;
         }
       }
 
-      if (allSuccess) {
+      if (isPending) {
+        BotToastUtils.showWarning(t.paymentPendingDesc);
+      }
+
+      if (allSuccess && !isPending) {
         onSuccess.call('All zap splits sent successfully');
-      } else {
+      } else if (!allSuccess) {
         onFailure.call('Failed to send to: ${failedRecipients.join(", ")}');
       }
     } catch (e) {

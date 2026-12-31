@@ -729,6 +729,19 @@ class TranslationsTh extends Translations {
 	@override String get submitValidInvoice => 'ตรวจสอบให้แน่ใจว่าส่งอินวอยซ์ที่ถูกต้อง';
 	@override String get paymentSucceeded => 'การชำระเงินสำเร็จ';
 	@override String get paymentFailed => 'การชำระเงินล้มเหลว';
+	@override String get paymentPending => 'กำลังรอการชำระเงิน';
+	@override String get paymentPendingDesc => 'ยังไม่มีคำตอบสำหรับการชำระเงินนี้ อย่าจ่ายซ้ำ: ตรวจสอบกระเป๋าเงินของคุณก่อน เราจะแจ้งให้คุณทราบเมื่อเสร็จสิ้น';
+	@override String get mintFeeAtMost => 'ค่าธรรมเนียมมินต์ สูงสุด';
+	@override String get totalAtMost => 'รวม สูงสุด';
+	@override String get mintFeeReturned => 'ค่าธรรมเนียมส่วนที่มินต์ไม่ได้ใช้จะคืนให้คุณ';
+	@override String get mintFeeTooHigh => 'ค่าธรรมเนียมของมินต์สูงเกินไป';
+	@override String mintFeeTooHighDesc({required Object fee, required Object amount, required Object limit}) => 'มินต์ขอสูงสุด ${fee} sats เพื่อจ่าย ${amount} sats ขีดจำกัดคือ ${limit} sats ยังไม่มีการจ่ายเงิน';
+	@override String get tryAnotherMint => 'ลองใช้มินต์อื่น';
+	@override String get youArePaying => 'คุณกำลังจ่ายให้';
+	@override String miniAppRecipientWarning({required Object name}) => 'มินิแอปบอกว่ารายการนี้สำหรับ ${name} แต่ที่อยู่นี้ไม่ได้อยู่ในโปรไฟล์ของเขา';
+	@override String deleteMintTitle({required Object name}) => 'ลบ ${name} หรือไม่?';
+	@override String deleteMintBalanceDesc({required Object amount}) => 'มี ${amount} sats อยู่ในนี้ จะออกจากยอดคงเหลือของคุณและอยู่ในแท็บไม่ใช้งาน หากต้องการใช้อีกครั้ง ให้เพิ่มมินต์กลับมา';
+	@override String get deleteMintEmptyDesc => 'ไม่มี sats อยู่ในนี้ คุณเพิ่มกลับมาได้ทุกเมื่อ';
 	@override String get notEnoughBalance => 'ยอดเงินไม่พอสำหรับการชำระเงิน';
 	@override String get permissionInvoiceNotGranted => 'ไม่ได้ให้สิทธิ์ในการชำระเงินอินวอยซ์';
 	@override String get allUsersZapped => 'ผู้ใช้ทั้งหมดถูก Zap!';
@@ -3330,6 +3343,19 @@ extension on TranslationsTh {
 			'submitValidInvoice' => 'ตรวจสอบให้แน่ใจว่าส่งอินวอยซ์ที่ถูกต้อง',
 			'paymentSucceeded' => 'การชำระเงินสำเร็จ',
 			'paymentFailed' => 'การชำระเงินล้มเหลว',
+			'paymentPending' => 'กำลังรอการชำระเงิน',
+			'paymentPendingDesc' => 'ยังไม่มีคำตอบสำหรับการชำระเงินนี้ อย่าจ่ายซ้ำ: ตรวจสอบกระเป๋าเงินของคุณก่อน เราจะแจ้งให้คุณทราบเมื่อเสร็จสิ้น',
+			'mintFeeAtMost' => 'ค่าธรรมเนียมมินต์ สูงสุด',
+			'totalAtMost' => 'รวม สูงสุด',
+			'mintFeeReturned' => 'ค่าธรรมเนียมส่วนที่มินต์ไม่ได้ใช้จะคืนให้คุณ',
+			'mintFeeTooHigh' => 'ค่าธรรมเนียมของมินต์สูงเกินไป',
+			'mintFeeTooHighDesc' => ({required Object fee, required Object amount, required Object limit}) => 'มินต์ขอสูงสุด ${fee} sats เพื่อจ่าย ${amount} sats ขีดจำกัดคือ ${limit} sats ยังไม่มีการจ่ายเงิน',
+			'tryAnotherMint' => 'ลองใช้มินต์อื่น',
+			'youArePaying' => 'คุณกำลังจ่ายให้',
+			'miniAppRecipientWarning' => ({required Object name}) => 'มินิแอปบอกว่ารายการนี้สำหรับ ${name} แต่ที่อยู่นี้ไม่ได้อยู่ในโปรไฟล์ของเขา',
+			'deleteMintTitle' => ({required Object name}) => 'ลบ ${name} หรือไม่?',
+			'deleteMintBalanceDesc' => ({required Object amount}) => 'มี ${amount} sats อยู่ในนี้ จะออกจากยอดคงเหลือของคุณและอยู่ในแท็บไม่ใช้งาน หากต้องการใช้อีกครั้ง ให้เพิ่มมินต์กลับมา',
+			'deleteMintEmptyDesc' => 'ไม่มี sats อยู่ในนี้ คุณเพิ่มกลับมาได้ทุกเมื่อ',
 			'notEnoughBalance' => 'ยอดเงินไม่พอสำหรับการชำระเงิน',
 			'permissionInvoiceNotGranted' => 'ไม่ได้ให้สิทธิ์ในการชำระเงินอินวอยซ์',
 			'allUsersZapped' => 'ผู้ใช้ทั้งหมดถูก Zap!',
@@ -3651,6 +3677,12 @@ extension on TranslationsTh {
 			'noVisibleReplies' => 'ไม่มีการตอบกลับที่แสดงอยู่',
 			'spamRepliesHiddenHint' => 'การตอบกลับที่อาจเป็นสแปมถูกซ่อนไว้ด้านล่าง',
 			'message' => 'ข้อความ',
+			_ => null,
+		};
+	}
+
+	dynamic _flatMapFunction$2(String path) {
+		return switch (path) {
 			'chat' => 'แชท',
 			'onlyLettersNumber' => 'อนุญาตเฉพาะตัวอักษรและตัวเลข',
 			'appCache' => 'แคชแอป',
@@ -3664,12 +3696,6 @@ extension on TranslationsTh {
 			'allTime' => 'ตลอดเวลา',
 			'oneMonth' => '1 เดือน',
 			'threeMonths' => '3 เดือน',
-			_ => null,
-		};
-	}
-
-	dynamic _flatMapFunction$2(String path) {
-		return switch (path) {
 			'sixMonths' => '6 เดือน',
 			'oneYear' => '1 ปี',
 			'defaultZapAmount' => 'จำนวน Zap เริ่มต้น',
@@ -4169,6 +4195,12 @@ extension on TranslationsTh {
 			'initializing' => 'กำลังเริ่มต้น',
 			'userNutZappedYou' => ({required Object name, required Object number}) => '${name} ส่ง Nut Zap ให้คุณ ${number} sats',
 			'noteDeletedSuccessfully' => 'ลบโน้ตสำเร็จ',
+			_ => null,
+		};
+	}
+
+	dynamic _flatMapFunction$3(String path) {
+		return switch (path) {
 			'ecashCreated' => 'สร้าง eCash แล้ว',
 			'toMint' => 'ไปยัง Mint',
 			'toLightning' => 'ไปยัง Lightning',
@@ -4182,12 +4214,6 @@ extension on TranslationsTh {
 			'followPacksDesc' => 'ตามหาแพ็กที่ใช้บน Nostr',
 			'starterPacks' => 'แพ็กเริ่มต้น',
 			'mediaPacks' => 'แพ็กสื่อ',
-			_ => null,
-		};
-	}
-
-	dynamic _flatMapFunction$3(String path) {
-		return switch (path) {
 			'noPacksFound' => 'ไม่พบแพ็ก',
 			'noPacksFoundDesc' => 'คุณยังไม่ได้ติดตามแพ็กใดเลย',
 			'browsePack' => 'เรียกดูแพ็ก',
@@ -4687,6 +4713,12 @@ extension on TranslationsTh {
 			'pomSigningInTitle' => 'รอสักครู่',
 			'pomSetupFailedTitle' => 'เกิดข้อผิดพลาดบางอย่าง',
 			'pomWelcomeBack' => 'ยินดีต้อนรับกลับมา',
+			_ => null,
+		};
+	}
+
+	dynamic _flatMapFunction$4(String path) {
+		return switch (path) {
 			'googleManageTitle' => 'จัดการการลงชื่อเข้าใช้ด้วย Google',
 			'googleManageDesc' => 'กู้คืนคีย์ส่วนตัวหรือยกเลิกการเชื่อมโยงบัญชีของคุณ',
 			'googleManageRecover' => 'กู้คืน',
@@ -4700,12 +4732,6 @@ extension on TranslationsTh {
 			'pricing_toggle_store' => '🛍️ สโตร์',
 			'pricing_toggle_points' => '🏆 แต้ม',
 			'pricing_points_period' => 'แต้ม / เดือน',
-			_ => null,
-		};
-	}
-
-	dynamic _flatMapFunction$4(String path) {
-		return switch (path) {
 			'pricing_points_cost' => ({required Object points}) => '${points} แต้ม',
 			'pricing_redeem_with_points' => 'แลกด้วยแต้ม',
 			'pricing_points_not_eligible' => 'แต้มไม่เพียงพอ',
@@ -5205,6 +5231,12 @@ extension on TranslationsTh {
 			'notifNewsDesc' => 'ส่งข่าวสารของ YakiHonne อัปเดตฟีเจอร์ และข้อเสนอ Premium ให้ฉัน คุณสามารถปิดได้ทุกเมื่อ',
 			'notifTopicsTitle' => 'คุณอยากได้รับอะไรเพิ่มเติมอีกไหม',
 			'notifTopicsDesc' => 'เลือกเฉพาะสิ่งที่คุณต้องการ คุณสามารถเปลี่ยนได้ภายหลังในการตั้งค่าการแจ้งเตือน',
+			_ => null,
+		};
+	}
+
+	dynamic _flatMapFunction$5(String path) {
+		return switch (path) {
 			'notifTurnOn' => 'เปิด',
 			'pushRegistrationFailed' => 'การแจ้งเตือนยังส่งมาถึงโทรศัพท์เครื่องนี้ไม่ได้ YakiHonne จะพยายามต่อไป จำเป็นต้องมีบริการ Google Play',
 			'saveKeyTitle' => 'บันทึกคีย์ลับของคุณ',
@@ -5218,12 +5250,6 @@ extension on TranslationsTh {
 			'saveKeySaved' => 'เสร็จแล้ว โปรดเก็บไฟล์ไว้ในที่ปลอดภัย',
 			'saveKeyFailed' => 'ไฟล์ไม่ได้ถูกบันทึก',
 			'logoutKeyTitle' => 'บันทึกคีย์ก่อนออกจากระบบ',
-			_ => null,
-		};
-	}
-
-	dynamic _flatMapFunction$5(String path) {
-		return switch (path) {
 			'logoutKeysTitle' => 'บันทึกคีย์ทั้งหมดก่อนออกจากระบบ',
 			'logoutKeyDesc' => 'การออกจากระบบจะลบคีย์ลับออกจากอุปกรณ์นี้ หากไม่มีคีย์ คุณจะกู้คืนบัญชีนี้ไม่ได้',
 			'logoutKeysDesc' => 'คีย์ลับเหล่านี้จะถูกลบออกจากอุปกรณ์นี้ หากไม่มีคีย์ คุณจะกู้คืนบัญชีเหล่านี้ไม่ได้',

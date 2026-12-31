@@ -4,37 +4,29 @@ import 'package:lottie/lottie.dart';
 import '../../../routes/navigator.dart';
 import '../../../utils/utils.dart';
 import '../../widgets/fluid_scaffold.dart';
+import '../widgets/payment_pending.dart';
 
 class SendSuccessView extends StatelessWidget {
-  const SendSuccessView({super.key, required this.amount, this.ln});
+  const SendSuccessView({
+    super.key,
+    required this.amount,
+    this.ln,
+    this.isPending = false,
+  });
 
   final int amount;
   final String? ln;
+  final bool isPending;
 
   @override
   Widget build(BuildContext context) {
-    final t = TextButton(
-      onPressed: () async {
-        YNavigator.popToRoot(context);
-      },
-      style: TextButton.styleFrom(
-        backgroundBuilder: (_, __, child) => child!,
-        backgroundColor: Theme.of(context).cardColor,
-        side: BorderSide(
-          color: Theme.of(context).dividerColor,
-          width: 0.5,
-        ),
-      ),
-      child: Text(
-        context.t.close.capitalizeFirst(),
-        style: Theme.of(context).textTheme.bodyMedium!.copyWith(
-              fontWeight: FontWeight.w600,
-            ),
-      ),
+    final t = PaymentCloseButton(
+      onPressed: () => YNavigator.popToRoot(context),
     );
 
     return FluidScaffold(
-      title: context.t.paymentSucceeded,
+      title:
+          isPending ? context.t.paymentPending : context.t.paymentSucceeded,
       // Terminal screen — no way back, and no logo shortcut out of it.
       leading: const SizedBox.shrink(),
       actions: const [],
@@ -43,16 +35,24 @@ class SendSuccessView extends StatelessWidget {
             .copyWith(top: fluidScaffoldTopInset(context)),
         child: Column(
           children: [
-            _successColumn(context),
+            if (isPending)
+              Expanded(
+                child: Center(
+                  child: SingleChildScrollView(
+                    child: FadeIn(
+                      child: PaymentPending(amount: amount, hasTitle: false),
+                    ),
+                  ),
+                ),
+              )
+            else
+              _successColumn(context),
             Padding(
               padding: EdgeInsets.only(
                 bottom:
                     MediaQuery.of(context).padding.bottom + kDefaultPadding / 2,
               ),
-              child: SizedBox(
-                width: double.infinity,
-                child: t,
-              ),
+              child: t,
             ),
           ],
         ),

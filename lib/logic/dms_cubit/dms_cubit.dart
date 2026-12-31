@@ -429,29 +429,20 @@ class DmsCubit extends Cubit<DmsState>
       final invoice = result.key;
 
       // 3. Payment
+      final gift = {
+        'type': 'gift',
+        'receiver': receiverPubkey,
+        'replyId': replyId,
+        'token': {
+          ...initialPayload,
+          'm': message.substring(0, message.length.clamp(0, 32)),
+          'img': cover,
+        },
+      };
       await walletManagerCubit.payInvoiceAndGetPreimage(
         invoice: invoice,
-        onSuccess: (preimage) async {
-          // 4. Final Token Construction
-          final finalPayload = {
-            ...initialPayload,
-            'pi': preimage,
-            'm': message.substring(0, message.length.clamp(0, 32)),
-            'img': cover,
-          };
-
-          final finalEncodedToken = encodeUnsignedToken(finalPayload);
-
-          // 5. Send DM
-          await sendEvent(
-            receiverPubkey,
-            finalEncodedToken,
-            replyId,
-            onSuccess,
-          );
-
-          BotToastUtils.showSuccess(t.giftSentSuccessfully);
-        },
+        followUp: gift,
+        onSuccess: (preimage) => sendPaidGift(gift, preimage, onSuccess),
         onFailure: (err) {
           BotToastUtils.showError(err);
         },
@@ -462,6 +453,24 @@ class DmsCubit extends Cubit<DmsState>
     } finally {
       cancelLoading();
     }
+  }
+
+  Future<void> sendPaidGift(
+    Map<String, dynamic> gift,
+    String preimage,
+    Function() onSuccess,
+  ) async {
+    await sendEvent(
+      gift['receiver'],
+      encodeUnsignedToken({
+        ...Map<String, dynamic>.from(gift['token']),
+        'pi': preimage,
+      }),
+      gift['replyId'],
+      onSuccess,
+    );
+
+    BotToastUtils.showSuccess(t.giftSentSuccessfully);
   }
 
   Future<void> claimGift({

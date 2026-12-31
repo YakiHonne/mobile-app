@@ -2123,6 +2123,45 @@ class Translations implements BaseTranslations<AppLocale, Translations> {
 	/// en: 'Payment failed'
 	String get paymentFailed => 'Payment failed';
 
+	/// en: 'Payment pending'
+	String get paymentPending => 'Payment pending';
+
+	/// en: 'The payment has no answer yet. Don't pay again: check your wallet first. We will tell you when it is done.'
+	String get paymentPendingDesc => 'The payment has no answer yet. Don\'t pay again: check your wallet first. We will tell you when it is done.';
+
+	/// en: 'Mint fee, at most'
+	String get mintFeeAtMost => 'Mint fee, at most';
+
+	/// en: 'Total, at most'
+	String get totalAtMost => 'Total, at most';
+
+	/// en: 'What the mint doesn't use for the fee comes back to you.'
+	String get mintFeeReturned => 'What the mint doesn\'t use for the fee comes back to you.';
+
+	/// en: 'The mint's fee is too high'
+	String get mintFeeTooHigh => 'The mint\'s fee is too high';
+
+	/// en: 'It asks for up to {{fee}} sats to pay {{amount}} sats. The limit is {{limit}} sats. Nothing was paid.'
+	String mintFeeTooHighDesc({required Object fee, required Object amount, required Object limit}) => 'It asks for up to ${fee} sats to pay ${amount} sats. The limit is ${limit} sats. Nothing was paid.';
+
+	/// en: 'Try another mint.'
+	String get tryAnotherMint => 'Try another mint.';
+
+	/// en: 'You are paying'
+	String get youArePaying => 'You are paying';
+
+	/// en: 'The mini app says this is for {{name}}, but this address is not on their profile.'
+	String miniAppRecipientWarning({required Object name}) => 'The mini app says this is for ${name}, but this address is not on their profile.';
+
+	/// en: 'Delete {{name}}?'
+	String deleteMintTitle({required Object name}) => 'Delete ${name}?';
+
+	/// en: 'It holds {{amount}} sats. They will leave your balance and wait in the Inactive tab. To use them again, add the mint back.'
+	String deleteMintBalanceDesc({required Object amount}) => 'It holds ${amount} sats. They will leave your balance and wait in the Inactive tab. To use them again, add the mint back.';
+
+	/// en: 'It holds no sats. You can add it back at any time.'
+	String get deleteMintEmptyDesc => 'It holds no sats. You can add it back at any time.';
+
 	/// en: 'Not enough balance to make this payment.'
 	String get notEnoughBalance => 'Not enough balance to make this payment.';
 
@@ -8487,6 +8526,19 @@ extension on Translations {
 			'submitValidInvoice' => 'Make sure you submit a valid invoice',
 			'paymentSucceeded' => 'Payment succeeded',
 			'paymentFailed' => 'Payment failed',
+			'paymentPending' => 'Payment pending',
+			'paymentPendingDesc' => 'The payment has no answer yet. Don\'t pay again: check your wallet first. We will tell you when it is done.',
+			'mintFeeAtMost' => 'Mint fee, at most',
+			'totalAtMost' => 'Total, at most',
+			'mintFeeReturned' => 'What the mint doesn\'t use for the fee comes back to you.',
+			'mintFeeTooHigh' => 'The mint\'s fee is too high',
+			'mintFeeTooHighDesc' => ({required Object fee, required Object amount, required Object limit}) => 'It asks for up to ${fee} sats to pay ${amount} sats. The limit is ${limit} sats. Nothing was paid.',
+			'tryAnotherMint' => 'Try another mint.',
+			'youArePaying' => 'You are paying',
+			'miniAppRecipientWarning' => ({required Object name}) => 'The mini app says this is for ${name}, but this address is not on their profile.',
+			'deleteMintTitle' => ({required Object name}) => 'Delete ${name}?',
+			'deleteMintBalanceDesc' => ({required Object amount}) => 'It holds ${amount} sats. They will leave your balance and wait in the Inactive tab. To use them again, add the mint back.',
+			'deleteMintEmptyDesc' => 'It holds no sats. You can add it back at any time.',
 			'notEnoughBalance' => 'Not enough balance to make this payment.',
 			'permissionInvoiceNotGranted' => 'Permission to pay invoices is not granted.',
 			'allUsersZapped' => 'All the users have been zapped!',
@@ -8804,6 +8856,12 @@ extension on Translations {
 			'buttonNoUrl' => 'Buttons urls are mandatory',
 			'shareWidgetImage' => 'Share widget image',
 			'inputField' => 'Input field',
+			_ => null,
+		};
+	}
+
+	dynamic _flatMapFunction$2(String path) {
+		return switch (path) {
 			'noReplies' => 'No replies',
 			'noVisibleReplies' => 'No visible replies',
 			'spamRepliesHiddenHint' => 'Potential spam replies are hidden below.',
@@ -8817,12 +8875,6 @@ extension on Translations {
 			'closeAppClearingCache' => 'It is preferable to restart the app upon clearing cache to ensure all changes take effect and the app runs smoothly',
 			'appCacheNotice' => 'Your app cache is growing in size. To ensure smooth performance, it\'s recommended to clear old data.',
 			'manageCache' => 'Manage cache',
-			_ => null,
-		};
-	}
-
-	dynamic _flatMapFunction$2(String path) {
-		return switch (path) {
 			'filterByTime' => 'Filter by time',
 			'allTime' => 'All time',
 			'oneMonth' => '1 month',
@@ -9322,6 +9374,12 @@ extension on Translations {
 			'deleteTokenDesc' => 'Are you sure you want to delete this token? This action cannot be undone.',
 			'nutZap' => 'Nut Zap',
 			'nutZapDesc' => 'Send sats to a user via Nostr',
+			_ => null,
+		};
+	}
+
+	dynamic _flatMapFunction$3(String path) {
+		return switch (path) {
 			'syncData' => 'Sync',
 			'checkingTokensValidity' => 'Checking tokens validity',
 			'nutZapSent' => 'Nut Zap Sent',
@@ -9335,12 +9393,6 @@ extension on Translations {
 			'ecashCreated' => 'eCash Created',
 			'toMint' => 'To Mint',
 			'toLightning' => 'To Lightning',
-			_ => null,
-		};
-	}
-
-	dynamic _flatMapFunction$3(String path) {
-		return switch (path) {
 			'payOrWithdraw' => 'Pay or Withdraw',
 			'withdraw' => 'Withdraw',
 			'ecash' => 'Ecash',
@@ -9840,6 +9892,12 @@ extension on Translations {
 			'pomThresholdDesc' => ({required Object total}) => 'of ${total} operators must agree to sign',
 			'pomStepPreparingKey' => 'Preparing key',
 			'pomStepSplittingSecret' => 'Splitting secret',
+			_ => null,
+		};
+	}
+
+	dynamic _flatMapFunction$4(String path) {
+		return switch (path) {
 			'pomStepRegisteringCentral' => ({required Object host}) => 'Registering with ${host}',
 			'pomStepRegisteringOperator' => ({required Object host}) => 'Registering with ${host}',
 			'pomStepPublishingSetup' => 'Publishing setup',
@@ -9853,12 +9911,6 @@ extension on Translations {
 			'googleManageTitle' => 'Manage Google sign-in',
 			'googleManageDesc' => 'Recover your private key or unlink your account.',
 			'googleManageRecover' => 'Recover',
-			_ => null,
-		};
-	}
-
-	dynamic _flatMapFunction$4(String path) {
-		return switch (path) {
 			'googleManageRecoverDesc' => 'Reconstruct your private key from the shards held by operators.',
 			'googleManageUnlink' => 'Unlink',
 			'googleManageUnlinkDesc' => 'Remove this account from the central. Sign back in with your private key.',
@@ -10358,6 +10410,12 @@ extension on Translations {
 			'notifNewsDesc' => 'Send me YakiHonne news, feature updates and Premium offers. You can turn this off at any time.',
 			'notifTopicsTitle' => 'What else would you like to receive?',
 			'notifTopicsDesc' => 'Choose only what you want. You can change this later in the notification settings.',
+			_ => null,
+		};
+	}
+
+	dynamic _flatMapFunction$5(String path) {
+		return switch (path) {
 			'notifTurnOn' => 'Turn on',
 			'pushRegistrationFailed' => 'Notifications can\'t reach this phone yet. YakiHonne will keep trying. Google Play services are needed.',
 			'saveKeyTitle' => 'Save your secret key',
@@ -10371,12 +10429,6 @@ extension on Translations {
 			'saveKeySaved' => 'Done. Keep the file in a safe place.',
 			'saveKeyFailed' => 'The file was not saved.',
 			'logoutKeyTitle' => 'Save your key before you log out',
-			_ => null,
-		};
-	}
-
-	dynamic _flatMapFunction$5(String path) {
-		return switch (path) {
 			'logoutKeysTitle' => 'Save your keys before you log out',
 			'logoutKeyDesc' => 'Logging out deletes the secret key from this device. Without it, you can\'t get this account back.',
 			'logoutKeysDesc' => 'These secret keys will be deleted from this device. Without them, you can\'t get these accounts back.',

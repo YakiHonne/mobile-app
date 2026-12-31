@@ -177,8 +177,8 @@ class SmartWidgetAppCubit extends Cubit<SmartWidgetAppState> {
   }
 
   Map<String, dynamic> _extractPaymentData(Map<String, dynamic> data) {
-    final address = data['address'];
-    final nostrPubkey = data['nostrPubkey'];
+    final address = data['address']?.toString().trim() ?? '';
+    final nostrPubkey = miniAppPubkeyOf(data['nostrPubkey']);
     final amount = data['amount']?.toString();
     final encodedEvent = data['nostrEventIDEncode']?.toString() ?? '';
 
@@ -245,6 +245,7 @@ class SmartWidgetAppCubit extends Cubit<SmartWidgetAppState> {
         isZapSplit: false,
         isZap: false,
         zapSplits: const [],
+        recipientAddress: paymentData['address'],
         eventId: paymentData['eventId'],
         aTag: paymentData['aTag'],
         lnbc: extractLnbc(

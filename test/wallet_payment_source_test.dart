@@ -103,6 +103,9 @@ class _Cashu extends CashuWalletManagerCubit {
   @override
   CashuAPI get cashuApi => api;
 
+  @override
+  Future<void> ensureInitialized() async {}
+
   final quotes = <int>[];
 
   @override
@@ -205,6 +208,7 @@ void main() {
 
     expect(cashu.api.completed, isEmpty);
     expect(wallets.state.selectedWalletId, 'active');
+    wallets.stopWatchingPendingPayments();
   });
 
   testWidgets('a payment that breaks credits nothing', (tester) async {
@@ -214,6 +218,7 @@ void main() {
     expect(await cashu.payMintQuoteWithNwc(_invoice, 'q', 'picked'), isFalse);
     expect(wallets.payments, ['picked']);
     expect(cashu.api.completed, isEmpty);
+    wallets.stopWatchingPendingPayments();
   });
 
   testWidgets('a picked wallet that is gone never falls back to the active one',

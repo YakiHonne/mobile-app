@@ -26,6 +26,7 @@ class SendZapsUsingInvoice extends HookWidget {
   final ValueNotifier<ZapPaymentMethod> zapPaymentMethod;
   final Function(int) onSuccess;
   final Function(String) onFailure;
+  final Function(int) onPending;
   final Function()? onSwitchToSend;
   final Metadata? user;
 
@@ -35,6 +36,7 @@ class SendZapsUsingInvoice extends HookWidget {
     required this.zapPaymentMethod,
     required this.onSuccess,
     required this.onFailure,
+    required this.onPending,
     this.onSwitchToSend,
     this.user,
   });
@@ -313,6 +315,7 @@ class SendZapsUsingInvoice extends HookWidget {
       user: user,
       onSuccess: _handlePaymentSuccess,
       onFailure: onFailure,
+      onPending: (_) => onPending(_getInvoiceAmount()),
       onFinished: (_) {},
       useDefaultWallet: zapPaymentMethod.value == ZapPaymentMethod.external,
     );

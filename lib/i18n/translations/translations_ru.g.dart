@@ -729,6 +729,19 @@ class TranslationsRu extends Translations {
 	@override String get submitValidInvoice => 'Убедитесь, что отправляете корректный инвойс';
 	@override String get paymentSucceeded => 'Оплата прошла успешно';
 	@override String get paymentFailed => 'Оплата не удалась';
+	@override String get paymentPending => 'Платёж обрабатывается';
+	@override String get paymentPendingDesc => 'Ответа на платёж пока нет. Не платите ещё раз: сначала проверьте свой кошелёк. Мы сообщим, когда он завершится.';
+	@override String get mintFeeAtMost => 'Комиссия mint, не более';
+	@override String get totalAtMost => 'Итого, не более';
+	@override String get mintFeeReturned => 'Неиспользованная часть комиссии вернётся к вам.';
+	@override String get mintFeeTooHigh => 'Комиссия mint слишком высокая';
+	@override String mintFeeTooHighDesc({required Object fee, required Object amount, required Object limit}) => 'Он просит до ${fee} сат за оплату ${amount} сат. Лимит — ${limit} сат. Ничего не оплачено.';
+	@override String get tryAnotherMint => 'Попробуйте другой mint.';
+	@override String get youArePaying => 'Вы платите';
+	@override String miniAppRecipientWarning({required Object name}) => 'Мини-приложение сообщает, что это для ${name}, но этого адреса нет в профиле.';
+	@override String deleteMintTitle({required Object name}) => 'Удалить ${name}?';
+	@override String deleteMintBalanceDesc({required Object amount}) => 'В нём ${amount} сат. Они уйдут из вашего баланса и останутся на вкладке «Неактивный». Чтобы снова их использовать, добавьте mint обратно.';
+	@override String get deleteMintEmptyDesc => 'В нём нет сат. Вы можете добавить его снова в любое время.';
 	@override String get notEnoughBalance => 'Недостаточно средств для оплаты.';
 	@override String get permissionInvoiceNotGranted => 'Разрешение на оплату инвойсов не предоставлено.';
 	@override String get allUsersZapped => 'Все пользователи запнуты!';
@@ -3330,6 +3343,19 @@ extension on TranslationsRu {
 			'submitValidInvoice' => 'Убедитесь, что отправляете корректный инвойс',
 			'paymentSucceeded' => 'Оплата прошла успешно',
 			'paymentFailed' => 'Оплата не удалась',
+			'paymentPending' => 'Платёж обрабатывается',
+			'paymentPendingDesc' => 'Ответа на платёж пока нет. Не платите ещё раз: сначала проверьте свой кошелёк. Мы сообщим, когда он завершится.',
+			'mintFeeAtMost' => 'Комиссия mint, не более',
+			'totalAtMost' => 'Итого, не более',
+			'mintFeeReturned' => 'Неиспользованная часть комиссии вернётся к вам.',
+			'mintFeeTooHigh' => 'Комиссия mint слишком высокая',
+			'mintFeeTooHighDesc' => ({required Object fee, required Object amount, required Object limit}) => 'Он просит до ${fee} сат за оплату ${amount} сат. Лимит — ${limit} сат. Ничего не оплачено.',
+			'tryAnotherMint' => 'Попробуйте другой mint.',
+			'youArePaying' => 'Вы платите',
+			'miniAppRecipientWarning' => ({required Object name}) => 'Мини-приложение сообщает, что это для ${name}, но этого адреса нет в профиле.',
+			'deleteMintTitle' => ({required Object name}) => 'Удалить ${name}?',
+			'deleteMintBalanceDesc' => ({required Object amount}) => 'В нём ${amount} сат. Они уйдут из вашего баланса и останутся на вкладке «Неактивный». Чтобы снова их использовать, добавьте mint обратно.',
+			'deleteMintEmptyDesc' => 'В нём нет сат. Вы можете добавить его снова в любое время.',
 			'notEnoughBalance' => 'Недостаточно средств для оплаты.',
 			'permissionInvoiceNotGranted' => 'Разрешение на оплату инвойсов не предоставлено.',
 			'allUsersZapped' => 'Все пользователи запнуты!',
@@ -3651,6 +3677,12 @@ extension on TranslationsRu {
 			'noVisibleReplies' => 'Нет видимых ответов',
 			'spamRepliesHiddenHint' => 'Потенциально нежелательные ответы скрыты ниже.',
 			'message' => 'Сообщение',
+			_ => null,
+		};
+	}
+
+	dynamic _flatMapFunction$2(String path) {
+		return switch (path) {
 			'chat' => 'Чат',
 			'onlyLettersNumber' => 'Разрешены только буквы и цифры',
 			'appCache' => 'Кэш приложения',
@@ -3664,12 +3696,6 @@ extension on TranslationsRu {
 			'allTime' => 'За всё время',
 			'oneMonth' => '1 месяц',
 			'threeMonths' => '3 месяца',
-			_ => null,
-		};
-	}
-
-	dynamic _flatMapFunction$2(String path) {
-		return switch (path) {
 			'sixMonths' => '6 месяцев',
 			'oneYear' => '1 год',
 			'defaultZapAmount' => 'Сумма запа по умолчанию',
@@ -4169,6 +4195,12 @@ extension on TranslationsRu {
 			'initializing' => 'Инициализация',
 			'userNutZappedYou' => ({required Object name, required Object number}) => '${name} отправил вам nut zap на ${number} sats',
 			'noteDeletedSuccessfully' => 'Заметка успешно удалена',
+			_ => null,
+		};
+	}
+
+	dynamic _flatMapFunction$3(String path) {
+		return switch (path) {
 			'ecashCreated' => 'eCash создан',
 			'toMint' => 'В Mint',
 			'toLightning' => 'В Lightning',
@@ -4182,12 +4214,6 @@ extension on TranslationsRu {
 			'followPacksDesc' => 'Ищите и находите пакеты для использования в Nostr',
 			'starterPacks' => 'Стартовые пакеты',
 			'mediaPacks' => 'Медиа пакеты',
-			_ => null,
-		};
-	}
-
-	dynamic _flatMapFunction$3(String path) {
-		return switch (path) {
 			'noPacksFound' => 'Пакеты не найдены',
 			'noPacksFoundDesc' => 'Вы еще не отслеживаете ни одного пакета.',
 			'browsePack' => 'Просмотр пакета',
@@ -4687,6 +4713,12 @@ extension on TranslationsRu {
 			'pomSigningInTitle' => 'Секунду',
 			'pomSetupFailedTitle' => 'Что-то пошло не так',
 			'pomWelcomeBack' => 'С возвращением',
+			_ => null,
+		};
+	}
+
+	dynamic _flatMapFunction$4(String path) {
+		return switch (path) {
 			'googleManageTitle' => 'Управление входом через Google',
 			'googleManageDesc' => 'Восстановите приватный ключ или отвяжите аккаунт.',
 			'googleManageRecover' => 'Восстановить',
@@ -4700,12 +4732,6 @@ extension on TranslationsRu {
 			'pricing_toggle_store' => '🛍️ Магазин',
 			'pricing_toggle_points' => '🏆 Баллы',
 			'pricing_points_period' => 'баллов / месяц',
-			_ => null,
-		};
-	}
-
-	dynamic _flatMapFunction$4(String path) {
-		return switch (path) {
 			'pricing_points_cost' => ({required Object points}) => '${points} баллов',
 			'pricing_redeem_with_points' => 'Обменять на баллы',
 			'pricing_points_not_eligible' => 'Недостаточно баллов',
@@ -5205,6 +5231,12 @@ extension on TranslationsRu {
 			'notifNewsDesc' => 'Присылать мне новости YakiHonne, информацию о новых функциях и предложения Premium. Это можно отключить в любой момент.',
 			'notifTopicsTitle' => 'Что ещё вы хотели бы получать?',
 			'notifTopicsDesc' => 'Выберите только то, что вам нужно. Это можно изменить позже в настройках уведомлений.',
+			_ => null,
+		};
+	}
+
+	dynamic _flatMapFunction$5(String path) {
+		return switch (path) {
 			'notifTurnOn' => 'Включить',
 			'pushRegistrationFailed' => 'Уведомления пока не могут приходить на этот телефон. YakiHonne продолжит попытки. Нужны сервисы Google Play.',
 			'saveKeyTitle' => 'Сохраните секретный ключ',
@@ -5218,12 +5250,6 @@ extension on TranslationsRu {
 			'saveKeySaved' => 'Готово. Храните файл в надёжном месте.',
 			'saveKeyFailed' => 'Файл не сохранён.',
 			'logoutKeyTitle' => 'Сохраните ключ перед выходом',
-			_ => null,
-		};
-	}
-
-	dynamic _flatMapFunction$5(String path) {
-		return switch (path) {
 			'logoutKeysTitle' => 'Сохраните ключи перед выходом',
 			'logoutKeyDesc' => 'При выходе секретный ключ удаляется с этого устройства. Без него вы не сможете вернуть этот аккаунт.',
 			'logoutKeysDesc' => 'Эти секретные ключи будут удалены с этого устройства. Без них вы не сможете вернуть эти аккаунты.',

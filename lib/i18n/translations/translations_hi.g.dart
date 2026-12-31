@@ -729,6 +729,19 @@ class TranslationsHi extends Translations {
 	@override String get submitValidInvoice => 'सुनिश्चित करें कि आप वैध इनवॉइस सबमिट कर रहे हैं';
 	@override String get paymentSucceeded => 'भुगतान सफल';
 	@override String get paymentFailed => 'भुगतान विफल';
+	@override String get paymentPending => 'भुगतान लंबित है';
+	@override String get paymentPendingDesc => 'भुगतान का अभी तक कोई जवाब नहीं मिला है। दोबारा भुगतान न करें: पहले अपना वॉलेट देखें। पूरा होने पर हम आपको बताएंगे।';
+	@override String get mintFeeAtMost => 'मिंट शुल्क, अधिकतम';
+	@override String get totalAtMost => 'कुल, अधिकतम';
+	@override String get mintFeeReturned => 'मिंट शुल्क में से जो इस्तेमाल नहीं होगा, वह आपको वापस मिलेगा।';
+	@override String get mintFeeTooHigh => 'मिंट का शुल्क बहुत ज़्यादा है';
+	@override String mintFeeTooHighDesc({required Object amount, required Object fee, required Object limit}) => 'यह ${amount} sats के भुगतान के लिए ${fee} sats तक मांगता है। सीमा ${limit} sats है। कुछ भी भुगतान नहीं हुआ।';
+	@override String get tryAnotherMint => 'कोई दूसरा मिंट आज़माएं।';
+	@override String get youArePaying => 'आप भुगतान कर रहे हैं';
+	@override String miniAppRecipientWarning({required Object name}) => 'मिनी ऐप के अनुसार यह ${name} के लिए है, लेकिन यह पता उनकी प्रोफ़ाइल पर नहीं है।';
+	@override String deleteMintTitle({required Object name}) => '${name} हटाएं?';
+	@override String deleteMintBalanceDesc({required Object amount}) => 'इसमें ${amount} sats हैं। वे आपके बैलेंस से हटकर निष्क्रिय टैब में रहेंगे। उन्हें फिर से इस्तेमाल करने के लिए मिंट को वापस जोड़ें।';
+	@override String get deleteMintEmptyDesc => 'इसमें कोई sats नहीं हैं। आप इसे कभी भी वापस जोड़ सकते हैं।';
 	@override String get notEnoughBalance => 'भुगतान के लिए पर्याप्त बैलेंस नहीं.';
 	@override String get permissionInvoiceNotGranted => 'इनवॉइस भुगतान की अनुमति नहीं दी गई.';
 	@override String get allUsersZapped => 'सभी उपयोगकर्ता Zap किए गए!';
@@ -3330,6 +3343,19 @@ extension on TranslationsHi {
 			'submitValidInvoice' => 'सुनिश्चित करें कि आप वैध इनवॉइस सबमिट कर रहे हैं',
 			'paymentSucceeded' => 'भुगतान सफल',
 			'paymentFailed' => 'भुगतान विफल',
+			'paymentPending' => 'भुगतान लंबित है',
+			'paymentPendingDesc' => 'भुगतान का अभी तक कोई जवाब नहीं मिला है। दोबारा भुगतान न करें: पहले अपना वॉलेट देखें। पूरा होने पर हम आपको बताएंगे।',
+			'mintFeeAtMost' => 'मिंट शुल्क, अधिकतम',
+			'totalAtMost' => 'कुल, अधिकतम',
+			'mintFeeReturned' => 'मिंट शुल्क में से जो इस्तेमाल नहीं होगा, वह आपको वापस मिलेगा।',
+			'mintFeeTooHigh' => 'मिंट का शुल्क बहुत ज़्यादा है',
+			'mintFeeTooHighDesc' => ({required Object amount, required Object fee, required Object limit}) => 'यह ${amount} sats के भुगतान के लिए ${fee} sats तक मांगता है। सीमा ${limit} sats है। कुछ भी भुगतान नहीं हुआ।',
+			'tryAnotherMint' => 'कोई दूसरा मिंट आज़माएं।',
+			'youArePaying' => 'आप भुगतान कर रहे हैं',
+			'miniAppRecipientWarning' => ({required Object name}) => 'मिनी ऐप के अनुसार यह ${name} के लिए है, लेकिन यह पता उनकी प्रोफ़ाइल पर नहीं है।',
+			'deleteMintTitle' => ({required Object name}) => '${name} हटाएं?',
+			'deleteMintBalanceDesc' => ({required Object amount}) => 'इसमें ${amount} sats हैं। वे आपके बैलेंस से हटकर निष्क्रिय टैब में रहेंगे। उन्हें फिर से इस्तेमाल करने के लिए मिंट को वापस जोड़ें।',
+			'deleteMintEmptyDesc' => 'इसमें कोई sats नहीं हैं। आप इसे कभी भी वापस जोड़ सकते हैं।',
 			'notEnoughBalance' => 'भुगतान के लिए पर्याप्त बैलेंस नहीं.',
 			'permissionInvoiceNotGranted' => 'इनवॉइस भुगतान की अनुमति नहीं दी गई.',
 			'allUsersZapped' => 'सभी उपयोगकर्ता Zap किए गए!',
@@ -3651,6 +3677,12 @@ extension on TranslationsHi {
 			'noVisibleReplies' => 'कोई दिखाई देने वाला उत्तर नहीं',
 			'spamRepliesHiddenHint' => 'संभावित स्पैम उत्तर नीचे छिपे हैं।',
 			'message' => 'संदेश',
+			_ => null,
+		};
+	}
+
+	dynamic _flatMapFunction$2(String path) {
+		return switch (path) {
 			'chat' => 'चैट',
 			'onlyLettersNumber' => 'केवल अक्षर और संख्या अनुमत',
 			'appCache' => 'ऐप कैश',
@@ -3664,12 +3696,6 @@ extension on TranslationsHi {
 			'allTime' => 'सभी समय',
 			'oneMonth' => '1 महीना',
 			'threeMonths' => '3 महीने',
-			_ => null,
-		};
-	}
-
-	dynamic _flatMapFunction$2(String path) {
-		return switch (path) {
 			'sixMonths' => '6 महीने',
 			'oneYear' => '1 साल',
 			'defaultZapAmount' => 'डिफॉल्ट Zap राशि',
@@ -4169,6 +4195,12 @@ extension on TranslationsHi {
 			'initializing' => 'प्रारंभ किया जा रहा है',
 			'userNutZappedYou' => ({required Object name, required Object number}) => '${name} ने आपको ${number} सैट्स नट ज़ैप किए',
 			'noteDeletedSuccessfully' => 'नोट सफलतापूर्वक हटाया गया',
+			_ => null,
+		};
+	}
+
+	dynamic _flatMapFunction$3(String path) {
+		return switch (path) {
 			'ecashCreated' => 'eCash बनाया गया',
 			'toMint' => 'Mint को',
 			'toLightning' => 'Lightning को',
@@ -4182,12 +4214,6 @@ extension on TranslationsHi {
 			'followPacksDesc' => 'Nostr पर उपयोग करने के लिए पैक खोजें और पाएं',
 			'starterPacks' => 'स्टार्टर पैक',
 			'mediaPacks' => 'मीडिया पैक',
-			_ => null,
-		};
-	}
-
-	dynamic _flatMapFunction$3(String path) {
-		return switch (path) {
 			'noPacksFound' => 'कोई पैक नहीं मिला',
 			'noPacksFoundDesc' => 'आपने अभी तक कोई पैक फॉलो नहीं किया है।',
 			'browsePack' => 'पैक ब्राउज़ करें',
@@ -4687,6 +4713,12 @@ extension on TranslationsHi {
 			'pomSigningInTitle' => 'थोड़ा रुकें',
 			'pomSetupFailedTitle' => 'कुछ गड़बड़ हो गई',
 			'pomWelcomeBack' => 'वापसी पर स्वागत है',
+			_ => null,
+		};
+	}
+
+	dynamic _flatMapFunction$4(String path) {
+		return switch (path) {
 			'googleManageTitle' => 'Google साइन-इन प्रबंधित करें',
 			'googleManageDesc' => 'अपनी निजी कुंजी पुनर्प्राप्त करें या खाता अनलिंक करें।',
 			'googleManageRecover' => 'पुनर्प्राप्त करें',
@@ -4700,12 +4732,6 @@ extension on TranslationsHi {
 			'pricing_toggle_store' => '🛍️ स्टोर',
 			'pricing_toggle_points' => '🏆 पॉइंट',
 			'pricing_points_period' => 'पॉइंट / माह',
-			_ => null,
-		};
-	}
-
-	dynamic _flatMapFunction$4(String path) {
-		return switch (path) {
 			'pricing_points_cost' => ({required Object points}) => '${points} पॉइंट',
 			'pricing_redeem_with_points' => 'पॉइंट से भुनाएँ',
 			'pricing_points_not_eligible' => 'पर्याप्त पॉइंट नहीं',
@@ -5205,6 +5231,12 @@ extension on TranslationsHi {
 			'notifNewsDesc' => 'मुझे YakiHonne के समाचार, नई सुविधाओं की जानकारी और Premium ऑफ़र भेजें। आप इसे कभी भी बंद कर सकते हैं।',
 			'notifTopicsTitle' => 'आप और क्या पाना चाहेंगे?',
 			'notifTopicsDesc' => 'केवल वही चुनें जो आप चाहते हैं। आप इसे बाद में सूचना सेटिंग में बदल सकते हैं।',
+			_ => null,
+		};
+	}
+
+	dynamic _flatMapFunction$5(String path) {
+		return switch (path) {
 			'notifTurnOn' => 'चालू करें',
 			'pushRegistrationFailed' => 'सूचनाएँ अभी इस फ़ोन तक नहीं पहुँच सकतीं। YakiHonne कोशिश करता रहेगा। Google Play सेवाएँ ज़रूरी हैं।',
 			'saveKeyTitle' => 'अपनी गुप्त कुंजी सहेजें',
@@ -5218,12 +5250,6 @@ extension on TranslationsHi {
 			'saveKeySaved' => 'हो गया। फ़ाइल को सुरक्षित जगह रखें।',
 			'saveKeyFailed' => 'फ़ाइल सहेजी नहीं गई।',
 			'logoutKeyTitle' => 'लॉग आउट से पहले अपनी कुंजी सहेजें',
-			_ => null,
-		};
-	}
-
-	dynamic _flatMapFunction$5(String path) {
-		return switch (path) {
 			'logoutKeysTitle' => 'लॉग आउट से पहले अपनी कुंजियाँ सहेजें',
 			'logoutKeyDesc' => 'लॉग आउट करने पर गुप्त कुंजी इस डिवाइस से हट जाती है। इसके बिना आप यह खाता वापस नहीं पा सकते।',
 			'logoutKeysDesc' => 'ये गुप्त कुंजियाँ इस डिवाइस से हट जाएँगी। इनके बिना आप ये खाते वापस नहीं पा सकते।',

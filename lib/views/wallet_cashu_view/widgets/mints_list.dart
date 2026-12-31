@@ -19,6 +19,7 @@ import '../../widgets/dotted_container.dart';
 import '../../widgets/empty_list.dart';
 import '../../widgets/fluid_pull_down_button.dart';
 import '../../widgets/modal_sheet_container.dart';
+import '../../widgets/response_snackbar.dart';
 import 'mint_details.dart';
 
 class MintsList extends HookWidget {
@@ -139,9 +140,11 @@ class MintsList extends HookWidget {
               inActiveList: false,
               url: mint.mintURL,
               mintInfo: mint,
-              onActionTap: () {
-                cashuWalletManagerCubit.updateMintList(mint.mintURL);
-              },
+              onActionTap: () => _onMintAction(
+                context,
+                url: mint.mintURL,
+                name: mint.name,
+              ),
               onTap: () {
                 YNavigator.pushPage(
                   context,
@@ -154,6 +157,34 @@ class MintsList extends HookWidget {
       },
     );
   }
+}
+
+void _onMintAction(
+  BuildContext context, {
+  required String url,
+  required String name,
+}) {
+  final state = cashuWalletManagerCubit.state;
+  if (!state.walletMints.contains(url)) {
+    cashuWalletManagerCubit.updateMintList(url);
+    return;
+  }
+
+  final balance = state.mints[url]?.balance ?? 0;
+  showCupertinoDeletionDialogue(
+    context: context,
+    title: context.t.deleteMintTitle(
+      name: name.isEmpty ? url.split('://').last : name,
+    ),
+    description: balance > 0
+        ? context.t.deleteMintBalanceDesc(amount: balance)
+        : context.t.deleteMintEmptyDesc,
+    buttonText: context.t.delete.capitalizeFirst(),
+    onDelete: () {
+      YNavigator.pop(context);
+      cashuWalletManagerCubit.updateMintList(url);
+    },
+  );
 }
 
 class InactiveMintsList extends HookWidget {
@@ -371,9 +402,11 @@ class ActiveMintsList extends HookWidget {
           url: mint.mintURL,
           balance: mint.balance,
           mintInfo: mint.info,
-          onActionTap: () {
-            cashuWalletManagerCubit.updateMintList(mint.mintURL);
-          },
+          onActionTap: () => _onMintAction(
+            context,
+            url: mint.mintURL,
+            name: mint.info?.name ?? mint.name,
+          ),
           onTap: () {
             context.read<CashuWalletManagerCubit>().setActiveMint(mint.mintURL);
             YNavigator.pop(context);

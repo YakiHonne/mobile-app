@@ -729,6 +729,19 @@ class TranslationsEs extends Translations {
 	@override String get submitValidInvoice => 'Asegúrate de enviar una factura válida';
 	@override String get paymentSucceeded => 'Pago exitoso';
 	@override String get paymentFailed => 'Pago fallido';
+	@override String get paymentPending => 'Pago pendiente';
+	@override String get paymentPendingDesc => 'El pago aún no tiene respuesta. No pagues otra vez: revisa primero tu billetera. Te avisaremos cuando termine.';
+	@override String get mintFeeAtMost => 'Comisión del mint, como máximo';
+	@override String get totalAtMost => 'Total, como máximo';
+	@override String get mintFeeReturned => 'Lo que el mint no use de la comisión vuelve a ti.';
+	@override String get mintFeeTooHigh => 'La comisión del mint es demasiado alta';
+	@override String mintFeeTooHighDesc({required Object fee, required Object amount, required Object limit}) => 'Pide hasta ${fee} sats para pagar ${amount} sats. El límite es de ${limit} sats. No se pagó nada.';
+	@override String get tryAnotherMint => 'Prueba con otro mint.';
+	@override String get youArePaying => 'Estás pagando a';
+	@override String miniAppRecipientWarning({required Object name}) => 'La miniaplicación dice que esto es para ${name}, pero esta dirección no está en su perfil.';
+	@override String deleteMintTitle({required Object name}) => '¿Eliminar ${name}?';
+	@override String deleteMintBalanceDesc({required Object amount}) => 'Contiene ${amount} sats. Saldrán de tu saldo y quedarán en la pestaña Inactivo. Para volver a usarlos, añade el mint de nuevo.';
+	@override String get deleteMintEmptyDesc => 'No contiene sats. Puedes volver a añadirlo cuando quieras.';
 	@override String get notEnoughBalance => 'Saldo insuficiente para pagar.';
 	@override String get permissionInvoiceNotGranted => 'Permiso para pagar facturas no concedido.';
 	@override String get allUsersZapped => '¡Todos los usuarios zapeados!';
@@ -3330,6 +3343,19 @@ extension on TranslationsEs {
 			'submitValidInvoice' => 'Asegúrate de enviar una factura válida',
 			'paymentSucceeded' => 'Pago exitoso',
 			'paymentFailed' => 'Pago fallido',
+			'paymentPending' => 'Pago pendiente',
+			'paymentPendingDesc' => 'El pago aún no tiene respuesta. No pagues otra vez: revisa primero tu billetera. Te avisaremos cuando termine.',
+			'mintFeeAtMost' => 'Comisión del mint, como máximo',
+			'totalAtMost' => 'Total, como máximo',
+			'mintFeeReturned' => 'Lo que el mint no use de la comisión vuelve a ti.',
+			'mintFeeTooHigh' => 'La comisión del mint es demasiado alta',
+			'mintFeeTooHighDesc' => ({required Object fee, required Object amount, required Object limit}) => 'Pide hasta ${fee} sats para pagar ${amount} sats. El límite es de ${limit} sats. No se pagó nada.',
+			'tryAnotherMint' => 'Prueba con otro mint.',
+			'youArePaying' => 'Estás pagando a',
+			'miniAppRecipientWarning' => ({required Object name}) => 'La miniaplicación dice que esto es para ${name}, pero esta dirección no está en su perfil.',
+			'deleteMintTitle' => ({required Object name}) => '¿Eliminar ${name}?',
+			'deleteMintBalanceDesc' => ({required Object amount}) => 'Contiene ${amount} sats. Saldrán de tu saldo y quedarán en la pestaña Inactivo. Para volver a usarlos, añade el mint de nuevo.',
+			'deleteMintEmptyDesc' => 'No contiene sats. Puedes volver a añadirlo cuando quieras.',
 			'notEnoughBalance' => 'Saldo insuficiente para pagar.',
 			'permissionInvoiceNotGranted' => 'Permiso para pagar facturas no concedido.',
 			'allUsersZapped' => '¡Todos los usuarios zapeados!',
@@ -3651,6 +3677,12 @@ extension on TranslationsEs {
 			'noVisibleReplies' => 'No hay respuestas visibles',
 			'spamRepliesHiddenHint' => 'Las respuestas que podrían ser spam están ocultas abajo.',
 			'message' => 'Mensaje',
+			_ => null,
+		};
+	}
+
+	dynamic _flatMapFunction$2(String path) {
+		return switch (path) {
 			'chat' => 'Chat',
 			'onlyLettersNumber' => 'Solo letras y números permitidos',
 			'appCache' => 'Caché de app',
@@ -3664,12 +3696,6 @@ extension on TranslationsEs {
 			'allTime' => 'Todo el tiempo',
 			'oneMonth' => '1 mes',
 			'threeMonths' => '3 meses',
-			_ => null,
-		};
-	}
-
-	dynamic _flatMapFunction$2(String path) {
-		return switch (path) {
 			'sixMonths' => '6 meses',
 			'oneYear' => '1 año',
 			'defaultZapAmount' => 'Cantidad zap predeterminada',
@@ -4169,6 +4195,12 @@ extension on TranslationsEs {
 			'initializing' => 'Inicializando',
 			'userNutZappedYou' => ({required Object name, required Object number}) => '${name} te envió un nut zap de ${number} sats',
 			'noteDeletedSuccessfully' => 'Nota eliminada exitosamente',
+			_ => null,
+		};
+	}
+
+	dynamic _flatMapFunction$3(String path) {
+		return switch (path) {
 			'ecashCreated' => 'eCash Creado',
 			'toMint' => 'Hacia Mint',
 			'toLightning' => 'A Lightning',
@@ -4182,12 +4214,6 @@ extension on TranslationsEs {
 			'followPacksDesc' => 'Explora y encuentra paquetes para usar en Nostr',
 			'starterPacks' => 'Paquetes de inicio',
 			'mediaPacks' => 'Paquetes de medios',
-			_ => null,
-		};
-	}
-
-	dynamic _flatMapFunction$3(String path) {
-		return switch (path) {
 			'noPacksFound' => 'No se encontraron paquetes',
 			'noPacksFoundDesc' => 'Aún no has seguido ningún paquete.',
 			'browsePack' => 'Explorar paquete',
@@ -4687,6 +4713,12 @@ extension on TranslationsEs {
 			'pomSigningInTitle' => 'Un momento',
 			'pomSetupFailedTitle' => 'Algo salió mal',
 			'pomWelcomeBack' => 'Bienvenido de nuevo',
+			_ => null,
+		};
+	}
+
+	dynamic _flatMapFunction$4(String path) {
+		return switch (path) {
 			'googleManageTitle' => 'Gestionar el inicio de sesión con Google',
 			'googleManageDesc' => 'Recupera tu clave privada o desvincula tu cuenta.',
 			'googleManageRecover' => 'Recuperar',
@@ -4700,12 +4732,6 @@ extension on TranslationsEs {
 			'pricing_toggle_store' => '🛍️ Tienda',
 			'pricing_toggle_points' => '🏆 Puntos',
 			'pricing_points_period' => 'pts / mes',
-			_ => null,
-		};
-	}
-
-	dynamic _flatMapFunction$4(String path) {
-		return switch (path) {
 			'pricing_points_cost' => ({required Object points}) => '${points} puntos',
 			'pricing_redeem_with_points' => 'Canjear con puntos',
 			'pricing_points_not_eligible' => 'Puntos insuficientes',
@@ -5205,6 +5231,12 @@ extension on TranslationsEs {
 			'notifNewsDesc' => 'Envíame noticias de YakiHonne, novedades de funciones y ofertas Premium. Puedes desactivarlo en cualquier momento.',
 			'notifTopicsTitle' => '¿Qué más te gustaría recibir?',
 			'notifTopicsDesc' => 'Elige solo lo que quieras. Puedes cambiarlo más tarde en los ajustes de notificaciones.',
+			_ => null,
+		};
+	}
+
+	dynamic _flatMapFunction$5(String path) {
+		return switch (path) {
 			'notifTurnOn' => 'Activar',
 			'pushRegistrationFailed' => 'Las notificaciones aún no pueden llegar a este teléfono. YakiHonne seguirá intentándolo. Se necesitan los servicios de Google Play.',
 			'saveKeyTitle' => 'Guarda tu clave secreta',
@@ -5218,12 +5250,6 @@ extension on TranslationsEs {
 			'saveKeySaved' => 'Listo. Conserva el archivo en un lugar seguro.',
 			'saveKeyFailed' => 'El archivo no se guardó.',
 			'logoutKeyTitle' => 'Guarda tu clave antes de cerrar sesión',
-			_ => null,
-		};
-	}
-
-	dynamic _flatMapFunction$5(String path) {
-		return switch (path) {
 			'logoutKeysTitle' => 'Guarda tus claves antes de cerrar sesión',
 			'logoutKeyDesc' => 'Al cerrar sesión se elimina la clave secreta de este dispositivo. Sin ella no podrás recuperar esta cuenta.',
 			'logoutKeysDesc' => 'Estas claves secretas se eliminarán de este dispositivo. Sin ellas no podrás recuperar estas cuentas.',

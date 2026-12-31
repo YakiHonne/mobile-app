@@ -4,6 +4,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_hooks/flutter_hooks.dart';
 
 import '../../../common/common_regex.dart';
+import '../../../logic/cashu_wallet_manager_cubit/cashu_payment.dart';
 import '../../../logic/cashu_wallet_manager_cubit/cashu_wallet_manager_cubit.dart';
 import '../../../logic/wallets_manager_cubit/wallets_manager_cubit.dart';
 import '../../../routes/navigator.dart';
@@ -15,6 +16,7 @@ import '../../widgets/dotted_container.dart';
 import '../../widgets/modal_sheet_container.dart';
 import '../../widgets/qr_scanner_modal.dart';
 import 'cashu_operation_success_view.dart';
+import 'cashu_payment_review.dart';
 import 'cashu_selection_dropdown.dart';
 import 'desktop_cashu_form.dart';
 
@@ -54,8 +56,42 @@ class CashuPayView extends HookWidget {
 
     final step = useState(0);
 
-    // Payment Logic
+    final request = useState<CashuPaymentRequest?>(null);
+
+    Future<void> confirm(CashuPaymentRequest payment) async {
+      final status = await context
+          .read<CashuWalletManagerCubit>()
+          .confirmPayment(payment);
+      if (!context.mounted) {
+        return;
+      }
+      if (status == CashuPaymentStatus.failed) {
+        request.value = null;
+        return;
+      }
+
+      final isPending = status == CashuPaymentStatus.pending;
+      YNavigator.pop(context);
+      YNavigator.presentPage(
+        nostrRepository.ctx,
+        (_) => CashuOperationSuccessView(
+          amount: payment.quote.amount,
+          title: isPending
+              ? nostrRepository.ctx.t.paymentPending
+              : nostrRepository.ctx.t.paymentSucceeded,
+          mintUrl: payment.mintUrl,
+          isPending: isPending,
+        ),
+      );
+    }
+
     Future<void> onPay() async {
+      final payment = request.value;
+      if (payment != null) {
+        return confirm(payment);
+      }
+
+      final cubit = context.read<CashuWalletManagerCubit>();
       final amount = amountInSatsPay.value;
       final input = toInputController.text.trim();
 
@@ -65,28 +101,15 @@ class CashuPayView extends HookWidget {
       }
 
       final lnbc = extractLnbc(input.toLowerCase());
+      CashuPaymentRequest? prepared;
       if (lnbc != null) {
-        final invoiceAmount = getlnbcValue(input).toInt();
-        final success =
-            await context.read<CashuWalletManagerCubit>().payInvoice(
-                  invoice: input,
-                  mintUrl: selectedMintUrl.value,
-                );
-        if ((success ?? false) && context.mounted) {
-          YNavigator.pop(context);
-          YNavigator.presentPage(
-              nostrRepository.ctx,
-              (_) => CashuOperationSuccessView(
-                    amount: invoiceAmount,
-                    title: nostrRepository.ctx.t.paymentSucceeded,
-                    mintUrl: selectedMintUrl.value,
-                  ));
-        }
+        prepared = await cubit.preparePayment(
+          invoice: input,
+          mintUrl: selectedMintUrl.value,
+        );
       } else if (input.contains('@') ||
           input.toLowerCase().startsWith('lnurl')) {
         if (step.value == 0) {
-          // Validate address/lnurl (basic check already done by split logic)
-          // Move to next step
           step.value = 1;
           return;
         }
@@ -96,27 +119,54 @@ class CashuPayView extends HookWidget {
           return;
         }
 
-        final success =
-            await context.read<CashuWalletManagerCubit>().payLightningAddress(
-                  lightningAddress: input,
-                  amount: amount,
-                  mintUrl: selectedMintUrl.value,
-                  message: memoController.text,
-                );
-
-        if (success && context.mounted) {
-          YNavigator.pop(context);
-          YNavigator.presentPage(
-              nostrRepository.ctx,
-              (_) => CashuOperationSuccessView(
-                    amount: amount,
-                    title: nostrRepository.ctx.t.paymentSucceeded,
-                    mintUrl: selectedMintUrl.value,
-                  ));
-        }
+        prepared = await cubit.preparePayment(
+          lightningAddress: input,
+          amount: amount,
+          mintUrl: selectedMintUrl.value,
+          message: memoController.text,
+        );
       } else {
         BotToastUtils.showError('Invalid input');
+        return;
       }
+
+      if (context.mounted) {
+        request.value = prepared;
+      }
+    }
+
+    if (request.value != null) {
+      final payment = request.value!;
+      final review = Column(
+        children: [
+          ModalBottomSheetAppbar(
+            title: context.t.confirmPayment,
+            isBack: false,
+          ),
+          Expanded(
+            child: Padding(
+              padding:
+                  const EdgeInsets.symmetric(horizontal: kDefaultPadding / 2),
+              child: CashuPaymentReview(
+                request: payment,
+                mintName: cashuState.mints[payment.mintUrl]?.info?.name ??
+                    payment.mintUrl.split('://').last,
+                amountDisplay:
+                    _invoiceAmountDisplay(context, payment.quote.amount),
+              ),
+            ),
+          ),
+          _buildReviewButtons(
+            context,
+            onBack: () => request.value = null,
+            onPay: payment.isFeeTooHigh ? null : onPay,
+          ),
+        ],
+      );
+      return ModalSheetContainer(
+        height: isDesktopPlatform ? double.infinity : 90.h,
+        child: review,
+      );
     }
 
     final content = Column(
@@ -216,6 +266,41 @@ class CashuPayView extends HookWidget {
             ),
           ],
         ),
+      ),
+    );
+  }
+
+  Widget _buildReviewButtons(
+    BuildContext context, {
+    required VoidCallback onBack,
+    required Future<void> Function()? onPay,
+  }) {
+    return Padding(
+      padding: EdgeInsets.only(
+        bottom: MediaQuery.of(context).padding.bottom + kDefaultPadding / 2,
+        left: kDefaultPadding / 2,
+        right: kDefaultPadding / 2,
+        top: kDefaultPadding / 2,
+      ),
+      child: Row(
+        spacing: kDefaultPadding / 4,
+        children: [
+          Expanded(
+            child: SendOptionsButton(
+              onClicked: onBack,
+              title: context.t.back.capitalizeFirst(),
+              icon: FeatureIcons.arrowLeft,
+            ),
+          ),
+          if (onPay != null)
+            Expanded(
+              child: SendOptionsButton(
+                onClicked: onPay,
+                title: context.t.pay.capitalizeFirst(),
+                icon: FeatureIcons.zapFilled,
+              ),
+            ),
+        ],
       ),
     );
   }

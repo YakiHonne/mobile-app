@@ -729,6 +729,19 @@ class TranslationsJa extends Translations {
 	@override String get submitValidInvoice => '有効なインボイスを送信してください';
 	@override String get paymentSucceeded => '支払い成功';
 	@override String get paymentFailed => '支払い失敗';
+	@override String get paymentPending => '支払い処理中';
+	@override String get paymentPendingDesc => '支払いの応答がまだありません。もう一度支払わず、まずウォレットを確認してください。完了したらお知らせします。';
+	@override String get mintFeeAtMost => 'Mint手数料（最大）';
+	@override String get totalAtMost => '合計（最大）';
+	@override String get mintFeeReturned => '手数料のうちMintが使わなかった分は戻ってきます。';
+	@override String get mintFeeTooHigh => 'Mintの手数料が高すぎます';
+	@override String mintFeeTooHighDesc({required Object amount, required Object fee, required Object limit}) => '${amount} sats の支払いに最大 ${fee} sats を求めています。上限は ${limit} sats です。支払いは行われていません。';
+	@override String get tryAnotherMint => '別のMintをお試しください。';
+	@override String get youArePaying => '支払い先';
+	@override String miniAppRecipientWarning({required Object name}) => 'ミニアプリは ${name} さん宛てとしていますが、このアドレスは本人のプロフィールにありません。';
+	@override String deleteMintTitle({required Object name}) => '${name} を削除しますか？';
+	@override String deleteMintBalanceDesc({required Object amount}) => '${amount} sats が入っています。残高から外れ、「非アクティブ」タブに残ります。再び使うには、Mintを追加し直してください。';
+	@override String get deleteMintEmptyDesc => 'sats は入っていません。いつでも追加し直せます。';
 	@override String get notEnoughBalance => '支払いに残高不足。';
 	@override String get permissionInvoiceNotGranted => 'インボイス支払い許可未付与。';
 	@override String get allUsersZapped => 'すべてのユーザーzap！';
@@ -3330,6 +3343,19 @@ extension on TranslationsJa {
 			'submitValidInvoice' => '有効なインボイスを送信してください',
 			'paymentSucceeded' => '支払い成功',
 			'paymentFailed' => '支払い失敗',
+			'paymentPending' => '支払い処理中',
+			'paymentPendingDesc' => '支払いの応答がまだありません。もう一度支払わず、まずウォレットを確認してください。完了したらお知らせします。',
+			'mintFeeAtMost' => 'Mint手数料（最大）',
+			'totalAtMost' => '合計（最大）',
+			'mintFeeReturned' => '手数料のうちMintが使わなかった分は戻ってきます。',
+			'mintFeeTooHigh' => 'Mintの手数料が高すぎます',
+			'mintFeeTooHighDesc' => ({required Object amount, required Object fee, required Object limit}) => '${amount} sats の支払いに最大 ${fee} sats を求めています。上限は ${limit} sats です。支払いは行われていません。',
+			'tryAnotherMint' => '別のMintをお試しください。',
+			'youArePaying' => '支払い先',
+			'miniAppRecipientWarning' => ({required Object name}) => 'ミニアプリは ${name} さん宛てとしていますが、このアドレスは本人のプロフィールにありません。',
+			'deleteMintTitle' => ({required Object name}) => '${name} を削除しますか？',
+			'deleteMintBalanceDesc' => ({required Object amount}) => '${amount} sats が入っています。残高から外れ、「非アクティブ」タブに残ります。再び使うには、Mintを追加し直してください。',
+			'deleteMintEmptyDesc' => 'sats は入っていません。いつでも追加し直せます。',
 			'notEnoughBalance' => '支払いに残高不足。',
 			'permissionInvoiceNotGranted' => 'インボイス支払い許可未付与。',
 			'allUsersZapped' => 'すべてのユーザーzap！',
@@ -3651,6 +3677,12 @@ extension on TranslationsJa {
 			'noVisibleReplies' => '表示できる返信はありません',
 			'spamRepliesHiddenHint' => 'スパムの可能性がある返信は下に非表示です。',
 			'message' => 'メッセージ',
+			_ => null,
+		};
+	}
+
+	dynamic _flatMapFunction$2(String path) {
+		return switch (path) {
 			'chat' => 'チャット',
 			'onlyLettersNumber' => '文字と数字のみ許可',
 			'appCache' => 'アプリキャッシュ',
@@ -3664,12 +3696,6 @@ extension on TranslationsJa {
 			'allTime' => '全時間',
 			'oneMonth' => '1ヶ月',
 			'threeMonths' => '3ヶ月',
-			_ => null,
-		};
-	}
-
-	dynamic _flatMapFunction$2(String path) {
-		return switch (path) {
 			'sixMonths' => '6ヶ月',
 			'oneYear' => '1年',
 			'defaultZapAmount' => 'デフォルトZap額',
@@ -4169,6 +4195,12 @@ extension on TranslationsJa {
 			'initializing' => '初期化中',
 			'userNutZappedYou' => ({required Object name, required Object number}) => '${name}があなたに${number} satsをNut Zapしました',
 			'noteDeletedSuccessfully' => 'ノートが正常に削除されました',
+			_ => null,
+		};
+	}
+
+	dynamic _flatMapFunction$3(String path) {
+		return switch (path) {
 			'ecashCreated' => 'eCash 作成済み',
 			'toMint' => 'Mintへ',
 			'toLightning' => 'Lightningへ',
@@ -4182,12 +4214,6 @@ extension on TranslationsJa {
 			'followPacksDesc' => 'Nostr用パックを見つける',
 			'starterPacks' => 'スターターパック',
 			'mediaPacks' => 'メディアパック',
-			_ => null,
-		};
-	}
-
-	dynamic _flatMapFunction$3(String path) {
-		return switch (path) {
 			'noPacksFound' => 'パックが見つかりません',
 			'noPacksFoundDesc' => 'まだパックをフォローしていません。',
 			'browsePack' => 'パックを見る',
@@ -4687,6 +4713,12 @@ extension on TranslationsJa {
 			'pomSigningInTitle' => '少々お待ちください',
 			'pomSetupFailedTitle' => '問題が発生しました',
 			'pomWelcomeBack' => 'おかえりなさい',
+			_ => null,
+		};
+	}
+
+	dynamic _flatMapFunction$4(String path) {
+		return switch (path) {
 			'googleManageTitle' => 'Google サインインの管理',
 			'googleManageDesc' => '秘密鍵を復元するか、アカウントの連携を解除します。',
 			'googleManageRecover' => '復元',
@@ -4700,12 +4732,6 @@ extension on TranslationsJa {
 			'pricing_toggle_store' => '🛍️ ストア',
 			'pricing_toggle_points' => '🏆 ポイント',
 			'pricing_points_period' => 'pts / 月',
-			_ => null,
-		};
-	}
-
-	dynamic _flatMapFunction$4(String path) {
-		return switch (path) {
 			'pricing_points_cost' => ({required Object points}) => '${points} ポイント',
 			'pricing_redeem_with_points' => 'ポイントで交換',
 			'pricing_points_not_eligible' => 'ポイントが足りません',
@@ -5205,6 +5231,12 @@ extension on TranslationsJa {
 			'notifNewsDesc' => 'YakiHonneのお知らせ、機能の更新情報、Premiumのオファーを受け取ります。いつでもオフにできます。',
 			'notifTopicsTitle' => 'ほかに受け取りたいものはありますか？',
 			'notifTopicsDesc' => '必要なものだけを選んでください。あとで通知設定から変更できます。',
+			_ => null,
+		};
+	}
+
+	dynamic _flatMapFunction$5(String path) {
+		return switch (path) {
 			'notifTurnOn' => 'オンにする',
 			'pushRegistrationFailed' => 'この端末にはまだ通知が届きません。YakiHonneは引き続き試行します。Google Play開発者サービスが必要です。',
 			'saveKeyTitle' => '秘密鍵を保存してください',
@@ -5218,12 +5250,6 @@ extension on TranslationsJa {
 			'saveKeySaved' => '完了しました。ファイルは安全な場所に保管してください。',
 			'saveKeyFailed' => 'ファイルは保存されませんでした。',
 			'logoutKeyTitle' => 'ログアウトする前に鍵を保存してください',
-			_ => null,
-		};
-	}
-
-	dynamic _flatMapFunction$5(String path) {
-		return switch (path) {
 			'logoutKeysTitle' => 'ログアウトする前にすべての鍵を保存してください',
 			'logoutKeyDesc' => 'ログアウトすると、この端末から秘密鍵が削除されます。鍵がないと、このアカウントは取り戻せません。',
 			'logoutKeysDesc' => 'これらの秘密鍵はこの端末から削除されます。鍵がないと、これらのアカウントは取り戻せません。',
